@@ -15,6 +15,7 @@ export const cardRecipe = defineSlotRecipe({
       transitionProperty: "background-color",
       transitionDuration: "fast",
       _hover: { bg: "bg.subtle" },
+      "&[hidden]": { display: "none" },
     },
     header: {
       display: "flex",

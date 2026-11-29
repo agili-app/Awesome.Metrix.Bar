@@ -18,7 +18,14 @@
   "registry_url_label": "Oder füge diese URL unter Einstellungen → Registries ein",
   "platform_requirements": " für macOS, Windows oder Linux (experimentell) wird benötigt. Bestätige in der App.",
   "catalog_heading": "Alle Dashboards",
+  "category_all": "Alle",
+  "sort_label": "Sortieren",
+  "sort_weighted": "Standard (gewichtete Sterne)",
+  "sort_stars_desc": "Sterne: Absteigend",
+  "sort_stars_asc": "Sterne: Aufsteigend",
   "sort_description": "Sortiert nach GitHub-Sternen pro Dashboard desselben Repositorys.",
+  "sort_description_stars_desc": "Sortiert nach GitHub-Sternen des Repositorys, absteigend.",
+  "sort_description_stars_asc": "Sortiert nach GitHub-Sternen des Repositorys, aufsteigend.",
   "dashboard_count": [
     {
       "declarations": ["input count", "local countPlural = count: plural"],

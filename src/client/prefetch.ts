@@ -2,10 +2,16 @@ import { ForesightManager } from "js.foresight";
 import { createPrefetcher } from "../prefetch.ts";
 import { bindPreviewTriggers } from "./preview-triggers.ts";
 
+const catalogControlsReady = document.querySelector("[data-catalog-controls]")
+  ? import("./catalog-controls.tsx").then(({ enableCatalogControls }) => enableCatalogControls())
+  : Promise.resolve();
+
 const modelContext = (document as Document & { modelContext?: { registerTool?: unknown } })
   .modelContext;
 if (typeof modelContext?.registerTool === "function") {
-  void import("./webmcp.ts").then(({ enableWebMCP }) => enableWebMCP());
+  void catalogControlsReady.then(() =>
+    import("./webmcp.ts").then(({ enableWebMCP }) => enableWebMCP()),
+  );
 }
 if (document.querySelector("[data-preview-gallery]")) {
   let lightboxPromise: Promise<typeof import("./preview-lightbox.tsx")> | undefined;

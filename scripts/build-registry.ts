@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
+import { rankDashboards } from "../src/catalog.ts";
 import { INDEX_PATH } from "../src/registry.ts";
 import type { Asset, Dashboard, Manifest, Registry } from "../src/registry.ts";
 import { completeEntry, sha256, sourceURL, validateRegistry } from "./registry.ts";
@@ -62,27 +63,28 @@ export async function buildRegistry(
       return latest!;
     }),
   );
+  const dashboardRepositories = Object.fromEntries(
+    config.dashboards.map(({ id, repository }) => [id, repository]),
+  );
+  const [dashboardPreviews, projectStars] = await Promise.all([
+    buildPreviews(config.dashboards, previewsDir),
+    buildStars(config.dashboards.map(({ repository }) => repository)),
+  ]);
   const registry: Registry = {
     $schema: config.tools.schema.url,
     schema_version: 1,
     id: config.registry.id,
     name: config.registry.name,
-    dashboards,
+    dashboards: rankDashboards(dashboards, dashboardRepositories, projectStars),
   };
   validateRegistry(registry, parsedSchema);
-  const [dashboardPreviews, projectStars] = await Promise.all([
-    buildPreviews(config.dashboards, previewsDir),
-    buildStars(config.dashboards.map(({ repository }) => repository)),
-  ]);
   const index = `${JSON.stringify(registry, null, 2)}\n`;
   const manifest: Manifest = {
     registryURL: new URL(INDEX_PATH, config.registry.origin).href,
     registry,
     indexETag: `"${sha256(index)}"`,
     assets: Object.fromEntries(Object.entries(resources).sort(([a], [b]) => a.localeCompare(b))),
-    dashboardRepositories: Object.fromEntries(
-      config.dashboards.map(({ id, repository }) => [id, repository]),
-    ),
+    dashboardRepositories,
     dashboardPreviews,
     projectStars,
   };

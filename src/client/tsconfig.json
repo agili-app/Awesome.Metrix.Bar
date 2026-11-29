@@ -5,6 +5,13 @@
     "types": ["vite/client"]
   },
   "files": [],
-  "include": ["./**/*.ts", "./**/*.tsx", "../prefetch.ts", "../preview-lightbox.ts"],
+  "include": [
+    "./**/*.ts",
+    "./**/*.tsx",
+    "../prefetch.ts",
+    "../preview-lightbox.ts",
+    "../catalog-controls.ts",
+    "../views/catalog-controls.tsx"
+  ],
   "exclude": []
 }

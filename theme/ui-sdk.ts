@@ -95,10 +95,13 @@ export const uiSdkGlobalCss = defineGlobalStyles({
   a: { color: "inherit", textDecoration: "none" },
   // Preserve web.css's intentional outline suppression on containers, items, and inner inputs.
   [`:is(${highlightableItems}, ${outlineFreeSlots}):focus-visible`]: { outline: "none" },
+  // Clear web.css's 0.3s pending-filter transition delay so button/toggle state changes respond immediately.
   [`:is(${buttonSlots})`]: {
     fontWeight: "semibold",
     transitionProperty: "background-color, box-shadow",
     transitionDuration: "fast",
+    transitionTimingFunction: "default",
+    transitionDelay: "0s",
   },
   [`:is(${buttonSlots})[data-variant="solid"]`]: {
     height: "calc(var(--ui-spacing) * 9)",

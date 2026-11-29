@@ -3,7 +3,13 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { load } from "cheerio";
 import { describe, expect, it } from "vite-plus/test";
 import generated from "../.generated/manifest.json";
-import { sortedDashboards } from "../src/catalog.ts";
+import { catalogCategories, sortedDashboards } from "../src/catalog.ts";
+import {
+  buildCatalogSearch,
+  orderCatalogItems,
+  parseCatalogParams,
+  type CatalogItemMeta,
+} from "../src/catalog-controls.ts";
 import type { Manifest } from "../src/registry.ts";
 import { homeHead } from "../src/seo.ts";
 import { Home } from "../src/views/home.tsx";
@@ -73,5 +79,81 @@ describe("catalog ranking", () => {
       })),
     );
     expect(page("script")).toHaveLength(0);
+  });
+
+  it("groups categories by count descending, alphabet, and places other last", () => {
+    const base = generated.registry.dashboards[0]!;
+    const dashboards = [
+      { ...base, id: "a", category: "other" },
+      { ...base, id: "b", category: undefined },
+      { ...base, id: "c", category: "utilities" },
+      { ...base, id: "d", category: "ai" },
+      { ...base, id: "e", category: "ai" },
+      { ...base, id: "f", category: "analytics" },
+      { ...base, id: "g", category: "analytics" },
+    ];
+    expect(catalogCategories(dashboards)).toEqual([
+      { value: "ai", count: 2 },
+      { value: "analytics", count: 2 },
+      { value: "utilities", count: 1 },
+      { value: "other", count: 2 },
+    ]);
+  });
+
+  it("filters by category and sorts by weighted, raw stars descending, or raw stars ascending with unknown last", () => {
+    const items: CatalogItemMeta[] = [
+      { id: "shared-a", category: "ai", stars: 19, defaultOrder: 1 },
+      { id: "shared-b", category: "monitoring", stars: 19, defaultOrder: 2 },
+      { id: "top", category: "finance", stars: 127, defaultOrder: 0 },
+      { id: "zero", category: "ai", stars: 0, defaultOrder: 4 },
+      { id: "unknown", category: "ai", stars: null, defaultOrder: 5 },
+      { id: "solo", category: "ai", stars: 5, defaultOrder: 3 },
+    ];
+    expect(orderCatalogItems(items, "all", "weighted").ordered.map(({ id }) => id)).toEqual([
+      "top",
+      "shared-a",
+      "shared-b",
+      "solo",
+      "zero",
+      "unknown",
+    ]);
+    expect(orderCatalogItems(items, "all", "stars-desc").ordered.map(({ id }) => id)).toEqual([
+      "top",
+      "shared-a",
+      "shared-b",
+      "solo",
+      "zero",
+      "unknown",
+    ]);
+    expect(orderCatalogItems(items, "all", "stars-asc").ordered.map(({ id }) => id)).toEqual([
+      "zero",
+      "solo",
+      "shared-a",
+      "shared-b",
+      "top",
+      "unknown",
+    ]);
+    const aiOnly = orderCatalogItems(items, "ai", "stars-asc");
+    expect([...aiOnly.visibleIds]).toEqual(["zero", "solo", "shared-a", "unknown"]);
+  });
+
+  it("parses and serializes URL query parameters cleanly", () => {
+    const valid = new Set(["all", "ai", "finance"]);
+    expect(parseCatalogParams("", valid)).toEqual({ category: "all", sort: "weighted" });
+    expect(parseCatalogParams("?category=ai&sort=stars-asc", valid)).toEqual({
+      category: "ai",
+      sort: "stars-asc",
+    });
+    expect(parseCatalogParams("?category=missing&sort=bad", valid)).toEqual({
+      category: "all",
+      sort: "weighted",
+    });
+    expect(buildCatalogSearch("?ref=nav", "ai", "stars-desc")).toBe(
+      "?ref=nav&category=ai&sort=stars-desc",
+    );
+    expect(buildCatalogSearch("?ref=nav&category=ai&sort=stars-desc", "all", "weighted")).toBe(
+      "?ref=nav",
+    );
+    expect(buildCatalogSearch("?category=ai", "all", "weighted")).toBe("");
   });
 });

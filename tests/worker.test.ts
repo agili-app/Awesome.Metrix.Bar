@@ -39,21 +39,21 @@ function request(resource: string, init?: RequestInit): Request {
 }
 
 describe("registry HTTP behavior in Workers", () => {
-  it("serves the generated registry through the registry handler", async () => {
+  it("serves the generated registry in weighted star order through the registry handler", async () => {
     const response = await registry.fetch(
       new Request("https://awesome.metrix.bar/dashboards/index.json"),
     );
     expect(response.status).toBe(200);
-    const index = await response.json<{ id: string; dashboards: unknown[] }>();
+    const index = await response.json<{ id: string; dashboards: { id: string }[] }>();
     expect(index.id).toBe("awesome");
     expect(index.dashboards.length).toBeGreaterThanOrEqual(8);
     expect(response.headers.get("Cache-Control")).toBe("public, max-age=60, s-maxage=300");
     expect(response.headers.get("ETag")).toMatch(/^"[a-f0-9]{64}"$/);
   });
 
-  it("keeps index bytes, ETag and conditional requests unchanged when stars reorder the catalog", async () => {
+  it("serves the pre-sorted registry bytes with matching ETag and conditional 304 responses", async () => {
     const custom = structuredClone(manifest);
-    custom.registry.dashboards = ["first", "second"].map((id) => ({
+    custom.registry.dashboards = ["second", "first"].map((id) => ({
       id,
       name: id,
       file: `files/${id}.bar`,
@@ -62,18 +62,17 @@ describe("registry HTTP behavior in Workers", () => {
       sha256: hash,
     }));
     custom.dashboardRepositories = { first: "owner/first", second: "owner/second" };
-    custom.projectStars = { "owner/first": 2, "owner/second": 1 };
-    const order = sortedDashboards(custom).map(({ id }) => id);
-    const before = await createHandler(custom)(request("/dashboards/index.json"));
-    custom.projectStars["owner/second"] = 3;
-    expect(sortedDashboards(custom).map(({ id }) => id)).not.toEqual(order);
+    custom.projectStars = { "owner/first": 2, "owner/second": 5 };
     const handler = createHandler(custom);
-    const after = await handler(request("/dashboards/index.json"));
-    expect(await after.text()).toBe(await before.text());
-    expect(after.headers.get("ETag")).toBe(before.headers.get("ETag"));
+    const response = await handler(request("/dashboards/index.json"));
+    const body = (await response.json()) as { dashboards: { id: string }[] };
+    expect(body.dashboards.map(({ id }) => id)).toEqual(
+      sortedDashboards(custom).map(({ id }) => id),
+    );
+    expect(response.headers.get("ETag")).toBe(custom.indexETag);
     const conditional = await handler(
       request("/dashboards/index.json", {
-        headers: { "If-None-Match": before.headers.get("ETag")! },
+        headers: { "If-None-Match": response.headers.get("ETag")! },
       }),
     );
     expect(conditional.status).toBe(304);

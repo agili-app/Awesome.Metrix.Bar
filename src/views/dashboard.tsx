@@ -2,6 +2,7 @@ import { css, cx } from "../../styled-system/css";
 import { hstack } from "../../styled-system/patterns";
 import { badge, button, card, textLink } from "../../styled-system/recipes";
 import { dashboardLinks } from "../catalog.ts";
+import { normalizeCategory } from "../catalog-controls.ts";
 import { dashboardPath, type Locale } from "../i18n.ts";
 import * as m from "../paraglide/messages.js";
 import type { Dashboard, Manifest } from "../registry.ts";
@@ -16,17 +17,26 @@ export function DashboardCard({
   dashboard,
   manifest,
   locale,
+  defaultOrder,
 }: {
   dashboard: Dashboard;
   manifest: Manifest;
   locale: Locale;
+  defaultOrder?: number;
 }) {
   const repository = manifest.dashboardRepositories[dashboard.id];
+  const stars = repository ? (manifest.projectStars[repository] ?? null) : null;
   const links = dashboardLinks(dashboard, manifest);
   const detailHref = dashboardPath(dashboard.id, locale);
   const classes = card();
   return (
-    <article className={cx("dashboard-card", classes.root)}>
+    <article
+      className={cx("dashboard-card", classes.root)}
+      data-dashboard-id={dashboard.id}
+      data-category={normalizeCategory(dashboard.category)}
+      data-stars={stars === null ? "" : String(stars)}
+      data-default-order={defaultOrder}
+    >
       <div className={classes.header}>
         <div className={hstack({ gap: "3", minWidth: "0" })}>
           <DashboardIcon dashboard={dashboard} manifest={manifest} />

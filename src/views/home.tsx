@@ -3,17 +3,63 @@ import { Input } from "@ui-sdk/react/input";
 import { css, cx } from "../../styled-system/css";
 import { flex, grid } from "../../styled-system/patterns";
 import { button, textLink } from "../../styled-system/recipes";
-import { sortedDashboards } from "../catalog.ts";
+import { catalogCategories, sortedDashboards } from "../catalog.ts";
+import { ALL_CATEGORY, type CatalogControlsData } from "../catalog-controls.ts";
 import { baseLocale, type Locale } from "../i18n.ts";
 import { registryLink } from "../metrix.ts";
 import * as m from "../paraglide/messages.js";
 import type { Manifest } from "../registry.ts";
 import { ActionLink } from "./action-link.tsx";
+import { CatalogControls } from "./catalog-controls.tsx";
 import { DashboardCard } from "./dashboard.tsx";
 import { previewLabelsAttribute } from "./dashboard-previews.tsx";
 import { pageContainer, Site } from "./site.tsx";
 
+function buildControlsData(manifest: Manifest, locale: Locale): CatalogControlsData {
+  const total = manifest.registry.dashboards.length;
+  const categories = catalogCategories(manifest.registry.dashboards);
+  return {
+    categories: [
+      {
+        value: ALL_CATEGORY,
+        label: m.category_all({}, { locale }),
+        count: total,
+        countLabel: m.dashboard_count({ count: total }, { locale }),
+      },
+      ...categories.map(({ value, count }) => ({
+        value,
+        label: value,
+        count,
+        countLabel: m.dashboard_count({ count }, { locale }),
+      })),
+    ],
+    sorts: [
+      {
+        value: "weighted",
+        label: m.sort_weighted({}, { locale }),
+        description: m.sort_description({}, { locale }),
+      },
+      {
+        value: "stars-desc",
+        label: m.sort_stars_desc({}, { locale }),
+        description: m.sort_description_stars_desc({}, { locale }),
+      },
+      {
+        value: "stars-asc",
+        label: m.sort_stars_asc({}, { locale }),
+        description: m.sort_description_stars_asc({}, { locale }),
+      },
+    ],
+    labels: {
+      category: m.category({}, { locale }),
+      sort: m.sort_label({}, { locale }),
+    },
+  };
+}
+
 export function Home({ manifest, locale = baseLocale }: { manifest: Manifest; locale?: Locale }) {
+  const dashboards = sortedDashboards(manifest);
+  const controlsData = buildControlsData(manifest, locale);
   return (
     <Site manifest={manifest} locale={locale} tone="main">
       <section className={css({ bg: "bg.main" })} aria-labelledby="intro">
@@ -98,6 +144,7 @@ export function Home({ manifest, locale = baseLocale }: { manifest: Manifest; lo
       <section
         className={cx(pageContainer, css({ pt: { base: "14", md: "20" } }))}
         aria-labelledby="dashboards"
+        data-catalog-section=""
         data-preview-labels={previewLabelsAttribute(locale)}
       >
         <header
@@ -106,34 +153,46 @@ export function Home({ manifest, locale = baseLocale }: { manifest: Manifest; lo
             align: "end",
             wrap: "wrap",
             gap: "4",
-            mb: "8",
+            mb: "6",
           })}
         >
           <div className={grid({ gap: "2" })}>
             <h2 id="dashboards" className={css({ textStyle: "heading" })}>
               {m.catalog_heading({}, { locale })}
             </h2>
-            <p className={css({ color: "fg.muted", fontSize: "sm" })}>
+            <p
+              className={css({ color: "fg.muted", fontSize: "sm" })}
+              data-catalog-sort-description=""
+            >
               {m.sort_description({}, { locale })}
             </p>
           </div>
-          <small className={css({ textStyle: "eyebrow", color: "fg.subtle" })}>
-            {m.dashboard_count({ count: manifest.registry.dashboards.length }, { locale })}
+          <small
+            className={css({ textStyle: "eyebrow", color: "fg.subtle" })}
+            data-catalog-count=""
+            aria-live="polite"
+          >
+            {m.dashboard_count({ count: dashboards.length }, { locale })}
           </small>
         </header>
+        <div data-catalog-controls={JSON.stringify(controlsData)} className={css({ mb: "8" })}>
+          <CatalogControls data={controlsData} />
+        </div>
         <div
+          data-catalog-grid=""
           className={css({
             display: "grid",
             gridTemplateColumns: { base: "minmax(0, 1fr)", md: "repeat(2, minmax(0, 1fr))" },
             gap: "6",
           })}
         >
-          {sortedDashboards(manifest).map((dashboard) => (
+          {dashboards.map((dashboard, index) => (
             <DashboardCard
               key={dashboard.id}
               dashboard={dashboard}
               manifest={manifest}
               locale={locale}
+              defaultOrder={index}
             />
           ))}
         </div>

@@ -9,3 +9,9 @@
     display: none !important;
   }
 }
+
+@media (scripting: none) {
+  [data-catalog-controls] {
+    display: none;
+  }
+}

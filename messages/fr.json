@@ -18,7 +18,14 @@
   "registry_url_label": "Ou collez cette URL dans Réglages → Registres",
   "platform_requirements": " pour macOS, Windows ou Linux (expérimental) est requis. Confirmez dans l’application.",
   "catalog_heading": "Tous les tableaux de bord",
+  "category_all": "Tous",
+  "sort_label": "Trier",
+  "sort_weighted": "Par défaut (étoiles pondérées)",
+  "sort_stars_desc": "Étoiles : décroissant",
+  "sort_stars_asc": "Étoiles : croissant",
   "sort_description": "Classés par nombre d’étoiles GitHub par tableau de bord d’un même dépôt.",
+  "sort_description_stars_desc": "Classés par nombre d’étoiles GitHub du dépôt, du plus élevé au plus bas.",
+  "sort_description_stars_asc": "Classés par nombre d’étoiles GitHub du dépôt, du plus bas au plus élevé.",
   "dashboard_count": [
     {
       "declarations": ["input count", "local countPlural = count: plural"],

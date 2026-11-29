@@ -18,7 +18,14 @@
   "registry_url_label": "O pega esta URL en Ajustes → Registros",
   "platform_requirements": " para macOS, Windows o Linux (experimental) es necesario. Confirma en la aplicación.",
   "catalog_heading": "Todos los paneles",
+  "category_all": "Todos",
+  "sort_label": "Ordenar",
+  "sort_weighted": "Predeterminado (estrellas ponderadas)",
+  "sort_stars_desc": "Estrellas: mayor a menor",
+  "sort_stars_asc": "Estrellas: menor a mayor",
   "sort_description": "Ordenados por estrellas de GitHub por panel del mismo repositorio.",
+  "sort_description_stars_desc": "Ordenados por estrellas de GitHub del repositorio, de mayor a menor.",
+  "sort_description_stars_asc": "Ordenados por estrellas de GitHub del repositorio, de menor a mayor.",
   "dashboard_count": [
     {
       "declarations": ["input count", "local countPlural = count: plural"],

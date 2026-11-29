@@ -2,6 +2,7 @@ import process from "node:process";
 import assert from "node:assert/strict";
 import generated from "../.generated/manifest.json" with { type: "json" };
 import sourceConfig from "../registry/sources.json" with { type: "json" };
+import { sortedDashboards } from "../src/catalog.ts";
 import { locales } from "../src/i18n.ts";
 import { INDEX_PATH, PAGE_CACHE } from "../src/registry.ts";
 import type { Manifest } from "../src/registry.ts";
@@ -33,13 +34,28 @@ const registry: unknown = JSON.parse(new TextDecoder().decode(indexBytes));
 validateRegistry(registry, schema);
 assert.deepEqual(registry, expected.registry, "Unexpected or stale registry");
 assert.equal(registry.id, config.registry.id, "Unexpected registry ID");
-assert.deepEqual(
-  registry.dashboards.map(({ id, version, sha256 }) => [id, version, sha256]),
+const configuredLatest = new Map(
   config.dashboards.map(({ id, releases }) => {
     const latest = releases.at(-1)!;
-    return [id, latest.version, latest.sha256];
+    return [id, [latest.version, latest.sha256] as const];
   }),
+);
+assert.equal(
+  registry.dashboards.length,
+  configuredLatest.size,
   "Local registry is stale; run vp run registry:build",
+);
+for (const entry of registry.dashboards) {
+  assert.deepEqual(
+    [entry.version, entry.sha256],
+    configuredLatest.get(entry.id),
+    `Local registry is stale for ${entry.id}; run vp run registry:build`,
+  );
+}
+assert.deepEqual(
+  registry.dashboards.map(({ id }) => id),
+  sortedDashboards(expected).map(({ id }) => id),
+  "Registry dashboards must follow weighted project stars",
 );
 assert.equal(
   indexResponse.headers.get("ETag")?.replace(/^W\//, ""),

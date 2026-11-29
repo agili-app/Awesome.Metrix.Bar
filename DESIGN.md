@@ -111,4 +111,4 @@ running `vp dev` to inspect every component in light and dark mode.
 - Don't put the funky treatment on list items, or animate `transform` on hover.
 - Don't load web fonts or set a fixed root font size; user font settings must apply.
 - Don't remove hook classes or `data-*` attributes used by scripts and verification (`dashboard-card`,
-  `project-stars`, `dashboard-preview-cover`, `data-preview-*`, `data-prefetch`, `data-agent-action`).
+  `project-stars`, `dashboard-preview-cover`, `data-preview-*`, `data-catalog-*`, `data-prefetch`, `data-agent-action`).

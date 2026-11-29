@@ -18,7 +18,14 @@
   "registry_url_label": "Or paste this URL in Settings → Registries",
   "platform_requirements": " for macOS, Windows, or Linux (experimental) is required. Confirm in the app.",
   "catalog_heading": "All dashboards",
+  "category_all": "All",
+  "sort_label": "Sort",
+  "sort_weighted": "Default (weighted stars)",
+  "sort_stars_desc": "Stars: High to low",
+  "sort_stars_asc": "Stars: Low to high",
   "sort_description": "Ranked by GitHub stars per dashboard from the same repository.",
+  "sort_description_stars_desc": "Sorted by repository GitHub stars, highest first.",
+  "sort_description_stars_asc": "Sorted by repository GitHub stars, lowest first.",
   "dashboard_count": [
     {
       "declarations": ["input count", "local countPlural = count: plural"],

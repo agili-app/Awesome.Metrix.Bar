@@ -42,6 +42,17 @@ describe("catalog and dashboard pages", () => {
     );
     expect(addRegistry.attr("href")).toBe(registryLink(manifest.registryURL));
     expect(addRegistry.attr("role")).toBeUndefined();
+    const controls = page("[data-catalog-controls]");
+    expect(controls).toHaveLength(1);
+    expect(controls.find('[data-slot="toggle-group"]').attr("aria-label")).toBe("Category");
+    expect(controls.find('[data-slot="toggle"][data-pressed]').text()).toContain("All");
+    expect(controls.find('[data-slot="select-trigger"]').text()).toContain(
+      "Default (weighted stars)",
+    );
+    const firstCard = page(".dashboard-card").first();
+    expect(firstCard.attr("data-dashboard-id")).toBeTruthy();
+    expect(firstCard.attr("data-category")).toBeTruthy();
+    expect(firstCard.attr("data-default-order")).toBe("0");
   });
 
   it.each([1234, 0, null, Number.MAX_SAFE_INTEGER])(
@@ -140,7 +151,7 @@ describe("catalog and dashboard pages", () => {
 
   it("renders local author avatars and only embedded or mapped dashboard icons", () => {
     const custom = structuredClone(manifest);
-    const dashboard = custom.registry.dashboards[0]!;
+    const dashboard = custom.registry.dashboards.find(({ id }) => id === "komari")!;
     expect(renderCard(dashboard, custom)).toContain('src="/avatars/baranwang.webp"');
     for (const icon of ["chart.bar.xaxis", "https://unmapped.example/icon.svg"]) {
       dashboard.icon = icon;

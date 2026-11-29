@@ -40,6 +40,8 @@ export default defineConfig({
           "@ui-sdk/react/dialog",
           "@ui-sdk/react/field",
           "@ui-sdk/react/input",
+          "@ui-sdk/react/select",
+          "@ui-sdk/react/toggle",
         ],
       },
     },

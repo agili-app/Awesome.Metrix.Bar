@@ -9,11 +9,24 @@ import { download } from "../scripts/download.ts";
 import { buildRegistry } from "../scripts/build-registry.ts";
 import { parseBar } from "../scripts/parse-bar.ts";
 import type { Source } from "../scripts/config.ts";
+import { sortedDashboards } from "../src/catalog.ts";
 import type { Manifest, Registry } from "../src/registry.ts";
+
+const mockStars: Record<string, number | null> = {
+  "author/history": 120,
+  "author/shared": 18,
+  "author/popular": 25,
+  "author/unknown": null,
+};
 
 vi.mock("../scripts/build-stars.ts", () => ({
   buildStars: async (repositories: string[]) =>
-    Object.fromEntries(repositories.map((repository) => [repository, 120])),
+    Object.fromEntries(
+      repositories.map((repository) => [
+        repository,
+        repository in mockStars ? mockStars[repository]! : 120,
+      ]),
+    ),
 }));
 
 const manifest: Manifest = generated;
@@ -114,9 +127,12 @@ describe("registry generation", () => {
     }
   });
 
-  it("publishes each configured latest release with same-origin immutable paths", () => {
+  it("publishes each configured latest release in weighted star order with same-origin immutable paths", async () => {
     expect(() => validateRegistry(manifest.registry, schema)).not.toThrow();
     expect(manifest.registry.dashboards).toHaveLength(sources.dashboards.length);
+    expect(manifest.registry.dashboards.map(({ id }) => id)).toEqual(
+      sortedDashboards(manifest).map(({ id }) => id),
+    );
     for (const item of sources.dashboards) {
       const entry = manifest.registry.dashboards.find(({ id }) => id === item.id)!;
       const release = item.releases.at(-1)!;
@@ -135,6 +151,41 @@ describe("registry generation", () => {
     }
     const index = `${JSON.stringify(manifest.registry, null, 2)}\n`;
     expect(manifest.indexETag).toBe(`"${sha256(index)}"`);
+
+    const output = await mkdtemp(join(tmpdir(), "metrix-registry-order-"));
+    try {
+      const configured: Source[] = [];
+      for (const [id, repository] of [
+        ["unknown-item", "author/unknown"],
+        ["shared-b", "author/shared"],
+        ["shared-a", "author/shared"],
+        ["popular-item", "author/popular"],
+      ] as const) {
+        const raw = Buffer.from(
+          `<bar protocol-version="0" id="${id}" title="${id}" version="1.0.0"><script>export default {};</script></bar>`,
+        );
+        const hash = sha256(raw);
+        await writeFile(`.cache/downloads/${hash}.bar`, raw);
+        configured.push({
+          id,
+          repository,
+          path: `${id}.bar`,
+          author: "author",
+          license: "MIT",
+          releases: [{ commit: "a".repeat(40), version: "1.0.0", sha256: hash }],
+        });
+      }
+      const built = await buildRegistry({ ...sources, dashboards: configured }, output);
+      expect(built.registry.dashboards.map(({ id }) => id)).toEqual([
+        "popular-item",
+        "shared-a",
+        "shared-b",
+        "unknown-item",
+      ]);
+      expect(built.indexETag).toBe(`"${sha256(`${JSON.stringify(built.registry, null, 2)}\n`)}"`);
+    } finally {
+      await rm(output, { recursive: true, force: true });
+    }
   });
 
   it("rejects duplicate entries and unsafe file paths", () => {
