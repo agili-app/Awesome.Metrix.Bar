@@ -445,6 +445,20 @@
           "sha256": "ca0dfdc4e6a742710a7342952a9a497fc4971e1018c3ecb14b4f9a171281ed51"
         }
       ]
+    },
+    {
+      "id": "qbittorrent",
+      "repository": "Yan-nian/qbittorrent-bar",
+      "path": "qbittorrent.bar",
+      "author": "Yan-nian",
+      "license": "MIT",
+      "releases": [
+        {
+          "commit": "fb68f6754e69efb6cf390e2b62b6ae3d91986f02",
+          "version": "0.3.0",
+          "sha256": "2e04e4a40f03b446f3f9ae5951b0881b7793a313a6b540ac51acc67eab96b19b"
+        }
+      ]
     }
   ]
 }
