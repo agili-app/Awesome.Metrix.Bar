@@ -433,10 +433,19 @@
       "path": "precious-metals.bar",
       "author": "qazxue1051289",
       "license": "MIT",
-      "previews": [          
-          {"url": "https://raw.githubusercontent.com/qazxue1051289/precious-metals-bar/80520a5e7e32d3f0cff2cdb7d7ab5b4c9f01260d/previews/preview-1.png", "alt": "Precious metals dashboard — gold and silver prices"},
-          {"url": "https://raw.githubusercontent.com/qazxue1051289/precious-metals-bar/80520a5e7e32d3f0cff2cdb7d7ab5b4c9f01260d/previews/preview-2.png", "alt": "Precious metals dashboard — derived indicators"},
-        {"url": "https://raw.githubusercontent.com/qazxue1051289/precious-metals-bar/80520a5e7e32d3f0cff2cdb7d7ab5b4c9f01260d/previews/preview-3.png", "alt": "Precious metals dashboard on desktop"}
+      "previews": [
+        {
+          "url": "https://raw.githubusercontent.com/qazxue1051289/precious-metals-bar/80520a5e7e32d3f0cff2cdb7d7ab5b4c9f01260d/previews/preview-1.png",
+          "alt": "Precious metals dashboard — gold and silver prices"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/qazxue1051289/precious-metals-bar/80520a5e7e32d3f0cff2cdb7d7ab5b4c9f01260d/previews/preview-2.png",
+          "alt": "Precious metals dashboard — derived indicators"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/qazxue1051289/precious-metals-bar/80520a5e7e32d3f0cff2cdb7d7ab5b4c9f01260d/previews/preview-3.png",
+          "alt": "Precious metals dashboard on desktop"
+        }
       ],
       "releases": [
         {
@@ -457,6 +466,30 @@
           "commit": "fb68f6754e69efb6cf390e2b62b6ae3d91986f02",
           "version": "0.3.0",
           "sha256": "2e04e4a40f03b446f3f9ae5951b0881b7793a313a6b540ac51acc67eab96b19b"
+        }
+      ]
+    },
+    {
+      "id": "subscriptions",
+      "repository": "qazxue1051289/subscriptions-bar",
+      "path": "subscriptions.bar",
+      "author": "qazxue1051289",
+      "license": "MIT",
+      "previews": [
+        {
+          "url": "https://raw.githubusercontent.com/qazxue1051289/subscriptions-bar/b27b0db688e52784abdb0a002859e93ce4a5d080/previews/preview-1.png",
+          "alt": "Subscriptions dashboard — panel list"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/qazxue1051289/subscriptions-bar/b27b0db688e52784abdb0a002859e93ce4a5d080/previews/preview-2.png",
+          "alt": "Subscriptions dashboard — add form"
+        }
+      ],
+      "releases": [
+        {
+          "commit": "ca64fb98420007b2f481b4bfb62f8b41e6e9778f",
+          "version": "1.2.1",
+          "sha256": "cff6fdaf0e46d2e5a1cff0a53ef144002ff217ac543d70d80e062001ad95b487"
         }
       ]
     }
