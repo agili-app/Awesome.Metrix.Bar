@@ -502,6 +502,150 @@
           "sha256": "cff6fdaf0e46d2e5a1cff0a53ef144002ff217ac543d70d80e062001ad95b487"
         }
       ]
+    },
+    {
+      "id": "umami",
+      "repository": "miantiao-me/umami.bar",
+      "path": "dist/umami.bar",
+      "author": "miantiao-me",
+      "license": "Apache-2.0",
+      "previews": [
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/umami.bar/b7e9865f0327445e45ba9f7ee7414377f53a40b3/docs/overview-light.webp",
+          "alt": "Umami multi-site overview"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/umami.bar/b7e9865f0327445e45ba9f7ee7414377f53a40b3/docs/detail-light.webp",
+          "alt": "Umami website metrics detail"
+        }
+      ],
+      "releases": [
+        {
+          "commit": "93ad060b007db0f8399949ce76aec9572ea2af18",
+          "version": "1.3.0",
+          "sha256": "4b60d9e65b3074e703789fed4ddaea7927fe38f35349d0e789cac9719725b6fd"
+        }
+      ]
+    },
+    {
+      "id": "plausible",
+      "repository": "miantiao-me/plausible.bar",
+      "path": "dist/plausible.bar",
+      "author": "miantiao-me",
+      "license": "Apache-2.0",
+      "previews": [
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/plausible.bar/1a578b12e36442a53e1da0a2ba3029c4c463588f/docs/overview-light.webp",
+          "alt": "Plausible dashboard in light mode"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/plausible.bar/1a578b12e36442a53e1da0a2ba3029c4c463588f/docs/overview-dark.webp",
+          "alt": "Plausible dashboard in dark mode"
+        }
+      ],
+      "releases": [
+        {
+          "commit": "24b78ff29e68fbfe8e2cd1ec6e44bb83cad4d9f1",
+          "version": "1.3.0",
+          "sha256": "f2c6ea2d8b4f0419528246c07cf8ab481e1cd317f3e96cf7993710509f87a4b6"
+        }
+      ]
+    },
+    {
+      "id": "posthog",
+      "repository": "miantiao-me/posthog.bar",
+      "path": "dist/posthog.bar",
+      "author": "miantiao-me",
+      "license": "Apache-2.0",
+      "previews": [
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/posthog.bar/eebc635ab801d35cab2bafeaa7d8b9893cd4b4a8/docs/overview-light.webp",
+          "alt": "PostHog dashboard in light mode"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/posthog.bar/eebc635ab801d35cab2bafeaa7d8b9893cd4b4a8/docs/overview-dark.webp",
+          "alt": "PostHog dashboard in dark mode"
+        }
+      ],
+      "releases": [
+        {
+          "commit": "7c695cb460f1607826ccd2cab202b1a28da5ad19",
+          "version": "1.3.0",
+          "sha256": "d72578947b0eaccaae521d7d9b0789b062e8bd2f91baab84a66233421dc04cf1"
+        }
+      ]
+    },
+    {
+      "id": "rybbit",
+      "repository": "miantiao-me/rybbit.bar",
+      "path": "dist/rybbit.bar",
+      "author": "miantiao-me",
+      "license": "Apache-2.0",
+      "previews": [
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/rybbit.bar/171ffeda6f7b7b0072491d32500d0a8fb03a8946/docs/overview-light.webp",
+          "alt": "Rybbit multi-site overview"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/rybbit.bar/171ffeda6f7b7b0072491d32500d0a8fb03a8946/docs/detail-light.webp",
+          "alt": "Rybbit website metrics detail"
+        }
+      ],
+      "releases": [
+        {
+          "commit": "86e6e5dadf013bf8183eadccad8c8db62b8aaecd",
+          "version": "1.3.0",
+          "sha256": "669473500ed59eb04c01bad092b00c18b5658212f5ffd2bb3c4af80b69102fe5"
+        }
+      ]
+    },
+    {
+      "id": "sink",
+      "repository": "miantiao-me/sink.bar",
+      "path": "dist/sink.bar",
+      "author": "miantiao-me",
+      "license": "Apache-2.0",
+      "previews": [
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/sink.bar/cb144f37f82e087ad3948be32871e32bbbbbafe3/docs/overview-light.webp",
+          "alt": "Sink dashboard in light mode"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/sink.bar/cb144f37f82e087ad3948be32871e32bbbbbafe3/docs/overview-dark.webp",
+          "alt": "Sink dashboard in dark mode"
+        }
+      ],
+      "releases": [
+        {
+          "commit": "a9a53e29d951de2cd3fa53bcb5e66793136031cd",
+          "version": "1.2.0",
+          "sha256": "0de56427e20879edd14808680fdea27ca048e283bcdfaf3abe83f4e786d790fb"
+        }
+      ]
+    },
+    {
+      "id": "dub",
+      "repository": "miantiao-me/dub.bar",
+      "path": "dist/dub.bar",
+      "author": "miantiao-me",
+      "license": "Apache-2.0",
+      "previews": [
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/dub.bar/51c1601f2f89e6165c3f67bf2ac6fbb8e27be734/docs/overview-light.webp",
+          "alt": "Dub dashboard in light mode"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/dub.bar/51c1601f2f89e6165c3f67bf2ac6fbb8e27be734/docs/overview-dark.webp",
+          "alt": "Dub dashboard in dark mode"
+        }
+      ],
+      "releases": [
+        {
+          "commit": "ca9b7e24230df35efa104d7ee376490ac778a39b",
+          "version": "1.2.0",
+          "sha256": "07abd36948d98252360770442bba361133ce6b4344559c27e05ba250d9ffd21e"
+        }
+      ]
     }
   ]
 }

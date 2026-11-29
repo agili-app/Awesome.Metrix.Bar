@@ -39,6 +39,12 @@ Then open a dashboard's page, follow its setup notes, and choose **Install**. Yo
 | [`precious-metals`](https://awesome.metrix.bar/dashboards/precious-metals) | Precious metals quotes            |
 | [`qbittorrent`](https://awesome.metrix.bar/dashboards/qbittorrent)         | qBittorrent transfers and queue   |
 | [`subscriptions`](https://awesome.metrix.bar/dashboards/subscriptions)     | Subscription renewal reminders    |
+| [`umami`](https://awesome.metrix.bar/dashboards/umami)                     | Umami web analytics               |
+| [`plausible`](https://awesome.metrix.bar/dashboards/plausible)             | Plausible web analytics           |
+| [`posthog`](https://awesome.metrix.bar/dashboards/posthog)                 | PostHog product analytics         |
+| [`rybbit`](https://awesome.metrix.bar/dashboards/rybbit)                   | Rybbit web analytics              |
+| [`sink`](https://awesome.metrix.bar/dashboards/sink)                       | Sink short links and analytics    |
+| [`dub`](https://awesome.metrix.bar/dashboards/dub)                         | Dub short links and analytics     |
 
 Each dashboard page lists its previews (when available), author, version, license, and setup notes. Catalog order uses each repository’s GitHub stars divided by its number of listed dashboards. Badges show total stars and link to the repository.
 
