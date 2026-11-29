@@ -14,8 +14,8 @@ import { ProjectStars } from "../src/views/project-stars.tsx";
 
 const expectedHeadings = {
   en: "A registry of dashboards for Metrix.Bar.",
-  "zh-CN": "Metrix.Bar 看板注册表。",
-  "zh-TW": "Metrix.Bar 看板註冊表。",
+  "zh-Hans": "Metrix.Bar 看板注册表。",
+  "zh-Hant": "Metrix.Bar 看板註冊表。",
   ja: "Metrix.Bar のダッシュボードレジストリ。",
   ko: "Metrix.Bar 대시보드 레지스트리.",
   fr: "Un registre de tableaux de bord pour Metrix.Bar.",
@@ -29,7 +29,8 @@ describe("localized pages", () => {
     expect(baseLocale).toBe("en");
     expect(localePath("/")).toBe("/");
     expect(dashboardPath("codex-resets")).toBe("/dashboards/codex-resets");
-    expect(localePath("/", "zh-CN")).toBe("/zh-CN");
+    expect(localePath("/", "zh-Hans")).toBe("/zh-Hans");
+    expect(localePath("/", "zh-Hant")).toBe("/zh-Hant");
     expect(localePath("/fr/dashboards/komari?source=catalog#setup", "ja")).toBe(
       "/ja/dashboards/komari?source=catalog#setup",
     );
@@ -153,7 +154,7 @@ describe("localized pages", () => {
   );
 
   it("keeps interleaved render calls independent of the previous page language", () => {
-    for (const locale of ["ja", "fr", "zh-CN", "en", "ja"] as const) {
+    for (const locale of ["ja", "fr", "zh-Hans", "en", "zh-Hant", "ja"] as const) {
       const page = load(renderToStaticMarkup(createElement(Home, { manifest, locale })));
       expect(page("h1").text()).toBe(expectedHeadings[locale]);
     }

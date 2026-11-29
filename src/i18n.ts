@@ -6,8 +6,8 @@ export const prefixedLocales = locales.filter((locale) => locale !== baseLocale)
 
 export const languageNames: Record<Locale, string> = {
   en: "English",
-  "zh-CN": "简体中文",
-  "zh-TW": "繁體中文",
+  "zh-Hans": "简体中文",
+  "zh-Hant": "繁體中文",
   ja: "日本語",
   ko: "한국어",
   fr: "Français",

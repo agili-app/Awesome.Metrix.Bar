@@ -19,7 +19,7 @@ export const OG_FONT_FAMILIES = [
 ] satisfies GoogleFontFamily[];
 
 const CJK_FALLBACKS: Partial<Record<Locale, string>> = {
-  "zh-TW": '"Noto Sans TC", "Noto Sans SC"',
+  "zh-Hant": '"Noto Sans TC", "Noto Sans SC"',
   ja: '"Noto Sans JP", "Noto Sans SC"',
   ko: '"Noto Sans KR", "Noto Sans SC"',
 };

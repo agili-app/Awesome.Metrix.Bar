@@ -19,7 +19,7 @@ describe("preview lightbox", () => {
     Element.prototype.getAnimations = () => [];
     const beszel = manifest.registry.dashboards.find(({ id }) => id === "beszel")!;
     document.body.innerHTML = renderToString(
-      createElement(DashboardDetail, { dashboard: beszel, manifest, locale: "zh-CN" }),
+      createElement(DashboardDetail, { dashboard: beszel, manifest, locale: "zh-Hans" }),
     );
     const dispose = enablePreviewLightbox();
     try {

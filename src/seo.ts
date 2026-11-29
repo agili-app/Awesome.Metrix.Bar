@@ -25,14 +25,14 @@ export function languageAlternates(manifest: Manifest, path: string) {
 
 const socialLocales: Record<Locale, string> = {
   en: "en_US",
-  "zh-CN": "zh_CN",
-  "zh-TW": "zh_TW",
+  "zh-Hans": "zh_CN",
+  "zh-Hant": "zh_TW",
   ja: "ja_JP",
   ko: "ko_KR",
   fr: "fr_FR",
   es: "es_ES",
   de: "de_DE",
-  pt: "pt_PT",
+  pt: "pt_BR",
 };
 
 function buildHead(

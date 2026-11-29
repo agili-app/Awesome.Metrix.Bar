@@ -90,7 +90,15 @@ describe("Markdown pages", () => {
   });
 
   it("does not turn missing pages, registry downloads, or unsupported locales into Markdown", () => {
-    for (const path of ["/dashboards/missing", "/dashboards/index.json", "/it", "/en", "/llms.txt"])
+    for (const path of [
+      "/dashboards/missing",
+      "/dashboards/index.json",
+      "/it",
+      "/en",
+      "/zh-CN",
+      "/zh-TW",
+      "/llms.txt",
+    ])
       expect(markdownPage(manifest, path)).toBeUndefined();
   });
 

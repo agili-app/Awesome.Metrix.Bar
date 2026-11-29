@@ -116,7 +116,9 @@ describe("search metadata", () => {
         expect(current).toHaveLength(1);
         expect(current[0]!.content).toMatch(/^[a-z]{2}_[A-Z]{2}$/);
         expect(current[0]!.content!.split("_")[0]).toBe(locale.split("-")[0]);
-        if (locale.startsWith("zh-")) expect(current[0]!.content).toBe(locale.replace("-", "_"));
+        if (locale === "zh-Hans") expect(current[0]!.content).toBe("zh_CN");
+        if (locale === "zh-Hant") expect(current[0]!.content).toBe("zh_TW");
+        if (locale === "pt") expect(current[0]!.content).toBe("pt_BR");
         expect(head.link).toContainEqual({
           rel: "alternate",
           hreflang: locale,

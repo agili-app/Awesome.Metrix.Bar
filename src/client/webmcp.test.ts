@@ -72,7 +72,7 @@ it("registers WebMCP tools that find and activate the real static page controls"
     expect(tools.size).toBe(0);
 
     document.body.innerHTML = renderToString(
-      createElement(DashboardDetail, { dashboard, manifest, locale: "zh-CN" }),
+      createElement(DashboardDetail, { dashboard, manifest, locale: "zh-Hans" }),
     );
     await act(async () => {
       dispose = enableWebMCP();

@@ -24,14 +24,14 @@ describe("navigation prefetch policy", () => {
       "/dashboards/pulse#setup",
       `${origin}/dashboards/pulse`,
       "/dashboards/komari",
-      "/zh-CN/dashboards/pulse",
+      "/zh-Hans/dashboards/pulse",
       "/dashboards/magpie",
     ])
       prefetch(href);
     expect(send.mock.calls).toEqual([
       [`${origin}/dashboards/pulse`],
       [`${origin}/dashboards/komari`],
-      [`${origin}/zh-CN/dashboards/pulse`],
+      [`${origin}/zh-Hans/dashboards/pulse`],
     ]);
     expect(onExhausted).toHaveBeenCalledTimes(1);
   });

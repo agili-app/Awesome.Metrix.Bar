@@ -1,7 +1,7 @@
 const MAX_PREFETCH_TARGETS = 3;
 
 export function isPagePath(path: string) {
-  return /^\/(?:[a-z]{2}(?:-[A-Z]{2})?(?:\/|$))?(?:dashboards\/[a-z0-9]+(?:-[a-z0-9]+)*)?$/.test(
+  return /^\/(?:[a-z]{2}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}|\d{3}))?(?:\/|$))?(?:dashboards\/[a-z0-9]+(?:-[a-z0-9]+)*)?$/.test(
     path,
   );
 }

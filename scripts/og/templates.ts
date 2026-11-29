@@ -12,7 +12,7 @@ import {
   STAR_ICON,
 } from "./primitives.ts";
 
-const CJK_LOCALES = new Set<Locale>(["zh-CN", "zh-TW", "ja", "ko"]);
+const CJK_LOCALES = new Set<Locale>(["zh-Hans", "zh-Hant", "ja", "ko"]);
 const CJK_CHAR_RE = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
 
 function fitHeadingSize(

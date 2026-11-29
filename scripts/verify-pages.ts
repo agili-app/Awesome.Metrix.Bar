@@ -135,8 +135,10 @@ export async function verifyPages(
       "/unknown-page",
       "/it",
       "/en",
-      "/zh-CN/dashboards/unknown-dashboard",
-      "/zh-CN/dashboards/index.json",
+      "/zh-CN",
+      "/zh-TW",
+      "/zh-Hans/dashboards/unknown-dashboard",
+      "/zh-Hans/dashboards/index.json",
     ],
     6,
     async (path) => {
@@ -151,7 +153,7 @@ export async function verifyPages(
     },
   );
   await Promise.all(
-    ["/", dashboardPath(manifest.registry.dashboards[0]!.id), "/zh-CN"].map(async (path) => {
+    ["/", dashboardPath(manifest.registry.dashboards[0]!.id), "/zh-Hans"].map(async (path) => {
       const response = await get(new URL(path, origin), { method: "POST" });
       assert(response.status >= 400, `${path}: unsupported method succeeded`);
       assert.equal(response.headers.get("Cache-Control"), "no-store");
