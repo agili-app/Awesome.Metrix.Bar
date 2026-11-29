@@ -2,11 +2,39 @@ import assert from "node:assert/strict";
 import { load } from "cheerio";
 import { avatarPath } from "../src/authors.ts";
 import { dashboardPath, locales, localePath } from "../src/i18n.ts";
+import {
+  dashboardOgImagePath,
+  homeOgImagePath,
+  OG_CONTENT_TYPE,
+  OG_HEIGHT,
+  OG_WIDTH,
+} from "../src/og.ts";
 import { MEDIA_CACHE, siteURL, type DashboardPreview, type Manifest } from "../src/registry.ts";
 import { get, runConcurrently, verifyCache } from "./http.ts";
+import { detectPreviewImage } from "./image.ts";
 import { verifyCatalog } from "./verify-catalog.ts";
 import { createPageVerifier } from "./verify-page.ts";
 import { sha256 } from "./registry.ts";
+
+async function verifyMediaAsset(
+  url: URL,
+  contentType: string,
+  edgeCache: boolean,
+): Promise<Uint8Array> {
+  const response = await get(url);
+  assert.equal(response.status, 200, `${url.pathname}: media unavailable`);
+  assert.equal(response.headers.get("Cache-Control"), MEDIA_CACHE);
+  assert.equal(response.headers.get("X-Content-Type-Options"), "nosniff");
+  assert.equal(
+    response.headers.get("Content-Type")?.split(";")[0]?.trim().toLowerCase(),
+    contentType,
+    `${url.pathname}: unexpected Content-Type`,
+  );
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  assert(bytes.byteLength, `${url.pathname}: empty media`);
+  if (edgeCache) await verifyCache(url, sha256(bytes));
+  return bytes;
+}
 
 export async function verifyPages(
   manifest: Manifest,
@@ -83,25 +111,26 @@ export async function verifyPages(
     for (const preview of items) previews.set(preview.path, preview);
   }
   await runConcurrently([...previews.values()], 6, async (preview) => {
-    const url = new URL(preview.path, origin);
-    const response = await get(url);
-    assert.equal(response.status, 200, `${preview.path}: preview unavailable`);
-    assert.equal(response.headers.get("Cache-Control"), MEDIA_CACHE);
-    assert.equal(response.headers.get("X-Content-Type-Options"), "nosniff");
-    assert.equal(
-      response.headers.get("Content-Type")?.split(";")[0]?.trim().toLowerCase(),
-      preview.contentType,
-      `${preview.path}: unexpected preview Content-Type`,
-    );
-    const bytes = Buffer.from(await response.arrayBuffer());
-    assert(bytes.byteLength, `${preview.path}: empty preview`);
-    if (edgeCache) await verifyCache(url, sha256(bytes));
+    await verifyMediaAsset(new URL(preview.path, origin), preview.contentType, edgeCache);
+  });
+  const ogImages = [
+    ...locales.map((locale) => homeOgImagePath(locale)),
+    ...manifest.registry.dashboards.map(({ id }) => dashboardOgImagePath(id)),
+  ];
+  await runConcurrently(ogImages, 6, async (path) => {
+    const bytes = await verifyMediaAsset(new URL(path, origin), OG_CONTENT_TYPE, edgeCache);
+    const image = detectPreviewImage(bytes);
+    assert.equal(image.contentType, OG_CONTENT_TYPE, `${path}: invalid OG image format`);
+    assert.equal(image.width, OG_WIDTH, `${path}: unexpected OG image width`);
+    assert.equal(image.height, OG_HEIGHT, `${path}: unexpected OG image height`);
   });
   await runConcurrently(
     [
       "/dashboards/unknown-dashboard",
       "/avatars/unknown",
       "/previews/unknown.png",
+      "/og/unknown.png",
+      "/og/dashboards/unknown.png",
       "/assets/missing.css",
       "/unknown-page",
       "/it",

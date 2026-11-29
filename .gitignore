@@ -10,6 +10,7 @@ project.inlang/cache/
 project.inlang/.gitignore
 public/avatars/
 public/previews/
+public/og/
 dist/
 .wrangler/
 .vite/

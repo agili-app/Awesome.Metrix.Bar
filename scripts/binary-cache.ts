@@ -7,18 +7,20 @@ const DAY_MS = 86_400_000;
 export async function cachedBinaryFile({
   path,
   now,
+  ttlMs = DAY_MS,
   fetchBytes,
   label,
   required,
 }: {
   path: string;
   now: number;
+  ttlMs?: number;
   fetchBytes: () => Promise<Uint8Array>;
   label: string;
   required: boolean;
 }): Promise<Uint8Array | undefined> {
   const cached = existsSync(path) ? await readFile(path) : undefined;
-  if (cached?.byteLength && now - (await stat(path)).mtimeMs < DAY_MS) {
+  if (cached?.byteLength && (ttlMs === Infinity || now - (await stat(path)).mtimeMs < ttlMs)) {
     return cached;
   }
   try {

@@ -2,11 +2,33 @@ import { describe, expect, it } from "vite-plus/test";
 import { dashboardPreviews, sortedDashboards } from "../src/catalog.ts";
 import manifest from "../.generated/manifest.json";
 import { dashboardPath, locales, localePath } from "../src/i18n.ts";
+import {
+  dashboardOgImagePath,
+  homeOgImagePath,
+  OG_CONTENT_TYPE,
+  OG_HEIGHT,
+  OG_WIDTH,
+} from "../src/og.ts";
 import type { Dashboard } from "../src/registry.ts";
 import { dashboardHead, homeHead, siteURL } from "../src/seo.ts";
 
 function structured(head: ReturnType<typeof homeHead>) {
   return JSON.parse(head.script![0]!.innerHTML!);
+}
+
+function expectOgImage(head: ReturnType<typeof homeHead>, url: string) {
+  expect(head.meta).toEqual(
+    expect.arrayContaining([
+      { property: "og:image", content: url },
+      { property: "og:image:type", content: OG_CONTENT_TYPE },
+      { property: "og:image:width", content: String(OG_WIDTH) },
+      { property: "og:image:height", content: String(OG_HEIGHT) },
+      { property: "og:image:alt", content: head.title },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: url },
+      { name: "twitter:image:alt", content: head.title },
+    ]),
+  );
 }
 
 describe("search metadata", () => {
@@ -16,6 +38,7 @@ describe("search metadata", () => {
       { rel: "canonical", href: "https://awesome.metrix.bar/" },
     ]);
     expect(head.title).toBe("Metrix.Bar dashboards | Awesome.Metrix.Bar");
+    expectOgImage(head, siteURL(manifest, homeOgImagePath()));
     const collection = structured(head)["@graph"][1];
     expect(collection.mainEntity.numberOfItems).toBe(manifest.registry.dashboards.length);
     expect(collection.mainEntity.itemListElement.map((item: { url: string }) => item.url)).toEqual(
@@ -33,6 +56,7 @@ describe("search metadata", () => {
         { rel: "canonical", href: url },
       ]);
       expect(head.meta).toContainEqual({ property: "og:url", content: url });
+      expectOgImage(head, siteURL(manifest, dashboardOgImagePath(dashboard.id)));
       const [app, breadcrumb, page, website] = structured(head)["@graph"];
       expect(app.softwareVersion).toBe(dashboard.version);
       expect(app.downloadUrl).toBe(new URL(dashboard.file, manifest.registryURL).href);
@@ -61,23 +85,8 @@ describe("search metadata", () => {
       expect(app).not.toHaveProperty("offers");
       const previews = dashboardPreviews(dashboard, manifest);
       if (previews.length) {
-        const first = previews[0]!;
-        expect(head.meta).toContainEqual({
-          property: "og:image",
-          content: siteURL(manifest, first.path),
-        });
-        expect(head.meta).toContainEqual({
-          property: "og:image:width",
-          content: String(first.width),
-        });
-        expect(head.meta).toContainEqual({
-          property: "og:image:height",
-          content: String(first.height),
-        });
-        expect(head.meta).toContainEqual({ name: "twitter:card", content: "summary_large_image" });
         expect(app.screenshot).toEqual(previews.map((preview) => siteURL(manifest, preview.path)));
       } else {
-        expect(head.meta).toContainEqual({ name: "twitter:card", content: "summary" });
         expect(app).not.toHaveProperty("screenshot");
       }
     }
@@ -94,6 +103,14 @@ describe("search metadata", () => {
       expect(app["@id"]).toBe(structured(dashboardHead(dashboard, manifest))["@graph"][0]["@id"]);
       expect(page.inLanguage).toBe(locale);
       expect(page.url).toBe(siteURL(manifest, dashboardPath(dashboard.id, locale)));
+      expect(home.meta).toContainEqual({
+        property: "og:image",
+        content: siteURL(manifest, homeOgImagePath(locale)),
+      });
+      expect(detail.meta).toContainEqual({
+        property: "og:image",
+        content: siteURL(manifest, dashboardOgImagePath(dashboard.id)),
+      });
       for (const head of [home, detail]) {
         const current = head.meta!.filter(({ property }) => property === "og:locale");
         expect(current).toHaveLength(1);

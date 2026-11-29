@@ -34,7 +34,8 @@ function applyResponseHeaders(context: PageContext) {
     context.header("X-Robots-Tag", "noindex");
   } else if (
     context.req.path.startsWith("/avatars/") ||
-    context.req.path.startsWith("/previews/")
+    context.req.path.startsWith("/previews/") ||
+    context.req.path.startsWith("/og/")
   ) {
     context.header("Cache-Control", MEDIA_CACHE);
     context.header("X-Content-Type-Options", "nosniff");

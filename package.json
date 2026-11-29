@@ -7,7 +7,7 @@
     "prepare": "vp run types",
     "messages:build": "paraglide-js compile --project ./project.inlang",
     "styles": "panda codegen --spec",
-    "registry:build": "node scripts/build-registry.ts && node scripts/build-avatars.ts",
+    "registry:build": "node scripts/build-registry.ts && node scripts/build-avatars.ts && node scripts/build-og.ts",
     "registry:history": "node scripts/verify-history.ts",
     "types": "void prepare && panda codegen --spec && vp run messages:build",
     "dev": "vp dev",
@@ -17,7 +17,7 @@
     "preview": "vp build && vp preview",
     "deploy": "vp build && cf deploy --prebuilt --mode production",
     "deploy:dry-run": "vp build && cf deploy --prebuilt --mode production --dry-run",
-    "verify": "vp run registry:build && vp run types && vp check && vp test && vp build",
+    "verify": "vp run types && vp run registry:build && vp check && vp test && vp build",
     "verify:http": "node scripts/verify-http.ts"
   },
   "dependencies": {
@@ -49,6 +49,7 @@
     "jsdom": "^28.1.0",
     "p-limit": "^7.3.3",
     "semver": "^7.8.6",
+    "takumi-js": "^2.22.1",
     "typescript": "^7.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@^1.5.0",
     "vite-plus": "^1.5.0",
