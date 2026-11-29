@@ -461,6 +461,16 @@
       "path": "qbittorrent.bar",
       "author": "Yan-nian",
       "license": "MIT",
+      "previews": [
+        {
+          "url": "https://raw.githubusercontent.com/Yan-nian/qbittorrent-bar/ce15fb9e18d6a8bd3a69c6118995b4dc12938846/previews/preview-1.png",
+          "alt": "qBittorrent 面板：实时传输速率、任务队列、今日与累计流量、剩余磁盘空间"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Yan-nian/qbittorrent-bar/ce15fb9e18d6a8bd3a69c6118995b4dc12938846/previews/preview-2.png",
+          "alt": "同一面板的深色主题外观"
+        }
+      ],
       "releases": [
         {
           "commit": "fb68f6754e69efb6cf390e2b62b6ae3d91986f02",
