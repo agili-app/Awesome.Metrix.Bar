@@ -38,6 +38,7 @@ https://awesome.metrix.bar/dashboards/index.json
 | [`tempmail`](https://awesome.metrix.bar/dashboards/tempmail)               | 临时邮箱与验证码        |
 | [`precious-metals`](https://awesome.metrix.bar/dashboards/precious-metals) | 贵金属行情              |
 | [`qbittorrent`](https://awesome.metrix.bar/dashboards/qbittorrent)         | qBittorrent 传输与队列  |
+| [`subscriptions`](https://awesome.metrix.bar/dashboards/subscriptions)     | 订阅与续费提醒          |
 
 每个看板页面还列出界面预览（如有）、作者、版本、许可证和配置说明。目录按仓库 Star 数除以本站收录的看板数降序排列。徽章显示 Star 总数，并链接到仓库。
 
