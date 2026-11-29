@@ -3,7 +3,6 @@ import { join, resolve } from "node:path";
 import type { Plugin, ViteDevServer } from "vite-plus";
 import type { Manifest } from "../src/registry.ts";
 import { buildAvatars } from "./build-avatars.ts";
-import { buildOgImages } from "./build-og.ts";
 import { buildRegistry } from "./build-registry.ts";
 
 const root = resolve(import.meta.dirname, "..");
@@ -11,10 +10,17 @@ const sourcesPath = join(root, "registry/sources.json");
 const authorsPath = join(root, "src/authors.ts");
 const manifestPath = join(root, ".generated/manifest.json");
 
+async function generateOgImages(manifest: Manifest): Promise<void> {
+  // Paraglide rewrites its runtime during startup, so keep it out of Vite's config dependencies.
+  const builderUrl = new URL("./build-og.ts", import.meta.url);
+  const { buildOgImages }: typeof import("./build-og.ts") = await import(builderUrl.href);
+  await buildOgImages(manifest);
+}
+
 export async function generateRegistryArtifacts(): Promise<void> {
   const sources: unknown = JSON.parse(await readFile(sourcesPath, "utf8"));
   const [manifest] = await Promise.all([buildRegistry(sources), buildAvatars()]);
-  await buildOgImages(manifest);
+  await generateOgImages(manifest);
 }
 
 function invalidateManifest(server: ViteDevServer): void {
@@ -56,7 +62,7 @@ export function registryPlugin(): Plugin {
               await buildAvatars();
               manifest = JSON.parse(await readFile(manifestPath, "utf8")) as Manifest;
             }
-            await buildOgImages(manifest);
+            await generateOgImages(manifest);
             invalidateManifest(server);
           })
           .catch((error: unknown) => {
