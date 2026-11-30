@@ -670,6 +670,34 @@
           "sha256": "46bb3a12228a6acc8b76f31674c8187c9322f477e27d95a1284c5aeb83cb2032"
         }
       ]
+    },
+    {
+      "id": "see",
+      "repository": "miantiao-me/see.bar",
+      "path": "dist/see.bar",
+      "author": "miantiao-me",
+      "license": "Apache-2.0",
+      "previews": [
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/see.bar/0f1cfc670fbe2dbb475e0beea6bb86b92f964ad8/docs/overview-light.webp",
+          "alt": "S.EE overview and recent shares"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/see.bar/0f1cfc670fbe2dbb475e0beea6bb86b92f964ad8/docs/top-light.webp",
+          "alt": "S.EE top short links and monthly summary"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/see.bar/0f1cfc670fbe2dbb475e0beea6bb86b92f964ad8/docs/share-light.webp",
+          "alt": "S.EE quick shorten and QR code preview"
+        }
+      ],
+      "releases": [
+        {
+          "commit": "0f1cfc670fbe2dbb475e0beea6bb86b92f964ad8",
+          "version": "0.2.0",
+          "sha256": "db5b3dcf6ccf2990acad2ba69c842208758a5fdef755bac1041565aa739cd879"
+        }
+      ]
     }
   ]
 }
