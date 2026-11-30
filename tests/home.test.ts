@@ -166,20 +166,59 @@ describe("catalog and dashboard pages", () => {
     expect(renderCard(dashboard, custom)).toContain('src="/dashboards/icons/pinned"');
   });
 
-  it("renders up to three previews on detail pages and first preview cover on catalog cards", () => {
-    const withThree = manifest.registry.dashboards.find(({ id }) => id === "beszel")!;
-    const card = load(renderCard(withThree, manifest));
+  it("renders theme-aware and localized previews on detail pages and first preview cover on catalog cards", () => {
+    const beszel = manifest.registry.dashboards.find(({ id }) => id === "beszel")!;
+    const card = load(renderCard(beszel, manifest));
     expect(card(".dashboard-preview-cover img")).toHaveLength(1);
     expect(card(".dashboard-preview-cover img").attr("src")).toBe(
       manifest.dashboardPreviews.beszel![0]!.path,
     );
-    const detail = load(renderDetail(withThree, manifest));
-    expect(detail(".dashboard-previews img")).toHaveLength(3);
+    expect(
+      card('.dashboard-preview-cover source[media="(prefers-color-scheme: dark)"]').attr("srcset"),
+    ).toBe(manifest.dashboardPreviews.beszel![0]!.dark!.path);
+
+    const detail = load(renderDetail(beszel, manifest));
+    expect(detail(".dashboard-previews img")).toHaveLength(4);
     expect(
       detail(".dashboard-previews a")
         .toArray()
         .map((node) => detail(node).attr("href")),
     ).toEqual(manifest.dashboardPreviews.beszel!.map(({ path }) => path));
+    expect(
+      detail(".dashboard-previews figure")
+        .toArray()
+        .map((node) =>
+          detail(node).find('source[media="(prefers-color-scheme: dark)"]').attr("srcset"),
+        ),
+    ).toEqual(manifest.dashboardPreviews.beszel!.map((preview) => preview.dark?.path));
+
+    const zhDetail = load(
+      renderToStaticMarkup(
+        createElement(DashboardDetail, { dashboard: beszel, manifest, locale: "zh-Hans" }),
+      ),
+    );
+    expect(
+      zhDetail(".dashboard-previews img")
+        .toArray()
+        .map((node) => zhDetail(node).attr("src")),
+    ).toEqual([
+      manifest.dashboardPreviews.beszel![0]!.locales!["zh-Hans"]!.path,
+      manifest.dashboardPreviews.beszel![1]!.locales!["zh-Hans"]!.path,
+      manifest.dashboardPreviews.beszel![2]!.locales!["zh-Hans"]!.path,
+      manifest.dashboardPreviews.beszel![3]!.path,
+    ]);
+    expect(
+      zhDetail(".dashboard-previews figure")
+        .toArray()
+        .map((node) =>
+          zhDetail(node).find('source[media="(prefers-color-scheme: dark)"]').attr("srcset"),
+        ),
+    ).toEqual([
+      manifest.dashboardPreviews.beszel![0]!.locales!["zh-Hans"]!.dark!.path,
+      undefined,
+      manifest.dashboardPreviews.beszel![2]!.locales!["zh-Hans"]!.dark!.path,
+      manifest.dashboardPreviews.beszel![3]!.dark!.path,
+    ]);
 
     const withoutPreviews = manifest.registry.dashboards.find(({ id }) => id === "komari")!;
     expect(load(renderCard(withoutPreviews, manifest))(".dashboard-preview-cover")).toHaveLength(0);

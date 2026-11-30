@@ -89,7 +89,7 @@ describe("source configuration", () => {
     },
   );
 
-  it("allows up to three optional preview URLs and rejects duplicates or excess entries", () => {
+  it("allows up to six optional preview URLs with dark and localized variants and rejects invalid entries", () => {
     const makePreview = (index: number) => ({
       url: `https://example.com/preview-${index}.webp`,
       alt: `Preview ${index}`,
@@ -105,14 +105,35 @@ describe("source configuration", () => {
     ).toEqual([{ url: "https://example.com/plain.png" }, makePreview(2)]);
     expect(() =>
       validateSources(
-        withReleases({ ...source(), previews: [makePreview(1), makePreview(2), makePreview(3)] }),
+        withReleases({
+          ...source(),
+          previews: [
+            {
+              url: "https://example.com/panel-light.webp",
+              darkUrl: "https://example.com/panel-dark.webp",
+              alt: "Panel",
+              locales: {
+                "zh-Hans": {
+                  url: "https://example.com/panel-zh-light.webp",
+                  darkUrl: "https://example.com/panel-zh-dark.webp",
+                  alt: "面板",
+                },
+              },
+            },
+            makePreview(2),
+            makePreview(3),
+            makePreview(4),
+            makePreview(5),
+            makePreview(6),
+          ],
+        }),
       ),
     ).not.toThrow();
     expect(() =>
       validateSources(
         withReleases({
           ...source(),
-          previews: [makePreview(1), makePreview(2), makePreview(3), makePreview(4)],
+          previews: Array.from({ length: 7 }, (_, index) => makePreview(index + 1)),
         }),
       ),
     ).toThrow();
@@ -124,6 +145,30 @@ describe("source configuration", () => {
         }),
       ),
     ).toThrow("Duplicate preview URL");
+    expect(() =>
+      validateSources(
+        withReleases({
+          ...source(),
+          previews: [{ url: makePreview(1).url, darkUrl: makePreview(1).url }],
+        }),
+      ),
+    ).toThrow("Dark preview URL duplicates default URL");
+    expect(() =>
+      validateSources({
+        ...sources,
+        dashboards: [
+          {
+            ...source(),
+            previews: [
+              {
+                url: "https://example.com/a.webp",
+                locales: { "zh-CN": { url: "https://example.com/a-zh.webp" } },
+              },
+            ],
+          },
+        ],
+      }),
+    ).toThrow();
     expect(() =>
       validateSources({
         ...sources,

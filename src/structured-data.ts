@@ -59,7 +59,7 @@ export function dashboardStructuredData(
   const url = siteURL(manifest, dashboardPath(dashboard.id, locale));
   const application = `${siteURL(manifest, path)}#dashboard`;
   const breadcrumb = `${url}#breadcrumb`;
-  const screenshots = dashboardPreviews(dashboard, manifest).map((preview) =>
+  const screenshots = dashboardPreviews(dashboard, manifest, locale).map((preview) =>
     siteURL(manifest, preview.path),
   );
   return {

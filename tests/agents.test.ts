@@ -83,7 +83,7 @@ describe("Markdown pages", () => {
       expect(page).toContain(dashboard.sha256);
       expect(page).toContain(dashboardLinks(dashboard, manifest).install);
       if (dashboard.docs) expect(page).toContain(dashboard.docs);
-      for (const preview of dashboardPreviews(dashboard, manifest)) {
+      for (const preview of dashboardPreviews(dashboard, manifest, locale)) {
         expect(page).toContain(preview.path);
       }
     }

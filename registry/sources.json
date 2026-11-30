@@ -99,7 +99,13 @@
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/0tt0/codex-resets-bar/ffffbab8f6e493a7b642ae7d608f7f9d4113b833/screenshot-en.webp",
-          "alt": "Codex quota reset timers"
+          "alt": "Codex quota reset timers",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/0tt0/codex-resets-bar/ffffbab8f6e493a7b642ae7d608f7f9d4113b833/screenshot.webp",
+              "alt": "Codex 额度重置计时器"
+            }
+          }
         }
       ],
       "releases": [
@@ -227,12 +233,24 @@
       "license": "AGPL-3.0-only",
       "previews": [
         {
-          "url": "https://raw.githubusercontent.com/thedavidweng/metrix-bar/b6187119fe614400a34da804b4b972e952f18989/magpie/screenshots/panel-en-light.png",
-          "alt": "Agent models and allowances in light mode"
+          "url": "https://raw.githubusercontent.com/thedavidweng/metrix-bar/02f31db6e11f7707087899abbcb83b819667dd74/magpie/screenshots/panel-en-light.png",
+          "alt": "Agent models and allowances in light mode",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/thedavidweng/metrix-bar/02f31db6e11f7707087899abbcb83b819667dd74/magpie/screenshots/panel-zh-light.png",
+              "alt": "浅色模式下的代理模型与额度"
+            }
+          }
         },
         {
-          "url": "https://raw.githubusercontent.com/thedavidweng/metrix-bar/b6187119fe614400a34da804b4b972e952f18989/magpie/screenshots/panel-en-dark.png",
-          "alt": "Agent models and allowances in dark mode"
+          "url": "https://raw.githubusercontent.com/thedavidweng/metrix-bar/02f31db6e11f7707087899abbcb83b819667dd74/magpie/screenshots/panel-en-dark.png",
+          "alt": "Agent models and allowances in dark mode",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/thedavidweng/metrix-bar/02f31db6e11f7707087899abbcb83b819667dd74/magpie/screenshots/panel-zh-dark.png",
+              "alt": "深色模式下的代理模型与额度"
+            }
+          }
         }
       ],
       "releases": [
@@ -261,16 +279,17 @@
       "license": "AGPL-3.0-only",
       "previews": [
         {
-          "url": "https://raw.githubusercontent.com/bluenight91/nezha-metrix-bar/11191301c910ee690dba563f5d35ff7b6a28f900/assets/servers-light.png",
+          "url": "https://raw.githubusercontent.com/bluenight91/nezha-metrix-bar/5b259df3876ca925bb82aa1a455005eecc91405b/assets/servers-light.png",
+          "darkUrl": "https://raw.githubusercontent.com/bluenight91/nezha-metrix-bar/5b259df3876ca925bb82aa1a455005eecc91405b/assets/servers-dark.png",
           "alt": "Nezha V2 server overview"
         },
         {
-          "url": "https://raw.githubusercontent.com/bluenight91/nezha-metrix-bar/11191301c910ee690dba563f5d35ff7b6a28f900/assets/detail.png",
-          "alt": "Nezha V2 server details"
+          "url": "https://raw.githubusercontent.com/bluenight91/nezha-metrix-bar/5b259df3876ca925bb82aa1a455005eecc91405b/assets/widget.png",
+          "alt": "Nezha V2 desktop widget"
         },
         {
-          "url": "https://raw.githubusercontent.com/bluenight91/nezha-metrix-bar/11191301c910ee690dba563f5d35ff7b6a28f900/assets/services.png",
-          "alt": "Nezha V2 service monitors"
+          "url": "https://raw.githubusercontent.com/bluenight91/nezha-metrix-bar/5b259df3876ca925bb82aa1a455005eecc91405b/assets/notch.png",
+          "alt": "Nezha V2 notch"
         }
       ],
       "releases": [
@@ -338,8 +357,14 @@
       "license": "Apache-2.0",
       "previews": [
         {
-          "url": "https://raw.githubusercontent.com/miantiao-me/TRMNL.Bar/f73cf1d36400c82722a4bc1ac31f2c5ee4479e09/docs/screenshot.png",
-          "alt": "TRMNL virtual screen display"
+          "url": "https://raw.githubusercontent.com/miantiao-me/TRMNL.Bar/5e12cfaf05e81cd065b44f9760248d53ad0cc5a8/docs/overview-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/TRMNL.Bar/5e12cfaf05e81cd065b44f9760248d53ad0cc5a8/docs/overview-dark.webp",
+          "alt": "TRMNL panel"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/TRMNL.Bar/5e12cfaf05e81cd065b44f9760248d53ad0cc5a8/docs/widget-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/TRMNL.Bar/5e12cfaf05e81cd065b44f9760248d53ad0cc5a8/docs/widget-dark.webp",
+          "alt": "TRMNL large desktop widget"
         }
       ],
       "releases": [
@@ -364,7 +389,13 @@
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/0tt0/agyresets-bar/437404ca3303a06ae8e4705c52614a6090348b49/screenshot-en.webp",
-          "alt": "Antigravity quota reset timers"
+          "alt": "Antigravity quota reset timers",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/0tt0/agyresets-bar/437404ca3303a06ae8e4705c52614a6090348b49/screenshot.webp",
+              "alt": "Antigravity 额度重置计时器"
+            }
+          }
         }
       ],
       "releases": [
@@ -383,16 +414,43 @@
       "license": "Apache-2.0",
       "previews": [
         {
-          "url": "https://raw.githubusercontent.com/miantiao-me/beszel.bar/c3ac1102262bc3c074ca6f19fcb99f47075577fc/docs/overview-light.webp",
-          "alt": "Beszel server overview"
+          "url": "https://raw.githubusercontent.com/miantiao-me/beszel.bar/6309a94454f22ca03ea1ec7fbd3f5f273789c85c/docs/overview-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/beszel.bar/6309a94454f22ca03ea1ec7fbd3f5f273789c85c/docs/overview-dark.webp",
+          "alt": "Beszel panel",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/beszel.bar/6309a94454f22ca03ea1ec7fbd3f5f273789c85c/docs/overview-zh-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/beszel.bar/6309a94454f22ca03ea1ec7fbd3f5f273789c85c/docs/overview-zh-dark.webp",
+              "alt": "Beszel 看板"
+            }
+          }
         },
         {
-          "url": "https://raw.githubusercontent.com/miantiao-me/beszel.bar/c3ac1102262bc3c074ca6f19fcb99f47075577fc/docs/detail-light.webp",
-          "alt": "Beszel host metrics detail"
+          "url": "https://raw.githubusercontent.com/miantiao-me/beszel.bar/6309a94454f22ca03ea1ec7fbd3f5f273789c85c/docs/notch.webp",
+          "alt": "Beszel notch",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/beszel.bar/6309a94454f22ca03ea1ec7fbd3f5f273789c85c/docs/notch-zh.webp",
+              "alt": "Beszel 刘海"
+            }
+          }
         },
         {
-          "url": "https://raw.githubusercontent.com/miantiao-me/beszel.bar/c3ac1102262bc3c074ca6f19fcb99f47075577fc/docs/alerts-light.webp",
-          "alt": "Beszel alerts view"
+          "url": "https://raw.githubusercontent.com/miantiao-me/beszel.bar/6309a94454f22ca03ea1ec7fbd3f5f273789c85c/docs/widget-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/beszel.bar/6309a94454f22ca03ea1ec7fbd3f5f273789c85c/docs/widget-dark.webp",
+          "alt": "Beszel large desktop widget",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/beszel.bar/6309a94454f22ca03ea1ec7fbd3f5f273789c85c/docs/widget-zh-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/beszel.bar/6309a94454f22ca03ea1ec7fbd3f5f273789c85c/docs/widget-zh-dark.webp",
+              "alt": "Beszel 大号桌面小组件"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/beszel.bar/6309a94454f22ca03ea1ec7fbd3f5f273789c85c/docs/tray-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/beszel.bar/6309a94454f22ca03ea1ec7fbd3f5f273789c85c/docs/tray-dark.webp",
+          "alt": "Beszel rich menu bar"
         }
       ],
       "releases": [
@@ -411,12 +469,28 @@
       "license": "Apache-2.0",
       "previews": [
         {
-          "url": "https://raw.githubusercontent.com/miantiao-me/tempmail.bar/5afdf0728ca8545e24d68174253a12ce0deb34bd/docs/inbox-light.webp",
-          "alt": "Temporary email inbox"
+          "url": "https://raw.githubusercontent.com/miantiao-me/tempmail.bar/75b7f32a6aab8a954e882e09c118cef57a123005/docs/inbox-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/tempmail.bar/75b7f32a6aab8a954e882e09c118cef57a123005/docs/inbox-dark.webp",
+          "alt": "Split inbox with pinned code",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/tempmail.bar/75b7f32a6aab8a954e882e09c118cef57a123005/docs/inbox-zh-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/tempmail.bar/75b7f32a6aab8a954e882e09c118cef57a123005/docs/inbox-zh-dark.webp",
+              "alt": "分栏收件箱与置顶验证码"
+            }
+          }
         },
         {
-          "url": "https://raw.githubusercontent.com/miantiao-me/tempmail.bar/5afdf0728ca8545e24d68174253a12ce0deb34bd/docs/empty-light.webp",
-          "alt": "Temporary email ready state"
+          "url": "https://raw.githubusercontent.com/miantiao-me/tempmail.bar/75b7f32a6aab8a954e882e09c118cef57a123005/docs/empty-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/tempmail.bar/75b7f32a6aab8a954e882e09c118cef57a123005/docs/empty-dark.webp",
+          "alt": "Create temporary inbox",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/tempmail.bar/75b7f32a6aab8a954e882e09c118cef57a123005/docs/empty-zh-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/tempmail.bar/75b7f32a6aab8a954e882e09c118cef57a123005/docs/empty-zh-dark.webp",
+              "alt": "创建临时邮箱页"
+            }
+          }
         }
       ],
       "releases": [
@@ -511,12 +585,38 @@
       "license": "Apache-2.0",
       "previews": [
         {
-          "url": "https://raw.githubusercontent.com/miantiao-me/umami.bar/b7e9865f0327445e45ba9f7ee7414377f53a40b3/docs/overview-light.webp",
-          "alt": "Umami multi-site overview"
+          "url": "https://raw.githubusercontent.com/miantiao-me/umami.bar/fc41939054a6f1457c776ccb9b0aa7232bc9e1c7/docs/overview-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/umami.bar/fc41939054a6f1457c776ccb9b0aa7232bc9e1c7/docs/overview-dark.webp",
+          "alt": "Umami panel",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/umami.bar/fc41939054a6f1457c776ccb9b0aa7232bc9e1c7/docs/overview-zh-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/umami.bar/fc41939054a6f1457c776ccb9b0aa7232bc9e1c7/docs/overview-zh-dark.webp",
+              "alt": "Umami 看板"
+            }
+          }
         },
         {
-          "url": "https://raw.githubusercontent.com/miantiao-me/umami.bar/b7e9865f0327445e45ba9f7ee7414377f53a40b3/docs/detail-light.webp",
-          "alt": "Umami website metrics detail"
+          "url": "https://raw.githubusercontent.com/miantiao-me/umami.bar/fc41939054a6f1457c776ccb9b0aa7232bc9e1c7/docs/widget-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/umami.bar/fc41939054a6f1457c776ccb9b0aa7232bc9e1c7/docs/widget-dark.webp",
+          "alt": "Umami large desktop widget",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/umami.bar/fc41939054a6f1457c776ccb9b0aa7232bc9e1c7/docs/widget-zh-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/umami.bar/fc41939054a6f1457c776ccb9b0aa7232bc9e1c7/docs/widget-zh-dark.webp",
+              "alt": "Umami 大号桌面小组件"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/umami.bar/fc41939054a6f1457c776ccb9b0aa7232bc9e1c7/docs/notch.webp",
+          "alt": "Umami notch",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/umami.bar/fc41939054a6f1457c776ccb9b0aa7232bc9e1c7/docs/notch-zh.webp",
+              "alt": "Umami 刘海"
+            }
+          }
         }
       ],
       "releases": [
@@ -535,12 +635,38 @@
       "license": "Apache-2.0",
       "previews": [
         {
-          "url": "https://raw.githubusercontent.com/miantiao-me/plausible.bar/1a578b12e36442a53e1da0a2ba3029c4c463588f/docs/overview-light.webp",
-          "alt": "Plausible dashboard in light mode"
+          "url": "https://raw.githubusercontent.com/miantiao-me/plausible.bar/7ae1007267bfd6dd4bb3fce6fd394e25cbad923a/docs/overview-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/plausible.bar/7ae1007267bfd6dd4bb3fce6fd394e25cbad923a/docs/overview-dark.webp",
+          "alt": "Plausible panel",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/plausible.bar/7ae1007267bfd6dd4bb3fce6fd394e25cbad923a/docs/overview-zh-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/plausible.bar/7ae1007267bfd6dd4bb3fce6fd394e25cbad923a/docs/overview-zh-dark.webp",
+              "alt": "Plausible 看板"
+            }
+          }
         },
         {
-          "url": "https://raw.githubusercontent.com/miantiao-me/plausible.bar/1a578b12e36442a53e1da0a2ba3029c4c463588f/docs/overview-dark.webp",
-          "alt": "Plausible dashboard in dark mode"
+          "url": "https://raw.githubusercontent.com/miantiao-me/plausible.bar/7ae1007267bfd6dd4bb3fce6fd394e25cbad923a/docs/widget-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/plausible.bar/7ae1007267bfd6dd4bb3fce6fd394e25cbad923a/docs/widget-dark.webp",
+          "alt": "Plausible large desktop widget",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/plausible.bar/7ae1007267bfd6dd4bb3fce6fd394e25cbad923a/docs/widget-zh-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/plausible.bar/7ae1007267bfd6dd4bb3fce6fd394e25cbad923a/docs/widget-zh-dark.webp",
+              "alt": "Plausible 大号桌面小组件"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/plausible.bar/7ae1007267bfd6dd4bb3fce6fd394e25cbad923a/docs/notch.webp",
+          "alt": "Plausible notch",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/plausible.bar/7ae1007267bfd6dd4bb3fce6fd394e25cbad923a/docs/notch-zh.webp",
+              "alt": "Plausible 刘海"
+            }
+          }
         }
       ],
       "releases": [
@@ -559,12 +685,38 @@
       "license": "Apache-2.0",
       "previews": [
         {
-          "url": "https://raw.githubusercontent.com/miantiao-me/posthog.bar/eebc635ab801d35cab2bafeaa7d8b9893cd4b4a8/docs/overview-light.webp",
-          "alt": "PostHog dashboard in light mode"
+          "url": "https://raw.githubusercontent.com/miantiao-me/posthog.bar/823b5b28212a47403198b4f119a601cd11cad72d/docs/overview-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/posthog.bar/823b5b28212a47403198b4f119a601cd11cad72d/docs/overview-dark.webp",
+          "alt": "PostHog panel",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/posthog.bar/823b5b28212a47403198b4f119a601cd11cad72d/docs/overview-zh-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/posthog.bar/823b5b28212a47403198b4f119a601cd11cad72d/docs/overview-zh-dark.webp",
+              "alt": "PostHog 看板"
+            }
+          }
         },
         {
-          "url": "https://raw.githubusercontent.com/miantiao-me/posthog.bar/eebc635ab801d35cab2bafeaa7d8b9893cd4b4a8/docs/overview-dark.webp",
-          "alt": "PostHog dashboard in dark mode"
+          "url": "https://raw.githubusercontent.com/miantiao-me/posthog.bar/823b5b28212a47403198b4f119a601cd11cad72d/docs/widget-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/posthog.bar/823b5b28212a47403198b4f119a601cd11cad72d/docs/widget-dark.webp",
+          "alt": "PostHog large desktop widget",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/posthog.bar/823b5b28212a47403198b4f119a601cd11cad72d/docs/widget-zh-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/posthog.bar/823b5b28212a47403198b4f119a601cd11cad72d/docs/widget-zh-dark.webp",
+              "alt": "PostHog 大号桌面小组件"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/posthog.bar/823b5b28212a47403198b4f119a601cd11cad72d/docs/notch.webp",
+          "alt": "PostHog notch",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/posthog.bar/823b5b28212a47403198b4f119a601cd11cad72d/docs/notch-zh.webp",
+              "alt": "PostHog 刘海"
+            }
+          }
         }
       ],
       "releases": [
@@ -583,12 +735,38 @@
       "license": "Apache-2.0",
       "previews": [
         {
-          "url": "https://raw.githubusercontent.com/miantiao-me/rybbit.bar/171ffeda6f7b7b0072491d32500d0a8fb03a8946/docs/overview-light.webp",
-          "alt": "Rybbit multi-site overview"
+          "url": "https://raw.githubusercontent.com/miantiao-me/rybbit.bar/60954b67c78f63f216ba85a13d2946a57a70abb6/docs/overview-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/rybbit.bar/60954b67c78f63f216ba85a13d2946a57a70abb6/docs/overview-dark.webp",
+          "alt": "Rybbit panel",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/rybbit.bar/60954b67c78f63f216ba85a13d2946a57a70abb6/docs/overview-zh-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/rybbit.bar/60954b67c78f63f216ba85a13d2946a57a70abb6/docs/overview-zh-dark.webp",
+              "alt": "Rybbit 看板"
+            }
+          }
         },
         {
-          "url": "https://raw.githubusercontent.com/miantiao-me/rybbit.bar/171ffeda6f7b7b0072491d32500d0a8fb03a8946/docs/detail-light.webp",
-          "alt": "Rybbit website metrics detail"
+          "url": "https://raw.githubusercontent.com/miantiao-me/rybbit.bar/60954b67c78f63f216ba85a13d2946a57a70abb6/docs/widget-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/rybbit.bar/60954b67c78f63f216ba85a13d2946a57a70abb6/docs/widget-dark.webp",
+          "alt": "Rybbit large desktop widget",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/rybbit.bar/60954b67c78f63f216ba85a13d2946a57a70abb6/docs/widget-zh-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/rybbit.bar/60954b67c78f63f216ba85a13d2946a57a70abb6/docs/widget-zh-dark.webp",
+              "alt": "Rybbit 大号桌面小组件"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/rybbit.bar/60954b67c78f63f216ba85a13d2946a57a70abb6/docs/notch.webp",
+          "alt": "Rybbit notch",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/rybbit.bar/60954b67c78f63f216ba85a13d2946a57a70abb6/docs/notch-zh.webp",
+              "alt": "Rybbit 刘海"
+            }
+          }
         }
       ],
       "releases": [
@@ -607,12 +785,28 @@
       "license": "Apache-2.0",
       "previews": [
         {
-          "url": "https://raw.githubusercontent.com/miantiao-me/sink.bar/cb144f37f82e087ad3948be32871e32bbbbbafe3/docs/overview-light.webp",
-          "alt": "Sink dashboard in light mode"
+          "url": "https://raw.githubusercontent.com/miantiao-me/sink.bar/2d9ffc9b8f2057392757cf6e21b09b12186b9ac6/docs/overview-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/sink.bar/2d9ffc9b8f2057392757cf6e21b09b12186b9ac6/docs/overview-dark.webp",
+          "alt": "Sink panel",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/sink.bar/2d9ffc9b8f2057392757cf6e21b09b12186b9ac6/docs/overview-zh-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/sink.bar/2d9ffc9b8f2057392757cf6e21b09b12186b9ac6/docs/overview-zh-dark.webp",
+              "alt": "Sink 看板"
+            }
+          }
         },
         {
-          "url": "https://raw.githubusercontent.com/miantiao-me/sink.bar/cb144f37f82e087ad3948be32871e32bbbbbafe3/docs/overview-dark.webp",
-          "alt": "Sink dashboard in dark mode"
+          "url": "https://raw.githubusercontent.com/miantiao-me/sink.bar/2d9ffc9b8f2057392757cf6e21b09b12186b9ac6/docs/widget-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/sink.bar/2d9ffc9b8f2057392757cf6e21b09b12186b9ac6/docs/widget-dark.webp",
+          "alt": "Sink large desktop widget",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/sink.bar/2d9ffc9b8f2057392757cf6e21b09b12186b9ac6/docs/widget-zh-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/sink.bar/2d9ffc9b8f2057392757cf6e21b09b12186b9ac6/docs/widget-zh-dark.webp",
+              "alt": "Sink 大号桌面小组件"
+            }
+          }
         }
       ],
       "releases": [
@@ -631,12 +825,28 @@
       "license": "Apache-2.0",
       "previews": [
         {
-          "url": "https://raw.githubusercontent.com/miantiao-me/dub.bar/51c1601f2f89e6165c3f67bf2ac6fbb8e27be734/docs/overview-light.webp",
-          "alt": "Dub dashboard in light mode"
+          "url": "https://raw.githubusercontent.com/miantiao-me/dub.bar/2e7a915c3515ab24a70099e30262eac05791f960/docs/overview-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/dub.bar/2e7a915c3515ab24a70099e30262eac05791f960/docs/overview-dark.webp",
+          "alt": "Dub panel",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/dub.bar/2e7a915c3515ab24a70099e30262eac05791f960/docs/overview-zh-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/dub.bar/2e7a915c3515ab24a70099e30262eac05791f960/docs/overview-zh-dark.webp",
+              "alt": "Dub 看板"
+            }
+          }
         },
         {
-          "url": "https://raw.githubusercontent.com/miantiao-me/dub.bar/51c1601f2f89e6165c3f67bf2ac6fbb8e27be734/docs/overview-dark.webp",
-          "alt": "Dub dashboard in dark mode"
+          "url": "https://raw.githubusercontent.com/miantiao-me/dub.bar/2e7a915c3515ab24a70099e30262eac05791f960/docs/widget-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/dub.bar/2e7a915c3515ab24a70099e30262eac05791f960/docs/widget-dark.webp",
+          "alt": "Dub large desktop widget",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/dub.bar/2e7a915c3515ab24a70099e30262eac05791f960/docs/widget-zh-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/dub.bar/2e7a915c3515ab24a70099e30262eac05791f960/docs/widget-zh-dark.webp",
+              "alt": "Dub 大号桌面小组件"
+            }
+          }
         }
       ],
       "releases": [
@@ -655,12 +865,43 @@
       "license": "Apache-2.0",
       "previews": [
         {
-          "url": "https://raw.githubusercontent.com/miantiao-me/aiusage.bar/9d3c887f8b5990b1a62e4d1ff53814cfac30af35/docs/overview-light.webp",
-          "alt": "AI Usage dashboard in light mode"
+          "url": "https://raw.githubusercontent.com/miantiao-me/aiusage.bar/1f7fa764afe61fc3865d2ae4f4db78233abc0589/docs/overview-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/aiusage.bar/1f7fa764afe61fc3865d2ae4f4db78233abc0589/docs/overview-dark.webp",
+          "alt": "AI Usage panel",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/aiusage.bar/1f7fa764afe61fc3865d2ae4f4db78233abc0589/docs/overview-zh-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/aiusage.bar/1f7fa764afe61fc3865d2ae4f4db78233abc0589/docs/overview-zh-dark.webp",
+              "alt": "AI 用量看板"
+            }
+          }
         },
         {
-          "url": "https://raw.githubusercontent.com/miantiao-me/aiusage.bar/9d3c887f8b5990b1a62e4d1ff53814cfac30af35/docs/overview-dark.webp",
-          "alt": "AI Usage dashboard in dark mode"
+          "url": "https://raw.githubusercontent.com/miantiao-me/aiusage.bar/1f7fa764afe61fc3865d2ae4f4db78233abc0589/docs/notch.webp",
+          "alt": "AI Usage notch",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/aiusage.bar/1f7fa764afe61fc3865d2ae4f4db78233abc0589/docs/notch-zh.webp",
+              "alt": "AI 用量刘海"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/aiusage.bar/1f7fa764afe61fc3865d2ae4f4db78233abc0589/docs/widget-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/aiusage.bar/1f7fa764afe61fc3865d2ae4f4db78233abc0589/docs/widget-dark.webp",
+          "alt": "AI Usage large desktop widget",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/aiusage.bar/1f7fa764afe61fc3865d2ae4f4db78233abc0589/docs/widget-zh-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/aiusage.bar/1f7fa764afe61fc3865d2ae4f4db78233abc0589/docs/widget-zh-dark.webp",
+              "alt": "AI 用量大号桌面小组件"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/aiusage.bar/1f7fa764afe61fc3865d2ae4f4db78233abc0589/docs/tray-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/aiusage.bar/1f7fa764afe61fc3865d2ae4f4db78233abc0589/docs/tray-dark.webp",
+          "alt": "AI Usage rich menu bar"
         }
       ],
       "releases": [
@@ -679,16 +920,38 @@
       "license": "Apache-2.0",
       "previews": [
         {
-          "url": "https://raw.githubusercontent.com/miantiao-me/see.bar/0f1cfc670fbe2dbb475e0beea6bb86b92f964ad8/docs/overview-light.webp",
-          "alt": "S.EE overview and recent shares"
+          "url": "https://raw.githubusercontent.com/miantiao-me/see.bar/0b350c4b71f308c65dbd8b9d770d379d9f6989cf/docs/overview-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/see.bar/0b350c4b71f308c65dbd8b9d770d379d9f6989cf/docs/overview-dark.webp",
+          "alt": "S.EE panel",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/see.bar/0b350c4b71f308c65dbd8b9d770d379d9f6989cf/docs/overview-zh-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/see.bar/0b350c4b71f308c65dbd8b9d770d379d9f6989cf/docs/overview-zh-dark.webp",
+              "alt": "S.EE 看板"
+            }
+          }
         },
         {
-          "url": "https://raw.githubusercontent.com/miantiao-me/see.bar/0f1cfc670fbe2dbb475e0beea6bb86b92f964ad8/docs/top-light.webp",
-          "alt": "S.EE top short links and monthly summary"
+          "url": "https://raw.githubusercontent.com/miantiao-me/see.bar/0b350c4b71f308c65dbd8b9d770d379d9f6989cf/docs/notch.webp",
+          "alt": "S.EE notch",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/see.bar/0b350c4b71f308c65dbd8b9d770d379d9f6989cf/docs/notch-zh.webp",
+              "alt": "S.EE 刘海"
+            }
+          }
         },
         {
-          "url": "https://raw.githubusercontent.com/miantiao-me/see.bar/0f1cfc670fbe2dbb475e0beea6bb86b92f964ad8/docs/share-light.webp",
-          "alt": "S.EE quick shorten and QR code preview"
+          "url": "https://raw.githubusercontent.com/miantiao-me/see.bar/0b350c4b71f308c65dbd8b9d770d379d9f6989cf/docs/widget-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/see.bar/0b350c4b71f308c65dbd8b9d770d379d9f6989cf/docs/widget-dark.webp",
+          "alt": "S.EE large desktop widget",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/see.bar/0b350c4b71f308c65dbd8b9d770d379d9f6989cf/docs/widget-zh-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/see.bar/0b350c4b71f308c65dbd8b9d770d379d9f6989cf/docs/widget-zh-dark.webp",
+              "alt": "S.EE 大号桌面小组件"
+            }
+          }
         }
       ],
       "releases": [

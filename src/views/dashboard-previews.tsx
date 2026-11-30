@@ -18,7 +18,27 @@ const galleryGrids = {
     gap: "4",
     gridTemplateColumns: { base: "minmax(0, 1fr)", md: "repeat(3, minmax(0, 1fr))" },
   }),
+  4: css({
+    display: "grid",
+    gap: "4",
+    gridTemplateColumns: {
+      base: "minmax(0, 1fr)",
+      sm: "repeat(2, minmax(0, 1fr))",
+      lg: "repeat(4, minmax(0, 1fr))",
+    },
+  }),
+  many: css({
+    display: "grid",
+    gap: "4",
+    gridTemplateColumns: {
+      base: "minmax(0, 1fr)",
+      sm: "repeat(2, minmax(0, 1fr))",
+      md: "repeat(3, minmax(0, 1fr))",
+    },
+  }),
 } as const;
+
+const pictureContents = css({ display: "contents" });
 
 const containImage = css({
   display: "block",
@@ -29,12 +49,55 @@ const containImage = css({
   rounded: "md",
 });
 
+function PreviewPicture({
+  slide,
+  loading,
+  className,
+}: {
+  slide: PreviewSlide;
+  loading: "eager" | "lazy";
+  className: string;
+}) {
+  const image = (
+    <img
+      src={slide.src}
+      alt={slide.alt}
+      width={slide.width}
+      height={slide.height}
+      loading={loading}
+      decoding="async"
+      className={className}
+    />
+  );
+  if (!slide.dark) return image;
+  return (
+    <picture className={pictureContents}>
+      <source
+        media="(prefers-color-scheme: dark)"
+        srcSet={slide.dark.src}
+        width={slide.dark.width}
+        height={slide.dark.height}
+      />
+      {image}
+    </picture>
+  );
+}
+
 function previewSlides(dashboard: Dashboard, manifest: Manifest, locale: Locale): PreviewSlide[] {
-  return dashboardPreviews(dashboard, manifest).map((preview, index) => ({
+  return dashboardPreviews(dashboard, manifest, locale).map((preview, index) => ({
     src: preview.path,
     width: preview.width,
     height: preview.height,
     alt: preview.alt ?? m.preview_alt({ name: dashboard.name, index: index + 1 }, { locale }),
+    ...(preview.dark
+      ? {
+          dark: {
+            src: preview.dark.path,
+            width: preview.dark.width,
+            height: preview.dark.height,
+          },
+        }
+      : {}),
   }));
 }
 
@@ -90,13 +153,9 @@ export function DashboardPreviewCover({
         }),
       )}
     >
-      <img
-        src={first.src}
-        alt={first.alt}
-        width={first.width}
-        height={first.height}
+      <PreviewPicture
+        slide={first}
         loading="lazy"
-        decoding="async"
         className={cx(containImage, css({ maxH: "full" }))}
       />
       {slides.length > 1 && (
@@ -126,7 +185,15 @@ export function DashboardPreviews({
   const slides = previewSlides(dashboard, manifest, locale);
   if (!slides.length) return null;
   const gridClass =
-    slides.length === 1 ? galleryGrids[1] : slides.length === 2 ? galleryGrids[2] : galleryGrids[3];
+    slides.length === 1
+      ? galleryGrids[1]
+      : slides.length === 2
+        ? galleryGrids[2]
+        : slides.length === 3
+          ? galleryGrids[3]
+          : slides.length === 4
+            ? galleryGrids[4]
+            : galleryGrids.many;
   return (
     <section
       className={cx("dashboard-previews", css({ gridColumn: { lg: "1 / -1" }, minWidth: "0" }))}
@@ -163,13 +230,9 @@ export function DashboardPreviews({
                 _hover: { bg: "bg.muted.hover" },
               })}
             >
-              <img
-                src={slide.src}
-                alt={slide.alt}
-                width={slide.width}
-                height={slide.height}
+              <PreviewPicture
+                slide={slide}
                 loading={index === 0 ? "eager" : "lazy"}
-                decoding="async"
                 className={cx(containImage, css({ maxH: "26rem" }))}
               />
             </a>

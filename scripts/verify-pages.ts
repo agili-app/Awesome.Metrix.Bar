@@ -9,7 +9,7 @@ import {
   OG_HEIGHT,
   OG_WIDTH,
 } from "../src/og.ts";
-import { MEDIA_CACHE, siteURL, type DashboardPreview, type Manifest } from "../src/registry.ts";
+import { MEDIA_CACHE, siteURL, type Manifest, type PreviewAsset } from "../src/registry.ts";
 import { get, runConcurrently, verifyCache } from "./http.ts";
 import { detectPreviewImage } from "./image.ts";
 import { verifyCatalog } from "./verify-catalog.ts";
@@ -106,9 +106,19 @@ export async function verifyPages(
     assert(bytes.byteLength, `${author}: empty avatar`);
     if (edgeCache) await verifyCache(url, sha256(bytes));
   });
-  const previews = new Map<string, DashboardPreview>();
+  const previews = new Map<string, PreviewAsset>();
+  const addPreviewAsset = (asset: PreviewAsset | undefined) => {
+    if (asset) previews.set(asset.path, asset);
+  };
   for (const items of Object.values(manifest.dashboardPreviews)) {
-    for (const preview of items) previews.set(preview.path, preview);
+    for (const preview of items) {
+      addPreviewAsset(preview);
+      addPreviewAsset(preview.dark);
+      for (const localized of Object.values(preview.locales ?? {})) {
+        addPreviewAsset(localized);
+        addPreviewAsset(localized.dark);
+      }
+    }
   }
   await runConcurrently([...previews.values()], 6, async (preview) => {
     await verifyMediaAsset(new URL(preview.path, origin), preview.contentType, edgeCache);

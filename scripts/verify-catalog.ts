@@ -80,12 +80,19 @@ export async function verifyCatalog(
         card.find(`img[src="${avatar}"]`).length && page(`img[src="${avatar}"]`).length,
         `${dashboard.id}: missing author avatar`,
       );
-    const previews = dashboardPreviews(dashboard, manifest);
+    const previews = dashboardPreviews(dashboard, manifest, locale);
     if (previews.length) {
       assert.equal(
         card.find(`.dashboard-preview-cover img[src="${previews[0]!.path}"]`).length,
         1,
         `${dashboard.id}: missing catalog preview cover`,
+      );
+      assert.equal(
+        card
+          .find('.dashboard-preview-cover source[media="(prefers-color-scheme: dark)"]')
+          .attr("srcset"),
+        previews[0]!.dark?.path,
+        `${dashboard.id}: unexpected dark catalog preview cover`,
       );
       const rendered = page(".dashboard-previews img")
         .toArray()
@@ -94,6 +101,16 @@ export async function verifyCatalog(
         rendered,
         previews.map(({ path }) => path),
         `${dashboard.id}: unexpected detail previews`,
+      );
+      const renderedDark = page(".dashboard-previews figure")
+        .toArray()
+        .map((node) =>
+          page(node).find('source[media="(prefers-color-scheme: dark)"]').attr("srcset"),
+        );
+      assert.deepEqual(
+        renderedDark,
+        previews.map((preview) => preview.dark?.path),
+        `${dashboard.id}: unexpected dark detail previews`,
       );
     } else {
       assert.equal(card.find(".dashboard-preview-cover").length, 0);

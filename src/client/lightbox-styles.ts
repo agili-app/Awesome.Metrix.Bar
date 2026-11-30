@@ -98,6 +98,8 @@ const navButtonStyle = cx(
 export const prevButtonStyle = cx(navButtonStyle, css({ left: { base: "2", sm: "3" } }));
 export const nextButtonStyle = cx(navButtonStyle, css({ right: { base: "2", sm: "3" } }));
 
+export const pictureStyle = css({ display: "contents" });
+
 export const stageImageStyle = css({
   display: "block",
   maxW: "full",

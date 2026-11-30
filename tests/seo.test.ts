@@ -103,6 +103,10 @@ describe("search metadata", () => {
       expect(app["@id"]).toBe(structured(dashboardHead(dashboard, manifest))["@graph"][0]["@id"]);
       expect(page.inLanguage).toBe(locale);
       expect(page.url).toBe(siteURL(manifest, dashboardPath(dashboard.id, locale)));
+      const previews = dashboardPreviews(dashboard, manifest, locale);
+      if (previews.length) {
+        expect(app.screenshot).toEqual(previews.map((preview) => siteURL(manifest, preview.path)));
+      }
       expect(home.meta).toContainEqual({
         property: "og:image",
         content: siteURL(manifest, homeOgImagePath(locale)),

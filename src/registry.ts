@@ -39,12 +39,20 @@ export interface Asset {
   contentType: string;
 }
 
-export interface DashboardPreview {
+export interface PreviewAsset {
   path: string;
   width: number;
   height: number;
   contentType: string;
+}
+
+export interface PreviewVariant extends PreviewAsset {
+  dark?: PreviewAsset;
   alt?: string;
+}
+
+export interface DashboardPreview extends PreviewVariant {
+  locales?: Record<string, PreviewVariant>;
 }
 
 export interface Manifest {

@@ -224,4 +224,116 @@ describe("optional preview publishing", () => {
     expect(empty).toEqual({});
     expect(await readdir(output)).toEqual([]);
   });
+
+  it("publishes dark and localized preview variants and skips missing optional variants cleanly", async () => {
+    const { cache, output } = await temporary();
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const light = makeWebpVP8L(720, 1120);
+    const dark = makeWebpVP8L(720, 1120);
+    const zhLight = makeWebpVP8L(720, 1120);
+    const zhDark = makeWebpVP8L(720, 1120);
+    const notch = makeWebpVP8L(976, 588);
+    const assets = new Map<string, Buffer>([
+      ["https://example.com/panel-light.webp", light],
+      ["https://example.com/panel-dark.webp", dark],
+      ["https://example.com/panel-zh-light.webp", zhLight],
+      ["https://example.com/panel-zh-dark.webp", zhDark],
+      ["https://example.com/notch.webp", notch],
+    ]);
+    const upstream = vi.fn<typeof fetch>(async (input) => {
+      const href =
+        typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+      const bytes = assets.get(href);
+      return bytes
+        ? new Response(new Uint8Array(bytes))
+        : new Response("not found", { status: 404 });
+    });
+
+    const built = await buildPreviews(
+      [
+        {
+          id: "demo",
+          previews: [
+            {
+              url: "https://example.com/panel-light.webp",
+              darkUrl: "https://example.com/panel-dark.webp",
+              alt: "Demo panel",
+              locales: {
+                "zh-Hans": {
+                  url: "https://example.com/panel-zh-light.webp",
+                  darkUrl: "https://example.com/panel-zh-dark.webp",
+                  alt: "演示看板",
+                },
+              },
+            },
+            {
+              url: "https://example.com/notch.webp",
+              alt: "Demo notch",
+              locales: {
+                "zh-Hans": {
+                  url: "https://example.com/missing-notch-zh.webp",
+                  alt: "演示刘海",
+                },
+              },
+            },
+            {
+              url: "https://example.com/missing-primary.webp",
+              darkUrl: "https://example.com/panel-dark.webp",
+            },
+          ],
+        },
+      ],
+      output,
+      cache,
+      upstream,
+    );
+
+    expect(built).toEqual({
+      demo: [
+        {
+          path: "/previews/demo-1.webp",
+          width: 720,
+          height: 1120,
+          contentType: "image/webp",
+          alt: "Demo panel",
+          dark: {
+            path: "/previews/demo-1-dark.webp",
+            width: 720,
+            height: 1120,
+            contentType: "image/webp",
+          },
+          locales: {
+            "zh-Hans": {
+              path: "/previews/demo-1-zh-Hans.webp",
+              width: 720,
+              height: 1120,
+              contentType: "image/webp",
+              alt: "演示看板",
+              dark: {
+                path: "/previews/demo-1-zh-Hans-dark.webp",
+                width: 720,
+                height: 1120,
+                contentType: "image/webp",
+              },
+            },
+          },
+        },
+        {
+          path: "/previews/demo-2.webp",
+          width: 976,
+          height: 588,
+          contentType: "image/webp",
+          alt: "Demo notch",
+        },
+      ],
+    });
+    expect((await readdir(output)).toSorted()).toEqual([
+      "demo-1-dark.webp",
+      "demo-1-zh-Hans-dark.webp",
+      "demo-1-zh-Hans.webp",
+      "demo-1.webp",
+      "demo-2.webp",
+    ]);
+    expect(warn).toHaveBeenCalledTimes(2);
+  });
 });

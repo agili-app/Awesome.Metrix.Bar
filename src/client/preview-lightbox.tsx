@@ -6,10 +6,14 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@ui-sdk/react/dialog";
-import { useEffect, useRef, type TouchEvent } from "react";
+import { useEffect, useRef, useState, type TouchEvent } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { css } from "../../styled-system/css";
-import { stepPreviewIndex, type PreviewGalleryData } from "../preview-lightbox.ts";
+import {
+  stepPreviewIndex,
+  type PreviewGalleryData,
+  type PreviewSlide,
+} from "../preview-lightbox.ts";
 import * as styles from "./lightbox-styles.ts";
 import { bindPreviewTriggers, readPreviewGallery } from "./preview-triggers.ts";
 
@@ -18,7 +22,58 @@ interface LightboxState {
   index: number;
 }
 
-function useLightboxEffects(state: LightboxState | null, onSelect: (nextIndex: number) => void) {
+function usePrefersDark(): boolean {
+  const [dark, setDark] = useState(
+    () => window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false,
+  );
+  useEffect(() => {
+    const media = window.matchMedia?.("(prefers-color-scheme: dark)");
+    if (!media) return;
+    setDark(media.matches);
+    const onChange = (event: MediaQueryListEvent) => setDark(event.matches);
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
+  return dark;
+}
+
+function LightboxPicture({
+  slide,
+  alt,
+  className,
+}: {
+  slide: PreviewSlide;
+  alt: string;
+  className: string;
+}) {
+  const image = (
+    <img
+      src={slide.src}
+      alt={alt}
+      width={slide.width}
+      height={slide.height}
+      className={className}
+    />
+  );
+  if (!slide.dark) return image;
+  return (
+    <picture className={styles.pictureStyle}>
+      <source
+        media="(prefers-color-scheme: dark)"
+        srcSet={slide.dark.src}
+        width={slide.dark.width}
+        height={slide.dark.height}
+      />
+      {image}
+    </picture>
+  );
+}
+
+function useLightboxEffects(
+  state: LightboxState | null,
+  prefersDark: boolean,
+  onSelect: (nextIndex: number) => void,
+) {
   const gallery = state?.gallery;
   const index = state?.index ?? 0;
   const count = gallery?.items.length ?? 0;
@@ -28,9 +83,9 @@ function useLightboxEffects(state: LightboxState | null, onSelect: (nextIndex: n
     // Preload sibling slides once per gallery open for instant stepping.
     for (const item of gallery.items) {
       const image = new Image();
-      image.src = item.src;
+      image.src = prefersDark && item.dark ? item.dark.src : item.src;
     }
-  }, [gallery]);
+  }, [gallery, prefersDark]);
 
   useEffect(() => {
     if (!gallery || count <= 1) return;
@@ -66,11 +121,17 @@ function PreviewLightbox({
   onClose: () => void;
 }) {
   const touchStart = useRef<{ x: number; y: number } | null>(null);
-  useLightboxEffects(state, onSelect);
+  const prefersDark = usePrefersDark();
+  useLightboxEffects(state, prefersDark, onSelect);
 
   const count = state?.gallery.items.length ?? 0;
   const current = state?.gallery.items[state.index];
   const labels = state?.gallery.labels;
+  const originalHref = current
+    ? prefersDark && current.dark
+      ? current.dark.src
+      : current.src
+    : "";
 
   function onTouchStart(event: TouchEvent<HTMLDivElement>) {
     const touch = event.touches[0];
@@ -111,7 +172,7 @@ function PreviewLightbox({
               </div>
               <div className={styles.actionsStyle}>
                 <a
-                  href={current.src}
+                  href={originalHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.actionButtonStyle}
@@ -138,12 +199,10 @@ function PreviewLightbox({
                   <span aria-hidden="true">‹</span>
                 </button>
               )}
-              <img
+              <LightboxPicture
                 key={current.src}
-                src={current.src}
+                slide={current}
                 alt={current.alt}
-                width={current.width}
-                height={current.height}
                 className={styles.stageImageStyle}
               />
               {count > 1 && (
@@ -171,13 +230,7 @@ function PreviewLightbox({
                       aria-current={itemIndex === state.index ? "true" : undefined}
                       onClick={() => onSelect(itemIndex)}
                     >
-                      <img
-                        src={item.src}
-                        alt=""
-                        width={item.width}
-                        height={item.height}
-                        className={styles.thumbImageStyle}
-                      />
+                      <LightboxPicture slide={item} alt="" className={styles.thumbImageStyle} />
                     </button>
                   ))}
                 </div>

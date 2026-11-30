@@ -20,7 +20,7 @@ export function dashboardMarkdown(
   locale: Locale = baseLocale,
 ): string {
   const links = dashboardLinks(dashboard, manifest);
-  const previews = dashboardPreviews(dashboard, manifest);
+  const previews = dashboardPreviews(dashboard, manifest, locale);
   return [
     `# ${escapeMarkdown(dashboard.name)}`,
     dashboard.description && escapeMarkdown(dashboard.description),

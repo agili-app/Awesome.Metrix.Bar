@@ -1,6 +1,6 @@
 import { readdir, rm } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import type { DashboardPreview, Manifest } from "../src/registry.ts";
+import type { DashboardPreview, Manifest, PreviewAsset, PreviewVariant } from "../src/registry.ts";
 import { cachedBinaryFile } from "./binary-cache.ts";
 import type { Source } from "./config.ts";
 import { writeAtomic } from "./files.ts";
@@ -9,6 +9,18 @@ import { detectPreviewImage } from "./image.ts";
 
 const root = resolve(import.meta.dirname, "..");
 const MAX_PREVIEW_BYTES = 5 * 1024 * 1024;
+
+interface PreviewFetchTask {
+  key: string;
+  baseName: string;
+  url: string;
+}
+
+interface PreviewFetchResult {
+  filename: string;
+  bytes: Uint8Array;
+  asset: PreviewAsset;
+}
 
 async function fetchPreview(url: string, fetchUpstream: typeof fetch): Promise<Uint8Array> {
   const response = await fetchUpstream(url, {
@@ -24,6 +36,18 @@ async function fetchPreview(url: string, fetchUpstream: typeof fetch): Promise<U
   return bytes;
 }
 
+function previewKey(
+  id: string,
+  index: number,
+  locale: string | undefined,
+  dark: boolean,
+): { key: string; baseName: string } {
+  const localePart = locale ? `-${locale}` : "";
+  const themePart = dark ? "-dark" : "";
+  const baseName = `${id}-${index + 1}${localePart}${themePart}`;
+  return { key: baseName, baseName };
+}
+
 export async function buildPreviews(
   sources: Pick<Source, "id" | "previews">[],
   output = join(root, "public/previews"),
@@ -31,45 +55,87 @@ export async function buildPreviews(
   fetchUpstream: typeof fetch = fetch,
   now = Date.now(),
 ): Promise<Manifest["dashboardPreviews"]> {
-  const tasks = sources.flatMap((source) =>
-    (source.previews ?? []).map((preview, index) => ({ id: source.id, index, preview })),
-  );
-  const results = await runConcurrently(tasks, 6, async ({ id, index, preview }) => {
+  const tasks: PreviewFetchTask[] = [];
+  for (const source of sources) {
+    for (const [index, preview] of (source.previews ?? []).entries()) {
+      tasks.push({ ...previewKey(source.id, index, undefined, false), url: preview.url });
+      if (preview.darkUrl) {
+        tasks.push({ ...previewKey(source.id, index, undefined, true), url: preview.darkUrl });
+      }
+      for (const [locale, variant] of Object.entries(preview.locales ?? {})) {
+        if (!variant) continue;
+        tasks.push({ ...previewKey(source.id, index, locale, false), url: variant.url });
+        if (variant.darkUrl) {
+          tasks.push({ ...previewKey(source.id, index, locale, true), url: variant.darkUrl });
+        }
+      }
+    }
+  }
+
+  const fetched = new Map<string, PreviewFetchResult>();
+  await runConcurrently(tasks, 6, async ({ key, baseName, url }) => {
     const bytes = await cachedBinaryFile({
-      path: join(cacheDir, `${Buffer.from(preview.url).toString("base64url")}.img`),
+      path: join(cacheDir, `${Buffer.from(url).toString("base64url")}.img`),
       now,
-      fetchBytes: () => fetchPreview(preview.url, fetchUpstream),
-      label: preview.url,
+      fetchBytes: () => fetchPreview(url, fetchUpstream),
+      label: url,
       required: false,
     });
-    if (!bytes) return undefined;
+    if (!bytes) return;
     try {
       const image = detectPreviewImage(bytes);
-      const filename = `${id}-${index + 1}.${image.extension}`;
-      return {
-        id,
+      const filename = `${baseName}.${image.extension}`;
+      fetched.set(key, {
         filename,
         bytes,
-        entry: {
+        asset: {
           path: `/previews/${filename}`,
           width: image.width,
           height: image.height,
           contentType: image.contentType,
-          ...(preview.alt ? { alt: preview.alt } : {}),
-        } satisfies DashboardPreview,
-      };
+        },
+      });
     } catch (error) {
-      console.warn(`Skipping invalid cached preview ${preview.url}.`, error);
-      return undefined;
+      console.warn(`Skipping invalid cached preview ${url}.`, error);
     }
   });
+
   const files = new Map<string, Uint8Array>();
   const previewsByDashboard: Manifest["dashboardPreviews"] = {};
-  for (const result of results) {
-    if (!result) continue;
-    files.set(result.filename, result.bytes);
-    (previewsByDashboard[result.id] ??= []).push(result.entry);
+  for (const source of sources) {
+    for (const [index, preview] of (source.previews ?? []).entries()) {
+      const primary = fetched.get(previewKey(source.id, index, undefined, false).key);
+      if (!primary) continue;
+      files.set(primary.filename, primary.bytes);
+
+      const dark = fetched.get(previewKey(source.id, index, undefined, true).key);
+      if (dark) files.set(dark.filename, dark.bytes);
+
+      const localizedEntries: Record<string, PreviewVariant> = {};
+      for (const [locale, variant] of Object.entries(preview.locales ?? {})) {
+        if (!variant) continue;
+        const localized = fetched.get(previewKey(source.id, index, locale, false).key);
+        if (!localized) continue;
+        files.set(localized.filename, localized.bytes);
+        const localizedDark = fetched.get(previewKey(source.id, index, locale, true).key);
+        if (localizedDark) files.set(localizedDark.filename, localizedDark.bytes);
+        localizedEntries[locale] = {
+          ...localized.asset,
+          ...(localizedDark ? { dark: localizedDark.asset } : {}),
+          ...(variant.alt ? { alt: variant.alt } : {}),
+        };
+      }
+
+      const entry: DashboardPreview = {
+        ...primary.asset,
+        ...(dark ? { dark: dark.asset } : {}),
+        ...(preview.alt ? { alt: preview.alt } : {}),
+        ...(Object.keys(localizedEntries).length ? { locales: localizedEntries } : {}),
+      };
+      (previewsByDashboard[source.id] ??= []).push(entry);
+    }
   }
+
   await Promise.all(
     [...files.entries()].map(([filename, bytes]) => writeAtomic(join(output, filename), bytes)),
   );

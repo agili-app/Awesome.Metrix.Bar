@@ -1,7 +1,12 @@
 import { compare, parse } from "semver";
 import { z } from "zod";
+import inlangSettings from "../project.inlang/settings.json" with { type: "json" };
 
-export const MAX_PREVIEWS = 3;
+export const MAX_PREVIEWS = 6;
+
+const previewLocales = inlangSettings.locales.filter(
+  (locale) => locale !== inlangSettings.baseLocale,
+) as [string, ...string[]];
 
 const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const httpsURL = z.url({ protocol: /^https$/ }).refine((value) => {
@@ -22,12 +27,19 @@ const digest = z
   .refine((value) => value === value.toLowerCase(), "SHA-256 must be lowercase");
 const pin = z.strictObject({ url: httpsURL, sha256: digest });
 const tool = pin.omit({ sha256: true });
-const previewObject = z.strictObject({
+const previewAlt = z.string().trim().min(1).max(140).optional();
+const previewVariantShape = {
   url: httpsURL,
-  alt: z.string().trim().min(1).max(140).optional(),
+  darkUrl: httpsURL.optional(),
+  alt: previewAlt,
+};
+const previewLocaleVariant = z.strictObject(previewVariantShape);
+const previewObject = z.strictObject({
+  ...previewVariantShape,
+  locales: z.partialRecord(z.enum(previewLocales), previewLocaleVariant).optional(),
 });
 const preview = z.union([
-  httpsURL.transform((url): { url: string; alt?: string } => ({ url })),
+  httpsURL.transform((url): z.infer<typeof previewObject> => ({ url })),
   previewObject,
 ]);
 const release = z.strictObject({
@@ -57,16 +69,47 @@ const source = z.strictObject({
     .array(preview)
     .max(MAX_PREVIEWS)
     .superRefine((items, ctx) => {
-      const urls = new Set<string>();
-      for (const [index, item] of items.entries()) {
-        if (urls.has(item.url)) {
+      const seenByLocale = new Map<string, Set<string>>();
+      const checkVariant = (
+        localeKey: string,
+        variant: { url: string; darkUrl?: string },
+        basePath: (string | number)[],
+      ) => {
+        let seen = seenByLocale.get(localeKey);
+        if (!seen) {
+          seen = new Set<string>();
+          seenByLocale.set(localeKey, seen);
+        }
+        if (seen.has(variant.url)) {
           ctx.addIssue({
             code: "custom",
-            path: [index, "url"],
+            path: [...basePath, "url"],
             message: "Duplicate preview URL",
           });
         }
-        urls.add(item.url);
+        seen.add(variant.url);
+        if (variant.darkUrl) {
+          if (variant.darkUrl === variant.url) {
+            ctx.addIssue({
+              code: "custom",
+              path: [...basePath, "darkUrl"],
+              message: "Dark preview URL duplicates default URL",
+            });
+          } else if (seen.has(variant.darkUrl)) {
+            ctx.addIssue({
+              code: "custom",
+              path: [...basePath, "darkUrl"],
+              message: "Duplicate preview URL",
+            });
+          }
+          seen.add(variant.darkUrl);
+        }
+      };
+      for (const [index, item] of items.entries()) {
+        checkVariant("default", item, [index]);
+        for (const [locale, variant] of Object.entries(item.locales ?? {})) {
+          if (variant) checkVariant(locale, variant, [index, "locales", locale]);
+        }
       }
     })
     .optional(),

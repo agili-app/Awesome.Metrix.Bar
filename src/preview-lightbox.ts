@@ -1,8 +1,15 @@
+export interface PreviewSlideDark {
+  src: string;
+  width: number;
+  height: number;
+}
+
 export interface PreviewSlide {
   src: string;
   width: number;
   height: number;
   alt: string;
+  dark?: PreviewSlideDark;
 }
 
 export interface PreviewLightboxLabels {
