@@ -31,6 +31,7 @@ describe("catalog and dashboard pages", () => {
     }
     expect(body).toContain(`href="${registryLink(manifest.registryURL)}"`);
     const page = load(body);
+    expect(page('footer a[href="/rss.xml"]').text()).toBe("RSS");
     const input = page('input[name="registry-url"]');
     expect(input).toHaveLength(1);
     expect(input.attr("id")).toBeTruthy();

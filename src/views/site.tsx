@@ -4,7 +4,7 @@ import { container, flex } from "../../styled-system/patterns";
 import { textLink } from "../../styled-system/recipes";
 import { localePath, type Locale } from "../i18n.ts";
 import * as m from "../paraglide/messages.js";
-import type { Manifest } from "../registry.ts";
+import { INDEX_PATH, RSS_PATH, type Manifest } from "../registry.ts";
 import { ExternalArrow, GitHubIcon } from "./icons.tsx";
 import { LanguagePicker } from "./language-picker.tsx";
 import "./site.css";
@@ -158,8 +158,12 @@ export function Site({
       >
         <p>{m.footer_description({}, { locale })}</p>
         <p>
-          <a className={textLink({ tone: "muted" })} href="/dashboards/index.json">
+          <a className={textLink({ tone: "muted" })} href={INDEX_PATH}>
             {m.registry_json({}, { locale })}
+          </a>{" "}
+          ·{" "}
+          <a className={textLink({ tone: "muted" })} href={RSS_PATH}>
+            {m.rss_feed({}, { locale })}
           </a>{" "}
           ·{" "}
           <a className={textLink({ tone: "muted" })} href="https://metrix.bar/docs/registries.md">

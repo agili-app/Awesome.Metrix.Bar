@@ -19,6 +19,7 @@ const manifest: Manifest = {
   indexETag: '"index-digest"',
   dashboardRepositories: {},
   dashboardPreviews: {},
+  dashboardPublishedAt: {},
   projectStars: {},
   assets: {
     [path]: {

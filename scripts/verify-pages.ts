@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { load } from "cheerio";
+import { parseRssFeed } from "feedsmith";
 import { avatarPath } from "../src/authors.ts";
 import { dashboardPath, locales, localePath } from "../src/i18n.ts";
 import {
@@ -9,7 +10,15 @@ import {
   OG_HEIGHT,
   OG_WIDTH,
 } from "../src/og.ts";
-import { MEDIA_CACHE, siteURL, type Manifest, type PreviewAsset } from "../src/registry.ts";
+import {
+  MEDIA_CACHE,
+  PAGE_CACHE,
+  RSS_PATH,
+  siteURL,
+  type Manifest,
+  type PreviewAsset,
+} from "../src/registry.ts";
+import { rssDashboards } from "../src/rss.ts";
 import { get, runConcurrently, verifyCache } from "./http.ts";
 import { detectPreviewImage } from "./image.ts";
 import { verifyCatalog } from "./verify-catalog.ts";
@@ -90,6 +99,42 @@ export async function verifyPages(
     (await robots.text()).includes(`Sitemap: ${siteURL(manifest, "/sitemap.xml")}`),
     "Missing sitemap declaration",
   );
+  const rssURL = new URL(RSS_PATH, origin);
+  const rssResponse = await get(rssURL);
+  assert.equal(rssResponse.status, 200, "RSS feed failed");
+  assert.match(rssResponse.headers.get("Content-Type") ?? "", /^application\/rss\+xml(?:;|$)/i);
+  assert.equal(rssResponse.headers.get("Cache-Control"), PAGE_CACHE);
+  assert.equal(rssResponse.headers.get("X-Content-Type-Options"), "nosniff");
+  const rssBody = await rssResponse.text();
+  const parsedRss = parseRssFeed(rssBody);
+  assert.equal(parsedRss.title, manifest.registry.name, "Unexpected RSS channel title");
+  assert.equal(parsedRss.link, siteURL(manifest, "/"), "Unexpected RSS channel link");
+  assert(
+    parsedRss.atom?.links?.some(
+      (link) =>
+        link.rel === "self" &&
+        link.type === "application/rss+xml" &&
+        link.href === siteURL(manifest, RSS_PATH),
+    ),
+    "Missing RSS self link",
+  );
+  const expectedRssUrls = rssDashboards(manifest).map(({ id }) =>
+    siteURL(manifest, dashboardPath(id)),
+  );
+  assert.deepEqual(
+    parsedRss.items?.map((item) => item.link),
+    expectedRssUrls,
+    "RSS items must match expected dashboard order",
+  );
+  assert.deepEqual(
+    parsedRss.items?.map((item) => item.guid),
+    expectedRssUrls.map((value) => ({ value, isPermaLink: true })),
+    "RSS item GUIDs must use canonical dashboard URLs",
+  );
+  const rssHead = await get(rssURL, { method: "HEAD" });
+  assert.equal(rssHead.status, 200, "RSS HEAD failed");
+  assert.equal((await rssHead.arrayBuffer()).byteLength, 0, "RSS HEAD returned a body");
+  if (edgeCache) await verifyCache(rssURL, sha256(rssBody));
   const authors = [
     ...new Set(
       manifest.registry.dashboards.map(({ author }) => author).filter((name) => name !== undefined),
@@ -149,6 +194,7 @@ export async function verifyPages(
       "/zh-TW",
       "/zh-Hans/dashboards/unknown-dashboard",
       "/zh-Hans/dashboards/index.json",
+      "/zh-Hans/rss.xml",
     ],
     6,
     async (path) => {
@@ -163,10 +209,12 @@ export async function verifyPages(
     },
   );
   await Promise.all(
-    ["/", dashboardPath(manifest.registry.dashboards[0]!.id), "/zh-Hans"].map(async (path) => {
-      const response = await get(new URL(path, origin), { method: "POST" });
-      assert(response.status >= 400, `${path}: unsupported method succeeded`);
-      assert.equal(response.headers.get("Cache-Control"), "no-store");
-    }),
+    ["/", dashboardPath(manifest.registry.dashboards[0]!.id), "/zh-Hans", RSS_PATH].map(
+      async (path) => {
+        const response = await get(new URL(path, origin), { method: "POST" });
+        assert(response.status >= 400, `${path}: unsupported method succeeded`);
+        assert.equal(response.headers.get("Cache-Control"), "no-store");
+      },
+    ),
   );
 }

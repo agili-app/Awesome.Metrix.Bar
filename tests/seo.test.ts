@@ -37,6 +37,12 @@ describe("search metadata", () => {
     expect(head.link?.filter(({ rel }) => rel === "canonical")).toEqual([
       { rel: "canonical", href: "https://awesome.metrix.bar/" },
     ]);
+    expect(head.link).toContainEqual({
+      rel: "alternate",
+      type: "application/rss+xml",
+      title: manifest.registry.name,
+      href: siteURL(manifest, "/rss.xml"),
+    });
     expect(head.title).toBe("Metrix.Bar dashboards | Awesome.Metrix.Bar");
     expectOgImage(head, siteURL(manifest, homeOgImagePath()));
     const collection = structured(head)["@graph"][1];

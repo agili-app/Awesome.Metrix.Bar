@@ -128,6 +128,7 @@ function createManifest(): Manifest {
         },
       ],
     },
+    dashboardPublishedAt: {},
     projectStars: {
       "miantiao-me/demo": 42,
       "someone/plain": null,

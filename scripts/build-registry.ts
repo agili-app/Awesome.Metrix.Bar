@@ -8,6 +8,7 @@ import { validateSources } from "./config.ts";
 import { download } from "./download.ts";
 import { parseBar } from "./parse-bar.ts";
 import { writeAtomic } from "./files.ts";
+import { buildPublishedDates } from "./build-dates.ts";
 import { buildPreviews } from "./build-previews.ts";
 import { buildStars } from "./build-stars.ts";
 
@@ -66,6 +67,7 @@ export async function buildRegistry(
   const dashboardRepositories = Object.fromEntries(
     config.dashboards.map(({ id, repository }) => [id, repository]),
   );
+  const dashboardPublishedAt = buildPublishedDates(config.dashboards.map(({ id }) => id));
   const [dashboardPreviews, projectStars] = await Promise.all([
     buildPreviews(config.dashboards, previewsDir),
     buildStars(config.dashboards.map(({ repository }) => repository)),
@@ -86,6 +88,7 @@ export async function buildRegistry(
     assets: Object.fromEntries(Object.entries(resources).sort(([a], [b]) => a.localeCompare(b))),
     dashboardRepositories,
     dashboardPreviews,
+    dashboardPublishedAt,
     projectStars,
   };
   await writeAtomic(join(generated, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);

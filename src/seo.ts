@@ -8,7 +8,7 @@ import {
   OG_WIDTH,
 } from "./og.ts";
 import * as m from "./paraglide/messages.js";
-import { siteURL, type Dashboard, type Manifest } from "./registry.ts";
+import { RSS_PATH, siteURL, type Dashboard, type Manifest } from "./registry.ts";
 import { dashboardStructuredData, homeStructuredData } from "./structured-data.ts";
 
 export { siteURL };
@@ -70,6 +70,12 @@ function buildHead(
     ],
     link: [
       { rel: "canonical", href: url },
+      {
+        rel: "alternate",
+        type: "application/rss+xml",
+        title: manifest.registry.name,
+        href: siteURL(manifest, RSS_PATH),
+      },
       ...languageAlternates(manifest, path).map((alternate) => ({
         rel: "alternate",
         ...alternate,

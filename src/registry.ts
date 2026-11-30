@@ -1,4 +1,5 @@
 export const INDEX_PATH = "/dashboards/index.json";
+export const RSS_PATH = "/rss.xml";
 export const PAGE_CACHE = "public, max-age=60, s-maxage=300";
 export const MEDIA_CACHE = "public, max-age=3600, s-maxage=86400";
 export const ASSET_CACHE = "public, max-age=31536000, immutable";
@@ -62,5 +63,6 @@ export interface Manifest {
   assets: Record<string, Asset>;
   dashboardRepositories: Record<string, string>;
   dashboardPreviews: Record<string, DashboardPreview[]>;
+  dashboardPublishedAt: Record<string, string>;
   projectStars: Record<string, number | null>;
 }

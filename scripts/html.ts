@@ -30,7 +30,8 @@ export function parsePage(
   assert.equal(canonical.length, 1, `${url}: expected one canonical URL`);
   assert.equal(canonical.attr("href"), url, `${url}: unexpected canonical URL`);
   const alternates = $('link[rel="alternate"][hreflang]');
-  const expectedAlternates = head.link?.filter((link) => link.rel === "alternate") ?? [];
+  const expectedAlternates =
+    head.link?.filter((link) => link.rel === "alternate" && Boolean(link.hreflang)) ?? [];
   assert.equal(
     alternates.length,
     expectedAlternates.length,
@@ -40,6 +41,16 @@ export function parsePage(
     const alternate = alternates.filter(`[hreflang="${link.hreflang}"]`);
     assert.equal(alternate.length, 1, `${url}: expected one ${link.hreflang} alternate`);
     assert.equal(alternate.attr("href"), link.href, `${url}: wrong ${link.hreflang} alternate`);
+  }
+  const feeds = $('link[rel="alternate"][type="application/rss+xml"]');
+  const expectedFeeds =
+    head.link?.filter((link) => link.rel === "alternate" && link.type === "application/rss+xml") ??
+    [];
+  assert.equal(feeds.length, expectedFeeds.length, `${url}: unexpected RSS alternate links`);
+  for (const link of expectedFeeds) {
+    const feed = feeds.filter(`[href="${link.href}"]`);
+    assert.equal(feed.length, 1, `${url}: expected RSS alternate ${link.href}`);
+    assert.equal(feed.attr("title"), link.title, `${url}: wrong RSS alternate title`);
   }
   for (const meta of head.meta ?? []) {
     const attribute = meta.name ? "name" : "property";

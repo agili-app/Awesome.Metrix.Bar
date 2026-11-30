@@ -133,9 +133,15 @@ describe("localized pages", () => {
       const dashboard = manifest.registry.dashboards[0]!;
       const detail = dashboardHead(dashboard, manifest, locale);
       expect(detail.htmlAttrs?.lang).toBe(locale);
-      expect(detail.link?.filter(({ rel }) => rel === "alternate")).toHaveLength(
-        locales.length + 1,
-      );
+      expect(
+        detail.link?.filter(({ rel, hreflang }) => rel === "alternate" && hreflang),
+      ).toHaveLength(locales.length + 1);
+      expect(detail.link).toContainEqual({
+        rel: "alternate",
+        type: "application/rss+xml",
+        title: manifest.registry.name,
+        href: siteURL(manifest, "/rss.xml"),
+      });
       for (const language of locales)
         expect(detail.link).toContainEqual({
           rel: "alternate",
