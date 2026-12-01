@@ -86,6 +86,7 @@ describe("preview lightbox", () => {
       });
       expect(document.querySelector("[data-testid=preview-lightbox]")).toBeNull();
     } finally {
+      vi.useRealTimers();
       await act(async () => {
         dispose();
       });
@@ -118,6 +119,7 @@ describe("preview lightbox", () => {
           .getAttribute("srcset"),
       ).toBe(manifest.dashboardPreviews.beszel[0]!.dark!.path);
     } finally {
+      vi.useRealTimers();
       await act(async () => {
         dispose();
       });
@@ -150,6 +152,81 @@ describe("preview lightbox", () => {
       const fullSize = dialog.querySelector<HTMLAnchorElement>('header a[target="_blank"]')!;
       expect(fullSize.getAttribute("href")).toBe(manifest.dashboardPreviews.beszel[0]!.dark!.path);
     } finally {
+      vi.useRealTimers();
+      await act(async () => {
+        dispose();
+      });
+    }
+  });
+
+  it("keeps slide content mounted while the exit animation runs so the dialog does not collapse", async () => {
+    vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+    vi.useFakeTimers();
+    const resolvers: (() => void)[] = [];
+    Element.prototype.getAnimations = function () {
+      if (this.hasAttribute("data-ending-style")) {
+        return [
+          {
+            playState: "running",
+            playbackRate: 1,
+            currentTime: 0,
+            effect: {
+              getComputedTiming: () => ({
+                delay: 0,
+                endDelay: 0,
+                iterations: 1,
+                duration: 200,
+                activeDuration: 200,
+                endTime: 200,
+                localTime: 0,
+                progress: 0,
+              }),
+            },
+            finished: new Promise<void>((resolve) => {
+              resolvers.push(resolve);
+            }),
+          } as unknown as Animation,
+        ];
+      }
+      return [];
+    };
+    const beszel = manifest.registry.dashboards.find(({ id }) => id === "beszel")!;
+    document.body.innerHTML = renderToString(
+      createElement(DashboardDetail, { dashboard: beszel, manifest, locale: "en" }),
+    );
+    const dispose = enablePreviewLightbox();
+    try {
+      const trigger = document.querySelector<HTMLAnchorElement>('a[data-preview-trigger="0"]')!;
+      await act(async () => {
+        trigger.click();
+      });
+      const dialog = () => document.querySelector("[data-testid=preview-lightbox]");
+      expect(dialog()?.querySelector("header")).not.toBeNull();
+      expect(dialog()?.querySelector("img")).not.toBeNull();
+
+      await act(async () => {
+        dialog()!.querySelector<HTMLButtonElement>('button[aria-label="Close preview"]')!.click();
+      });
+      expect(resolvers.length).toBeGreaterThan(0);
+      expect(dialog()).not.toBeNull();
+      expect(dialog()!.hasAttribute("data-ending-style")).toBe(true);
+      expect(dialog()!.querySelector("header")?.textContent).toContain("Beszel");
+      expect(dialog()!.querySelector("img")).not.toBeNull();
+      expect(dialog()!.querySelector("footer")).not.toBeNull();
+
+      // Keyboard navigation should ignore arrow presses once closing has started.
+      await act(async () => {
+        window.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+      });
+      expect(dialog()!.textContent).toContain("1 / 4");
+
+      await act(async () => {
+        for (const resolve of resolvers) resolve();
+        await Promise.resolve();
+      });
+      expect(dialog()).toBeNull();
+    } finally {
+      vi.useRealTimers();
       await act(async () => {
         dispose();
       });

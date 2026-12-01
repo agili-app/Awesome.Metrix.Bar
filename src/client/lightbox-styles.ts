@@ -29,6 +29,9 @@ export const contentStyle = css({
     opacity: "0",
     transform: "scale(0.97)",
   },
+  "&[data-ending-style]": {
+    pointerEvents: "none",
+  },
 });
 
 export const headerStyle = css({

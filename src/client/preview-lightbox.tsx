@@ -70,6 +70,7 @@ function LightboxPicture({
 }
 
 function useLightboxEffects(
+  open: boolean,
   state: LightboxState | null,
   prefersDark: boolean,
   onSelect: (nextIndex: number) => void,
@@ -79,16 +80,16 @@ function useLightboxEffects(
   const count = gallery?.items.length ?? 0;
 
   useEffect(() => {
-    if (!gallery || gallery.items.length <= 1) return;
+    if (!open || !gallery || gallery.items.length <= 1) return;
     // Preload sibling slides once per gallery open for instant stepping.
     for (const item of gallery.items) {
       const image = new Image();
       image.src = prefersDark && item.dark ? item.dark.src : item.src;
     }
-  }, [gallery, prefersDark]);
+  }, [open, gallery, prefersDark]);
 
   useEffect(() => {
-    if (!gallery || count <= 1) return;
+    if (!open || !gallery || count <= 1) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "ArrowLeft") {
         event.preventDefault();
@@ -106,23 +107,27 @@ function useLightboxEffects(
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [gallery, index, count, onSelect]);
+  }, [open, gallery, index, count, onSelect]);
 }
 
 function PreviewLightbox({
+  open,
   state,
   finalFocus,
   onSelect,
   onClose,
+  onCloseComplete,
 }: {
+  open: boolean;
   state: LightboxState | null;
   finalFocus: () => HTMLElement | null;
   onSelect: (nextIndex: number) => void;
   onClose: () => void;
+  onCloseComplete: () => void;
 }) {
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const prefersDark = usePrefersDark();
-  useLightboxEffects(state, prefersDark, onSelect);
+  useLightboxEffects(open, state, prefersDark, onSelect);
 
   const count = state?.gallery.items.length ?? 0;
   const current = state?.gallery.items[state.index];
@@ -151,7 +156,15 @@ function PreviewLightbox({
   }
 
   return (
-    <Dialog open={state !== null} onOpenChange={(open) => !open && onClose()}>
+    <Dialog
+      open={open}
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) onClose();
+      }}
+      onOpenChangeComplete={(nextOpen) => {
+        if (!nextOpen) onCloseComplete();
+      }}
+    >
       <DialogBackdrop className={styles.backdropStyle} />
       <DialogContent
         className={styles.contentStyle}
@@ -245,6 +258,7 @@ function PreviewLightbox({
 
 let root: Root | null = null;
 let host: HTMLDivElement | null = null;
+let isOpen = false;
 let currentState: LightboxState | null = null;
 let lastTrigger: HTMLAnchorElement | null = null;
 
@@ -257,6 +271,7 @@ function renderLightbox() {
   }
   root.render(
     <PreviewLightbox
+      open={isOpen}
       state={currentState}
       finalFocus={() => lastTrigger}
       onSelect={(nextIndex) => {
@@ -265,8 +280,15 @@ function renderLightbox() {
         renderLightbox();
       }}
       onClose={() => {
-        currentState = null;
+        isOpen = false;
         renderLightbox();
+      }}
+      onCloseComplete={() => {
+        // Retain slide content until the exit transition finishes so the dialog does not collapse to a border line.
+        if (!isOpen) {
+          currentState = null;
+          renderLightbox();
+        }
       }}
     />,
   );
@@ -277,6 +299,7 @@ function disposeHost() {
   root = null;
   host?.remove();
   host = null;
+  isOpen = false;
   currentState = null;
   lastTrigger = null;
 }
@@ -286,6 +309,7 @@ export function openPreviewTrigger(trigger: HTMLAnchorElement): boolean {
   if (!next) return false;
   lastTrigger = trigger;
   currentState = next;
+  isOpen = true;
   renderLightbox();
   return true;
 }
