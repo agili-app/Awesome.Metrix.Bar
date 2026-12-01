@@ -533,15 +533,15 @@
       "id": "qbittorrent",
       "repository": "Yan-nian/qbittorrent-bar",
       "path": "qbittorrent.bar",
-      "author": "Yan-nian",
+      "author": "Somno-25",
       "license": "MIT",
       "previews": [
         {
-          "url": "https://raw.githubusercontent.com/Yan-nian/qbittorrent-bar/ce15fb9e18d6a8bd3a69c6118995b4dc12938846/previews/preview-1.png",
+          "url": "https://raw.githubusercontent.com/Somno-25/qbittorrent-bar/ce15fb9e18d6a8bd3a69c6118995b4dc12938846/previews/preview-1.png",
           "alt": "qBittorrent 面板：实时传输速率、任务队列、今日与累计流量、剩余磁盘空间"
         },
         {
-          "url": "https://raw.githubusercontent.com/Yan-nian/qbittorrent-bar/ce15fb9e18d6a8bd3a69c6118995b4dc12938846/previews/preview-2.png",
+          "url": "https://raw.githubusercontent.com/Somno-25/qbittorrent-bar/ce15fb9e18d6a8bd3a69c6118995b4dc12938846/previews/preview-2.png",
           "alt": "同一面板的深色主题外观"
         }
       ],
@@ -550,6 +550,11 @@
           "commit": "fb68f6754e69efb6cf390e2b62b6ae3d91986f02",
           "version": "0.3.0",
           "sha256": "2e04e4a40f03b446f3f9ae5951b0881b7793a313a6b540ac51acc67eab96b19b"
+        },
+        {
+          "commit": "9bed245114d0c4d3cd66b1dc47268b76be1b427e",
+          "version": "0.4.0",
+          "sha256": "a8368bc46ff0c71c8f495f3702a45d11827be7f4ec7c2e1d27239fd7b1cf3318"
         }
       ]
     },
