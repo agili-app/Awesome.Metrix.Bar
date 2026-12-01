@@ -12,6 +12,16 @@ import { DashboardPreviews } from "./dashboard-previews.tsx";
 import { ExternalArrow } from "./icons.tsx";
 import { pageContainer, Site } from "./site.tsx";
 
+const verifyDetailsStyle = css({
+  "& summary": { cursor: "pointer", fontWeight: "semibold", minHeight: "8" },
+});
+
+const verifyDetailsDividerStyle = css({
+  borderTopWidth: "thin",
+  borderColor: "border",
+  pt: "5",
+});
+
 export function DashboardDetail({
   dashboard,
   manifest,
@@ -110,9 +120,6 @@ export function DashboardDetail({
             <ActionLink className={button({ visual: "secondary" })} href={links.download} download>
               {m.download_bar({}, { locale })}
             </ActionLink>
-            <small className={css({ color: "fg.muted", fontSize: "xs" })}>
-              {m.install_requirement({}, { locale })}
-            </small>
           </article>
           <DashboardPreviews dashboard={dashboard} manifest={manifest} locale={locale} />
           <div
@@ -124,36 +131,20 @@ export function DashboardDetail({
               "& p": { color: "fg.muted" },
             })}
           >
-            <section aria-labelledby="setup">
-              <h2 id="setup">
-                {dashboard.docs
-                  ? m.setup_heading({}, { locale })
-                  : m.getting_started({}, { locale })}
-              </h2>
-              {dashboard.docs ? (
+            {dashboard.docs && (
+              <section aria-labelledby="setup">
+                <h2 id="setup">{m.setup_heading({}, { locale })}</h2>
                 <p className={css({ whiteSpace: "pre-wrap" })}>{dashboard.docs}</p>
-              ) : (
-                <p>{m.setup_fallback({}, { locale })}</p>
-              )}
-            </section>
-            <section aria-labelledby="updates">
-              <h2 id="updates">{m.updates_heading({}, { locale })}</h2>
-              <p>{m.updates_description({}, { locale })}</p>
-            </section>
+              </section>
+            )}
             <details
-              className={css({
-                borderTopWidth: "thin",
-                borderColor: "border",
-                pt: "5",
-                "& summary": { cursor: "pointer", fontWeight: "semibold", minHeight: "8" },
-                "& p": { mt: "4", mb: "3", fontSize: "sm" },
-              })}
+              className={cx(verifyDetailsStyle, dashboard.docs && verifyDetailsDividerStyle)}
             >
               <summary>{m.verify_download({}, { locale })}</summary>
-              <p>{m.verify_description({}, { locale })}</p>
               <code
                 className={css({
                   display: "block",
+                  mt: "3",
                   p: "4",
                   bg: "bg.subtle",
                   rounded: "md",

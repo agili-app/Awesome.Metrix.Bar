@@ -15,7 +15,6 @@ export interface CatalogCategoryOption {
 export interface CatalogSortOption {
   value: CatalogSort;
   label: string;
-  description: string;
 }
 
 export interface CatalogControlsData {

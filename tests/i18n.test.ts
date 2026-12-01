@@ -108,7 +108,17 @@ describe("localized pages", () => {
         expect(link.attr("lang")).toBe(language);
         expect(link.text()).toBe(languageNames[language]);
       }
-      expect(languages.closest("details").find("summary")).toHaveLength(1);
+      const summary = languages.closest("details").find("summary");
+      expect(summary).toHaveLength(1);
+      expect(summary.find("svg")).toHaveLength(1);
+      expect(summary.attr("aria-label")).toContain(languageNames[locale]);
+      expect(summary.attr("title")).toBe(summary.attr("aria-label"));
+      expect(page('header a[href="https://agili.app/discord/metrix-bar"]').attr("aria-label")).toBe(
+        m.site_discord_label({}, { locale }),
+      );
+      expect(page('header a[href="https://agili.app/telegram"]').attr("aria-label")).toBe(
+        m.site_telegram_label({}, { locale }),
+      );
       const input = home('input[name="registry-url"]');
       expect(home(`label[for="${input.attr("id")}"]`).text()).toBe(
         m.registry_url_label({}, { locale }),

@@ -146,9 +146,6 @@ describe("catalog controls", () => {
         highToLow.click();
       });
       expect(window.location.search).toBe("?category=ai&sort=stars-desc");
-      expect(document.querySelector("[data-catalog-sort-description]")?.textContent).toBe(
-        "Sorted by repository GitHub stars, highest first.",
-      );
       expect(allCardIds()).toEqual(["epsilon", "alpha", "beta", "gamma", "delta", "zeta"]);
       expect(visibleCardIds()).toEqual(["alpha", "beta", "delta", "zeta"]);
 
@@ -170,9 +167,6 @@ describe("catalog controls", () => {
         lowToHigh.click();
       });
       expect(visibleCardIds()).toEqual(["delta", "gamma", "alpha", "beta", "epsilon", "zeta"]);
-      expect(document.querySelector("[data-catalog-sort-description]")?.textContent).toBe(
-        "Sorted by repository GitHub stars, lowest first.",
-      );
       expect(window.location.search).toBe("?sort=stars-asc");
       expect(errors).not.toHaveBeenCalled();
     } finally {
@@ -200,9 +194,6 @@ describe("catalog controls", () => {
       expect(visibleCardIds()).toEqual(expectedAnalytics);
       expect(document.querySelector("[data-catalog-count]")?.textContent).toBe(
         `${expectedAnalytics.length} 个看板`,
-      );
-      expect(document.querySelector("[data-catalog-sort-description]")?.textContent).toBe(
-        "按仓库 GitHub Star 数从低到高排序。",
       );
 
       window.history.replaceState(null, "", "/zh-Hans");

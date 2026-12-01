@@ -1,15 +1,22 @@
 import { css } from "../../styled-system/css";
 import { languageNames, locales, localePath, type Locale } from "../i18n.ts";
 import * as m from "../paraglide/messages.js";
+import { LanguageIcon } from "./icons.tsx";
 
 export function LanguagePicker({ locale, path }: { locale: Locale; path: string }) {
+  const label = `${m.language_picker({}, { locale })}: ${languageNames[locale]}`;
   return (
     <details className={css({ position: "relative" })}>
       <summary
-        aria-label={`${m.language_picker({}, { locale })}: ${languageNames[locale]}`}
-        className={css({ cursor: "pointer", py: "1.5" })}
+        aria-label={label}
+        title={label}
+        className={css({
+          cursor: "pointer",
+          listStyle: "none",
+          "&::-webkit-details-marker": { display: "none" },
+        })}
       >
-        <span lang={locale}>{languageNames[locale]}</span>
+        <LanguageIcon />
       </summary>
       <ul
         aria-label={m.language_picker({}, { locale })}

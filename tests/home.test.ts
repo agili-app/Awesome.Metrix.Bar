@@ -32,6 +32,18 @@ describe("catalog and dashboard pages", () => {
     expect(body).toContain(`href="${registryLink(manifest.registryURL)}"`);
     const page = load(body);
     expect(page('footer a[href="/rss.xml"]').text()).toBe("RSS");
+    const headerLinks = page("header nav > ul > li > a")
+      .toArray()
+      .map((element) => page(element).attr("href"));
+    expect(headerLinks).toEqual([
+      "/#dashboards",
+      "https://metrix.bar/",
+      "https://github.com/agili-app/Awesome.Metrix.Bar",
+      "https://agili.app/discord/metrix-bar",
+      "https://agili.app/telegram",
+    ]);
+    expect(page("header details summary svg")).toHaveLength(1);
+    expect(page("header details summary").text().trim()).toBe("");
     const input = page('input[name="registry-url"]');
     expect(input).toHaveLength(1);
     expect(input.attr("id")).toBeTruthy();
@@ -147,7 +159,8 @@ describe("catalog and dashboard pages", () => {
     const plain = renderDetail(minimal, manifest);
     expect(plain).not.toContain("<img");
     expect(plain).not.toContain("undefined");
-    expect(plain).toContain("Get started");
+    expect(load(plain)("#setup")).toHaveLength(0);
+    expect(plain).toContain(minimal.sha256);
   });
 
   it("renders local author avatars and only embedded or mapped dashboard icons", () => {

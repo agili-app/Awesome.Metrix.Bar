@@ -43,9 +43,9 @@ export function dashboardMarkdown(
       : []),
     `[${m.install_in_app({}, { locale })}](${links.install})`,
     `[${m.download_bar({}, { locale })}](${siteURL(manifest, links.download)})`,
-    m.install_requirement({}, { locale }),
-    `## ${m.setup_heading({}, { locale })}`,
-    dashboard.docs ? fencedText(dashboard.docs) : m.setup_fallback({}, { locale }),
+    ...(dashboard.docs
+      ? [`## ${m.setup_heading({}, { locale })}`, fencedText(dashboard.docs)]
+      : []),
     links.repository && `[GitHub](${links.repository})`,
     links.homepage && `[Homepage](${links.homepage})`,
     `[${m.dashboards({}, { locale })}](${siteURL(manifest, localePath("/", locale))})`,
@@ -67,10 +67,8 @@ export function catalogMarkdown(manifest: Manifest, locale: Locale = baseLocale)
   return [
     `# ${escapeMarkdown(manifest.registry.name)}`,
     m.hero_description({}, { locale }),
-    m.hero_details({}, { locale }),
     `[${m.add_registry({}, { locale })}](${registryLink(manifest.registryURL)})`,
     `${m.registry_url_label({}, { locale })}: ${manifest.registryURL}`,
-    m.sort_description({}, { locale }),
     `## ${m.catalog_heading({}, { locale })}`,
     dashboardList(manifest, locale),
   ].join("\n\n");

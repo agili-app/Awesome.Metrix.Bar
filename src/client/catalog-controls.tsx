@@ -70,7 +70,6 @@ function applyCatalogView(
   cards: readonly CatalogCardEntry[],
   data: CatalogControlsData,
   countElement: HTMLElement | null,
-  descriptionElement: HTMLElement | null,
   category: string,
   sort: CatalogSort,
 ) {
@@ -92,10 +91,6 @@ function applyCatalogView(
     const matchedCategory = data.categories.find((item) => item.value === category);
     if (matchedCategory) countElement.textContent = matchedCategory.countLabel;
   }
-  if (descriptionElement) {
-    const matchedSort = data.sorts.find((item) => item.value === sort);
-    if (matchedSort) descriptionElement.textContent = matchedSort.description;
-  }
 }
 
 function syncCatalogUrl(category: string, sort: CatalogSort) {
@@ -110,13 +105,11 @@ function InteractiveCatalogControls({
   grid,
   cards,
   countElement,
-  descriptionElement,
 }: {
   data: CatalogControlsData;
   grid: HTMLElement;
   cards: readonly CatalogCardEntry[];
   countElement: HTMLElement | null;
-  descriptionElement: HTMLElement | null;
 }) {
   const validCategories = useMemo(
     () => new Set(data.categories.map((option) => option.value)),
@@ -131,12 +124,12 @@ function InteractiveCatalogControls({
   const syncUrlOnChange = useRef(false);
 
   useEffect(() => {
-    applyCatalogView(grid, cards, data, countElement, descriptionElement, category, sort);
+    applyCatalogView(grid, cards, data, countElement, category, sort);
     if (syncUrlOnChange.current) {
       syncUrlOnChange.current = false;
       syncCatalogUrl(category, sort);
     }
-  }, [grid, cards, data, countElement, descriptionElement, category, sort]);
+  }, [grid, cards, data, countElement, category, sort]);
 
   useEffect(() => {
     const onPopState = () => {
@@ -182,20 +175,11 @@ export function enableCatalogControls(): () => void {
 
   const cards = readCatalogCards(grid);
   const countElement = section.querySelector<HTMLElement>("[data-catalog-count]");
-  const descriptionElement = section.querySelector<HTMLElement>("[data-catalog-sort-description]");
   const initial = parseCatalogParams(
     window.location.search,
     new Set(data.categories.map((option) => option.value)),
   );
-  applyCatalogView(
-    grid,
-    cards,
-    data,
-    countElement,
-    descriptionElement,
-    initial.category,
-    initial.sort,
-  );
+  applyCatalogView(grid, cards, data, countElement, initial.category, initial.sort);
 
   // Use createRoot rather than hydrateRoot so Field/Select generated ids stay scoped to this subtree.
   let root: Root | null = createRoot(container);
@@ -206,7 +190,6 @@ export function enableCatalogControls(): () => void {
         grid={grid}
         cards={cards}
         countElement={countElement}
-        descriptionElement={descriptionElement}
       />,
     );
   });
@@ -214,15 +197,7 @@ export function enableCatalogControls(): () => void {
   const dispose = () => {
     root?.unmount();
     root = null;
-    applyCatalogView(
-      grid,
-      cards,
-      data,
-      countElement,
-      descriptionElement,
-      ALL_CATEGORY,
-      DEFAULT_SORT,
-    );
+    applyCatalogView(grid, cards, data, countElement, ALL_CATEGORY, DEFAULT_SORT);
   };
   import.meta.hot?.accept(() => location.reload());
   import.meta.hot?.dispose(dispose);

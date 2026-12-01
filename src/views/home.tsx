@@ -2,7 +2,7 @@ import { Field, FieldLabel } from "@ui-sdk/react/field";
 import { Input } from "@ui-sdk/react/input";
 import { css, cx } from "../../styled-system/css";
 import { flex, grid } from "../../styled-system/patterns";
-import { button, textLink } from "../../styled-system/recipes";
+import { button } from "../../styled-system/recipes";
 import { catalogCategories, sortedDashboards } from "../catalog.ts";
 import { ALL_CATEGORY, type CatalogControlsData } from "../catalog-controls.ts";
 import { baseLocale, type Locale } from "../i18n.ts";
@@ -34,21 +34,9 @@ function buildControlsData(manifest: Manifest, locale: Locale): CatalogControlsD
       })),
     ],
     sorts: [
-      {
-        value: "weighted",
-        label: m.sort_weighted({}, { locale }),
-        description: m.sort_description({}, { locale }),
-      },
-      {
-        value: "stars-desc",
-        label: m.sort_stars_desc({}, { locale }),
-        description: m.sort_description_stars_desc({}, { locale }),
-      },
-      {
-        value: "stars-asc",
-        label: m.sort_stars_asc({}, { locale }),
-        description: m.sort_description_stars_asc({}, { locale }),
-      },
+      { value: "weighted", label: m.sort_weighted({}, { locale }) },
+      { value: "stars-desc", label: m.sort_stars_desc({}, { locale }) },
+      { value: "stars-asc", label: m.sort_stars_asc({}, { locale }) },
     ],
     labels: {
       category: m.category({}, { locale }),
@@ -89,12 +77,6 @@ export function Home({ manifest, locale = baseLocale }: { manifest: Manifest; lo
             <p className={css({ textStyle: "lead", maxWidth: "42rem" })}>
               {m.hero_description({}, { locale })}
             </p>
-            <p className={css({ fontSize: "sm", color: "fg.muted", maxWidth: "42rem" })}>
-              {m.hero_details({}, { locale })}
-            </p>
-            <a href="#dashboards" className={cx(textLink(), css({ justifySelf: "start" }))}>
-              {m.browse_catalog({}, { locale })} <span aria-hidden="true">↓</span>
-            </a>
           </header>
           <article
             className={css({
@@ -132,12 +114,6 @@ export function Home({ manifest, locale = baseLocale }: { manifest: Manifest; lo
                 })}
               />
             </Field>
-            <small className={css({ color: "fg.muted", fontSize: "xs", lineHeight: "1.6" })}>
-              <a className={textLink({ tone: "muted" })} href="https://metrix.bar/">
-                Metrix.Bar
-              </a>
-              {m.platform_requirements({}, { locale })}
-            </small>
           </article>
         </div>
       </section>
@@ -156,17 +132,9 @@ export function Home({ manifest, locale = baseLocale }: { manifest: Manifest; lo
             mb: "6",
           })}
         >
-          <div className={grid({ gap: "2" })}>
-            <h2 id="dashboards" className={css({ textStyle: "heading" })}>
-              {m.catalog_heading({}, { locale })}
-            </h2>
-            <p
-              className={css({ color: "fg.muted", fontSize: "sm" })}
-              data-catalog-sort-description=""
-            >
-              {m.sort_description({}, { locale })}
-            </p>
-          </div>
+          <h2 id="dashboards" className={css({ textStyle: "heading" })}>
+            {m.catalog_heading({}, { locale })}
+          </h2>
           <small
             className={css({ textStyle: "eyebrow", color: "fg.subtle" })}
             data-catalog-count=""

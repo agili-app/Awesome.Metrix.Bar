@@ -5,7 +5,7 @@ import { textLink } from "../../styled-system/recipes";
 import { localePath, type Locale } from "../i18n.ts";
 import * as m from "../paraglide/messages.js";
 import { INDEX_PATH, RSS_PATH, type Manifest } from "../registry.ts";
-import { ExternalArrow, GitHubIcon } from "./icons.tsx";
+import { DiscordIcon, ExternalArrow, GitHubIcon, TelegramIcon } from "./icons.tsx";
 import { LanguagePicker } from "./language-picker.tsx";
 import "./site.css";
 
@@ -31,6 +31,8 @@ export function Site({
 }) {
   const homePath = localePath("/", locale);
   const githubLabel = m.site_github_label({}, { locale });
+  const discordLabel = m.site_discord_label({}, { locale });
+  const telegramLabel = m.site_telegram_label({}, { locale });
   return (
     <>
       <a
@@ -129,6 +131,20 @@ export function Site({
                 title={githubLabel}
               >
                 <GitHubIcon />
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://agili.app/discord/metrix-bar"
+                aria-label={discordLabel}
+                title={discordLabel}
+              >
+                <DiscordIcon />
+              </a>
+            </li>
+            <li>
+              <a href="https://agili.app/telegram" aria-label={telegramLabel} title={telegramLabel}>
+                <TelegramIcon />
               </a>
             </li>
             <li className={css({ marginLeft: "auto" })}>
