@@ -135,25 +135,65 @@ describe("catalog ranking", () => {
     ]);
     const aiOnly = orderCatalogItems(items, "ai", "stars-asc");
     expect([...aiOnly.visibleIds]).toEqual(["zero", "solo", "shared-a", "unknown"]);
+    expect(aiOnly.categoryCounts.get("all")).toBe(6);
+    expect(aiOnly.categoryCounts.get("ai")).toBe(4);
+
+    const relevance = new Map([
+      ["solo", 0],
+      ["top", 1],
+      ["zero", 2],
+    ]);
+    const ranked = orderCatalogItems(items, "all", "relevance", relevance);
+    expect(ranked.ordered.slice(0, 3).map(({ id }) => id)).toEqual(["solo", "top", "zero"]);
+    expect([...ranked.visibleIds]).toEqual(["solo", "top", "zero"]);
+    expect(ranked.categoryCounts.get("all")).toBe(3);
+    expect(ranked.categoryCounts.get("ai")).toBe(2);
+    expect(ranked.categoryCounts.get("finance")).toBe(1);
+    expect(ranked.categoryCounts.get("monitoring")).toBeUndefined();
   });
 
   it("parses and serializes URL query parameters cleanly", () => {
     const valid = new Set(["all", "ai", "finance"]);
-    expect(parseCatalogParams("", valid)).toEqual({ category: "all", sort: "weighted" });
-    expect(parseCatalogParams("?category=ai&sort=stars-asc", valid)).toEqual({
-      category: "ai",
-      sort: "stars-asc",
-    });
-    expect(parseCatalogParams("?category=missing&sort=bad", valid)).toEqual({
+    expect(parseCatalogParams("", valid)).toEqual({
+      query: "",
       category: "all",
       sort: "weighted",
     });
-    expect(buildCatalogSearch("?ref=nav", "ai", "stars-desc")).toBe(
+    expect(parseCatalogParams("?category=ai&sort=stars-asc", valid)).toEqual({
+      query: "",
+      category: "ai",
+      sort: "stars-asc",
+    });
+    expect(parseCatalogParams("?q=pulse", valid)).toEqual({
+      query: "pulse",
+      category: "all",
+      sort: "relevance",
+    });
+    expect(parseCatalogParams("?q=pulse&sort=stars-desc", valid)).toEqual({
+      query: "pulse",
+      category: "all",
+      sort: "stars-desc",
+    });
+    expect(parseCatalogParams("?category=missing&sort=bad", valid)).toEqual({
+      query: "",
+      category: "all",
+      sort: "weighted",
+    });
+    expect(parseCatalogParams("?sort=relevance", valid)).toEqual({
+      query: "",
+      category: "all",
+      sort: "weighted",
+    });
+    expect(buildCatalogSearch("?ref=nav", "", "ai", "stars-desc")).toBe(
       "?ref=nav&category=ai&sort=stars-desc",
     );
-    expect(buildCatalogSearch("?ref=nav&category=ai&sort=stars-desc", "all", "weighted")).toBe(
-      "?ref=nav",
+    expect(buildCatalogSearch("?ref=nav", "pulse", "all", "relevance")).toBe("?ref=nav&q=pulse");
+    expect(buildCatalogSearch("?ref=nav", "pulse", "finance", "stars-desc")).toBe(
+      "?ref=nav&q=pulse&category=finance&sort=stars-desc",
     );
-    expect(buildCatalogSearch("?category=ai", "all", "weighted")).toBe("");
+    expect(
+      buildCatalogSearch("?ref=nav&q=pulse&category=ai&sort=stars-desc", "", "all", "weighted"),
+    ).toBe("?ref=nav");
+    expect(buildCatalogSearch("?q=pulse&category=ai", "", "all", "weighted")).toBe("");
   });
 });

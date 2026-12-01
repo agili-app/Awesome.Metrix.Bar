@@ -108,11 +108,14 @@ describe("localized pages", () => {
         expect(link.attr("lang")).toBe(language);
         expect(link.text()).toBe(languageNames[language]);
       }
-      const summary = languages.closest("details").find("summary");
-      expect(summary).toHaveLength(1);
-      expect(summary.find("svg")).toHaveLength(1);
-      expect(summary.attr("aria-label")).toContain(languageNames[locale]);
-      expect(summary.attr("title")).toBe(summary.attr("aria-label"));
+      const trigger = page('[data-language-picker] [data-slot="menu-trigger"]');
+      expect(trigger).toHaveLength(1);
+      expect(trigger.find("svg")).toHaveLength(1);
+      expect(trigger.attr("aria-label")).toContain(languageNames[locale]);
+      expect(trigger.attr("title")).toBe(trigger.attr("aria-label"));
+      expect(page("header [data-command-search]").attr("aria-label")).toBe(
+        m.search_label({}, { locale }),
+      );
       expect(page('header a[href="https://agili.app/discord/metrix-bar"]').attr("aria-label")).toBe(
         m.site_discord_label({}, { locale }),
       );

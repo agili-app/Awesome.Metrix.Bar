@@ -29,7 +29,8 @@ Resolved values, CSS variables, and recipe variants are in `styled-system/specs/
   does not appear in components.
 - **System fonts.** No web fonts are loaded, so every supported language renders with native glyphs. Mono is reserved
   for eyebrows, badges, IDs, and hashes.
-- **Content without JavaScript.** Styling must never depend on client scripts; interactive enhancements are optional.
+- **Static CSS, interactive ui-sdk controls.** Styles are statically extracted by Panda CSS; interactive widgets
+  (command search, catalog filters, language menu, preview lightbox, copy actions) use `@ui-sdk/react` and client JS.
 
 ## Color roles
 
@@ -111,4 +112,5 @@ running `vp dev` to inspect every component in light and dark mode.
 - Don't put the funky treatment on list items, or animate `transform` on hover.
 - Don't load web fonts or set a fixed root font size; user font settings must apply.
 - Don't remove hook classes or `data-*` attributes used by scripts and verification (`dashboard-card`,
-  `project-stars`, `dashboard-preview-cover`, `data-preview-*`, `data-catalog-*`, `data-prefetch`, `data-agent-action`).
+  `project-stars`, `dashboard-preview-cover`, `data-preview-*`, `data-catalog-*`, `data-command-search`,
+  `data-language-picker`, `data-copy-*`, `data-prefetch`, `data-agent-action`).

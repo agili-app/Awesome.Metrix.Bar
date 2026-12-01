@@ -2,9 +2,11 @@ import type { ReactNode } from "react";
 import { css, cx } from "../../styled-system/css";
 import { container, flex } from "../../styled-system/patterns";
 import { textLink } from "../../styled-system/recipes";
+import type { CommandSearchData } from "../command-search.ts";
 import { localePath, type Locale } from "../i18n.ts";
 import * as m from "../paraglide/messages.js";
 import { INDEX_PATH, RSS_PATH, type Manifest } from "../registry.ts";
+import { CommandSearchTrigger } from "./command-search-trigger.tsx";
 import { DiscordIcon, ExternalArrow, GitHubIcon, TelegramIcon } from "./icons.tsx";
 import { LanguagePicker } from "./language-picker.tsx";
 import "./site.css";
@@ -33,6 +35,21 @@ export function Site({
   const githubLabel = m.site_github_label({}, { locale });
   const discordLabel = m.site_discord_label({}, { locale });
   const telegramLabel = m.site_telegram_label({}, { locale });
+  const searchData: CommandSearchData = {
+    locale,
+    homeHref: homePath,
+    dashboardHrefPrefix: localePath("/dashboards/", locale),
+    labels: {
+      trigger: m.search_label({}, { locale }),
+      title: m.search_dialog_title({}, { locale }),
+      placeholder: m.search_placeholder({}, { locale }),
+      empty: m.search_empty({}, { locale }),
+      dashboards: m.dashboards({}, { locale }),
+      clear: m.search_clear({}, { locale }),
+      close: m.search_close({}, { locale }),
+      filterCatalogTemplate: m.search_filter_catalog({ query: "{query}" }, { locale }),
+    },
+  };
   return (
     <>
       <a
@@ -101,7 +118,7 @@ export function Site({
               listStyle: "none",
               fontSize: "sm",
               fontWeight: "medium",
-              "& > li > a, & summary": {
+              "& > li > a": {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "1",
@@ -123,6 +140,9 @@ export function Site({
               <a href="https://metrix.bar/">
                 Metrix.Bar <ExternalArrow />
               </a>
+            </li>
+            <li>
+              <CommandSearchTrigger data={searchData} />
             </li>
             <li>
               <a

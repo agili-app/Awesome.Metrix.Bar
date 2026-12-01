@@ -11,7 +11,13 @@
     "../prefetch.ts",
     "../preview-lightbox.ts",
     "../catalog-controls.ts",
-    "../views/catalog-controls.tsx"
+    "../command-search.ts",
+    "../search.ts",
+    "../catalog.ts",
+    "../registry.ts",
+    "../views/catalog-controls.tsx",
+    "../views/language-picker-menu.tsx",
+    "../views/icons.tsx"
   ],
   "exclude": []
 }

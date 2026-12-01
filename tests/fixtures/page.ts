@@ -1,7 +1,7 @@
 import type { HeadDescriptor } from "void";
 
 export const url = "https://registry.example/";
-export const scriptPath = "/assets/prefetch-12345678.js";
+export const scriptPath = "/assets/app-12345678.js";
 export const scriptTag = `<script type="module" src="${scriptPath}"></script>`;
 export const head: HeadDescriptor = {
   title: "Servers & usage",

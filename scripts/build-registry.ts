@@ -3,6 +3,7 @@ import { join, resolve } from "node:path";
 import { rankDashboards } from "../src/catalog.ts";
 import { INDEX_PATH } from "../src/registry.ts";
 import type { Asset, Dashboard, Manifest, Registry } from "../src/registry.ts";
+import { buildSearchDocuments } from "../src/search.ts";
 import { completeEntry, sha256, sourceURL, validateRegistry } from "./registry.ts";
 import { validateSources } from "./config.ts";
 import { download } from "./download.ts";
@@ -91,7 +92,13 @@ export async function buildRegistry(
     dashboardPublishedAt,
     projectStars,
   };
-  await writeAtomic(join(generated, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
+  await Promise.all([
+    writeAtomic(join(generated, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`),
+    writeAtomic(
+      join(generated, "search.json"),
+      `${JSON.stringify(buildSearchDocuments(manifest))}\n`,
+    ),
+  ]);
   return manifest;
 }
 

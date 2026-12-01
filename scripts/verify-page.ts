@@ -3,7 +3,7 @@ import type { Manifest as ViteManifest } from "vite-plus";
 import type { HeadDescriptor } from "void";
 import { PAGE_CACHE, siteURL, type Manifest } from "../src/registry.ts";
 import { get, verifyCache } from "./http.ts";
-import { isPrefetchScript, parsePage } from "./html.ts";
+import { isClientEntryScript, parsePage } from "./html.ts";
 import { sha256 } from "./registry.ts";
 
 export function createPageVerifier(
@@ -62,9 +62,9 @@ export function createPageVerifier(
       checks.push(verifyAsset(href, url, "stylesheet"));
     }
     const entries = page('script[type="module"][src]').filter((_, node) =>
-      isPrefetchScript(page(node).attr("src") ?? "", development),
+      isClientEntryScript(page(node).attr("src") ?? "", development),
     );
-    assert.equal(entries.length, 1, `${path}: expected one prefetch entry`);
+    assert.equal(entries.length, 1, `${path}: expected one client entry`);
     const src = entries.attr("src")!;
     if (development) {
       checks.push(verifyAsset(src, url, "script"));
@@ -72,9 +72,9 @@ export function createPageVerifier(
       checks.push(
         (async () => {
           const build = await loadBuildManifest();
-          const entry = "src/client/prefetch.ts";
-          assert(build[entry], "Missing prefetch build entry");
-          assert.equal(src, `/${build[entry].file}`, `${path}: unexpected prefetch entry`);
+          const entry = "src/client/app.ts";
+          assert(build[entry], "Missing client build entry");
+          assert.equal(src, `/${build[entry].file}`, `${path}: unexpected client entry`);
           const visited = new Set<string>();
           async function verifyModule(key: string): Promise<void> {
             if (visited.has(key)) return;

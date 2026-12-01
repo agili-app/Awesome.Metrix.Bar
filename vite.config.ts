@@ -27,7 +27,7 @@ export default defineConfig({
       build: {
         rollupOptions: {
           input: {
-            prefetch: fileURLToPath(new URL("./src/client/prefetch.ts", import.meta.url).href),
+            app: fileURLToPath(new URL("./src/client/app.ts", import.meta.url).href),
           },
         },
       },
@@ -37,9 +37,11 @@ export default defineConfig({
       optimizeDeps: {
         include: [
           "@ui-sdk/react/button",
+          "@ui-sdk/react/command",
           "@ui-sdk/react/dialog",
           "@ui-sdk/react/field",
           "@ui-sdk/react/input",
+          "@ui-sdk/react/menu",
           "@ui-sdk/react/select",
           "@ui-sdk/react/toggle",
         ],

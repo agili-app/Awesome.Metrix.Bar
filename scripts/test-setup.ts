@@ -5,6 +5,10 @@ import { generateRegistryArtifacts } from "./registry-plugin.ts";
 const root = resolve(import.meta.dirname, "..");
 
 export async function setup(): Promise<void> {
-  if (existsSync(join(root, ".generated/manifest.json"))) return;
+  if (
+    existsSync(join(root, ".generated/manifest.json")) &&
+    existsSync(join(root, ".generated/search.json"))
+  )
+    return;
   await generateRegistryArtifacts();
 }

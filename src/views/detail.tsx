@@ -6,6 +6,7 @@ import { baseLocale, dashboardPath, localePath, type Locale } from "../i18n.ts";
 import * as m from "../paraglide/messages.js";
 import type { Dashboard, Manifest } from "../registry.ts";
 import { ActionLink } from "./action-link.tsx";
+import { CopyButton } from "./copy-button.tsx";
 import { DashboardIcon } from "./dashboard-icon.tsx";
 import { DashboardInfo } from "./dashboard-info.tsx";
 import { DashboardPreviews } from "./dashboard-previews.tsx";
@@ -141,22 +142,39 @@ export function DashboardDetail({
               className={cx(verifyDetailsStyle, dashboard.docs && verifyDetailsDividerStyle)}
             >
               <summary>{m.verify_download({}, { locale })}</summary>
-              <code
+              <div
                 className={css({
-                  display: "block",
+                  display: "flex",
+                  flexWrap: "wrap",
+                  alignItems: "stretch",
+                  gap: "2",
                   mt: "3",
-                  p: "4",
-                  bg: "bg.subtle",
-                  rounded: "md",
-                  borderWidth: "thin",
-                  borderColor: "border",
-                  fontFamily: "mono",
-                  fontSize: "xs",
-                  overflowWrap: "anywhere",
                 })}
               >
-                {dashboard.sha256}
-              </code>
+                <code
+                  className={css({
+                    flex: "1 1 16rem",
+                    display: "flex",
+                    alignItems: "center",
+                    p: "3.5",
+                    bg: "bg.subtle",
+                    rounded: "md",
+                    borderWidth: "thin",
+                    borderColor: "border",
+                    fontFamily: "mono",
+                    fontSize: "xs",
+                    overflowWrap: "anywhere",
+                  })}
+                >
+                  {dashboard.sha256}
+                </code>
+                <CopyButton
+                  value={dashboard.sha256}
+                  label={m.copy({}, { locale })}
+                  copiedLabel={m.copied({}, { locale })}
+                  ariaLabel={m.copy_sha256({}, { locale })}
+                />
+              </div>
             </details>
           </div>
           <DashboardInfo dashboard={dashboard} homepage={links.homepage} locale={locale} />

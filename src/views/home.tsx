@@ -11,6 +11,7 @@ import * as m from "../paraglide/messages.js";
 import type { Manifest } from "../registry.ts";
 import { ActionLink } from "./action-link.tsx";
 import { CatalogControls } from "./catalog-controls.tsx";
+import { CopyButton } from "./copy-button.tsx";
 import { DashboardCard } from "./dashboard.tsx";
 import { previewLabelsAttribute } from "./dashboard-previews.tsx";
 import { pageContainer, Site } from "./site.tsx";
@@ -19,21 +20,25 @@ function buildControlsData(manifest: Manifest, locale: Locale): CatalogControlsD
   const total = manifest.registry.dashboards.length;
   const categories = catalogCategories(manifest.registry.dashboards);
   return {
+    locale,
+    countTemplates: {
+      one: m.dashboard_count({ count: 1 }, { locale }).replace("1", "{count}"),
+      other: m.dashboard_count({ count: 2 }, { locale }).replace("2", "{count}"),
+    },
     categories: [
       {
         value: ALL_CATEGORY,
         label: m.category_all({}, { locale }),
         count: total,
-        countLabel: m.dashboard_count({ count: total }, { locale }),
       },
       ...categories.map(({ value, count }) => ({
         value,
         label: value,
         count,
-        countLabel: m.dashboard_count({ count }, { locale }),
       })),
     ],
     sorts: [
+      { value: "relevance", label: m.sort_relevance({}, { locale }) },
       { value: "weighted", label: m.sort_weighted({}, { locale }) },
       { value: "stars-desc", label: m.sort_stars_desc({}, { locale }) },
       { value: "stars-asc", label: m.sort_stars_asc({}, { locale }) },
@@ -41,6 +46,11 @@ function buildControlsData(manifest: Manifest, locale: Locale): CatalogControlsD
     labels: {
       category: m.category({}, { locale }),
       sort: m.sort_label({}, { locale }),
+      search: m.search_label({}, { locale }),
+      searchPlaceholder: m.search_placeholder({}, { locale }),
+      searchClear: m.search_clear({}, { locale }),
+      searchEmpty: m.search_empty({}, { locale }),
+      searchReset: m.search_reset({}, { locale }),
     },
   };
 }
@@ -98,21 +108,33 @@ export function Home({ manifest, locale = baseLocale }: { manifest: Manifest; lo
               <FieldLabel className={css({ textStyle: "eyebrow", color: "fg.muted" })}>
                 {m.registry_url_label({}, { locale })}
               </FieldLabel>
-              <Input
-                readOnly
-                value={manifest.registryURL}
-                spellCheck={false}
-                className={css({
-                  width: "full",
-                  minWidth: "0",
-                  minHeight: "11",
-                  px: "3",
-                  py: "2.5",
-                  bg: "bg.subtle",
-                  fontFamily: "mono",
-                  fontSize: "xs",
-                })}
-              />
+              <div
+                className={css({ display: "flex", alignItems: "stretch", gap: "2", minWidth: "0" })}
+              >
+                <Input
+                  readOnly
+                  value={manifest.registryURL}
+                  spellCheck={false}
+                  data-select-on-click=""
+                  className={css({
+                    flex: "1",
+                    width: "full",
+                    minWidth: "0",
+                    minHeight: "11",
+                    px: "3",
+                    py: "2.5",
+                    bg: "bg.subtle",
+                    fontFamily: "mono",
+                    fontSize: "xs",
+                  })}
+                />
+                <CopyButton
+                  value={manifest.registryURL}
+                  label={m.copy({}, { locale })}
+                  copiedLabel={m.copied({}, { locale })}
+                  ariaLabel={m.copy_registry_url({}, { locale })}
+                />
+              </div>
             </Field>
           </article>
         </div>

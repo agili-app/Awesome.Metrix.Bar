@@ -3,65 +3,79 @@ import { languageNames, locales, localePath, type Locale } from "../i18n.ts";
 import * as m from "../paraglide/messages.js";
 import { LanguageIcon } from "./icons.tsx";
 
+export interface LanguagePickerItem {
+  locale: string;
+  label: string;
+  href: string;
+  current?: boolean;
+}
+
+export interface LanguagePickerData {
+  label: string;
+  menuLabel: string;
+  items: LanguagePickerItem[];
+}
+
+export const languageTriggerStyle = css({
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  minHeight: "8",
+  minWidth: "8",
+  px: "1",
+  py: "0",
+  borderWidth: "0",
+  rounded: "sm",
+  bg: "transparent",
+  color: "fg.muted",
+  cursor: "pointer",
+  transitionProperty: "color",
+  transitionDuration: "fast",
+  _hover: { color: "fg", bg: "transparent" },
+  "&[data-open]": { color: "fg" },
+});
+
 export function LanguagePicker({ locale, path }: { locale: Locale; path: string }) {
-  const label = `${m.language_picker({}, { locale })}: ${languageNames[locale]}`;
+  const menuLabel = m.language_picker({}, { locale });
+  const data: LanguagePickerData = {
+    label: `${menuLabel}: ${languageNames[locale]}`,
+    menuLabel,
+    items: locales.map((language) => ({
+      locale: language,
+      label: languageNames[language],
+      href: localePath(path, language),
+      ...(language === locale ? { current: true } : {}),
+    })),
+  };
+
   return (
-    <details className={css({ position: "relative" })}>
-      <summary
-        aria-label={label}
-        title={label}
-        className={css({
-          cursor: "pointer",
-          listStyle: "none",
-          "&::-webkit-details-marker": { display: "none" },
-        })}
+    <span data-language-picker={JSON.stringify(data)} className={css({ display: "inline-flex" })}>
+      <button
+        type="button"
+        data-slot="menu-trigger"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-label={data.label}
+        title={data.label}
+        className={languageTriggerStyle}
       >
         <LanguageIcon />
-      </summary>
-      <ul
-        aria-label={m.language_picker({}, { locale })}
-        className={css({
-          position: "absolute",
-          right: "0",
-          top: "calc(100% + 0.5rem)",
-          zIndex: "20",
-          width: "max-content",
-          minWidth: "44",
-          layerStyle: "card",
-          boxShadow: "lg",
-          p: "1.5",
-          listStyle: "none",
-          display: "grid",
-          gap: "0.5",
-        })}
-      >
-        {locales.map((language) => {
-          const isCurrent = language === locale;
-          return (
-            <li key={language}>
-              <a
-                href={localePath(path, language)}
-                data-prefetch={isCurrent ? undefined : ""}
-                hrefLang={language}
-                lang={language}
-                aria-current={isCurrent ? "page" : undefined}
-                className={css({
-                  display: "block",
-                  width: "full",
-                  px: "3",
-                  py: "1.5",
-                  rounded: "sm",
-                  color: "fg",
-                  _hover: { bg: "bg.muted" },
-                  _currentPage: { bg: "accent.wash", fontWeight: "semibold" },
-                })}
-              >
-                {languageNames[language]}
-              </a>
-            </li>
-          );
-        })}
+      </button>
+      <ul aria-label={data.menuLabel} hidden>
+        {data.items.map((item) => (
+          <li key={item.locale}>
+            <a
+              href={item.href}
+              data-prefetch={item.current ? undefined : ""}
+              hrefLang={item.locale}
+              lang={item.locale}
+              aria-current={item.current ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
       </ul>
-    </details>
+    </span>
   );
 }

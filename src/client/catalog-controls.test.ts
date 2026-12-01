@@ -4,7 +4,9 @@ import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import manifest from "../../.generated/manifest.json";
 import { sortedDashboards } from "../catalog.ts";
+import { CATALOG_SEARCH_EVENT } from "../catalog-controls.ts";
 import type { Manifest } from "../registry.ts";
+import { buildSearchDocuments } from "../search.ts";
 import { Home } from "../views/home.tsx";
 import { enableCatalogControls } from "./catalog-controls.tsx";
 import { enableWebMCP } from "./webmcp.ts";
@@ -204,6 +206,117 @@ describe("catalog controls", () => {
       expect(document.querySelector("[data-catalog-count]")?.textContent).toBe(
         `${manifest.registry.dashboards.length} 个看板`,
       );
+      expect(errors).not.toHaveBeenCalled();
+    } finally {
+      await act(async () => {
+        dispose();
+      });
+    }
+  });
+
+  it("searches full-text with FlexSearch, ranks by relevance, updates category counts dynamically, and handles empty states", async () => {
+    const errors = vi.spyOn(console, "error");
+    const custom = customStarsManifest();
+    custom.registry.dashboards[0]!.name = "Alpha Helper";
+    custom.registry.dashboards[0]!.description = "General dashboard.";
+    custom.registry.dashboards[0]!.docs = "Mentions crypto in setup docs.";
+    custom.registry.dashboards[1]!.name = "Crypto Tracker";
+    custom.registry.dashboards[1]!.description = "Live crypto prices.";
+    custom.registry.dashboards[1]!.docs = "Setup notes.";
+    custom.registry.dashboards[2]!.name = "Gamma Analytics";
+    custom.registry.dashboards[2]!.description = "Tracks crypto metrics.";
+    custom.registry.dashboards[2]!.docs = "Analytics guide.";
+    custom.registry.dashboards[3]!.name = "Delta";
+    custom.registry.dashboards[3]!.description = "Unrelated tool.";
+    custom.registry.dashboards[3]!.docs = "Nothing relevant.";
+    custom.registry.dashboards[4]!.name = "Epsilon";
+    custom.registry.dashboards[4]!.description = "High star unrelated tool.";
+    custom.registry.dashboards[4]!.docs = "Nothing relevant.";
+    custom.registry.dashboards[5]!.name = "Zeta";
+    custom.registry.dashboards[5]!.description = "Another unrelated tool.";
+    custom.registry.dashboards[5]!.docs = "Nothing relevant.";
+
+    document.body.innerHTML = renderToString(createElement(Home, { manifest: custom }));
+    const documents = buildSearchDocuments(custom);
+
+    let dispose!: () => void;
+    await act(async () => {
+      dispose = enableCatalogControls({ documents });
+    });
+
+    const toggleCounts = () =>
+      Object.fromEntries(
+        [...document.querySelectorAll<HTMLButtonElement>('[data-slot="toggle"]')].map((button) => {
+          const spans = button.querySelectorAll("span");
+          return [spans[0]!.textContent!, Number(spans[1]!.textContent!)];
+        }),
+      );
+
+    const setSearch = (value: string) => {
+      const input = document.querySelector<HTMLInputElement>(
+        '[data-catalog-controls] input[type="search"]',
+      )!;
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(input, value);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+
+    try {
+      expect(toggleCounts()).toEqual({ All: 6, ai: 4, analytics: 2 });
+
+      // Typing a query sorts by relevance and updates EVERY category toggle count dynamically.
+      await act(async () => {
+        setSearch("crypto");
+      });
+      expect(visibleCardIds()).toEqual(["beta", "gamma", "alpha"]);
+      expect(toggleCounts()).toEqual({ All: 3, ai: 2, analytics: 1 });
+      expect(document.querySelector("[data-catalog-count]")?.textContent).toBe("3 dashboards");
+      expect(window.location.search).toBe("?q=crypto");
+      expect(
+        document.querySelector<HTMLElement>('[data-slot="select-trigger"]')?.textContent,
+      ).toContain("Relevance");
+
+      // Intersecting with a category preserves relevance order and updates header count cleanly.
+      const analyticsButton = [
+        ...document.querySelectorAll<HTMLButtonElement>('[data-slot="toggle"]'),
+      ].find((button) => button.textContent?.startsWith("analytics"))!;
+      await act(async () => {
+        analyticsButton.click();
+      });
+      expect(visibleCardIds()).toEqual(["gamma"]);
+      expect(document.querySelector("[data-catalog-count]")?.textContent).toBe("1 dashboard");
+      expect(window.location.search).toBe("?q=crypto&category=analytics");
+      // Category pill counts still reflect search matches across all categories.
+      expect(toggleCounts()).toEqual({ All: 3, ai: 2, analytics: 1 });
+
+      // Empty state appears when nothing matches and Reset restores full catalog.
+      await act(async () => {
+        setSearch("unmatched-keyword-xyz");
+      });
+      expect(visibleCardIds()).toEqual([]);
+      expect(toggleCounts()).toEqual({ All: 0, ai: 0, analytics: 0 });
+      expect(document.querySelector("[data-catalog-count]")?.textContent).toBe("0 dashboards");
+      const emptyBox = document.querySelector("[data-catalog-empty]")!;
+      expect(emptyBox.textContent).toContain("No dashboards match your search.");
+
+      const resetButton = emptyBox.querySelector<HTMLButtonElement>("button")!;
+      await act(async () => {
+        resetButton.click();
+      });
+      expect(visibleCardIds()).toEqual(["epsilon", "gamma", "alpha", "beta", "delta", "zeta"]);
+      expect(toggleCounts()).toEqual({ All: 6, ai: 4, analytics: 2 });
+      expect(window.location.search).toBe("");
+      expect(
+        document.querySelector<HTMLElement>('[data-slot="select-trigger"]')?.textContent,
+      ).toContain("Default (weighted stars)");
+
+      // External CMDK search event updates homepage catalog search in place.
+      await act(async () => {
+        window.dispatchEvent(
+          new CustomEvent(CATALOG_SEARCH_EVENT, { detail: { query: "crypto" } }),
+        );
+      });
+      expect(visibleCardIds()).toEqual(["beta", "gamma", "alpha"]);
+      expect(window.location.search).toBe("?q=crypto");
       expect(errors).not.toHaveBeenCalled();
     } finally {
       await act(async () => {

@@ -22,31 +22,30 @@ describe("page verification", () => {
     expect(() => parsePage(invalid, head, url)).toThrow();
   });
 
-  it("allows Vite tools only in development and rejects executable application scripts", () => {
-    const developmentHTML = html.replace(scriptPath, "/src/client/prefetch.ts");
+  it("allows Vite tools only in development and rejects unsafe inline or cross-origin scripts", () => {
+    const developmentHTML = html.replace(scriptPath, "/src/client/app.ts");
     const development = developmentHTML.replace(
       "</body>",
       '<script type="module" src="/@vite/client"></script></body>',
     );
     expect(() => parsePage(development, head, url, true)).not.toThrow();
-    expect(() => parsePage(development, head, url)).toThrow("unexpected browser JavaScript");
+    expect(() => parsePage(development, head, url)).toThrow("unexpected script tag");
     for (const script of [
       '<script>console.log("/@vite/client")</script>',
-      '<script type="module" src="/assets/other-12345678.js"></script>',
-      '<script type="module" src="https://evil.example/assets/prefetch-12345678.js"></script>',
+      '<script type="module" src="https://evil.example/assets/app-12345678.js"></script>',
       `<script src="${scriptPath}"></script>`,
       `<script type="module" src="${scriptPath}">console.log("app")</script>`,
       '<script type="module">/* from "/@react-refresh" */ console.log("app")</script>',
     ]) {
       expect(() =>
         parsePage(developmentHTML.replace("</body>", `${script}</body>`), head, url, true),
-      ).toThrow("unexpected browser JavaScript");
+      ).toThrow("unexpected script tag");
     }
   });
   it("allows the source entry only in development", () => {
-    const development = html.replace(scriptPath, "/src/client/prefetch.ts");
+    const development = html.replace(scriptPath, "/src/client/app.ts");
     expect(() => parsePage(development, head, url, true)).not.toThrow();
-    expect(() => parsePage(development, head, url)).toThrow("unexpected browser JavaScript");
+    expect(() => parsePage(development, head, url)).toThrow("unexpected script tag");
   });
 });
 

@@ -5,7 +5,7 @@ import { createPageVerifier } from "../scripts/verify-page.ts";
 import { PAGE_CACHE } from "../src/registry.ts";
 import { head, html, scriptPath, scriptTag, url } from "./fixtures/page.ts";
 
-const entry = "src/client/prefetch.ts";
+const entry = "src/client/app.ts";
 const manifest = { [entry]: { file: scriptPath.slice(1), isEntry: true } } satisfies Manifest;
 const stylesheet = () => new Response("body {}", { headers: { "Content-Type": "text/css" } });
 const script = () => new Response("export {};", { headers: { "Content-Type": "text/javascript" } });
@@ -63,12 +63,12 @@ describe.each([
   });
 });
 
-describe("prefetch script verification", () => {
+describe("client script verification", () => {
   it.each([html.replace(scriptTag, ""), html.replace("</head>", `${scriptTag}</head>`)])(
-    "requires exactly one prefetch entry",
+    "requires exactly one client entry",
     async (document) => {
       const { verify } = withAssets({}, document);
-      await expect(verify("/", head)).rejects.toThrow("expected one prefetch entry");
+      await expect(verify("/", head)).rejects.toThrow("expected one client entry");
     },
   );
 
@@ -79,8 +79,8 @@ describe("prefetch script verification", () => {
   });
 
   it("requires the entry to agree with the build manifest", async () => {
-    const { verify } = withAssets({}, html, { [entry]: { file: "assets/prefetch-other.js" } });
-    await expect(verify("/", head)).rejects.toThrow("unexpected prefetch entry");
+    const { verify } = withAssets({}, html, { [entry]: { file: "assets/app-other.js" } });
+    await expect(verify("/", head)).rejects.toThrow("unexpected client entry");
   });
 
   const modules: Manifest = {

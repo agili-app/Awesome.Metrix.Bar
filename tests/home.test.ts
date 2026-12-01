@@ -19,12 +19,11 @@ const renderDetail = (dashboard: Dashboard, manifest: Manifest) =>
   renderToStaticMarkup(createElement(DashboardDetail, { dashboard, manifest }));
 
 describe("catalog and dashboard pages", () => {
-  it("renders a complete linked catalog without hydration scripts", () => {
+  it("renders a complete linked catalog with interactive controls", () => {
     const body = renderToStaticMarkup(createElement(HomePage));
     expect(body).toContain("A registry of dashboards for Metrix.Bar.");
     expect(body).toContain(manifest.registry.name);
     expect(body).toContain(manifest.registryURL);
-    expect(body).not.toContain("<script");
     for (const dashboard of manifest.registry.dashboards) {
       expect(body).toContain(`href="${dashboardPath(dashboard.id)}"`);
       expect(body).toContain(`href="${installLink(dashboard.id, manifest.registryURL)}"`);
@@ -42,14 +41,16 @@ describe("catalog and dashboard pages", () => {
       "https://agili.app/discord/metrix-bar",
       "https://agili.app/telegram",
     ]);
-    expect(page("header details summary svg")).toHaveLength(1);
-    expect(page("header details summary").text().trim()).toBe("");
+    expect(page("header [data-command-search]").attr("aria-label")).toBe("Search");
+    expect(page('header [data-language-picker] [data-slot="menu-trigger"] svg')).toHaveLength(1);
+    expect(page('header [data-language-picker] [data-slot="menu-trigger"]').text().trim()).toBe("");
     const input = page('input[name="registry-url"]');
     expect(input).toHaveLength(1);
     expect(input.attr("id")).toBeTruthy();
     expect(input.attr("readonly")).toBeDefined();
     expect(input.attr("value")).toBe(manifest.registryURL);
     expect(page(`label[for="${input.attr("id")}"]`).text()).toContain("Settings → Registries");
+    expect(page(`[data-copy-value="${manifest.registryURL}"]`)).toHaveLength(1);
     const addRegistry = page("a[data-slot=button]").filter(
       (_, element) => page(element).text() === "Add registry",
     );
@@ -57,6 +58,7 @@ describe("catalog and dashboard pages", () => {
     expect(addRegistry.attr("role")).toBeUndefined();
     const controls = page("[data-catalog-controls]");
     expect(controls).toHaveLength(1);
+    expect(controls.find('input[type="search"]')).toHaveLength(1);
     expect(controls.find('[data-slot="toggle-group"]').attr("aria-label")).toBe("Category");
     expect(controls.find('[data-slot="toggle"][data-pressed]').text()).toContain("All");
     expect(controls.find('[data-slot="select-trigger"]').text()).toContain(

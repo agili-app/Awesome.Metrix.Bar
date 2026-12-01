@@ -5,27 +5,27 @@ import { INDEX_PATH, MEDIA_CACHE, PAGE_CACHE } from "../registry.ts";
 
 type PageContext = Parameters<Parameters<typeof defineMiddleware>[0]>[0];
 
-let prefetchScriptPromise: Promise<string | undefined> | undefined;
+let clientEntryPromise: Promise<string | undefined> | undefined;
 
-async function resolvePrefetchScript(context: PageContext): Promise<string | undefined> {
-  if (import.meta.env.DEV) return "/src/client/prefetch.ts";
-  if (!prefetchScriptPromise) {
-    prefetchScriptPromise = context.env.ASSETS.fetch(
+async function resolveClientEntry(context: PageContext): Promise<string | undefined> {
+  if (import.meta.env.DEV) return "/src/client/app.ts";
+  if (!clientEntryPromise) {
+    clientEntryPromise = context.env.ASSETS.fetch(
       new Request(new URL("/.vite/manifest.json", context.req.url)),
     )
       .then(async (response) => {
         if (!response.ok) return undefined;
         const manifest = await response.json<Manifest>();
-        const file = manifest["src/client/prefetch.ts"]?.file;
+        const file = manifest["src/client/app.ts"]?.file;
         return file ? `/${file}` : undefined;
       })
       .catch(() => undefined)
       .then((script) => {
-        if (!script) prefetchScriptPromise = undefined;
+        if (!script) clientEntryPromise = undefined;
         return script;
       });
   }
-  return prefetchScriptPromise;
+  return clientEntryPromise;
 }
 
 function applyResponseHeaders(context: PageContext) {
@@ -50,7 +50,7 @@ function applyResponseHeaders(context: PageContext) {
 
 export default defineMiddleware(async (context, next) => {
   if (isPagePath(context.req.path)) {
-    const script = await resolvePrefetchScript(context);
+    const script = await resolveClientEntry(context);
     if (script) {
       context.set("headDefaults", { script: [{ type: "module", src: script }] });
     }
