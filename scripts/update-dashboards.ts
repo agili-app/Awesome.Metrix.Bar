@@ -55,6 +55,16 @@ export async function updateDashboards(input: unknown) {
       const hash = sha256(bytes);
       if (hash === previous.sha256) continue;
       const entry = await parseBar(builder.path, bytes, source.path, source.id);
+      if (
+        entry.version === previous.version &&
+        entry.id === source.id &&
+        entry.protocol_version === "0"
+      ) {
+        console.warn(
+          `${source.id}: skipped updated bytes at version ${entry.version}; upstream must bump the version`,
+        );
+        continue;
+      }
       const release: Release = {
         commit,
         version: entry.version,

@@ -163,11 +163,24 @@ it.each([{ shared: ["komari", "tokens"] }, { shared: ["tokens", "tungshing", "ko
   },
 );
 
+it("keeps published bytes when upstream changes them without bumping the version", async () => {
+  const { config, files } = fixture();
+  const source = config.dashboards[0]!;
+  const version = source.releases.at(-1)!.version;
+  files.set(source.id, bar(source.id, version));
+  const result = await updateDashboards(config);
+  expect(result.failed).toBe(false);
+  expect(result.changed).toBe(true);
+  expect(result.config.dashboards[0]).toEqual(source);
+  expect(result.config.dashboards[1]!.releases).toHaveLength(
+    config.dashboards[1]!.releases.length + 1,
+  );
+  expect(console.warn).toHaveBeenCalledWith(
+    expect.stringContaining(`skipped updated bytes at version ${version}`),
+  );
+});
+
 it.each([
-  [
-    "unchanged version",
-    bar("komari", sources.dashboards.find(({ id }) => id === "komari")!.releases.at(-1)!.version),
-  ],
   ["version rollback", bar("komari", "0.0.0")],
   ["non-strict version", bar("komari", "v2.0.0")],
   ["invalid metadata", bar("komari", "2.0.0", 'homepage="invalid"')],

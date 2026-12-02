@@ -81,6 +81,15 @@ describe("published dashboard history", () => {
     expect(() => verifyHistory(baseline(), validateSources(current))).not.toThrow();
   });
 
+  it("allows repository moves that preserve effective historical URLs", () => {
+    const current = baseline();
+    const source = current.dashboards[0]!;
+    for (const release of source.releases) release.repository = source.repository;
+    source.repository = "new/repository";
+    source.releases.push({ version: "3.0.0", commit: "c".repeat(40), sha256: "c".repeat(64) });
+    expect(() => verifyHistory(baseline(), validateSources(current))).not.toThrow();
+  });
+
   it("rejects changing a pinned historical icon", () => {
     const current = baseline();
     current.dashboards[0]!.releases[0]!.icon!.sha256 = "d".repeat(64);

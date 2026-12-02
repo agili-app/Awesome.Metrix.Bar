@@ -46,6 +46,7 @@ jobs:
         run: |
           git diff --check
           git diff --quiet -- registry/sources.json && exit 0
+          vp run messages:build
           vp run registry:build
           git fetch origin "$DEFAULT_BRANCH"
           test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"

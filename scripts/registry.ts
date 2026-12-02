@@ -29,8 +29,11 @@ function sourcePath(source: Source, release: Pick<Release, "path">): string {
   return (release.path ?? source.path).split("/").map(encodeURIComponent).join("/");
 }
 
-export function sourceURL(source: Source, release: Pick<Release, "commit" | "path">): string {
-  return `https://raw.githubusercontent.com/${source.repository}/${release.commit}/${sourcePath(source, release)}`;
+export function sourceURL(
+  source: Source,
+  release: Pick<Release, "commit" | "repository" | "path">,
+): string {
+  return `https://raw.githubusercontent.com/${release.repository ?? source.repository}/${release.commit}/${sourcePath(source, release)}`;
 }
 
 export function completeEntry(entry: Dashboard, source: Source, release: Release): Dashboard {
@@ -49,7 +52,7 @@ export function completeEntry(entry: Dashboard, source: Source, release: Release
     license: entry.license ?? source.license,
     homepage: entry.homepage ?? `https://github.com/${source.repository}`,
     author: source.author,
-    source: `https://github.com/${source.repository}/blob/${release.commit}/${sourcePath(source, release)}`,
+    source: `https://github.com/${release.repository ?? source.repository}/blob/${release.commit}/${sourcePath(source, release)}`,
   };
 }
 

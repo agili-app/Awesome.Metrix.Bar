@@ -531,7 +531,7 @@
     },
     {
       "id": "qbittorrent",
-      "repository": "Yan-nian/qbittorrent-bar",
+      "repository": "Somno-25/qbittorrent-bar",
       "path": "qbittorrent.bar",
       "author": "Somno-25",
       "license": "MIT",
@@ -549,12 +549,14 @@
         {
           "commit": "fb68f6754e69efb6cf390e2b62b6ae3d91986f02",
           "version": "0.3.0",
-          "sha256": "2e04e4a40f03b446f3f9ae5951b0881b7793a313a6b540ac51acc67eab96b19b"
+          "sha256": "2e04e4a40f03b446f3f9ae5951b0881b7793a313a6b540ac51acc67eab96b19b",
+          "repository": "Yan-nian/qbittorrent-bar"
         },
         {
           "commit": "9bed245114d0c4d3cd66b1dc47268b76be1b427e",
           "version": "0.4.0",
-          "sha256": "a8368bc46ff0c71c8f495f3702a45d11827be7f4ec7c2e1d27239fd7b1cf3318"
+          "sha256": "a8368bc46ff0c71c8f495f3702a45d11827be7f4ec7c2e1d27239fd7b1cf3318",
+          "repository": "Yan-nian/qbittorrent-bar"
         }
       ]
     },

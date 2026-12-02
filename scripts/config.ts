@@ -22,6 +22,7 @@ export function isBarPath(value: string): boolean {
 }
 
 const barPath = z.string().refine(isBarPath, "Invalid source path");
+const repository = z.string().regex(/^[\w.-]+\/[\w.-]+$/);
 const digest = z
   .hash("sha256")
   .refine((value) => value === value.toLowerCase(), "SHA-256 must be lowercase");
@@ -56,12 +57,13 @@ const release = z.strictObject({
     { message: "Invalid SemVer", abort: true },
   ),
   sha256: digest,
+  repository: repository.optional(),
   path: barPath.optional(),
   icon: pin.extend({ contentType: z.string().startsWith("image/") }).optional(),
 });
 const source = z.strictObject({
   id,
-  repository: z.string().regex(/^[\w.-]+\/[\w.-]+$/),
+  repository,
   path: barPath,
   author: z.string().min(1),
   license: z.string().min(1),
