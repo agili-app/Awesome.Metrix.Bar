@@ -332,6 +332,11 @@
           "commit": "5b259df3876ca925bb82aa1a455005eecc91405b",
           "version": "2.1.1",
           "sha256": "4e01170e35acb3acc6ca500d9d8a3a0897abdfe986d459cd18af8f7f6f64f755"
+        },
+        {
+          "commit": "cffe6891c70499174e5671c11bccf766f9f780eb",
+          "version": "2.2.1",
+          "sha256": "234b09a50c3b29ecc086fb3a1469480ead00b8f259043e7ff2395422039c6d5d"
         }
       ]
     },
@@ -916,6 +921,11 @@
           "commit": "9d3c887f8b5990b1a62e4d1ff53814cfac30af35",
           "version": "0.2.0",
           "sha256": "46bb3a12228a6acc8b76f31674c8187c9322f477e27d95a1284c5aeb83cb2032"
+        },
+        {
+          "commit": "495be8a34f6cbb63940d427080cb76a45bd9b4c0",
+          "version": "0.3.0",
+          "sha256": "fe9fdb25635a8b7186b66b443e98fbec9b8df12a75a77d4901c098f054aa37da"
         }
       ]
     },
