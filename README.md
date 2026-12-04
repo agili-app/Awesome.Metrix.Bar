@@ -74,6 +74,7 @@ Visit [awesome.metrix.bar](https://awesome.metrix.bar/) to search by keyword, fi
 | [TempMail.Best](https://awesome.metrix.bar/dashboards/tempmail)      | Create a temporary inbox and copy verification codes            |
 | [qBittorrent](https://awesome.metrix.bar/dashboards/qbittorrent)     | Monitor qBittorrent transfers, manage queues, and drop torrents |
 | [SteveFans](https://awesome.metrix.bar/dashboards/stevefans)         | Track X follower counts with a 14-day trend chart               |
+| [Hy Translate](https://awesome.metrix.bar/dashboards/hy-translate)   | Translate selected text, screenshots, and typed text            |
 
 ## Find dashboards with an AI assistant
 

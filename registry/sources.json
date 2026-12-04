@@ -1089,6 +1089,31 @@
           "sha256": "ff920aa0fff6459f25689c9b98669ef02ffbaeda0fea6e32685c81c6a3014813"
         }
       ]
+    },
+    {
+      "id": "hy-translate",
+      "repository": "0tt0/hy-translate-bar",
+      "path": "hy-translate.bar",
+      "author": "0tt0",
+      "license": "Apache-2.0",
+      "addedAt": "2026-12-04T14:36:00Z",
+      "previews": [
+        {
+          "url": "https://raw.githubusercontent.com/0tt0/hy-translate-bar/e8e81ea9b416804169a66d6a5de2c455e85d3666/docs/screenshot.webp",
+          "alt": "Hy Translate panel with a translated result and recent history"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/0tt0/hy-translate-bar/e8e81ea9b416804169a66d6a5de2c455e85d3666/docs/screenshot-word.webp",
+          "alt": "Hy Translate word lookup panel with pronunciation, senses and an example"
+        }
+      ],
+      "releases": [
+        {
+          "commit": "e8e81ea9b416804169a66d6a5de2c455e85d3666",
+          "version": "0.1.0",
+          "sha256": "ef267f1e9d17372675c137ddd8c6f060d89c126ace0ceb7850eb16e5ee788971"
+        }
+      ]
     }
   ]
 }

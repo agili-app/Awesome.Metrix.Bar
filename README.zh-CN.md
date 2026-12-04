@@ -74,6 +74,7 @@
 | [TempMail.Best](https://awesome.metrix.bar/zh-Hans/dashboards/tempmail)  | 生成临时邮箱、查收邮件并一键复制验证码            |
 | [qBittorrent](https://awesome.metrix.bar/zh-Hans/dashboards/qbittorrent) | 监控 qBittorrent 下载上传、管理队列并拖拽添加种子 |
 | [SteveFans](https://awesome.metrix.bar/zh-Hans/dashboards/stevefans)     | 查看 X 粉丝数变化与 14 天趋势图                   |
+| [黑燕翻译](https://awesome.metrix.bar/zh-Hans/dashboards/hy-translate)   | 翻译划词、截图与输入的文本                        |
 
 ## 用 AI 助手挑选看板
 
