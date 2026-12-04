@@ -24,6 +24,12 @@ export function verifyHistory(
   for (const source of previous.dashboards) {
     const next = current.dashboards.find(({ id }) => id === source.id);
     if (!next) continue;
+    if (source.addedAt !== undefined) {
+      assert(
+        next.addedAt !== undefined && Date.parse(next.addedAt) === Date.parse(source.addedAt),
+        `Published dashboard addedAt changed or removed: ${source.id}`,
+      );
+    }
     for (const release of source.releases) {
       assert(
         next.releases.some(

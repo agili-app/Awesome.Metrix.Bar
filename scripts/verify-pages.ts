@@ -118,9 +118,8 @@ export async function verifyPages(
     ),
     "Missing RSS self link",
   );
-  const expectedRssUrls = rssDashboards(manifest).map(({ id }) =>
-    siteURL(manifest, dashboardPath(id)),
-  );
+  const expectedRss = rssDashboards(manifest);
+  const expectedRssUrls = expectedRss.map(({ id }) => siteURL(manifest, dashboardPath(id)));
   assert.deepEqual(
     parsedRss.items?.map((item) => item.link),
     expectedRssUrls,
@@ -130,6 +129,14 @@ export async function verifyPages(
     parsedRss.items?.map((item) => item.guid),
     expectedRssUrls.map((value) => ({ value, isPermaLink: true })),
     "RSS item GUIDs must use canonical dashboard URLs",
+  );
+  assert.deepEqual(
+    parsedRss.items?.map((item) => (item.pubDate ? Date.parse(item.pubDate) : undefined)),
+    expectedRss.map(({ id }) => {
+      const publishedAt = manifest.dashboardPublishedAt[id];
+      return publishedAt ? Date.parse(publishedAt) : undefined;
+    }),
+    "RSS item publication dates must match dashboard listing timestamps",
   );
   const rssHead = await get(rssURL, { method: "HEAD" });
   assert.equal(rssHead.status, 200, "RSS HEAD failed");

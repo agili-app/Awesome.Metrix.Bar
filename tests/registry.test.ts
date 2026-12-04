@@ -88,6 +88,7 @@ describe("registry generation", () => {
       path: "history.bar",
       author: "author",
       license: "MIT",
+      addedAt: "2026-11-30T17:36:33+08:00",
       releases,
     };
     try {
@@ -98,6 +99,7 @@ describe("registry generation", () => {
       expect(JSON.parse(await readFile(join(output, "manifest.json"), "utf8"))).toEqual(result);
       expect(result.registry.dashboards).toHaveLength(1);
       expect(result.dashboardRepositories).toEqual({ "sample-history": "author/history" });
+      expect(result.dashboardPublishedAt).toEqual({ "sample-history": "2026-11-30T09:36:33.000Z" });
       expect(result.projectStars).toEqual({ "author/history": 120 });
       expect(result.registry).not.toHaveProperty("projectStars");
       expect(result.registry.dashboards[0]!.version).toBe("1.1.0");

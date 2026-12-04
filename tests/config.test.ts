@@ -176,4 +176,16 @@ describe("source configuration", () => {
       }),
     ).toThrow();
   });
+
+  it("requires explicit ISO addedAt timestamps on listed dashboards and validates their format", () => {
+    for (const item of validSources.dashboards) {
+      expect(item.addedAt, `Missing addedAt on ${item.id}`).toBeDefined();
+    }
+    for (const addedAt of ["2026-11-30T09:36:33Z", "2026-11-30T17:36:33+08:00"]) {
+      expect(() => validateSources(withReleases({ ...source(), addedAt }))).not.toThrow();
+    }
+    for (const addedAt of ["2026-11-30", "2026-11-30T09:36:33", "2026-02-30T00:00:00Z"]) {
+      expect(() => validateSources(withReleases({ ...source(), addedAt }))).toThrow();
+    }
+  });
 });
