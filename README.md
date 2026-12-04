@@ -47,6 +47,7 @@ Then open a dashboard's page, follow its setup notes, and choose **Install**. Yo
 | [`dub`](https://awesome.metrix.bar/dashboards/dub)                         | Dub short links and analytics     |
 | [`aiusage`](https://awesome.metrix.bar/dashboards/aiusage)                 | AI quotas and custom relay usage  |
 | [`see`](https://awesome.metrix.bar/dashboards/see)                         | S.EE short links and shares       |
+| [`net`](https://awesome.metrix.bar/dashboards/net)                         | Network diagnostics and services  |
 
 Each dashboard page lists its previews (when available), author, version, license, and setup notes. Catalog order uses each repository’s GitHub stars divided by its number of listed dashboards. Badges show total stars and link to the repository. Subscribe to newly listed dashboards with the [RSS feed](https://awesome.metrix.bar/rss.xml).
 

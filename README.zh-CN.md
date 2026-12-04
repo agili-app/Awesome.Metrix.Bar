@@ -47,6 +47,7 @@ https://awesome.metrix.bar/dashboards/index.json
 | [`dub`](https://awesome.metrix.bar/dashboards/dub)                         | Dub 短链与统计          |
 | [`aiusage`](https://awesome.metrix.bar/dashboards/aiusage)                 | AI 订阅配额与中转站用量 |
 | [`see`](https://awesome.metrix.bar/dashboards/see)                         | S.EE 短链与分享         |
+| [`net`](https://awesome.metrix.bar/dashboards/net)                         | 网络诊断与服务可用性    |
 
 每个看板页面还列出界面预览（如有）、作者、版本、许可证和配置说明。目录按仓库 Star 数除以本站收录的看板数降序排列。徽章显示 Star 总数，并链接到仓库。可通过 [RSS](https://awesome.metrix.bar/rss.xml) 订阅新上架看板。
 
