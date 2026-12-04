@@ -1,5 +1,10 @@
 import { generateRssFeed, type RssFeed } from "feedsmith";
-import { dashboardLinks, dashboardPreviews } from "./catalog.ts";
+import {
+  dashboardDescription,
+  dashboardLinks,
+  dashboardPreviews,
+  dashboardSummary,
+} from "./catalog.ts";
 import { dashboardPath } from "./i18n.ts";
 import {
   dashboardOgImagePath,
@@ -78,6 +83,15 @@ function renderItemHtml(
   if (dashboard.category) details.push(`Category: ${dashboard.category}`);
   blocks.push(`<p>${details.map(escapeHtml).join(" · ")}</p>`);
 
+  const editorial = dashboardDescription(dashboard, manifest, "en");
+  if (editorial) {
+    blocks.push(`<p>${escapeHtml(editorial.overview)}</p>`);
+    blocks.push(
+      `<ul>${editorial.highlights.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`,
+    );
+    blocks.push(`<p><strong>Requirements:</strong> ${escapeHtml(editorial.requirements)}</p>`);
+  }
+
   if (dashboard.docs) {
     const paragraphs = dashboard.docs
       .replaceAll("\r\n", "\n")
@@ -120,7 +134,8 @@ export function buildRssFeed(manifest: Manifest, ogSizes: OgImageSizes = {}): st
         ? `${dashboard.name} (${dashboard.id})`
         : dashboard.name;
     const description =
-      dashboard.description ?? `${dashboard.name} — a community dashboard for Metrix.Bar.`;
+      dashboardSummary(dashboard, manifest, "en") ??
+      `${dashboard.name} — a community dashboard for Metrix.Bar.`;
     const timestamp = parseTimestamp(manifest.dashboardPublishedAt[dashboard.id]);
     if (timestamp !== undefined && (latestTimestamp === undefined || timestamp > latestTimestamp)) {
       latestTimestamp = timestamp;

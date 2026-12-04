@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Search macOS TCP listeners and UDP bindings to inspect processes, PIDs, and listening scopes from your menu bar.",
+    "overview": "Inspect active local network listeners on macOS without opening a terminal, right from the menu bar, panel, and desktop widgets. Filter listening ports by protocol, process, PID, or exposure scope to spot port conflicts and externally bound services quickly.",
+    "highlights": [
+      "Switch between TCP listeners and UDP bindings and search in real time by port number, process name, PID, or bound IP address.",
+      "Filter by listening scope—loopback only, all interfaces (0.0.0.0 / ::), or specific addresses—with live port counts per category.",
+      "Group ports by PID while merging IPv4 and IPv6 bindings for the same port, and expand any process row to view every bound address.",
+      "Show total TCP listeners in the menu bar and small or medium desktop widgets broken down by scope, flagging snapshots older than one minute."
+    ],
+    "requirements": "macOS only; requires running the repository's local collector script (`sh support/local-ports/collect-local-ports.sh --watch`) to refresh `~/.local/state/metrix-bar/local-ports/snapshot.tsv`."
+  },
+  "zh-Hans": {
+    "summary": "检索 macOS 本机 TCP 监听与 UDP 绑定，快速查看进程、PID 及监听范围。",
+    "overview": "无需打开终端，在菜单栏、面板和桌面小组件中随时排查 macOS 上的本机端口占用情况。支持按协议、进程、PID、地址与监听范围筛选，快速发现端口冲突及对外暴露的服务。",
+    "highlights": [
+      "支持在 TCP 监听与 UDP 绑定之间切换，按端口号、进程名、PID 或绑定地址实时搜索。",
+      "提供全部、仅本机、所有接口与指定地址四类监听范围筛选，并实时统计各类端口数量。",
+      "按 PID 归类进程并自动合并同一端口的 IPv4/IPv6 地址，展开行即可查看全部监听详情。",
+      "菜单栏展示 TCP 监听总数，小号与中号桌面小组件按监听范围汇总计数，并在快照超过 1 分钟未更新时提醒。"
+    ],
+    "requirements": "仅支持 macOS；需先在仓库目录运行本地采集脚本 `sh support/local-ports/collect-local-ports.sh --watch` 以持续更新本机端口快照。"
+  },
+  "zh-Hant": {
+    "summary": "搜尋 macOS 本機 TCP 監聽與 UDP 綁定，快速查看行程、PID 與監聽範圍。",
+    "overview": "無須開啟終端機，即可在選單列、面板與桌面小工具中隨時排查 macOS 的本機連接埠佔用情形。支援依協定、行程、PID、位址與監聽範圍篩選，迅速找出連接埠衝突與對外開放的服務。",
+    "highlights": [
+      "支援在 TCP 監聽與 UDP 綁定間切換，並依連接埠號、行程名稱、PID 或綁定位址即時搜尋。",
+      "提供全部、僅本機、所有介面與指定位址四種監聽範圍篩選，並即時顯示各分類的連接埠數量。",
+      "依 PID 將行程分組並自動合併同一連接埠的 IPv4/IPv6 位址，展開項目即可檢視完整監聽明細。",
+      "選單列顯示 TCP 監聽總數，小與中尺寸桌面小工具依監聽範圍彙整計數，並在快照逾 1 分鐘未更新時提示。"
+    ],
+    "requirements": "僅支援 macOS；需先在儲存庫目錄執行本機採集腳本 `sh support/local-ports/collect-local-ports.sh --watch`，以持續更新本機連接埠快照。"
+  },
+  "ja": {
+    "summary": "macOS の TCP リッスンと UDP バインドを検索し、プロセス・PID・公開範囲を確認できます。",
+    "overview": "ターミナルを開かずに、メニューバー、パネル、デスクトップウィジェットから macOS のローカルポート状況を確認できます。プロトコルやプロセス名、PID、リッスン範囲で絞り込み、ポート競合や外部公開中のサービスを素早く把握できます。",
+    "highlights": [
+      "TCP リッスンと UDP バインドを切り替え、ポート番号・プロセス名・PID・バインド先アドレスでリアルタイム検索できます。",
+      "ローカル限定・全インターフェース・特定アドレスなどのリッスン範囲ごとにポート数を集計し、ワンクリックで絞り込めます。",
+      "PID ごとにプロセスをまとめ、同一ポートの IPv4/IPv6 アドレスを統合表示し、行を展開して詳細なアドレス一覧を確認できます。",
+      "メニューバーに TCP リッスン数を表示し、小・中デスクトップウィジェットで範囲別件数を要約します（1 分超の古いスナップショットも警告）。"
+    ],
+    "requirements": "macOS 専用です。リポジトリ内で収集スクリプト（`sh support/local-ports/collect-local-ports.sh --watch`）を実行してスナップショットを更新する必要があります。"
+  },
+  "ko": {
+    "summary": "macOS의 TCP 리스닝 및 UDP 바인딩 포트를 검색해 프로세스·PID·노출 범위를 확인하세요.",
+    "overview": "터미널을 열지 않고도 메뉴 막대, 패널, 데스크톱 위젯에서 macOS 로컬 포트 점유 현황을 바로 확인할 수 있습니다. 프로토콜, 프로세스, PID, 리스닝 범위로 필터링해 포트 충돌과 외부 노출 서비스를 빠르게 찾으세요.",
+    "highlights": [
+      "TCP 리스닝과 UDP 바인딩을 전환하고 포트 번호, 프로세스 이름, PID, 바인딩 주소로 실시간 검색할 수 있습니다.",
+      "로컬 전용, 모든 인터페이스, 지정 주소 등 리스닝 범위별로 필터링하며 각 범주의 포트 수를 즉시 집계합니다.",
+      "PID 기준으로 프로세스를 묶고 동일 포트의 IPv4/IPv6 주소를 합쳐 보여주며, 행을 펼쳐 모든 바인딩 주소를 확인할 수 있습니다.",
+      "메뉴 막대에 TCP 리스닝 수를 표시하고 소·중형 데스크톱 위젯에서 범위별 집계를 제공하며, 1분 이상 갱신되지 않은 스냅샷을 알립니다."
+    ],
+    "requirements": "macOS 전용이며, 저장소 디렉터리에서 로컬 수집 스크립트(`sh support/local-ports/collect-local-ports.sh --watch`)를 실행해 스냅샷을 갱신해야 합니다."
+  },
+  "fr": {
+    "summary": "Recherchez les ports TCP en écoute et UDP liés sur macOS avec processus, PID et portée réseau.",
+    "overview": "Inspectez les ports locaux ouverts sur macOS sans ouvrir le terminal, depuis la barre des menus, le panneau et les widgets de bureau. Filtrez par protocole, processus, PID ou portée d'écoute pour repérer rapidement les conflits de ports et services exposés.",
+    "highlights": [
+      "Basculez entre ports TCP en écoute et liaisons UDP, puis recherchez en temps réel par numéro de port, nom de processus, PID ou adresse.",
+      "Filtrez par portée d'écoute (boucle locale, toutes les interfaces ou adresse spécifique) avec compteur de ports par catégorie.",
+      "Regroupez les ports par PID en fusionnant les adresses IPv4 et IPv6 d'un même port, et dépliez chaque processus pour voir ses adresses.",
+      "Affichez le nombre de ports TCP dans la barre des menus et sur les widgets de bureau petit et moyen, avec alerte si l'instantané dépasse une minute."
+    ],
+    "requirements": "macOS uniquement ; nécessite d'exécuter le script de collecte local du dépôt (`sh support/local-ports/collect-local-ports.sh --watch`) pour actualiser l'instantané."
+  },
+  "es": {
+    "summary": "Busca puertos TCP en escucha y enlaces UDP en macOS con proceso, PID y alcance desde la barra de menús.",
+    "overview": "Inspecciona los puertos locales activos en macOS sin abrir la terminal desde la barra de menús, el panel y los widgets de escritorio. Filtra por protocolo, proceso, PID o alcance de escucha para detectar conflictos de puertos y servicios expuestos al instante.",
+    "highlights": [
+      "Alterna entre puertos TCP en escucha y enlaces UDP, con búsqueda en tiempo real por puerto, nombre de proceso, PID o dirección IP.",
+      "Filtra por alcance de escucha (solo local, todas las interfaces o dirección específica) con recuento de puertos por categoría.",
+      "Agrupa los puertos por PID combinando direcciones IPv4 e IPv6 del mismo puerto, y despliega cada proceso para ver todas sus direcciones.",
+      "Muestra el total de puertos TCP en la barra de menús y en widgets de escritorio pequeño y mediano por alcance, avisando si la captura supera un minuto."
+    ],
+    "requirements": "Solo macOS; requiere ejecutar el script recolector local del repositorio (`sh support/local-ports/collect-local-ports.sh --watch`) para actualizar la instantánea local."
+  },
+  "de": {
+    "summary": "Durchsuche TCP- und UDP-Ports unter macOS nach Prozess, PID und Bindungsbereich direkt in der Menüleiste.",
+    "overview": "Prüfe offene lokale Ports unter macOS ohne Terminal über Menüleiste, Panel und Desktop-Widgets. Filtere nach Protokoll, Prozess, PID oder Bindungsbereich, um Portkonflikte und nach außen offene Dienste sofort zu erkennen.",
+    "highlights": [
+      "Wechsle zwischen TCP-Listenern und UDP-Bindings und suche live nach Portnummer, Prozessname, PID oder gebundener Adresse.",
+      "Filtere nach Bindungsbereich (nur lokal, alle Schnittstellen oder bestimmte Adresse) inklusive Portzählung pro Kategorie.",
+      "Gruppiere Ports nach PID, fasse IPv4- und IPv6-Adressen je Port zusammen und klappe Prozesse für die vollständige Adressliste auf.",
+      "Zeige TCP-Portzahlen in der Menüleiste sowie im kleinen und mittleren Desktop-Widget nach Bereich an und warne bei über einer Minute alten Snapshots."
+    ],
+    "requirements": "Nur macOS; erfordert das lokale Sammel-Skript aus dem Repository (`sh support/local-ports/collect-local-ports.sh --watch`) zum Aktualisieren des lokalen Port-Snapshots."
+  },
+  "pt": {
+    "summary": "Pesquise portas TCP em escuta e vínculos UDP no macOS com processo, PID e escopo pela barra de menus.",
+    "overview": "Inspecione portas locais ativas no macOS sem abrir o terminal, direto pela barra de menus, painel e widgets de área de trabalho. Filtre por protocolo, processo, PID ou escopo de escuta para identificar conflitos de porta e serviços expostos rapidamente.",
+    "highlights": [
+      "Alterne entre portas TCP em escuta e vínculos UDP e pesquise em tempo real por porta, nome do processo, PID ou endereço vinculado.",
+      "Filtre por escopo de escuta (somente local, todas as interfaces ou endereço específico) com contagem de portas em cada categoria.",
+      "Agrupe portas por PID mesclando endereços IPv4 e IPv6 da mesma porta e expanda cada processo para consultar todos os endereços.",
+      "Exiba o total de portas TCP na barra de menus e nos widgets de área de trabalho pequeno e médio por escopo, sinalizando snapshots com mais de 1 minuto."
+    ],
+    "requirements": "Somente macOS; requer executar o script coletor local do repositório (`sh support/local-ports/collect-local-ports.sh --watch`) para atualizar o snapshot local."
+  }
+}

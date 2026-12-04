@@ -3,7 +3,7 @@ import { load } from "cheerio";
 import type { CheerioAPI } from "cheerio";
 import type { HeadDescriptor } from "void";
 import { installLink } from "../src/metrix.ts";
-import type { Dashboard } from "../src/registry.ts";
+import type { Dashboard, DashboardDescription } from "../src/registry.ts";
 
 export function isClientEntryScript(src: string, development = false): boolean {
   return development ? src === "/src/client/app.ts" : /^\/assets\/[A-Za-z0-9_.-]+\.js$/.test(src);
@@ -81,12 +81,26 @@ export function parsePage(
   return $;
 }
 
-export function verifyDashboard(page: CheerioAPI, dashboard: Dashboard, registryURL: string): void {
+export function verifyDashboard(
+  page: CheerioAPI,
+  dashboard: Dashboard,
+  registryURL: string,
+  description?: DashboardDescription,
+): void {
   const main = page("main");
   assert.equal(main.length, 1, `${dashboard.id}: missing main content`);
   assert.equal(main.find("h1").length, 1, `${dashboard.id}: expected one heading`);
   assert.equal(main.find("h1").text(), dashboard.name, `${dashboard.id}: wrong dashboard name`);
-  for (const content of [dashboard.description, dashboard.docs]) {
+  const expectedContent = description
+    ? [
+        description.summary,
+        description.overview,
+        ...description.highlights,
+        description.requirements,
+        dashboard.docs,
+      ]
+    : [dashboard.description, dashboard.docs];
+  for (const content of expectedContent) {
     if (content)
       assert(
         main.text().includes(content.replaceAll("\r\n", "\n")),

@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Monitor Nezha V2 servers, service probes, cycle traffic quotas, and live alerts across menu bar, notch, and widgets.",
+    "overview": "Stay on top of your Nezha Monitoring V2 fleet in strict read-only mode across the menu bar, panel, notch, and desktop widgets. It stays active in the background with automatic wake reconnection so server outages, probe failures, and quota warnings surface immediately.",
+    "highlights": [
+      "Connect via guest-mode WebSocket live updates (with 30s REST reconciliation) or a read-only Personal Access Token, recovering cleanly after system sleep.",
+      "Customize rich menu bar styles—including stacked upload/download rates and bandwidth or CPU sparklines—optionally hide while healthy, and mask service URLs or IPs.",
+      "Switch between cards and a wide sortable split-view table across Servers, Services, Traffic, and Alerts tabs, with an optional global shortcut to jump straight to alerts.",
+      "Track fleet, single-server, cycle-traffic, or attention views in desktop widgets, surface alerts in the notch, and receive offline, probe, 80%/95% quota, or Metrix.Bar Plus Inbox alerts."
+    ],
+    "requirements": "Requires Metrix.Bar 0.3.0+ and a reachable Nezha Monitoring V2 URL (add a read-only PAT for force_auth, hidden servers, or alert rules); notch and Inbox alerts require Metrix.Bar Plus."
+  },
+  "zh-Hans": {
+    "summary": "在菜单栏、刘海屏和桌面小组件实时监控哪吒监控 V2 服务器、服务探测、周期流量与告警。",
+    "overview": "以严格只读方式在菜单栏、面板、刘海屏和桌面小组件中持续监控哪吒监控 V2 集群。支持后台保活与休眠唤醒自动重连，让你第一时间掌握服务器离线、服务探测失败、周期流量预警和规则告警。",
+    "highlights": [
+      "支持访客模式 WebSocket 实时推送（每 30 秒 REST 校验）或只读 Personal Access Token（PAT）接入，后台持续运行并在唤醒后自动恢复。",
+      "菜单栏支持上下行堆叠速率及带宽/CPU 迷你走势图，可设健康时自动隐藏，并支持右键快速切换分组与一键遮蔽服务 URL/IP。",
+      "面板提供服务器、服务探测、周期流量与告警四个标签页，支持卡片与宽屏可排序表格自适应布局，以及自定义全局快捷键直达告警。",
+      "桌面小组件支持集群总览、单机、周期流量与待关注四种模式，刘海屏支持告警动态展示；可触发离线、探测与 80%/95% 流量预警，也支持可选 Metrix.Bar Plus Inbox 规则告警。"
+    ],
+    "requirements": "需要 Metrix.Bar 0.3.0+ 与可访问的哪吒监控 V2 面板地址（开启强制登录或读取隐藏节点与告警规则需配置只读 PAT）；刘海屏与 Inbox 告警流需可选 Metrix.Bar Plus。"
+  },
+  "zh-Hant": {
+    "summary": "在選單列、瀏海螢幕與桌面小工具即時監控哪吒監控 V2 伺服器、服務探測、週期流量與告警。",
+    "overview": "以嚴格唯讀模式在選單列、面板、瀏海螢幕與桌面小工具持續監控哪吒監控 V2 叢集。支援背景保活與休眠喚醒自動重連，第一時間呈現伺服器離線、服務探測失敗、週期流量預警與規則告警。",
+    "highlights": [
+      "支援訪客模式 WebSocket 即時推送（每 30 秒 REST 校驗）或唯讀 Personal Access Token（PAT）連線，於背景持續運行並在喚醒後自動恢復。",
+      "選單列支援上下行堆疊速率與頻寬/CPU 迷你走勢圖，可設定健康時自動隱藏，並支援右鍵切換群組與遮蔽服務 URL/IP。",
+      "面板涵蓋伺服器、服務探測、週期流量與告警四個分頁，支援卡片與寬螢幕可排序表格自適應配置，以及自訂全域快速鍵直達告警。",
+      "桌面小工具提供叢集總覽、單機、週期流量與待關注四種模式，瀏海螢幕支援告警動態提示；提供離線、探測與 80%/95% 流量預警，並可選接 Metrix.Bar Plus Inbox 規則告警。"
+    ],
+    "requirements": "需要 Metrix.Bar 0.3.0+ 與可連線的哪吒監控 V2 面板網址（啟用強制登入或讀取隱藏節點與告警規則需設定唯讀 PAT）；瀏海螢幕與 Inbox 告警流需選購 Metrix.Bar Plus。"
+  },
+  "ja": {
+    "summary": "Nezha V2 のサーバー、サービス監視、周期トラフィック、アラートを常時監視できます。",
+    "overview": "メニューバー、パネル、ノッチ、デスクトップウィジェットから Nezha Monitoring V2 を厳格な読み取り専用で監視できます。バックグラウンド維持とスリープ復帰時の自動再接続に対応し、障害やトラフィック逼迫を即座に把握できます。",
+    "highlights": [
+      "ゲストモードの WebSocket リアルタイム更新（30 秒ごとの REST 照合）または読み取り専用 PAT に対応し、バックグラウンド動作と復帰後再接続を行います。",
+      "メニューバーで上下速度の段組表示や帯域・CPU スパークラインを選べ、正常時の自動非表示や右クリックでのグループ切替・URL/IP マスクにも対応します。",
+      "サーバー・サービス・トラフィック・アラートの 4 タブを備え、カードと横長テーブルの自動切替や、アラートへ即移動するグローバルショートカットが使えます。",
+      "デスクトップウィジェットは全体・単一サーバー・周期トラフィック・要注意の 4 モードに対応し、ノッチの異常ハイライトや 80%/95% 超過通知、Metrix.Bar Plus Inbox 連携も利用できます。"
+    ],
+    "requirements": "Metrix.Bar 0.3.0 以降と到達可能な Nezha Monitoring V2 の URL が必要です（force_auth や非表示ノード・アラートルール取得には読み取り専用 PAT が必要）。ノッチと Inbox は Metrix.Bar Plus 対象です。"
+  },
+  "ko": {
+    "summary": "Nezha V2 서버, 서비스 프로브, 주기 트래픽과 실시간 알림을 메뉴 막대·노치·위젯에서 모니터링하세요.",
+    "overview": "메뉴 막대, 패널, 노치, 데스크톱 위젯에서 Nezha Monitoring V2 서버군을 엄격한 읽기 전용으로 상시 모니터링합니다. 백그라운드 유지와 절전 해제 후 자동 재연결을 지원해 장애와 트래픽 경고를 놓치지 않습니다.",
+    "highlights": [
+      "게스트 모드 WebSocket 실시간 수신(30초 주기 REST 보정) 또는 읽기 전용 PAT를 지원하며, 백그라운드 실행과 절전 복귀 후 자동 갱신을 제공합니다.",
+      "메뉴 막대에서 상·하향 스택 속도, 대역폭·CPU 스파크라인을 표시하고 정상 시 자동 숨김, 우클릭 그룹 전환, 서비스 URL·IP 마스킹을 설정할 수 있습니다.",
+      "서버·서비스·트래픽·알림 4개 탭을 카드 또는 넓은 정렬 테이블 분할 보기로 전환하며, 전역 단축키로 즉시 알림 탭을 열고 새로고침할 수 있습니다.",
+      "데스크톱 위젯(전체·단일 서버·주기 트래픽·주의 필요)과 노치 알림 아일랜드를 지원하고, 오프라인·프로브·80%/95% 트래픽 경고 및 Metrix.Bar Plus Inbox 알림을 수신합니다."
+    ],
+    "requirements": "Metrix.Bar 0.3.0+와 접속 가능한 Nezha Monitoring V2 URL이 필요합니다(force_auth·숨김 노드·알림 규칙은 읽기 전용 PAT 필요). 노치와 Inbox 알림은 Metrix.Bar Plus가 필요합니다."
+  },
+  "fr": {
+    "summary": "Surveillez vos serveurs Nezha V2, sondes, quotas de trafic et alertes dans la barre des menus, l'encoche et les widgets.",
+    "overview": "Suivez votre parc Nezha Monitoring V2 en lecture seule stricte depuis la barre des menus, le panneau, l'encoche et les widgets de bureau. Le tableau reste actif en arrière-plan et se reconnecte automatiquement au réveil pour signaler immédiatement pannes et alertes.",
+    "highlights": [
+      "Connectez-vous en WebSocket temps réel (mode invité avec synchronisation REST toutes les 30 s) ou par jeton PAT lecture seule, avec reprise automatique après veille.",
+      "Affichez débits empilés ou courbes bande passante/CPU dans la barre des menus, masquez l'icône quand tout va bien et floutez les URL et IP des services.",
+      "Parcourez les onglets Serveurs, Services, Trafic et Alertes en cartes ou tableau triable étendu, avec raccourci global optionnel pour ouvrir directement les alertes.",
+      "Profitez des widgets de bureau (flotte, serveur, trafic cyclique, attention), des alertes dans l'encoche, des seuils de trafic 80 %/95 % et de l'Inbox Metrix.Bar Plus."
+    ],
+    "requirements": "Nécessite Metrix.Bar 0.3.0+ et l'URL accessible de votre Nezha Monitoring V2 (PAT lecture seule requis pour force_auth, serveurs masqués ou règles d'alerte) ; encoche et Inbox requièrent Metrix.Bar Plus."
+  },
+  "es": {
+    "summary": "Supervisa servidores Nezha V2, sondas, tráfico cíclico y alertas en la barra de menús, notch y widgets.",
+    "overview": "Controla tus servidores Nezha Monitoring V2 en modo estrictamente solo lectura desde la barra de menús, el panel, el notch y los widgets de escritorio. Permanece activo en segundo plano y se reconecta al reanudar el equipo para avisar al instante ante caídas o alertas.",
+    "highlights": [
+      "Conecta mediante WebSocket en vivo en modo invitado (con verificación REST cada 30 s) o con un token PAT de solo lectura, recuperándose automáticamente tras suspender.",
+      "Personaliza la barra de menús con velocidades apiladas y minigráficas de tráfico o CPU, ocúltala cuando todo está sano y enmascara URL e IP de servicios.",
+      "Alterna entre tarjetas y tabla ordenable en las pestañas Servidores, Servicios, Tráfico y Alertas, con atajo global opcional para abrir las alertas y refrescar.",
+      "Usa widgets de escritorio (flota, servidor, tráfico cíclico o atención), alertas dinámicas en el notch, avisos de cuota al 80 %/95 % y flujo opcional de Metrix.Bar Plus Inbox."
+    ],
+    "requirements": "Requiere Metrix.Bar 0.3.0+ y la URL accesible de Nezha Monitoring V2 (token PAT de solo lectura si hay force_auth, nodos ocultos o reglas de alerta); el notch e Inbox requieren Metrix.Bar Plus."
+  },
+  "de": {
+    "summary": "Überwache Nezha-V2-Server, Dienst-Probes, Traffic-Zyklen und Live-Alarme in Menüleiste, Notch und Widgets.",
+    "overview": "Behalte deine Nezha-Monitoring-V2-Flotte streng schreibgeschützt in Menüleiste, Panel, Notch und Desktop-Widgets im Blick. Dank Hintergrundbetrieb und automatischer Wiederverbindung nach dem Ruhezustand erscheinen Ausfälle, Probe-Fehler und Alarme sofort.",
+    "highlights": [
+      "Verbindet sich per WebSocket im Gastmodus (inklusive 30-Sekunden-REST-Abgleich) oder schreibgeschütztem PAT und läuft im Hintergrund weiter.",
+      "Bietet gestapelte Up-/Download-Raten sowie Traffic- oder CPU-Sparklines in der Menüleiste, automatisches Ausblenden bei Normalzustand und Maskierung von Service-URLs und IPs.",
+      "Wechselt adaptiv zwischen Karten und sortierbarer Tabelle für Server, Dienste, Traffic und Alarme – inklusive optionalem globalem Kurzbefehl direkt zu den Alarmen.",
+      "Unterstützt Desktop-Widgets (Flotte, Einzelserver, Zyklus-Traffic, Aufmerksamkeit), Notch-Alarme, 80-%/95-%-Traffic-Warnungen sowie optionale Metrix.Bar Plus Inbox-Feeds."
+    ],
+    "requirements": "Erfordert Metrix.Bar 0.3.0+ und eine erreichbare Nezha-Monitoring-V2-URL (schreibgeschützter PAT für force_auth, verborgene Server oder Alarmregeln); Notch und Inbox erfordern Metrix.Bar Plus."
+  },
+  "pt": {
+    "summary": "Monitore servidores Nezha V2, sondas, tráfego cíclico e alertas na barra de menus, notch e widgets.",
+    "overview": "Acompanhe sua frota Nezha Monitoring V2 em modo estritamente somente leitura pela barra de menus, painel, notch e widgets de área de trabalho. Mantém-se ativo em segundo plano com reconexão automática após suspensão para destacar quedas e alertas imediatamente.",
+    "highlights": [
+      "Conecta-se via WebSocket em tempo real no modo visitante (com conciliação REST a cada 30 s) ou via token PAT somente leitura, retomando automaticamente após o repouso.",
+      "Oferece taxas empilhadas e minigráficos de banda ou CPU na barra de menus, ocultação automática quando tudo está saudável e mascaramento de URLs e IPs de serviços.",
+      "Alterna entre cartões e tabela ordenável nas abas Servidores, Serviços, Tráfego e Alertas, com atalho global opcional para abrir os alertas e atualizar.",
+      "Inclui widgets de área de trabalho (frota, servidor único, tráfego cíclico e atenção), alertas no notch, avisos de cota de 80%/95% e integração opcional com Metrix.Bar Plus Inbox."
+    ],
+    "requirements": "Requer Metrix.Bar 0.3.0+ e a URL acessível do Nezha Monitoring V2 (token PAT somente leitura para force_auth, nós ocultos ou regras de alerta); notch e Inbox exigem Metrix.Bar Plus."
+  }
+}

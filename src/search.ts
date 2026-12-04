@@ -1,5 +1,5 @@
 import { Document, type DocumentData } from "flexsearch";
-import { dashboardIcon, sortedDashboards } from "./catalog.ts";
+import { dashboardIcon, dashboardSummary, sortedDashboards } from "./catalog.ts";
 import { normalizeCategory } from "./catalog-controls.ts";
 import type { Manifest } from "./registry.ts";
 
@@ -9,6 +9,8 @@ export interface SearchDocument {
   category: string;
   description: string;
   docs: string;
+  summaries?: Record<string, string>;
+  guides?: Record<string, string>;
   author: string;
   repository: string;
   stars: number | null;
@@ -23,7 +25,11 @@ export interface SearchHit {
 
 export interface SearchEngine {
   readonly documents: readonly SearchDocument[];
-  search(query: string): SearchHit[];
+  search(query: string, locale?: string): SearchHit[];
+}
+
+export function searchDocumentSummary(document: SearchDocument, locale?: string): string {
+  return (locale && document.summaries?.[locale]) || document.description;
 }
 
 interface IndexedRecord extends DocumentData {
@@ -72,18 +78,47 @@ export function buildSearchDocuments(manifest: Manifest): SearchDocument[] {
     const repository = manifest.dashboardRepositories[dashboard.id] ?? "";
     const stars = repository ? (manifest.projectStars[repository] ?? null) : null;
     const icon = dashboardIcon(dashboard.icon, manifest);
+    const localized = manifest.dashboardDescriptions?.[dashboard.id];
+    const entries = localized
+      ? Object.entries(localized).sort(([a], [b]) => a.localeCompare(b))
+      : [];
+    const summaries = entries.length
+      ? Object.fromEntries(entries.map(([locale, entry]) => [locale, entry.summary]))
+      : undefined;
+    const guides = entries.length
+      ? Object.fromEntries(
+          entries.map(([locale, entry]) => [
+            locale,
+            [entry.overview, ...entry.highlights, entry.requirements].join(" "),
+          ]),
+        )
+      : undefined;
     return {
       id: dashboard.id,
       name: dashboard.name,
       category: normalizeCategory(dashboard.category),
-      description: dashboard.description ?? "",
+      description: dashboardSummary(dashboard, manifest, "en") ?? "",
       docs: dashboard.docs ?? "",
+      ...(summaries ? { summaries } : {}),
+      ...(guides ? { guides } : {}),
       author: dashboard.author ?? "",
       repository,
       stars,
       ...(icon ? { icon } : {}),
     };
   });
+}
+
+function joinUniqueText(parts: readonly (string | undefined)[]): string {
+  const seen = new Set<string>();
+  const result: string[] = [];
+  for (const part of parts) {
+    const trimmed = part?.trim();
+    if (!trimmed || seen.has(trimmed)) continue;
+    seen.add(trimmed);
+    result.push(trimmed);
+  }
+  return result.join(" ");
 }
 
 function extractDocsSnippet(
@@ -93,7 +128,7 @@ function extractDocsSnippet(
 ): string | undefined {
   const cleaned = docs.replace(/\s+/g, " ").trim();
   if (!cleaned) return undefined;
-  const lower = cleaned.toLowerCase();
+  const lower = normalizeSearchText(cleaned);
   let matchIndex = normalizedQuery.length >= 2 ? lower.indexOf(normalizedQuery) : -1;
   if (matchIndex === -1) {
     for (const token of tokens) {
@@ -117,6 +152,28 @@ function extractDocsSnippet(
   const prefix = start > 0 ? "…" : "";
   const suffix = end < cleaned.length ? "…" : "";
   return `${prefix}${cleaned.slice(start, end).trim()}${suffix}`;
+}
+
+function extractBestSnippet(
+  document: SearchDocument,
+  locale: string | undefined,
+  normalizedQuery: string,
+  tokens: readonly string[],
+): string | undefined {
+  const candidates: (string | undefined)[] = [
+    locale ? document.guides?.[locale] : undefined,
+    document.docs,
+    document.guides?.en,
+    ...Object.values(document.guides ?? {}),
+  ];
+  const seen = new Set<string>();
+  for (const candidate of candidates) {
+    if (!candidate || seen.has(candidate)) continue;
+    seen.add(candidate);
+    const snippet = extractDocsSnippet(candidate, normalizedQuery, tokens);
+    if (snippet) return snippet;
+  }
+  return undefined;
 }
 
 export function createSearchEngine(documents: readonly SearchDocument[]): SearchEngine {
@@ -148,22 +205,27 @@ export function createSearchEngine(documents: readonly SearchDocument[]): Search
 
   const byId = new Map<string, PreparedDoc>();
   for (const [defaultOrder, doc] of documents.entries()) {
+    const indexedDescription = joinUniqueText([
+      doc.description,
+      ...Object.values(doc.summaries ?? {}),
+    ]);
+    const indexedDocs = joinUniqueText([doc.docs, ...Object.values(doc.guides ?? {})]);
     index.add({
       id: doc.id,
       name: doc.name,
       category: doc.category,
       author: doc.author,
       repository: doc.repository,
-      description: doc.description,
-      docs: doc.docs,
+      description: indexedDescription,
+      docs: indexedDocs,
       all: [
         doc.name,
         doc.id,
         doc.category,
         doc.author,
         doc.repository,
-        doc.description,
-        doc.docs,
+        indexedDescription,
+        indexedDocs,
       ].join(" "),
     });
     byId.set(doc.id, {
@@ -172,14 +234,14 @@ export function createSearchEngine(documents: readonly SearchDocument[]): Search
       name: normalizeSearchText(doc.name),
       id: normalizeSearchText(doc.id),
       category: normalizeSearchText(doc.category),
-      description: normalizeSearchText(doc.description),
-      docs: normalizeSearchText(doc.docs),
+      description: normalizeSearchText(indexedDescription),
+      docs: normalizeSearchText(indexedDocs),
     });
   }
 
   return {
     documents,
-    search(rawQuery: string): SearchHit[] {
+    search(rawQuery: string, locale?: string): SearchHit[] {
       const normalizedQuery = normalizeSearchText(rawQuery).trim();
       const tokens = encodeSearchText(normalizedQuery);
       if (tokens.length === 0) return [];
@@ -233,19 +295,20 @@ export function createSearchEngine(documents: readonly SearchDocument[]): Search
         if (descMatch) score += 30;
         if (prepared.docs.includes(normalizedQuery)) score += 12;
 
+        const activeSummary = normalizeSearchText(searchDocumentSummary(prepared.document, locale));
         const hasDirectSummaryHit =
           nameMatch ||
           prepared.id.includes(normalizedQuery) ||
-          descMatch ||
+          activeSummary.includes(normalizedQuery) ||
           uniqueTokens.every(
             (token) =>
               prepared.name.includes(token) ||
               prepared.id.includes(token) ||
-              prepared.description.includes(token),
+              activeSummary.includes(token),
           );
         const snippet = hasDirectSummaryHit
           ? undefined
-          : extractDocsSnippet(prepared.document.docs, normalizedQuery, uniqueTokens);
+          : extractBestSnippet(prepared.document, locale, normalizedQuery, uniqueTokens);
 
         hits.push({
           document: prepared.document,

@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Translate selected text, screenshots, and typed text from the menu bar using Tencent Hunyuan with no API key required.",
+    "overview": "Translate text from any app via the selection bar, an optional global shortcut, or the menu bar panel without setting up an account or API key. Supports 38 target languages, selectable tone styles, single-word lookup with pronunciation and examples, local screenshot OCR on macOS, and a 20-item local history.",
+    "highlights": [
+      "Trigger instant translation or single-word lookup with pronunciation, senses, and examples from the selection bar or a global shortcut",
+      "Type or paste text in the panel, or drop, paste, or capture a screen region for local OCR translation on macOS",
+      "Switch across 38 target languages with automatic opposite-language detection and 9 tone styles such as academic, casual, or legal",
+      "Keep the last 20 translations in local history with one-click copy and window pinning"
+    ],
+    "requirements": "Requires Metrix.Bar 0.4.1+ and internet access; no API key or account is needed (Selected text permission is required for selection lookup, and screenshot OCR is macOS-only)."
+  },
+  "zh-Hans": {
+    "summary": "在菜单栏翻译划词、截图与输入文本，基于腾讯混元服务，无需 API Key 或账号。",
+    "overview": "无需配置账号或 API Key，即可在任意应用中通过划词栏、全局快捷键或菜单栏面板快速翻译文本。支持 38 种目标语言与多种翻译风格、单词查词（含发音、释义与例句）、macOS 本机截图 OCR 翻译，并在本地保留最近 20 条翻译历史。",
+    "highlights": [
+      "在任意应用划词后直接触发翻译或单词查词（显示发音、释义与例句），也支持自定义全局快捷键",
+      "在面板中输入或粘贴文本翻译，或拖入、粘贴图片与截屏选区进行文字识别并翻译（截图 OCR 仅 macOS 本机可用）",
+      "支持 38 种目标语言（可自动互译）及学术、口语、商务、法律等 9 种翻译风格切换",
+      "本地保留最近 20 条翻译记录，支持一键复制译文与固定面板窗口"
+    ],
+    "requirements": "需要 Metrix.Bar 0.4.1 及以上版本与网络连接，无需 API Key 或账号；划词翻译需授予所选文本权限，截图 OCR 仅支持 macOS 本机。"
+  },
+  "zh-Hant": {
+    "summary": "在選單列翻譯選取文字、截圖與輸入內容，使用騰訊混元服務，免 API Key 與帳號。",
+    "overview": "無需設定帳號或 API Key，即可在任意應用程式中透過選取工具列、全域快捷鍵或選單列面板快速翻譯。支援 38 種目標語言與多種翻譯風格、單字查詢（含發音、釋義與例句）、macOS 本機截圖 OCR 翻譯，並在本地保存最近 20 筆歷史紀錄。",
+    "highlights": [
+      "在任意應用程式選取文字後即可直接翻譯或查詢單字（含發音、釋義與例句），亦可自訂全域快捷鍵",
+      "在面板輸入或貼上文字翻譯，或拖放、貼上圖片與擷取螢幕區域進行 OCR 辨識翻譯（截圖 OCR 僅限 macOS 本機）",
+      "支援 38 種目標語言（含自動互譯）與學術、口語、商務、法律等 9 種翻譯風格",
+      "本地保留最近 20 筆翻譯歷史，支援一鍵複製結果與釘選面板視窗"
+    ],
+    "requirements": "需要 Metrix.Bar 0.4.1 以上版本與網路連線，無需 API Key 或帳號；選取翻譯需授予選取文字權限，截圖 OCR 僅支援 macOS 本機。"
+  },
+  "ja": {
+    "summary": "APIキー不要で、選択テキスト・スクリーンショット・入力文をメニューバーから翻訳します。",
+    "overview": "アカウントやAPIキーを設定せずに、選択バー、グローバルショートカット、メニューバーパネルからすばやく翻訳できます。38種類の翻訳先言語と文体切り替え、発音・語義・例文付きの単語検索、macOSローカルのスクリーンショットOCR、直近20件のローカル履歴に対応します。",
+    "highlights": [
+      "任意のアプリでテキストを選択して即座に翻訳、または発音・意味・例文付きの単語検索を実行でき、グローバルショートカットにも対応",
+      "パネルへの入力・貼り付けに加え、画像のドロップ・貼り付けや画面領域キャプチャからOCR翻訳が可能（OCRはmacOSローカルのみ）",
+      "自動対訳を含む38の翻訳先言語と、学術・口語・ビジネス・法律など9種類の翻訳スタイルを切り替え可能",
+      "直近20件の翻訳履歴をローカルに保持し、ワンクリックコピーやパネルのピン留めに対応"
+    ],
+    "requirements": "Metrix.Bar 0.4.1以降とインターネット接続が必要（APIキーやアカウント不要。選択テキスト翻訳には選択テキスト権限が必要、スクリーンショットOCRはmacOS限定）。"
+  },
+  "ko": {
+    "summary": "API 키 없이 메뉴 막대에서 드래그한 텍스트, 스크린샷, 입력 문장을 바로 번역합니다.",
+    "overview": "계정이나 API 키 설정 없이 어떤 앱에서든 선택 바, 전역 단축키, 메뉴 막대 패널로 텍스트를 빠르게 번역할 수 있습니다. 38개 대상 언어와 문체 선택, 발음·뜻·예문이 포함된 단어 조회, macOS 로컬 스크린샷 OCR 번역, 최근 20건 로컬 기록을 지원합니다.",
+    "highlights": [
+      "다른 앱에서 텍스트를 선택해 즉시 번역하거나 발음·뜻·예문이 포함된 단어를 조회하고, 전역 단축키로도 실행 가능",
+      "패널에 텍스트를 입력·붙여넣기하거나 이미지를 드롭·붙여넣기 및 화면 영역 캡처로 OCR 번역 지원(스크린샷 OCR은 macOS 로컬 전용)",
+      "자동 반대 언어 감지를 포함한 38개 대상 언어와 학술·일상·비즈니스·법률 등 9가지 번역 스타일 전환",
+      "최근 20개 번역 기록을 로컬에 저장하고 원클릭 복사 및 패널 고정 기능 제공"
+    ],
+    "requirements": "Metrix.Bar 0.4.1 이상과 인터넷 연결이 필요하며 API 키나 계정은 필요 없습니다(선택 번역은 선택 텍스트 권한 필요, 스크린샷 OCR은 macOS 전용)."
+  },
+  "fr": {
+    "summary": "Traduisez le texte sélectionné, les captures d’écran et vos saisies depuis la barre des menus sans clé API.",
+    "overview": "Traduisez du texte depuis n’importe quelle application via la barre de sélection, un raccourci global optionnel ou le panneau de la barre des menus, sans compte ni clé API. Prend en charge 38 langues cibles, 9 styles de ton, la recherche de mots avec prononciation et exemples, l’OCR local sur macOS et un historique local de 20 entrées.",
+    "highlights": [
+      "Lancez une traduction ou une recherche de mot (prononciation, définitions et exemples) depuis la barre de sélection ou un raccourci global",
+      "Saisissez ou collez du texte dans le panneau, ou déposez, collez ou capturez une zone d’écran pour traduire via OCR local sur macOS",
+      "Choisissez parmi 38 langues cibles avec détection automatique et 9 styles de traduction (académique, courant, affaires, juridique, etc.)",
+      "Conservez les 20 dernières traductions en local avec copie en un clic et épinglage du panneau"
+    ],
+    "requirements": "Nécessite Metrix.Bar 0.4.1+ et une connexion Internet, sans clé API ni compte (autorisation de texte sélectionné requise pour la sélection ; OCR d’écran uniquement sur macOS)."
+  },
+  "es": {
+    "summary": "Traduce texto seleccionado, capturas de pantalla y texto escrito desde la barra de menús sin clave API.",
+    "overview": "Traduce texto desde cualquier aplicación mediante la barra de selección, un atajo global opcional o el panel de la barra de menús sin configurar cuenta ni clave API. Incluye 38 idiomas de destino, 9 estilos de tono, consulta de palabras con pronunciación y ejemplos, OCR local de capturas en macOS e historial local de 20 traducciones.",
+    "highlights": [
+      "Traduce al instante o consulta una palabra con pronunciación, acepciones y ejemplos desde la barra de selección o un atajo global",
+      "Escribe o pega texto en el panel, o arrastra, pega o captura una región de la pantalla para traducir con OCR local en macOS",
+      "Cambia entre 38 idiomas de destino con detección automática y 9 estilos como académico, coloquial, negocios o legal",
+      "Guarda localmente las últimas 20 traducciones con copia en un clic y fijación del panel"
+    ],
+    "requirements": "Requiere Metrix.Bar 0.4.1+ y conexión a Internet, sin cuenta ni clave API (permiso de texto seleccionado para traducir selecciones; el OCR de capturas es exclusivo de macOS)."
+  },
+  "de": {
+    "summary": "Übersetze markierten Text, Screenshots und Eingaben direkt aus der Menüleiste ohne API-Schlüssel.",
+    "overview": "Übersetze Texte aus beliebigen Apps über die Auswahlleiste, einen optionalen globalen Kurzbefehl oder das Panel in der Menüleiste ganz ohne Konto oder API-Schlüssel. Unterstützt 38 Zielsprachen, 9 Übersetzungsstile, Einzelwort-Nachschlagen mit Aussprache und Beispielen, lokale Screenshot-OCR unter macOS sowie einen lokalen Verlauf mit 20 Einträgen.",
+    "highlights": [
+      "Starte Direktübersetzungen oder Einzelwort-Abfragen mit Aussprache, Bedeutungen und Beispielen per Auswahlleiste oder globalem Kurzbefehl",
+      "Gib Text im Panel ein oder füge ihn ein, oder ziehe, kopiere bzw. erfasse einen Bildschirmbereich für lokale OCR-Übersetzung unter macOS",
+      "Wechsle zwischen 38 Zielsprachen samt automatischer Spracherkennung und 9 Stilen wie akademisch, umgangssprachlich, geschäftlich oder juristisch",
+      "Speichert die letzten 20 Übersetzungen lokal mit Ein-Klick-Kopie und anpinnbarem Panel"
+    ],
+    "requirements": "Erfordert Metrix.Bar 0.4.1+ und Internetzugang, ohne Konto oder API-Schlüssel (Auswahltext-Berechtigung für Textauswahl nötig; Screenshot-OCR nur lokal auf macOS)."
+  },
+  "pt": {
+    "summary": "Traduza texto selecionado, capturas de tela e texto digitado na barra de menus sem chave de API.",
+    "overview": "Traduza texto em qualquer aplicativo pela barra de seleção, por um atalho global opcional ou pelo painel da barra de menus sem precisar de conta ou chave de API. Oferece 38 idiomas de destino, 9 estilos de tom, consulta de palavras com pronúncia e exemplos, OCR local de capturas no macOS e histórico local de 20 itens.",
+    "highlights": [
+      "Acione tradução instantânea ou consulta de palavra com pronúncia, sentidos e exemplos pela barra de seleção ou atalho global",
+      "Digite ou cole texto no painel, ou solte, cole ou capture uma área da tela para traduzir via OCR local no macOS",
+      "Alterne entre 38 idiomas de destino com detecção automática e 9 estilos como acadêmico, casual, negócios e jurídico",
+      "Mantém as últimas 20 traduções no histórico local com cópia em um clique e fixação do painel"
+    ],
+    "requirements": "Requer Metrix.Bar 0.4.1+ e acesso à internet, sem conta ou chave de API (permissão de texto selecionado para seleção; OCR de captura apenas no macOS)."
+  }
+}

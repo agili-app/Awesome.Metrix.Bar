@@ -1,4 +1,10 @@
-import { dashboardLinks, dashboardPreviews, sortedDashboards } from "../catalog.ts";
+import {
+  dashboardDescription,
+  dashboardLinks,
+  dashboardPreviews,
+  dashboardSummary,
+  sortedDashboards,
+} from "../catalog.ts";
 import { baseLocale, dashboardPath, localePath, resolveLocalePath, type Locale } from "../i18n.ts";
 import { registryLink } from "../metrix.ts";
 import * as m from "../paraglide/messages.js";
@@ -21,9 +27,11 @@ export function dashboardMarkdown(
 ): string {
   const links = dashboardLinks(dashboard, manifest);
   const previews = dashboardPreviews(dashboard, manifest, locale);
+  const editorial = dashboardDescription(dashboard, manifest, locale);
+  const summary = dashboardSummary(dashboard, manifest, locale);
   return [
     `# ${escapeMarkdown(dashboard.name)}`,
-    dashboard.description && escapeMarkdown(dashboard.description),
+    summary && escapeMarkdown(summary),
     `- ID: ${dashboard.id}\n- Version: ${dashboard.version}\n- SHA-256: ${dashboard.sha256}`,
     ...(["category", "author", "license"] as const).map(
       (key) => dashboard[key] && `- ${key}: ${escapeMarkdown(dashboard[key])}`,
@@ -43,6 +51,14 @@ export function dashboardMarkdown(
       : []),
     `[${m.install_in_app({}, { locale })}](${links.install})`,
     `[${m.download_bar({}, { locale })}](${siteURL(manifest, links.download)})`,
+    ...(editorial
+      ? [
+          `## ${m.overview_heading({}, { locale })}`,
+          escapeMarkdown(editorial.overview),
+          editorial.highlights.map((item) => `- ${escapeMarkdown(item)}`).join("\n"),
+          `**${escapeMarkdown(m.requirements_label({}, { locale }))}**: ${escapeMarkdown(editorial.requirements)}`,
+        ]
+      : []),
     ...(dashboard.docs
       ? [`## ${m.setup_heading({}, { locale })}`, fencedText(dashboard.docs)]
       : []),
@@ -58,7 +74,7 @@ export function dashboardList(manifest: Manifest, locale: Locale = baseLocale): 
   return sortedDashboards(manifest)
     .map(
       (dashboard) =>
-        `- [${escapeMarkdown(dashboard.name)}](${siteURL(manifest, dashboardPath(dashboard.id, locale))}): ${escapeMarkdown(dashboard.description ?? dashboard.id)}`,
+        `- [${escapeMarkdown(dashboard.name)}](${siteURL(manifest, dashboardPath(dashboard.id, locale))}): ${escapeMarkdown(dashboardSummary(dashboard, manifest, locale) ?? dashboard.id)}`,
     )
     .join("\n");
 }

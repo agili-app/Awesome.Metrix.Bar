@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Monitor live visitors and traffic trends across your Umami websites from the menu bar, panel, notch, and desktop widget.",
+    "overview": "Connect Umami Cloud or a self-hosted Umami v2 instance to track live visitors and website analytics right from Metrix.Bar. View combined online counts in the menu bar and notch, inspect per-site charts and rankings in the panel, or pin a small, medium, or large desktop widget.",
+    "highlights": [
+      "Auto-discovers personal and team websites with drag-to-reorder sorting, visitor ranking, and per-site visibility toggles.",
+      "Switches across 24H, 7D, 30D, and 90D ranges with period deltas for visitors, visits, views, views per visit, bounce rate, and duration.",
+      "Breaks down hourly or daily charts alongside top pages, referrers, and countries, with direct links to open any site in Umami.",
+      "Polls live visitors every minute and sends a one-time notification whenever visible sites cross your custom threshold."
+    ],
+    "requirements": "Requires an Umami Cloud API key, or a self-hosted Umami v2 API endpoint with either an API key or username and password."
+  },
+  "zh-Hans": {
+    "summary": "在菜单栏、面板、刘海屏和桌面小组件中实时监控多个 Umami 网站的访客与流量。",
+    "overview": "连接 Umami Cloud 或自托管 Umami v2 实例，在 Metrix.Bar 中一站式掌握各站点实时在线人数与流量变化。菜单栏与刘海屏持续展示汇总实时访客，面板可深入查看单站图表与排行，还提供小、中、大三种桌面小组件。",
+    "highlights": [
+      "自动加载个人与团队网站，支持按访客数排序、拖拽自定义排序及隐藏指定站点。",
+      "支持 24H、7D、30D、90D 周期切换，呈现访客、访问、浏览量、每次访问浏览量、跳出率、访问时长及上期同比。",
+      "单站详情提供按小时或按天柱状图，以及页面、引荐来源与国家/地区排行，并可一键跳转至 Umami 网页端。",
+      "每分钟轮询实时在线人数，可见网站合计超过自定义访客阈值时发送系统通知，回落后再超重新提醒。"
+    ],
+    "requirements": "需要 Umami Cloud 的 API 密钥，或自托管 Umami v2 实例的 API 端点及 API 密钥（或用户名与密码）。"
+  },
+  "zh-Hant": {
+    "summary": "在選單列、面板、瀏海螢幕與桌面小工具中即時監控多個 Umami 網站的訪客與流量。",
+    "overview": "連接 Umami Cloud 或自行架設的 Umami v2 執行個體，在 Metrix.Bar 中即時掌握多個網站的線上人數與流量趨勢。選單列與瀏海螢幕顯示合計即時訪客，面板提供單站圖表與排行，並支援小、中、大三種桌面小工具。",
+    "highlights": [
+      "自動載入個人與團隊網站，支援依訪客數排序、拖曳自訂排序及隱藏特定網站。",
+      "可切換 24H、7D、30D、90D 週期，檢視訪客、造訪、瀏覽量、每次造訪瀏覽量、跳出率、造訪時間與上期變化。",
+      "單站詳情內含按小時或按日長條圖，以及頁面、參照來源與國家/地區排行，並可一鍵在 Umami 開啟網站。",
+      "每分鐘輪詢即時線上人數，可見網站總數超過自訂訪客門檻時發送通知，回落後再次超過時重新提醒。"
+    ],
+    "requirements": "需要 Umami Cloud 的 API 金鑰，或自行架設 Umami v2 執行個體的 API 端點搭配 API 金鑰（或使用者名稱與密碼）。"
+  },
+  "ja": {
+    "summary": "複数の Umami サイトのリアルタイム訪問者数とトラフィック推移をメニューバー、パネル、ノッチ、デスクトップウィジェットで確認できます。",
+    "overview": "Umami Cloud またはセルフホストの Umami v2 に接続し、複数サイトの稼働状況を Metrix.Bar でまとめて把握できます。メニューバーとノッチにオンライン訪問者数の合計を表示し、パネルでサイト別のグラフやランキングを確認できるほか、小・中・大のデスクトップウィジェットにも対応します。",
+    "highlights": [
+      "個人・チームサイトを自動取得し、訪問者数順またはドラッグによるカスタム順への並べ替えとサイト別の表示切替に対応します。",
+      "24H・7D・30D・90D を切り替え、訪問者、訪問、閲覧数、訪問あたり閲覧数、直帰率、滞在時間と前期比を確認できます。",
+      "時間別・日別の棒グラフに加え、ページ、参照元、国・地域のランキングを表示し、各サイトを Umami で直接開けます。",
+      "リアルタイム訪問者数を毎分取得し、表示中サイトの合計が設定したしきい値を超えると通知を送信します。"
+    ],
+    "requirements": "Umami Cloud の API キー、またはセルフホスト Umami v2 の API エンドポイントと API キー（あるいはユーザー名とパスワード）が必要です。"
+  },
+  "ko": {
+    "summary": "메뉴 막대, 패널, 노치, 데스크톱 위젯에서 여러 Umami 사이트의 실시간 방문자와 트래픽을 모니터링할 수 있습니다.",
+    "overview": "Umami Cloud 또는 자체 호스팅 Umami v2 인스턴스를 연결해 여러 웹사이트의 실시간 접속자와 트래픽 추이를 Metrix.Bar에서 한눈에 확인할 수 있습니다. 메뉴 막대와 노치에 합산 실시간 방문자 수를 표시하고, 패널에서 사이트별 차트와 순위를 살펴보며 소·중·대 데스크톱 위젯도 배치할 수 있습니다.",
+    "highlights": [
+      "개인 및 팀 웹사이트를 자동으로 불러오며, 방문자순 정렬, 드래그 사용자 지정 정렬, 사이트별 숨김 설정을 지원합니다.",
+      "24H, 7D, 30D, 90D 기간을 전환하며 방문자, 방문, 조회수, 방문당 조회수, 이탈률, 체류 시간과 이전 기간 대비 변화를 확인합니다.",
+      "시간별·일별 막대 차트와 인기 페이지, 리퍼러, 국가별 순위를 제공하며 Umami 웹 대시보드로 바로 이동할 수 있습니다.",
+      "매분 실시간 방문자를 조회해 표시된 사이트 합계가 설정한 기준을 넘으면 알림을 보내고, 기준 이하로 내려간 뒤 다시 넘을 때 재알림합니다."
+    ],
+    "requirements": "Umami Cloud API 키 또는 자체 호스팅 Umami v2 API 엔드포인트와 API 키(또는 사용자 이름과 비밀번호)가 필요합니다."
+  },
+  "fr": {
+    "summary": "Suivez les visiteurs en direct et le trafic de vos sites Umami depuis la barre des menus, le panneau, l'encoche et le widget de bureau.",
+    "overview": "Connectez Umami Cloud ou une instance Umami v2 auto-hébergée pour surveiller vos sites directement dans Metrix.Bar. Affichez le total des visiteurs en ligne dans la barre des menus et l'encoche, consultez les graphiques détaillés dans le panneau ou épinglez un widget de bureau petit, moyen ou grand.",
+    "highlights": [
+      "Charge automatiquement les sites personnels et d'équipe, avec tri par visiteurs, glisser-déposer personnalisé et masquage par site.",
+      "Bascule entre 24H, 7D, 30D et 90D avec variations pour les visiteurs, visites, vues, vues par visite, taux de rebond et durée.",
+      "Affiche des graphiques horaires ou quotidiens ainsi que les classements des pages, référents et pays, avec ouverture directe dans Umami.",
+      "Actualise les visiteurs en direct chaque minute et envoie une notification dès que le total visible dépasse votre seuil."
+    ],
+    "requirements": "Nécessite une clé API Umami Cloud, ou un point de terminaison Umami v2 auto-hébergé avec une clé API ou vos identifiants."
+  },
+  "es": {
+    "summary": "Supervisa visitantes en vivo y tráfico de tus sitios Umami desde la barra de menús, el panel, el notch y el widget de escritorio.",
+    "overview": "Conecta Umami Cloud o una instancia autoalojada de Umami v2 para consultar el tráfico de varios sitios desde Metrix.Bar. Muestra el total en línea en la barra de menús y el notch, explora gráficas y clasificaciones por sitio en el panel o fija un widget de escritorio pequeño, mediano o grande.",
+    "highlights": [
+      "Detecta automáticamente sitios personales y de equipo, con orden por visitantes, reordenación mediante arrastre y ocultación individual.",
+      "Alterna entre 24H, 7D, 30D y 90D con comparativa de visitantes, visitas, vistas, vistas por visita, tasa de rebote y duración.",
+      "Muestra gráficos por hora o por día junto con las principales páginas, referentes y países, con enlace directo a Umami.",
+      "Consulta visitantes en vivo cada minuto y envía una notificación cuando el total visible supera el umbral configurado."
+    ],
+    "requirements": "Requiere una clave API de Umami Cloud, o un endpoint autoalojado de Umami v2 con clave API o usuario y contraseña."
+  },
+  "de": {
+    "summary": "Überwache Live-Besucher und Traffic deiner Umami-Websites direkt über Menüleiste, Panel, Notch und Desktop-Widget.",
+    "overview": "Verbinde Umami Cloud oder eine selbst gehostete Umami-v2-Instanz, um Live-Besucher und Website-Kennzahlen direkt in Metrix.Bar im Blick zu behalten. Menüleiste und Notch zeigen die aktuelle Gesamtzahl, das Panel liefert Diagramme und Rankings pro Website, ergänzt durch kleine, mittlere und große Desktop-Widgets.",
+    "highlights": [
+      "Lädt persönliche und Team-Websites automatisch und unterstützt Sortierung nach Besuchern, eigene Drag-and-drop-Reihenfolge sowie Ein- und Ausblenden.",
+      "Wechselt zwischen 24H, 7D, 30D und 90D mit Vergleichswerten für Besucher, Besuche, Aufrufe, Aufrufe pro Besuch, Absprungrate und Dauer.",
+      "Zeigt stündliche oder tägliche Balkendiagramme sowie Top-Seiten, Referrer und Länder mit direktem Sprung in die Umami-Weboberfläche.",
+      "Fragt Live-Besucher minütlich ab und benachrichtigt einmalig, sobald die sichtbaren Websites deinen Schwellenwert überschreiten."
+    ],
+    "requirements": "Erfordert einen Umami-Cloud-API-Schlüssel oder einen selbst gehosteten Umami-v2-Endpunkt mit API-Schlüssel oder Benutzername und Passwort."
+  },
+  "pt": {
+    "summary": "Acompanhe visitantes ao vivo e o tráfego dos seus sites Umami na barra de menus, painel, notch e widget de área de trabalho.",
+    "overview": "Conecte o Umami Cloud ou uma instância auto-hospedada do Umami v2 para monitorar vários sites diretamente no Metrix.Bar. Veja o total online na barra de menus e no notch, analise gráficos e rankings por site no painel ou fixe um widget de área de trabalho pequeno, médio ou grande.",
+    "highlights": [
+      "Descobre automaticamente sites pessoais e de equipes, com ordenação por visitantes, reordenação por arrastar e opção de ocultar sites.",
+      "Alterna entre 24H, 7D, 30D e 90D com variação de visitantes, visitas, visualizações, visualizações por visita, taxa de rejeição e duração.",
+      "Exibe gráficos por hora ou por dia com as principais páginas, referenciadores e países, além de atalho para abrir o site no Umami.",
+      "Atualiza visitantes ao vivo a cada minuto e envia notificação quando o total dos sites visíveis ultrapassa o limite definido."
+    ],
+    "requirements": "Requer uma chave de API do Umami Cloud ou o endpoint de uma instância Umami v2 auto-hospedada com chave de API ou usuário e senha."
+  }
+}

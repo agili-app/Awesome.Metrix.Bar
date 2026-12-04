@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Track Dub link clicks, leads, sales, and revenue while creating short links from the menu bar, panel, and desktop widget.",
+    "overview": "Connect your Dub workspace to keep 24-hour link clicks in the menu bar, shorten URLs directly in the panel, and follow conversion performance in Metrix.Bar. Inspect funnel metrics and rankings in the panel or place a small, medium, or large desktop widget.",
+    "highlights": [
+      "Prefills HTTP and HTTPS URLs from the clipboard on panel open to create and copy short links on your custom domain or dub.sh.",
+      "Switches across 24H, 7D, 30D, and 90D ranges with deltas for clicks, leads, sales, revenue, lead rate, and sale rate.",
+      "Plots hourly or daily click charts alongside top links, referrers, and countries, optionally scoped to a single custom domain.",
+      "Shows 24-hour clicks in the menu bar, offers small, medium, and large desktop widget layouts, and opens Dub in one click."
+    ],
+    "requirements": "Requires a Dub API key with analytics permissions (Dub Pro plan or higher); setting a custom domain is optional."
+  },
+  "zh-Hans": {
+    "summary": "在菜单栏、面板和桌面小组件中追踪 Dub 短链点击、潜客与销售收入，并一键创建短链。",
+    "overview": "连接你的 Dub 工作区，在 Metrix.Bar 中即可随时查看短链点击与转化表现，并在面板顶部直接创建短链。菜单栏展示过去 24 小时点击量，面板提供漏斗转化指标与排行，另提供小、中、大三种桌面小组件。",
+    "highlights": [
+      "打开面板时自动预填剪贴板中的 HTTP/HTTPS 网址，可在自定义域名或默认 dub.sh 下一键创建并复制短链。",
+      "支持 24H、7D、30D、90D 周期切换，呈现点击、潜在客户、销售、收入、潜客转化率、销售转化率及上期同比。",
+      "提供按小时或按天点击柱状图，以及热门链接、引荐来源与国家/地区排行，并支持按自定义域名筛选统计。",
+      "菜单栏常驻 24 小时点击量，支持小、中、大三种桌面小组件（大号含热门链接排行），并可一键打开 Dub 控制台。"
+    ],
+    "requirements": "需要具有分析权限的 Dub API 密钥（分析接口要求 Dub Pro 或更高套餐）；自定义域名为可选项。"
+  },
+  "zh-Hant": {
+    "summary": "在選單列、面板與桌面小工具中追蹤 Dub 短連結點擊、潛在客戶與銷售收入，並一鍵建立短網址。",
+    "overview": "連接你的 Dub 工作區，在 Metrix.Bar 中即時查看短連結點擊與轉換表現，並直接於面板快速建立短網址。選單列顯示過去 24 小時點擊數，面板呈現轉換指標與排行，另支援小、中、大三種桌面小工具。",
+    "highlights": [
+      "開啟面板時自動預填剪貼簿中的 HTTP/HTTPS 網址，可在自訂網域或預設 dub.sh 下一鍵建立並拷貝短網址。",
+      "可切換 24H、7D、30D、90D 週期，檢視點擊、潛在客戶、銷售、收入、潛客轉換率、銷售轉換率與上期變化。",
+      "提供按小時或按日點擊長條圖，以及熱門連結、參照來源與國家/地區排行，並可選擇限定單一自訂網域統計。",
+      "選單列顯示 24 小時點擊數，支援小、中、大三種桌面小工具（大號含熱門連結排行），並可一鍵開啟 Dub 後台。"
+    ],
+    "requirements": "需要具有分析權限的 Dub API 金鑰（分析功能需 Dub Pro 或更高方案）；自訂網域為選填項目。"
+  },
+  "ja": {
+    "summary": "Dub のクリック・リード・売上を追跡しながら、メニューバー、パネル、デスクトップウィジェットから短縮リンクを作成できます。",
+    "overview": "Dub ワークスペースを接続し、Metrix.Bar で短縮リンクのクリック数とコンバージョン指標を追跡しながらその場で短縮リンクを発行できます。メニューバーに 24 時間のクリック数を表示し、パネルでグラフや内訳を確認できるほか、小・中・大のデスクトップウィジェットにも対応します。",
+    "highlights": [
+      "パネルを開くとクリップボードの URL を自動入力し、カスタムドメインまたは dub.sh でワンクリック短縮・コピーができます。",
+      "24H・7D・30D・90D を切り替え、クリック、リード、売上件数、収益、リード率、成約率と前期比を確認できます。",
+      "時間別・日別のクリック棒グラフに加え、人気リンク、参照元、国・地域のランキングを表示し、指定ドメインでの絞り込みも可能です。",
+      "メニューバーに直近 24 時間のクリック数を表示し、人気リンク順位付きの小・中・大デスクトップウィジェットと Dub への直通リンクを備えます。"
+    ],
+    "requirements": "分析権限を持つ Dub API キー（Dub Pro 以上のプラン）が必要です。カスタムドメインの指定は任意です。"
+  },
+  "ko": {
+    "summary": "메뉴 막대, 패널, 데스크톱 위젯에서 Dub 클릭·리드·매출을 추적하고 단축 링크를 바로 생성할 수 있습니다.",
+    "overview": "Dub 워크스페이스를 연결해 Metrix.Bar에서 링크 클릭과 전환 성과를 확인하면서 패널 상단에서 즉시 단축 링크를 만들 수 있습니다. 메뉴 막대에 최근 24시간 클릭 수를 표시하고, 패널에서 전환 지표와 순위를 조회하며 소·중·대 데스크톱 위젯도 배치할 수 있습니다.",
+    "highlights": [
+      "패널을 열면 클립보드의 HTTP/HTTPS URL을 자동으로 채워 사용자 지정 도메인 또는 dub.sh로 단축 링크를 만들고 복사합니다.",
+      "24H, 7D, 30D, 90D 기간을 전환하며 클릭, 리드, 판매, 매출, 리드 전환율, 판매 전환율과 전기 대비 변화를 확인합니다.",
+      "시간별·일별 클릭 막대 차트와 인기 링크, 리퍼러, 국가별 순위를 제공하며 선택적으로 특정 도메인만 필터링할 수 있습니다.",
+      "메뉴 막대에 24시간 클릭 수를 표시하고, 인기 링크 순위가 포함된 소·중·대 데스크톱 위젯과 Dub 웹 바로가기를 제공합니다."
+    ],
+    "requirements": "분석 권한이 있는 Dub API 키(Dub Pro 이상 요금제)가 필요하며, 사용자 지정 도메인은 선택 사항입니다."
+  },
+  "fr": {
+    "summary": "Suivez les clics, leads, ventes et revenus Dub tout en créant des liens courts depuis la barre des menus, le panneau et le widget de bureau.",
+    "overview": "Connectez votre espace Dub pour garder les clics des 24 dernières heures dans la barre des menus, raccourcir vos URL dans le panneau et suivre vos conversions dans Metrix.Bar. Consultez vos indicateurs détaillés dans le panneau ou ajoutez un widget de bureau petit, moyen ou grand.",
+    "highlights": [
+      "Préremplit les URL HTTP et HTTPS du presse-papiers à l'ouverture du panneau pour créer et copier un lien sur votre domaine ou dub.sh.",
+      "Bascule entre 24H, 7D, 30D et 90D avec variations pour les clics, leads, ventes, revenus, taux de leads et taux de ventes.",
+      "Affiche un graphique horaire ou quotidien des clics avec les liens, référents et pays principaux, filtrables par domaine personnalisé.",
+      "Affiche les clics sur 24 heures dans la barre des menus, propose un widget de bureau petit, moyen ou grand et ouvre Dub en un clic."
+    ],
+    "requirements": "Nécessite une clé API Dub avec accès aux analyses (forfait Dub Pro ou supérieur) ; le domaine personnalisé est facultatif."
+  },
+  "es": {
+    "summary": "Sigue clics, leads, ventas e ingresos de Dub y crea enlaces cortos desde la barra de menús, el panel y el widget de escritorio.",
+    "overview": "Conecta tu espacio de Dub para ver los clics de 24 horas en la barra de menús, acortar URLs en el panel y monitorear tus conversiones en Metrix.Bar. Revisa métricas y clasificaciones en el panel o añade un widget de escritorio pequeño, mediano o grande.",
+    "highlights": [
+      "Rellena automáticamente URLs HTTP y HTTPS del portapapeles al abrir el panel para crear y copiar enlaces en tu dominio o en dub.sh.",
+      "Alterna entre 24H, 7D, 30D y 90D con comparativa de clics, leads, ventas, ingresos, tasa de leads y tasa de ventas.",
+      "Muestra gráficos de clics por hora o por día junto con los principales enlaces, referentes y países, filtrables por dominio.",
+      "Muestra clics de 24 horas en la barra de menús, ofrece widget de escritorio pequeño, mediano y grande, y abre Dub en un clic."
+    ],
+    "requirements": "Requiere una clave API de Dub con permisos de analítica (plan Dub Pro o superior); el dominio personalizado es opcional."
+  },
+  "de": {
+    "summary": "Verfolge Klicks, Leads, Verkäufe und Umsatz aus Dub und erstelle Kurzlinks direkt über Menüleiste, Panel und Desktop-Widget.",
+    "overview": "Verbinde deinen Dub-Workspace, um 24-Stunden-Klicks in der Menüleiste anzuzeigen, URLs im Panel zu kürzen und Conversions direkt in Metrix.Bar zu verfolgen. Analysiere Kennzahlen und Top-Listen im Panel oder nutze ein kleines, mittleres oder großes Desktop-Widget.",
+    "highlights": [
+      "Übernimmt HTTP- und HTTPS-URLs beim Öffnen des Panels aus der Zwischenablage und erstellt Kurzlinks für deine Domain oder dub.sh.",
+      "Wechselt zwischen 24H, 7D, 30D und 90D mit Vergleichswerten für Klicks, Leads, Verkäufe, Umsatz, Lead-Rate und Verkaufsrate.",
+      "Zeigt stündliche oder tägliche Klickdiagramme sowie Top-Links, Referrer und Länder, optional gefiltert auf eine eigene Domain.",
+      "Zeigt 24-Stunden-Klicks in der Menüleiste, bietet kleine, mittlere und große Desktop-Widget-Layouts und öffnet Dub per Klick."
+    ],
+    "requirements": "Erfordert einen Dub-API-Schlüssel mit Analyseberechtigung (Tarif Dub Pro oder höher); eine eigene Domain ist optional."
+  },
+  "pt": {
+    "summary": "Acompanhe cliques, leads, vendas e receita do Dub e crie links curtos na barra de menus, painel e widget de área de trabalho.",
+    "overview": "Conecte seu workspace do Dub para acompanhar cliques das últimas 24 horas na barra de menus, encurtar URLs no painel e monitorar conversões no Metrix.Bar. Veja métricas e rankings no painel ou fixe um widget de área de trabalho pequeno, médio ou grande.",
+    "highlights": [
+      "Preenche automaticamente URLs HTTP e HTTPS da área de transferência ao abrir o painel para criar e copiar links no seu domínio ou dub.sh.",
+      "Alterna entre 24H, 7D, 30D e 90D com variação de cliques, leads, vendas, receita, taxa de leads e taxa de vendas.",
+      "Exibe gráficos de cliques por hora ou por dia com principais links, referenciadores e países, com filtro opcional por domínio.",
+      "Mostra cliques de 24 horas na barra de menus, inclui widget de área de trabalho pequeno, médio e grande e abre o Dub em um clique."
+    ],
+    "requirements": "Requer uma chave de API do Dub com permissões de análise (plano Dub Pro ou superior); definir um domínio personalizado é opcional."
+  }
+}

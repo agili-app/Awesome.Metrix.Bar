@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Track Sink or Slite short-link traffic and shorten clipboard URLs in one click from the menu bar, panel, and desktop widget.",
+    "overview": "Connect your Sink or Slite deployment to keep 24-hour link visits in the menu bar, shorten URLs directly from the panel, and inspect traffic trends in Metrix.Bar. Review visits, visitors, and top links in the panel or pin a small, medium, or large desktop widget.",
+    "highlights": [
+      "Prefills HTTP and HTTPS URLs from your clipboard on panel open so you can create and copy a short link in one click.",
+      "Displays 24-hour visit counts in the menu bar and switches across 24H, 7D, 30D, and 90D ranges with period deltas.",
+      "Tracks visits, unique visitors, and referrers with hourly or daily charts plus top links, referrers, and countries.",
+      "Offers small, medium, and large desktop widget layouts with top-link rankings and quick access to the Sink web dashboard."
+    ],
+    "requirements": "Requires your Sink or Slite instance URL and the NUXT_SITE_TOKEN site token configured on that deployment."
+  },
+  "zh-Hans": {
+    "summary": "在菜单栏、面板和桌面小组件中追踪 Sink / Slite 短链流量，并一键生成复制短链。",
+    "overview": "连接你的 Sink 或 Slite 实例，在 Metrix.Bar 中即可随时查看短链访问统计并快速创建短链。菜单栏常驻过去 24 小时访问量，面板支持剪贴板自动预填缩链与多周期流量分析，另提供小、中、大三种桌面小组件。",
+    "highlights": [
+      "打开面板时自动预填剪贴板中的 HTTP/HTTPS 网址，一键或回车即可生成短链并复制到剪贴板。",
+      "菜单栏展示 24 小时访问量，面板支持 24H、7D、30D、90D 周期切换并附带上期同比变化。",
+      "追踪访问、独立访客与引荐来源数，提供按小时或按天柱状图，以及热门链接、引荐来源与国家/地区排行。",
+      "支持小、中、大三种桌面小组件（大号含热门短链排行），并可一键打开 Sink 网页后台。"
+    ],
+    "requirements": "需要你的 Sink 或 Slite 实例 URL，以及该部署上配置的 NUXT_SITE_TOKEN 站点令牌。"
+  },
+  "zh-Hant": {
+    "summary": "在選單列、面板與桌面小工具中追蹤 Sink / Slite 短網址流量，並一鍵縮短複製連結。",
+    "overview": "連接你的 Sink 或 Slite 部署，在 Metrix.Bar 中即時查看短網址訪問統計並快速建立短網址。選單列顯示過去 24 小時造訪數，面板支援自動預填剪貼簿網址縮鏈與多週期分析，亦提供小、中、大三種桌面小工具。",
+    "highlights": [
+      "開啟面板時自動預填剪貼簿中的 HTTP/HTTPS 網址，一鍵即可建立短網址並拷貝至剪貼簿。",
+      "選單列常駐 24 小時造訪次數，面板可切換 24H、7D、30D、90D 週期並呈現上期變化。",
+      "追蹤造訪、獨立訪客與參照來源數，附按小時或按日長條圖，以及熱門連結、參照來源與國家/地區排行。",
+      "支援小、中、大三種桌面小工具（大號含熱門短網址排行），並可一鍵開啟 Sink 網頁後台。"
+    ],
+    "requirements": "需要你的 Sink 或 Slite 執行個體 URL，以及該部署上設定的 NUXT_SITE_TOKEN 網站權杖。"
+  },
+  "ja": {
+    "summary": "Sink・Slite の短縮リンク流量を追跡し、メニューバー、パネル、デスクトップウィジェットからワンクリックで短縮・コピーできます。",
+    "overview": "Sink または Slite インスタンスに接続し、Metrix.Bar 上で短縮リンクのアクセス分析と作成をまとめて行えます。メニューバーに直近 24 時間の訪問数を表示し、パネルで URL の短縮やグラフ確認ができるほか、小・中・大のデスクトップウィジェットにも対応します。",
+    "highlights": [
+      "パネルを開くとクリップボードの HTTP/HTTPS URL を自動入力し、ワンクリックで短縮リンクを作成してコピーできます。",
+      "メニューバーに 24 時間の訪問数を表示し、24H・7D・30D・90D の各期間を前期比付きで切り替えられます。",
+      "訪問数、訪問者数、参照元数を時間別・日別の棒グラフで可視化し、人気リンク、参照元、国・地域のランキングを確認できます。",
+      "人気リンク順位を含む小・中・大のデスクトップウィジェットに対応し、Sink の管理画面もすぐ開けます。"
+    ],
+    "requirements": "Sink または Slite のインスタンス URL と、その環境に構成されたサイトトークン（NUXT_SITE_TOKEN）が必要です。"
+  },
+  "ko": {
+    "summary": "메뉴 막대, 패널, 데스크톱 위젯에서 Sink·Slite 단축 링크 트래픽을 추적하고 원클릭으로 링크를 단축·복사할 수 있습니다.",
+    "overview": "Sink 또는 Slite 인스턴스를 연결해 Metrix.Bar에서 단축 링크 방문 통계 확인과 링크 생성을 함께 처리할 수 있습니다. 메뉴 막대에 최근 24시간 방문 수를 표시하고, 패널에서 클립보드 URL 단축과 기간별 분석을 확인하며 소·중·대 데스크톱 위젯도 배치할 수 있습니다.",
+    "highlights": [
+      "패널을 열면 클립보드의 HTTP/HTTPS URL을 자동으로 채워 넣어 한 번의 클릭으로 단축 링크를 만들고 복사합니다.",
+      "메뉴 막대에 24시간 방문 수를 표시하며, 24H, 7D, 30D, 90D 기간별 통계와 이전 기간 대비 변화를 확인할 수 있습니다.",
+      "방문, 방문자, 리퍼러 지표와 시간별·일별 막대 차트, 인기 링크·리퍼러·국가별 순위를 제공합니다.",
+      "인기 링크 순위가 포함된 소·중·대 데스크톱 위젯과 Sink 웹 대시보드 바로가기를 지원합니다."
+    ],
+    "requirements": "Sink 또는 Slite 인스턴스 URL과 해당 배포에 설정된 NUXT_SITE_TOKEN 사이트 토큰이 필요합니다."
+  },
+  "fr": {
+    "summary": "Suivez le trafic de vos liens Sink ou Slite et raccourcissez vos URL en un clic depuis la barre des menus, le panneau et le widget de bureau.",
+    "overview": "Connectez votre instance Sink ou Slite pour suivre les visites sur 24 heures dans la barre des menus, créer des liens courts depuis le panneau et analyser votre trafic dans Metrix.Bar. Consultez les statistiques détaillées dans le panneau ou ajoutez un widget de bureau petit, moyen ou grand.",
+    "highlights": [
+      "Préremplit automatiquement les URL HTTP et HTTPS du presse-papiers à l'ouverture du panneau pour raccourcir et copier en un clic.",
+      "Affiche les visites des dernières 24 heures dans la barre des menus et bascule entre 24H, 7D, 30D et 90D avec variations.",
+      "Suit visites, visiteurs et référents avec graphiques horaires ou quotidiens, plus les classements des liens, référents et pays.",
+      "Propose des formats petit, moyen et grand pour le widget de bureau avec les liens principaux et un raccourci vers le tableau de bord Sink."
+    ],
+    "requirements": "Nécessite l'URL de votre instance Sink ou Slite ainsi que le jeton de site NUXT_SITE_TOKEN configuré sur ce déploiement."
+  },
+  "es": {
+    "summary": "Sigue el tráfico de tus enlaces en Sink o Slite y acorta URLs en un clic desde la barra de menús, el panel y el widget de escritorio.",
+    "overview": "Conecta tu instancia de Sink o Slite para ver las visitas de 24 horas en la barra de menús, acortar enlaces desde el panel y revisar tus métricas en Metrix.Bar. Analiza el rendimiento por periodo en el panel o fija un widget de escritorio pequeño, mediano o grande.",
+    "highlights": [
+      "Rellena automáticamente URLs HTTP y HTTPS del portapapeles al abrir el panel para crear y copiar un enlace corto en un clic.",
+      "Muestra las visitas de las últimas 24 horas en la barra de menús y alterna entre 24H, 7D, 30D y 90D con comparativa.",
+      "Registra visitas, visitantes y referentes con gráficos por hora o por día, además de los principales enlaces, referentes y países.",
+      "Incluye un widget de escritorio pequeño, mediano y grande con enlaces destacados y acceso directo al panel web de Sink."
+    ],
+    "requirements": "Requiere la URL de tu instancia de Sink o Slite y el token de sitio NUXT_SITE_TOKEN configurado en tu despliegue."
+  },
+  "de": {
+    "summary": "Verfolge Kurzlink-Traffic aus Sink oder Slite und kürze URLs per Klick über Menüleiste, Panel und Desktop-Widget.",
+    "overview": "Verbinde deine Sink- oder Slite-Instanz, um 24-Stunden-Besuche in der Menüleiste anzuzeigen, URLs direkt im Panel zu kürzen und Traffic-Trends in Metrix.Bar zu verfolgen. Analysiere Kennzahlen und Top-Listen im Panel oder nutze ein kleines, mittleres oder großes Desktop-Widget.",
+    "highlights": [
+      "Übernimmt HTTP- und HTTPS-URLs beim Öffnen des Panels aus der Zwischenablage, sodass du Kurzlinks mit einem Klick erstellst und kopierst.",
+      "Zeigt Besuche der letzten 24 Stunden in der Menüleiste und wechselt mit Vergleichswerten zwischen 24H, 7D, 30D und 90D.",
+      "Erfasst Besuche, Besucher und Referrer samt stündlichen oder täglichen Diagrammen sowie Top-Links, Referrern und Ländern.",
+      "Bietet kleine, mittlere und große Desktop-Widget-Layouts mit Top-Links und einem Direktlink zum Sink-Web-Dashboard."
+    ],
+    "requirements": "Erfordert die URL deiner Sink- oder Slite-Instanz sowie das dort konfigurierte Site-Token NUXT_SITE_TOKEN."
+  },
+  "pt": {
+    "summary": "Acompanhe o tráfego de links do Sink ou Slite e encurte URLs em um clique na barra de menus, painel e widget de área de trabalho.",
+    "overview": "Conecte sua instância do Sink ou Slite para acompanhar visitas das últimas 24 horas na barra de menus, encurtar URLs direto no painel e analisar tendências no Metrix.Bar. Consulte métricas detalhadas no painel ou fixe um widget de área de trabalho pequeno, médio ou grande.",
+    "highlights": [
+      "Preenche automaticamente URLs HTTP e HTTPS da área de transferência ao abrir o painel para encurtar e copiar em um clique.",
+      "Mostra visitas das últimas 24 horas na barra de menus e alterna entre 24H, 7D, 30D e 90D com variação de período.",
+      "Monitora visitas, visitantes únicos e referenciadores com gráficos por hora ou por dia, além dos principais links, referenciadores e países.",
+      "Inclui widget de área de trabalho nos tamanhos pequeno, médio e grande com links em destaque e atalho para o painel web do Sink."
+    ],
+    "requirements": "Requer a URL da sua instância Sink ou Slite e o token de site NUXT_SITE_TOKEN configurado na implantação."
+  }
+}

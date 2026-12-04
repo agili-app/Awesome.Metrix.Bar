@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Monitor Claude, Codex, Gemini, Grok, and custom AI relay quotas and balances across the menu bar, panel, notch, and desktop widget.",
+    "overview": "Track built-in subscription windows for Claude Code, Codex, Gemini, and Grok alongside custom sub2api, new-api/one-api, OpenRouter, and generic AI relays in one view. Switch between used quota and remaining balance across the menu bar, panel, notch, and small, medium, or large desktop widgets. Inspect per-provider gauges, pace forecasts, and 35-day local cycle history without leaving your desktop.",
+    "highlights": [
+      "Reads local CLI credentials for Claude Code (Keychain or credentials file), Codex, Gemini, and Grok, with automatic token refresh where supported.",
+      "Adds custom sub2api, new-api/one-api, OpenRouter, or generic relays inside the panel, storing API keys in the system credential store with on-demand per-origin network permissions.",
+      "Shows donut gauges, burn-pace forecasts, remaining-vs-even-pace trend charts, and 35-day SQLite cycle history in detail views.",
+      "Supports Rich or Compact menu bar layouts, threshold notifications once per reset cycle, and proactive notch warnings before limits run out."
+    ],
+    "requirements": "Requires Metrix.Bar 0.4.0 or newer plus at least one signed-in local CLI (Claude Code, Codex, Gemini, or Grok) or a custom AI relay API key."
+  },
+  "zh-Hans": {
+    "summary": "一屏监控 Claude、Codex、Gemini、Grok 及自定义 AI 中转站额度与余额，支持菜单栏、面板、刘海屏与桌面小组件。",
+    "overview": "在一个视图中统一追踪 Claude Code、Codex、Gemini、Grok 订阅配额，以及 sub2api、new-api/one-api、OpenRouter 和通用 AI 中转站的额度与余额。可在菜单栏、面板、刘海屏以及小、中、大号桌面小组件间切换查看已用用量或剩余余额，并随时查看消耗速率预测与历史周期趋势。",
+    "highlights": [
+      "自动读取 Claude Code（钥匙串或凭据文件）、Codex、Gemini 与 Grok 的本地 CLI 凭据，支持自动刷新过期令牌与手动覆盖。",
+      "可直接在面板中添加 sub2api、new-api/one-api、OpenRouter 或通用中转站，按域名按需申请网络权限并将密钥存入系统凭据库。",
+      "详情视图提供环形仪表、消耗速率预测、剩余额度与均匀消耗对比曲线，以及基于 SQLite 的 35 天历史周期记录。",
+      "支持菜单栏丰富与精简两种样式、每个重置周期触发一次的阈值提醒，以及临近耗尽时的刘海屏主动预警。"
+    ],
+    "requirements": "需要 Metrix.Bar 0.4.0 及以上版本，以及至少一个已登录的本地 CLI（Claude Code、Codex、Gemini 或 Grok）或自定义 AI 中转站 API Key。"
+  },
+  "zh-Hant": {
+    "summary": "一覽監控 Claude、Codex、Gemini、Grok 與自訂 AI 中繼站額度及餘額，支援選單列、面板、瀏海螢幕與桌面小工具。",
+    "overview": "在單一介面中統一追蹤 Claude Code、Codex、Gemini、Grok 訂閱配額，以及 sub2api、new-api/one-api、OpenRouter 與通用 AI 中繼站的額度與餘額。支援於選單列、面板、瀏海螢幕及小、中、大號桌面小工具切換顯示已用用量或剩餘餘額，並檢視消耗速率預測與歷史週期趨勢。",
+    "highlights": [
+      "自動讀取 Claude Code（鑰匙圈或憑證檔）、Codex、Gemini 與 Grok 的本機 CLI 憑證，支援自動更新權杖與手動覆寫。",
+      "可直接於面板新增 sub2api、new-api/one-api、OpenRouter 或通用中繼站，依網域按需申請網路權限並將金鑰儲存於系統憑證庫。",
+      "詳細檢視提供環形儀表、消耗速率預測、剩餘額度與均勻消耗對照曲線，以及以 SQLite 保存的 35 天歷史週期紀錄。",
+      "提供選單列豐富與精簡樣式、每個重置週期提醒一次的門檻通知，以及即將耗盡時的瀏海螢幕主動警示。"
+    ],
+    "requirements": "需要 Metrix.Bar 0.4.0 以上版本，以及至少一個已登入的本機 CLI（Claude Code、Codex、Gemini 或 Grok）或自訂 AI 中繼站 API 金鑰。"
+  },
+  "ja": {
+    "summary": "Claude・Codex・Gemini・Grok と AI リレーの枠・残高をメニューバー・パネル・ノッチ・デスクトップウィジェットで監視します。",
+    "overview": "Claude Code、Codex、Gemini、Grok のサブスクリプション枠と、sub2api・new-api/one-api・OpenRouter・汎用 AI リレーの残高をまとめて確認できます。メニューバー、パネル、ノッチ、小・中・大のデスクトップウィジェットで使用量と残量表示を切り替えられ、消費ペース予測や過去の履歴もすぐ確認できます。",
+    "highlights": [
+      "Claude Code（キーチェーンまたは認証情報ファイル）、Codex、Gemini、Grok のローカル CLI 認証情報を自動読み込みし、対応サービスではトークン更新も行います。",
+      "パネル内から sub2api、new-api/one-api、OpenRouter、汎用リレーを追加でき、オリジン単位の通信許可管理とシステム資格情報ストアへの安全な鍵保存に対応します。",
+      "詳細画面でドーナツゲージ、消費ペース予測、均等ペース比較グラフ、SQLite に保存された 35 日分のサイクル履歴を確認できます。",
+      "リッチ／コンパクトのメニューバー表示、リセット周期ごとのしきい値通知、上限到達前のノッチ警告に対応しています。"
+    ],
+    "requirements": "Metrix.Bar 0.4.0 以降と、ログイン済みのローカル CLI（Claude Code・Codex・Gemini・Grok）のいずれか、またはカスタム AI リレーの API キーが必要です。"
+  },
+  "ko": {
+    "summary": "Claude·Codex·Gemini·Grok과 커스텀 AI 릴레이의 할당량과 잔액을 메뉴 막대·패널·노치·데스크톱 위젯에서 확인합니다.",
+    "overview": "Claude Code, Codex, Gemini, Grok의 구독 할당량과 sub2api, new-api/one-api, OpenRouter 및 일반 AI 릴레이 잔액을 한 화면에서 추적합니다. 메뉴 막대, 패널, 노치, 소·중·대형 데스크톱 위젯 전반에서 사용량과 잔여량 표시를 전환하며 소비 속도 예측과 주기별 이력을 확인할 수 있습니다.",
+    "highlights": [
+      "Claude Code(키체인 또는 자격 증명 파일), Codex, Gemini, Grok의 로컬 CLI 자격 증명을 자동으로 읽고 지원 시 토큰을 자동 갱신합니다.",
+      "패널에서 sub2api, new-api/one-api, OpenRouter 또는 일반 릴레이를 직접 추가하며, 도메인별 네트워크 권한 요청과 시스템 자격 증명 저장소 보관을 지원합니다.",
+      "상세 화면에서 도넛 게이지, 소진 속도 예측, 균등 소비 대비 잔여 추이 차트, SQLite 기반 35일 주기 기록을 제공합니다.",
+      "풍부/간략 메뉴 막대 스타일, 초기화 주기당 1회 임계값 알림, 한도 소진 전 노치 사전 경고를 지원합니다."
+    ],
+    "requirements": "Metrix.Bar 0.4.0 이상과 로그인된 로컬 CLI(Claude Code, Codex, Gemini, Grok) 중 하나 이상 또는 커스텀 AI 릴레이 API 키가 필요합니다."
+  },
+  "fr": {
+    "summary": "Suivez vos quotas Claude, Codex, Gemini, Grok et relais AI personnalisés dans la barre des menus, le panneau, l'encoche et le widget de bureau.",
+    "overview": "Surveillez dans une seule vue les quotas d'abonnement Claude Code, Codex, Gemini et Grok ainsi que les soldes de relais sub2api, new-api/one-api, OpenRouter ou génériques. Basculez entre quota consommé et solde restant dans la barre des menus, le panneau, l'encoche et les widgets de bureau (petit, moyen, grand) tout en consultant prévisions de rythme et historique local.",
+    "highlights": [
+      "Lit automatiquement les identifiants CLI locaux de Claude Code (Trousseau ou fichier), Codex, Gemini et Grok, avec renouvellement automatique des jetons lorsque pris en charge.",
+      "Ajoute des relais sub2api, new-api/one-api, OpenRouter ou génériques depuis le panneau, avec autorisations réseau par origine et clés enregistrées dans le coffre système.",
+      "Affiche dans la vue détaillée des jauges circulaires, une prévision d'épuisement, une courbe de tendance face au rythme régulier et 35 jours d'historique SQLite.",
+      "Propose des styles de barre des menus détaillé ou compact, une alerte par cycle à seuil configurable et un avertissement proactif dans l'encoche."
+    ],
+    "requirements": "Nécessite Metrix.Bar 0.4.0 ou ultérieur ainsi qu'au moins un CLI local connecté (Claude Code, Codex, Gemini ou Grok) ou une clé API de relais personnalisé."
+  },
+  "es": {
+    "summary": "Supervisa cuotas y saldos de Claude, Codex, Gemini, Grok y relays de IA en la barra de menús, el panel, el notch y el widget de escritorio.",
+    "overview": "Reúne en una sola vista las cuotas de suscripción de Claude Code, Codex, Gemini y Grok junto con los saldos de relays sub2api, new-api/one-api, OpenRouter y genéricos. Alterna entre uso consumido y saldo restante en la barra de menús, el panel, el notch y los widgets de escritorio (pequeño, mediano y grande), con previsión de ritmo e historial local.",
+    "highlights": [
+      "Lee automáticamente las credenciales CLI locales de Claude Code (Llavero o archivo), Codex, Gemini y Grok, con renovación automática de tokens cuando corresponde.",
+      "Permite añadir relays sub2api, new-api/one-api, OpenRouter o genéricos desde el panel, solicitando permisos de red por origen y guardando claves en el almacén del sistema.",
+      "Muestra en los detalles gráficos circulares, estimación de agotamiento, tendencia restante frente al ritmo uniforme e historial SQLite de 35 días.",
+      "Incluye estilos de barra de menús detallado o compacto, notificaciones por umbral una vez por ciclo de reinicio y avisos proactivos en el notch."
+    ],
+    "requirements": "Requiere Metrix.Bar 0.4.0 o superior y al menos una sesión CLI local activa (Claude Code, Codex, Gemini o Grok) o una clave API de relay personalizado."
+  },
+  "de": {
+    "summary": "Überwache Kontingente und Guthaben von Claude, Codex, Gemini, Grok und eigenen AI-Relays in Menüleiste, Panel, Notch und Desktop-Widget.",
+    "overview": "Verfolge Abonnement-Kontingente für Claude Code, Codex, Gemini und Grok zusammen mit Guthaben eigener sub2api-, new-api/one-api-, OpenRouter- oder generischer Relays an einem Ort. Wechsle zwischen verbrauchtem Kontingent und Restguthaben in Menüleiste, Panel, Notch sowie kleinem, mittlerem und großem Desktop-Widget inklusive Verbrauchsprognose und lokalem Verlauf.",
+    "highlights": [
+      "Liest lokale CLI-Zugangsdaten für Claude Code (Schlüsselbund oder Datei), Codex, Gemini und Grok automatisch aus und erneuert unterstützte Token selbstständig.",
+      "Fügt sub2api-, new-api/one-api-, OpenRouter- oder generische Relays direkt im Panel hinzu, mit bedarfsweiser Origin-Freigabe und Speicherung der API-Schlüssel im System-Schlüsselbund.",
+      "Zeigt in der Detailansicht Ringdiagramme, Verbrauchsprognosen, Restverlauf gegenüber gleichmäßigem Verbrauch und 35 Tage SQLite-Zyklusverlauf.",
+      "Unterstützt kompakte oder ausführliche Menüleisten-Darstellung, Schwellenwert-Benachrichtigungen einmal pro Zyklus sowie proaktive Warnungen in der Notch."
+    ],
+    "requirements": "Erfordert Metrix.Bar 0.4.0 oder neuer sowie mindestens ein angemeldetes lokales CLI (Claude Code, Codex, Gemini oder Grok) oder einen API-Schlüssel für ein eigenes Relay."
+  },
+  "pt": {
+    "summary": "Acompanhe cotas e saldos do Claude, Codex, Gemini, Grok e relays de IA na barra de menus, no painel, no notch e no widget de área de trabalho.",
+    "overview": "Reúna em uma única tela as cotas de assinatura do Claude Code, Codex, Gemini e Grok junto aos saldos de relays sub2api, new-api/one-api, OpenRouter e genéricos. Alterne entre uso consumido e saldo restante na barra de menus, no painel, no notch e nos widgets de área de trabalho (pequeno, médio e grande), com previsão de consumo e histórico local.",
+    "highlights": [
+      "Lê automaticamente credenciais locais de CLI do Claude Code (Chaves ou arquivo), Codex, Gemini e Grok, com renovação automática de tokens quando suportado.",
+      "Permite adicionar relays sub2api, new-api/one-api, OpenRouter ou genéricos no próprio painel, solicitando permissão de rede por origem e salvando chaves no cofre do sistema.",
+      "Exibe nos detalhes medidores circulares, previsão de ritmo de consumo, curva de saldo restante frente ao ritmo uniforme e histórico SQLite de 35 dias.",
+      "Oferece estilos detalhado ou compacto na barra de menus, notificações por limite uma vez por ciclo de renovação e alertas proativos no notch."
+    ],
+    "requirements": "Requer Metrix.Bar 0.4.0 ou superior e ao menos uma CLI local autenticada (Claude Code, Codex, Gemini ou Grok) ou uma chave de API de relay personalizado."
+  }
+}

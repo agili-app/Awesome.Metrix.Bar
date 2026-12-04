@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import type { Plugin, ViteDevServer } from "vite-plus";
 import type { Manifest } from "../src/registry.ts";
 import { buildAvatars } from "./build-avatars.ts";
@@ -7,10 +7,15 @@ import { buildRegistry } from "./build-registry.ts";
 
 const root = resolve(import.meta.dirname, "..");
 const sourcesPath = join(root, "registry/sources.json");
+const descriptionsDir = join(root, "registry/descriptions");
 const authorsPath = join(root, "src/authors.ts");
 const manifestPath = join(root, ".generated/manifest.json");
 const searchIndexPath = join(root, ".generated/search.json");
 const ogManifestPath = join(root, ".generated/og.json");
+
+function isDescriptionFile(filePath: string): boolean {
+  return dirname(filePath) === descriptionsDir && filePath.endsWith(".json");
+}
 
 async function generateOgImages(manifest: Manifest): Promise<void> {
   // Paraglide rewrites its runtime during startup, so keep it out of Vite's config dependencies.
@@ -53,13 +58,15 @@ export function registryPlugin(): Plugin {
     },
     configureServer(server) {
       if (skip) return;
-      server.watcher.on("change", (file) => {
+      server.watcher.add(descriptionsDir);
+      const handleChange = (file: string) => {
         const changed = resolve(file);
-        if (changed !== sourcesPath && changed !== authorsPath) return;
+        const isRegistryInput = changed === sourcesPath || isDescriptionFile(changed);
+        if (!isRegistryInput && changed !== authorsPath) return;
         pendingRebuild = pendingRebuild
           .then(async () => {
             let manifest: Manifest;
-            if (changed === sourcesPath) {
+            if (isRegistryInput) {
               const sources: unknown = JSON.parse(await readFile(sourcesPath, "utf8"));
               manifest = await buildRegistry(sources);
             } else {
@@ -74,7 +81,10 @@ export function registryPlugin(): Plugin {
               `[registry] Failed to rebuild after ${changed}: ${error instanceof Error ? error.message : String(error)}`,
             );
           });
-      });
+      };
+      server.watcher.on("change", handleChange);
+      server.watcher.on("add", handleChange);
+      server.watcher.on("unlink", handleChange);
     },
   };
 }

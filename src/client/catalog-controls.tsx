@@ -77,10 +77,11 @@ function readCatalogCards(grid: HTMLElement): CatalogCardEntry[] {
 function computeRelevanceRanks(
   engine: SearchEngine,
   query: string,
+  locale?: string,
 ): Map<string, number> | undefined {
   const trimmed = query.trim();
   if (!trimmed) return undefined;
-  const hits = engine.search(trimmed);
+  const hits = engine.search(trimmed, locale);
   return new Map(hits.map((hit, index) => [hit.document.id, index]));
 }
 
@@ -161,7 +162,10 @@ function InteractiveCatalogControls({
   );
   const syncUrlOnChange = useRef(false);
 
-  const relevanceRanks = useMemo(() => computeRelevanceRanks(engine, query), [engine, query]);
+  const relevanceRanks = useMemo(
+    () => computeRelevanceRanks(engine, query, data.locale),
+    [engine, query, data.locale],
+  );
   const computed = useMemo(
     () => orderCatalogItems(cards, category, sort, relevanceRanks),
     [cards, category, sort, relevanceRanks],
@@ -273,7 +277,7 @@ export function enableCatalogControls(options?: {
     countElement,
     initial.category,
     initial.sort,
-    computeRelevanceRanks(engine, initial.query),
+    computeRelevanceRanks(engine, initial.query, data.locale),
   );
 
   // Use createRoot rather than hydrateRoot so Field/Select generated ids stay scoped to this subtree.

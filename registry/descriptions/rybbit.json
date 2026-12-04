@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Monitor live visitors and traffic across all your Rybbit websites from the menu bar, panel, notch, and desktop widget.",
+    "overview": "Connect Rybbit Cloud or a self-hosted Rybbit instance to automatically load every website your API key can access inside Metrix.Bar. Track combined online visitors in the menu bar and notch, switch between multi-site and per-site analytics in the panel, or add a small, medium, or large desktop widget.",
+    "highlights": [
+      "Automatically discovers websites across accessible organizations, with visitor sorting, drag-to-reorder ranking, and per-site visibility switches.",
+      "Switches across 24H, 7D, 30D, and 90D ranges with deltas for visitors, visits, views, views per visit, bounce rate, and visit duration.",
+      "Shows hourly or daily charts plus top pages, referrers, and countries for each website, with one-click links into Rybbit.",
+      "Polls 5-minute live visitors every minute and sends a one-time notification when visible websites exceed your threshold."
+    ],
+    "requirements": "Requires a Rybbit personal API key with analytics:read permission, plus your instance origin URL when using self-hosted Rybbit."
+  },
+  "zh-Hans": {
+    "summary": "在菜单栏、面板、刘海屏和桌面小组件中自动聚合监控多个 Rybbit 网站的访客与流量。",
+    "overview": "连接 Rybbit Cloud 或自托管 Rybbit 实例，在 Metrix.Bar 中自动加载账号有权限访问的全部网站并追踪实时流量。菜单栏与刘海屏展示汇总实时访客，面板可在多站列表与单站详情间切换，还支持小、中、大三种桌面小组件。",
+    "highlights": [
+      "自动发现有权限访问的组织下全部网站，支持按访客数排序、拖拽自定义排序及隐藏特定站点。",
+      "支持 24H、7D、30D、90D 周期切换，展示访客、访问、浏览量、每次访问浏览量、跳出率、访问时长及上期同比。",
+      "单站详情提供按小时或按天的访客与浏览量柱状图，以及页面、引荐来源与国家/地区排行，并可一键打开 Rybbit 网页端。",
+      "每分钟轮询过去 5 分钟在线人数，可见网站合计超过自定义访客阈值时发送通知，回落后再超重新提醒。"
+    ],
+    "requirements": "需要具有 analytics:read 权限的 Rybbit 个人 API 密钥；使用自托管实例时另需配置实例 API 端点。"
+  },
+  "zh-Hant": {
+    "summary": "在選單列、面板、瀏海螢幕與桌面小工具中自動彙總監控多個 Rybbit 網站的訪客與流量。",
+    "overview": "連接 Rybbit Cloud 或自行架設的 Rybbit 執行個體，在 Metrix.Bar 中自動載入有權存取的全部網站並掌握即時流量。選單列與瀏海螢幕顯示合計即時訪客，面板提供多站清單與單站詳情，並支援小、中、大三種桌面小工具。",
+    "highlights": [
+      "自動探索有權限存取的組織下所有網站，支援依訪客數排序、拖曳自訂排序及隱藏特定網站。",
+      "可切換 24H、7D、30D、90D 週期，檢視訪客、造訪、瀏覽量、每次造訪瀏覽量、跳出率、造訪時間與上期變化。",
+      "單站詳情提供按小時或按日長條圖，以及頁面、參照來源與國家/地區排行，並可一鍵在 Rybbit 開啟網站。",
+      "每分鐘輪詢過去 5 分鐘線上人數，可見網站總數超過自訂訪客門檻時通知一次，回落後再次超過時重新提醒。"
+    ],
+    "requirements": "需要具有 analytics:read 權限的 Rybbit 個人 API 金鑰；使用自行架設執行個體時另須設定 API 端點。"
+  },
+  "ja": {
+    "summary": "Rybbit の複数サイトのリアルタイム訪問者数とトラフィックをメニューバー、パネル、ノッチ、デスクトップウィジェットで監視できます。",
+    "overview": "Rybbit Cloud またはセルフホストの Rybbit に接続すると、アクセス可能な組織配下のウェブサイトを Metrix.Bar に自動読み込みして監視できます。メニューバーとノッチに合計オンライン訪問者数を表示し、パネルで一覧・詳細を切り替えられるほか、小・中・大のデスクトップウィジェットにも対応します。",
+    "highlights": [
+      "アクセス可能な全サイトを自動取得し、訪問者数順またはドラッグによるカスタム順の並べ替えと表示・非表示切替に対応します。",
+      "24H・7D・30D・90D を切り替え、訪問者、訪問、閲覧数、訪問あたり閲覧数、直帰率、滞在時間と前期比を確認できます。",
+      "時間別・日別の棒グラフに加え、ページ、参照元、国・地域のランキングを表示し、各サイトを Rybbit で直接開けます。",
+      "直近 5 分間のリアルタイム訪問者数を毎分取得し、表示中サイトの合計が設定したしきい値を超えると通知を送信します。"
+    ],
+    "requirements": "analytics:read 権限を持つ Rybbit の個人 API キーが必要です。セルフホスト環境ではインスタンスの API エンドポイントも指定します。"
+  },
+  "ko": {
+    "summary": "메뉴 막대, 패널, 노치, 데스크톱 위젯에서 모든 Rybbit 사이트의 실시간 방문자와 트래픽을 모니터링할 수 있습니다.",
+    "overview": "Rybbit Cloud 또는 자체 호스팅 Rybbit 인스턴스를 연결하면 접근 가능한 조직의 모든 웹사이트를 Metrix.Bar에서 자동으로 불러와 추적할 수 있습니다. 메뉴 막대와 노치에 합산 실시간 방문자 수를 표시하고, 패널에서 다중 사이트 목록과 상세 분석을 확인하며 소·중·대 데스크톱 위젯도 사용할 수 있습니다.",
+    "highlights": [
+      "접근 가능한 조직의 웹사이트를 자동 탐색하며, 방문자순 정렬, 드래그 사용자 지정 정렬, 사이트별 숨김 설정을 지원합니다.",
+      "24H, 7D, 30D, 90D 기간을 전환하며 방문자, 방문, 조회수, 방문당 조회수, 이탈률, 체류 시간과 이전 기간 대비 변화를 확인합니다.",
+      "시간별·일별 막대 차트와 인기 페이지, 리퍼러, 국가별 순위를 제공하며 Rybbit 웹 대시보드로 바로 이동할 수 있습니다.",
+      "최근 5분간 실시간 방문자를 매분 조회해 표시된 사이트 합계가 기준을 넘으면 1회 알림을 보내고, 하락 후 다시 넘을 때 재알림합니다."
+    ],
+    "requirements": "analytics:read 권한이 있는 Rybbit 개인 API 키가 필요하며, 자체 호스팅 인스턴스에서는 API 엔드포인트도 설정해야 합니다."
+  },
+  "fr": {
+    "summary": "Suivez les visiteurs en direct et le trafic de tous vos sites Rybbit depuis la barre des menus, le panneau, l'encoche et le widget de bureau.",
+    "overview": "Connectez Rybbit Cloud ou une instance Rybbit auto-hébergée pour charger automatiquement tous vos sites accessibles dans Metrix.Bar. Suivez le total des visiteurs en ligne dans la barre des menus et l'encoche, naviguez entre la vue globale et chaque site dans le panneau, ou ajoutez un widget de bureau petit, moyen ou grand.",
+    "highlights": [
+      "Découvre automatiquement les sites de vos organisations avec tri par visiteurs, glisser-déposer personnalisé et masquage par site.",
+      "Bascule entre 24H, 7D, 30D et 90D avec variations pour visiteurs, visites, vues, vues par visite, taux de rebond et durée.",
+      "Affiche des graphiques horaires ou quotidiens avec les pages, référents et pays principaux, ainsi qu'un lien direct vers Rybbit.",
+      "Interroge chaque minute les visiteurs actifs sur 5 minutes et vous avertit lorsque le total des sites visibles dépasse votre seuil."
+    ],
+    "requirements": "Nécessite une clé API personnelle Rybbit avec la permission analytics:read, ainsi que l'URL de votre instance en auto-hébergement."
+  },
+  "es": {
+    "summary": "Supervisa visitantes en vivo y tráfico de todos tus sitios Rybbit desde la barra de menús, el panel, el notch y el widget de escritorio.",
+    "overview": "Conecta Rybbit Cloud o una instancia autoalojada para cargar automáticamente todos los sitios web accesibles directamente en Metrix.Bar. Consulta el total en línea en la barra de menús y el notch, alterna entre la vista general y el detalle de cada sitio en el panel o añade un widget de escritorio pequeño, mediano o grande.",
+    "highlights": [
+      "Descubre automáticamente sitios en tus organizaciones con orden por visitantes, reordenación mediante arrastre y ocultación individual.",
+      "Alterna entre 24H, 7D, 30D y 90D con comparativa de visitantes, visitas, vistas, vistas por visita, tasa de rebote y duración.",
+      "Muestra gráficos por hora o por día junto con las principales páginas, referentes y países, con enlace directo a Rybbit.",
+      "Consulta cada minuto los visitantes activos de los últimos 5 minutos y envía una notificación si los sitios visibles superan tu umbral."
+    ],
+    "requirements": "Requiere una clave API personal de Rybbit con permiso analytics:read y la URL base de tu instancia si utilizas Rybbit autoalojado."
+  },
+  "de": {
+    "summary": "Überwache Live-Besucher und Traffic all deiner Rybbit-Websites in Menüleiste, Panel, Notch und Desktop-Widget.",
+    "overview": "Verbinde Rybbit Cloud oder eine selbst gehostete Rybbit-Instanz, um alle zugänglichen Websites automatisch in Metrix.Bar zu laden. Menüleiste und Notch zeigen die kombinierten Live-Besucher, das Panel bietet Listen- und Detailansichten, ergänzt durch kleine, mittlere und große Desktop-Widgets.",
+    "highlights": [
+      "Erkennt Websites über alle zugänglichen Organisationen automatisch und bietet Besuchersortierung, Drag-and-drop-Reihenfolge sowie Ausblenden.",
+      "Wechselt zwischen 24H, 7D, 30D und 90D mit Vergleichswerten für Besucher, Besuche, Aufrufe, Aufrufe pro Besuch, Absprungrate und Dauer.",
+      "Zeigt stündliche oder tägliche Diagramme sowie Top-Seiten, Referrer und Länder pro Website mit Direktlink zu Rybbit.",
+      "Prüft Live-Besucher der letzten 5 Minuten minütlich und benachrichtigt einmalig beim Überschreiten deines Schwellenwerts."
+    ],
+    "requirements": "Erfordert einen persönlichen Rybbit-API-Schlüssel mit analytics:read-Berechtigung sowie bei Selbsthosting die Basis-URL deiner Instanz."
+  },
+  "pt": {
+    "summary": "Acompanhe visitantes ao vivo e o tráfego de todos os seus sites Rybbit na barra de menus, painel, notch e widget de área de trabalho.",
+    "overview": "Conecte o Rybbit Cloud ou uma instância auto-hospedada para carregar automaticamente todos os sites acessíveis diretamente no Metrix.Bar. Veja o total de visitantes online na barra de menus e no notch, navegue da lista geral ao detalhe de cada site no painel ou use um widget de área de trabalho pequeno, médio ou grande.",
+    "highlights": [
+      "Descobre automaticamente sites nas organizações acessíveis, com ordenação por visitantes, reordenação por arrastar e opção de ocultar sites.",
+      "Alterna entre 24H, 7D, 30D e 90D com variação de visitantes, visitas, visualizações, visualizações por visita, taxa de rejeição e duração.",
+      "Exibe gráficos por hora ou por dia com as principais páginas, referenciadores e países de cada site, além de link direto para o Rybbit.",
+      "Consulta a cada minuto os visitantes ativos dos últimos 5 minutos e envia notificação quando os sites visíveis ultrapassam o limite."
+    ],
+    "requirements": "Requer uma chave de API pessoal do Rybbit com permissão analytics:read e a URL da instância ao usar Rybbit auto-hospedado."
+  }
+}

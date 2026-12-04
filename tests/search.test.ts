@@ -6,6 +6,7 @@ import {
   createSearchEngine,
   encodeSearchText,
   normalizeSearchText,
+  searchDocumentSummary,
   type SearchDocument,
 } from "../src/search.ts";
 
@@ -113,5 +114,40 @@ describe("full-text search engine", () => {
       },
     ]);
     expect(engine.search("黄历").map((hit) => hit.document.id)).toEqual(["exact-cjk", "scattered"]);
+  });
+
+  it("indexes localized descriptions for cross-language search and returns locale-matched summaries", () => {
+    const engine = createSearchEngine([
+      {
+        id: "lunar-tool",
+        name: "黄历",
+        category: "lifestyle",
+        description: "Check daily Chinese lunar almanac details from your menu bar.",
+        docs: "Runs locally.",
+        summaries: {
+          en: "Check daily Chinese lunar almanac details from your menu bar.",
+          "zh-Hans": "在菜单栏查看每日农历、宜忌与时辰吉凶。",
+          ja: "メニューバーで毎日の旧暦と吉凶を確認できます。",
+        },
+        guides: {
+          en: "Displays auspicious hours and lunar dates locally.",
+          "zh-Hans": "本机计算每日农历、宜忌与时辰吉凶。",
+          ja: "旧暦の日付や吉凶をローカルで計算して表示します。",
+        },
+        author: "alice",
+        repository: "alice/lunar",
+        stars: 10,
+      },
+    ]);
+
+    const enHits = engine.search("almanac", "en");
+    expect(enHits[0]?.document.id).toBe("lunar-tool");
+    expect(searchDocumentSummary(enHits[0]!.document, "zh-Hans")).toBe(
+      "在菜单栏查看每日农历、宜忌与时辰吉凶。",
+    );
+
+    const jaSnippetHit = engine.search("ローカル", "ja");
+    expect(jaSnippetHit[0]?.document.id).toBe("lunar-tool");
+    expect(jaSnippetHit[0]?.snippet).toContain("ローカル");
   });
 });

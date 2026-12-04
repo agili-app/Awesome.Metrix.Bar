@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Track live visitors and site traffic from Plausible Analytics across the menu bar, panel, notch, and desktop widget.",
+    "overview": "Connect a Plausible Cloud or self-hosted site to monitor live visitors and key traffic metrics directly in Metrix.Bar. Keep the 5-minute online count visible in the menu bar and notch, review full charts and top rankings in the panel, or add a small, medium, or large desktop widget.",
+    "highlights": [
+      "Displays live visitors from the last 5 minutes with per-minute polling in the menu bar, notch, panel, and desktop widget.",
+      "Switches across 24H, 7D, 30D, and 90D ranges with deltas for visitors, visits, views, views per visit, bounce rate, and visit duration.",
+      "Plots hourly or daily visitors and views alongside top pages, sources, and countries, with one-click access to open Plausible.",
+      "Triggers a one-time notification when live visitors exceed your threshold, re-arming automatically after traffic drops back down."
+    ],
+    "requirements": "Requires a Plausible Stats API key, your registered site ID domain, and the API base URL for Plausible Cloud or a self-hosted instance."
+  },
+  "zh-Hans": {
+    "summary": "在菜单栏、面板、刘海屏和桌面小组件中追踪 Plausible 网站的实时访客与流量。",
+    "overview": "连接 Plausible Cloud 或自托管实例中的站点，在 Metrix.Bar 中随时关注实时在线访客与核心流量指标。菜单栏和刘海屏持续展示过去 5 分钟在线人数，面板呈现完整图表与排行，另提供小、中、大三种桌面小组件。",
+    "highlights": [
+      "每分钟轮询过去 5 分钟内的在线访客数，并在菜单栏、刘海屏、面板与桌面小组件中同步显示。",
+      "支持 24H、7D、30D、90D 周期切换，展示访客、访问、浏览量、每次访问浏览量、跳出率、访问时长及上期同比。",
+      "提供按小时或按天的访客与浏览量柱状图，以及页面、来源与国家/地区三组排行，并可一键打开 Plausible 网页端。",
+      "可在设置中开启实时访客阈值提醒，超过阈值时通知一次，回落至阈值及以下后下次再超重新通知。"
+    ],
+    "requirements": "需要具备 Stats API 权限的 Plausible Cloud 或自托管实例、已注册的站点 ID 域名及 Stats API 密钥。"
+  },
+  "zh-Hant": {
+    "summary": "在選單列、面板、瀏海螢幕與桌面小工具中追蹤 Plausible 網站的即時訪客與流量。",
+    "overview": "連接 Plausible Cloud 或自行架設執行個體中的網站，在 Metrix.Bar 中隨時掌握即時訪客與核心流量數據。選單列與瀏海螢幕顯示過去 5 分鐘線上人數，面板提供完整圖表與排行，並支援小、中、大三種桌面小工具。",
+    "highlights": [
+      "每分鐘輪詢過去 5 分鐘的即時線上訪客數，同步顯示於選單列、瀏海螢幕、面板與桌面小工具。",
+      "可切換 24H、7D、30D、90D 週期，檢視訪客、造訪、瀏覽量、每次造訪瀏覽量、跳出率、造訪時間與上期變化。",
+      "提供按小時或按日的訪客與瀏覽量長條圖，以及頁面、來源與國家/地區排行，並可一鍵在 Plausible 開啟網站。",
+      "可在設定中開啟即時訪客門檻通知，超過門檻時提醒一次，回落至門檻以下後再次超過時重新通知。"
+    ],
+    "requirements": "需要支援 Stats API 的 Plausible Cloud 或自行架設執行個體、已註冊的網站 ID 網域及 Stats API 金鑰。"
+  },
+  "ja": {
+    "summary": "Plausible のリアルタイム訪問者数とサイトトラフィックをメニューバー、パネル、ノッチ、デスクトップウィジェットで追跡できます。",
+    "overview": "Plausible Cloud またはセルフホスト版の対象サイトを接続し、オンライン訪問者数と主要な分析指標を Metrix.Bar で確認できます。メニューバーとノッチに直近 5 分間の訪問者数を常時表示し、パネルでグラフやランキングを閲覧できるほか、小・中・大のデスクトップウィジェットにも対応します。",
+    "highlights": [
+      "直近 5 分間のリアルタイム訪問者数を毎分取得し、メニューバー、ノッチ、パネル、デスクトップウィジェットに反映します。",
+      "24H・7D・30D・90D を切り替え、訪問者、訪問、閲覧数、訪問あたり閲覧数、直帰率、滞在時間と前期比を表示します。",
+      "時間別・日別の訪問者・閲覧数グラフに加え、ページ、流入元、国・地域のランキングを確認でき、Plausible 本体もすぐ開けます。",
+      "リアルタイム訪問者数が設定したしきい値を超えると一度通知し、しきい値以下に戻った後の再超過で再び通知します。"
+    ],
+    "requirements": "Stats API を利用できる Plausible Cloud またはセルフホストインスタンス、登録済みサイト ID ドメイン、Stats API キーが必要です。"
+  },
+  "ko": {
+    "summary": "메뉴 막대, 패널, 노치, 데스크톱 위젯에서 Plausible Analytics의 실시간 방문자와 사이트 트래픽을 추적할 수 있습니다.",
+    "overview": "Plausible Cloud 또는 자체 호스팅 인스턴스의 사이트를 연결해 실시간 방문자와 주요 트래픽 지표를 Metrix.Bar에서 바로 확인할 수 있습니다. 메뉴 막대와 노치에 최근 5분간 온라인 방문자 수를 표시하고, 패널에서 차트와 순위를 조회하며 소·중·대 데스크톱 위젯으로도 확인할 수 있습니다.",
+    "highlights": [
+      "최근 5분간 실시간 방문자 수를 매분 갱신해 메뉴 막대, 노치, 패널, 데스크톱 위젯에 표시합니다.",
+      "24H, 7D, 30D, 90D 기간을 전환하며 방문자, 방문, 조회수, 방문당 조회수, 이탈률, 체류 시간과 전기 대비 변화를 확인합니다.",
+      "시간별·일별 방문자 및 조회수 막대 차트와 인기 페이지, 유입 출처, 국가별 순위를 제공하며 Plausible 웹에서 바로 열 수 있습니다.",
+      "실시간 방문자 수가 설정한 기준을 넘으면 1회 알림을 보내고, 기준 이하로 내려간 뒤 다시 넘을 때 재알림합니다."
+    ],
+    "requirements": "Stats API 접근 권한이 있는 Plausible Cloud 또는 자체 호스팅 인스턴스, 등록된 사이트 ID 도메인, Stats API 키가 필요합니다."
+  },
+  "fr": {
+    "summary": "Suivez les visiteurs en direct et le trafic Plausible Analytics depuis la barre des menus, le panneau, l'encoche et le widget de bureau.",
+    "overview": "Connectez un site Plausible Cloud ou auto-hébergé pour consulter les visiteurs en direct et vos indicateurs clés dans Metrix.Bar. Gardez le nombre de visiteurs des 5 dernières minutes dans la barre des menus et l'encoche, consultez les graphiques dans le panneau ou ajoutez un widget de bureau petit, moyen ou grand.",
+    "highlights": [
+      "Actualise chaque minute le nombre de visiteurs en ligne sur les 5 dernières minutes dans la barre des menus, l'encoche et le panneau.",
+      "Bascule entre 24H, 7D, 30D et 90D avec variations pour les visiteurs, visites, vues, vues par visite, taux de rebond et durée.",
+      "Affiche des graphiques horaires ou quotidiens avec les pages, sources et pays principaux, plus un accès direct à Plausible.",
+      "Envoie une notification unique lorsque les visiteurs en direct dépassent votre seuil, puis se réarme après retour sous la limite."
+    ],
+    "requirements": "Nécessite une clé Stats API Plausible, le domaine Site ID enregistré et l'URL de base de Plausible Cloud ou de votre instance auto-hébergée."
+  },
+  "es": {
+    "summary": "Sigue visitantes en vivo y tráfico de Plausible Analytics desde la barra de menús, el panel, el notch y el widget de escritorio.",
+    "overview": "Conecta un sitio de Plausible Cloud o autoalojado para consultar visitantes en vivo y métricas clave directamente en Metrix.Bar. Mantén visible el recuento de los últimos 5 minutos en la barra de menús y el notch, revisa gráficas y listas en el panel o añade un widget de escritorio pequeño, mediano o grande.",
+    "highlights": [
+      "Consulta cada minuto los visitantes activos de los últimos 5 minutos en la barra de menús, el notch, el panel y el widget de escritorio.",
+      "Alterna entre 24H, 7D, 30D y 90D con comparativa de visitantes, visitas, vistas, vistas por visita, tasa de rebote y duración.",
+      "Muestra gráficos por hora o por día junto con las principales páginas, fuentes y países, con acceso directo para abrir Plausible.",
+      "Envía una notificación única cuando los visitantes en vivo superan tu umbral y vuelve a armarse cuando descienden por debajo."
+    ],
+    "requirements": "Requiere una clave Stats API de Plausible, el dominio Site ID registrado y la URL base de Plausible Cloud o tu instancia autoalojada."
+  },
+  "de": {
+    "summary": "Verfolge Live-Besucher und Website-Traffic von Plausible Analytics in Menüleiste, Panel, Notch und Desktop-Widget.",
+    "overview": "Verbinde eine Website aus Plausible Cloud oder einer selbst gehosteten Instanz, um Live-Besucher und zentrale Kennzahlen direkt in Metrix.Bar zu verfolgen. Menüleiste und Notch zeigen die Besucher der letzten 5 Minuten, das Panel liefert Diagramme und Top-Listen, ergänzt durch kleine, mittlere und große Desktop-Widgets.",
+    "highlights": [
+      "Fragt Live-Besucher der letzten 5 Minuten minütlich ab und zeigt sie in Menüleiste, Notch, Panel und Desktop-Widget.",
+      "Wechselt zwischen 24H, 7D, 30D und 90D mit Vergleichswerten für Besucher, Besuche, Aufrufe, Aufrufe pro Besuch, Absprungrate und Dauer.",
+      "Stellt stündliche oder tägliche Diagramme sowie Top-Seiten, Quellen und Länder dar und öffnet Plausible mit einem Klick.",
+      "Sendet eine einmalige Benachrichtigung beim Überschreiten deines Besucherschwellenwerts und aktiviert sich nach dem Rückgang erneut."
+    ],
+    "requirements": "Erfordert einen Plausible-Stats-API-Schlüssel, die registrierte Site-ID-Domain und die API-Basis-URL für Plausible Cloud oder eine eigene Instanz."
+  },
+  "pt": {
+    "summary": "Monitore visitantes ao vivo e tráfego do Plausible Analytics na barra de menus, painel, notch e widget de área de trabalho.",
+    "overview": "Conecte um site do Plausible Cloud ou auto-hospedado para acompanhar visitantes online e métricas essenciais no Metrix.Bar. Veja os visitantes dos últimos 5 minutos na barra de menus e no notch, explore gráficos e rankings no painel ou use um widget de área de trabalho pequeno, médio ou grande.",
+    "highlights": [
+      "Atualiza a cada minuto os visitantes ativos dos últimos 5 minutos na barra de menus, notch, painel e widget de área de trabalho.",
+      "Alterna entre 24H, 7D, 30D e 90D com variação de visitantes, visitas, visualizações, visualizações por visita, taxa de rejeição e duração.",
+      "Exibe gráficos por hora ou por dia junto com as principais páginas, origens e países, além de atalho para abrir o Plausible.",
+      "Envia notificação única quando os visitantes ao vivo ultrapassam o limite definido e rearma automaticamente quando o número cai."
+    ],
+    "requirements": "Requer uma chave Stats API do Plausible, o domínio Site ID registrado e a URL base da API do Plausible Cloud ou instância auto-hospedada."
+  }
+}

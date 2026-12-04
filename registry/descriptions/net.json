@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Diagnose exit IP purity, proxy vs. direct latency, TLS, DNS, UDP 443, and 12 streaming and AI services at a glance.",
+    "overview": "Run automated network diagnostics across the menu bar, panel, notch, and desktop widgets every 15 minutes and whenever your connection changes or wakes. Evaluate exit IP quality, proxy and direct round-trip latency, DNS consistency, and service reachability in one view.",
+    "highlights": [
+      "Combine ip-api, ipwho.is, ipapi.is, and ipinfo to compute an exit IP purity score and risk rating, with optional IP masking for privacy.",
+      "Measure proxy and direct HTTP latency separately from real TCP+TLS handshake times, compare system DNS against 1.1.1.1, and run an approximate UDP 443 probe alongside HTTP/3.",
+      "Check 12 streaming and AI services (Netflix, Disney+, Spotify, TikTok, YouTube, Prime Video, ChatGPT, Claude, Gemini, DeepSeek, Grok, Perplexity) with change and recovery alerts.",
+      "Export a shareable panel image or full diagnostic JSON, pause automatically on battery sleep, and optionally read live policy, node, and protocol data from the Surge HTTP API or a remote snapshot."
+    ],
+    "requirements": "Works out of the box via public network probes with no account required; optionally add a Surge HTTP API URL with x-key or a remote snapshot URL for live proxy policy and node details."
+  },
+  "zh-Hans": {
+    "summary": "一站查看出口 IP 纯净度、代理与直连延迟、TLS 握手、DNS、UDP 443 及 12 项流媒体和 AI 服务可用性。",
+    "overview": "在菜单栏、面板、刘海屏和桌面小组件中持续监测网络质量，默认每 15 分钟并在切网或唤醒后自动重测。一次即可核验出口 IP 风险、代理与直连延迟、DNS 一致性及主流流媒体与 AI 服务连通性。",
+    "highlights": [
+      "融合 ip-api、ipwho.is、ipapi.is 与 ipinfo 四源结果给出出口 IP 纯净评分与风险等级，并支持出口 IP 打码保护隐私。",
+      "区分代理与直连 HTTP 延迟及真实 TCP+TLS 握手耗时，对照系统与 1.1.1.1 DNS 解析，并列展示 HTTP/3 与 UDP 443 近似探测结果。",
+      "检测 Netflix、Disney+、Spotify、TikTok、YouTube、Prime Video、ChatGPT、Claude、Gemini、DeepSeek、Grok、Perplexity 共 12 项服务，并在状态变化或恢复时通知。",
+      "支持一键导出分享图与完整诊断 JSON，合盖省电时自动暂停，并可选接入 Surge HTTP API 或远程快照读取实时策略、当前节点与协议。"
+    ],
+    "requirements": "默认直接通过公开网络接口自测，无需账号或密钥；可选配置 Surge HTTP API 与 x-key 或远程快照地址以查看实时出站策略与节点信息。"
+  },
+  "zh-Hant": {
+    "summary": "一次檢視出口 IP 純淨度、代理與直連延遲、TLS 交握、DNS、UDP 443 及 12 項串流與 AI 服務狀態。",
+    "overview": "透過選單列、面板、瀏海螢幕與桌面小工具持續診斷網路品質，每 15 分鐘及切換網路或喚醒後自動重測。一站掌握出口 IP 風險、代理與直連延遲、DNS 一致性，以及常用串流與 AI 服務可用性。",
+    "highlights": [
+      "整合 ip-api、ipwho.is、ipapi.is 與 ipinfo 四來源資料評估出口 IP 純淨分數與風險等級，並支援出口 IP 遮罩以保護隱私。",
+      "區分代理與直連 HTTP 延遲及真實 TCP+TLS 交握耗時，對照系統與 1.1.1.1 DNS 解析，並同步呈現 HTTP/3 與 UDP 443 近似探測。",
+      "檢測 Netflix、Disney+、Spotify、TikTok、YouTube、Prime Video、ChatGPT、Claude、Gemini、DeepSeek、Grok 與 Perplexity 共 12 項服務，狀態變動或恢復時發出通知。",
+      "支援一鍵匯出分享圖或完整診斷 JSON，電池休眠時自動暫停，並可選填 Surge HTTP API 或遠端快照以讀取即時策略、節點與協定。"
+    ],
+    "requirements": "預設透過公開網路端點進行本機檢測，無須帳號或金鑰；可選填 Surge HTTP API 與 x-key 或遠端快照網址以讀取即時出站策略與節點資訊。"
+  },
+  "ja": {
+    "summary": "出口 IP の清浄度、プロキシ/直結遅延、TLS・DNS・UDP 443、12 種の動画/AI サービスを一目で診断。",
+    "overview": "メニューバー、パネル、ノッチ、デスクトップウィジェットから 15 分ごと、および回線切替やスリープ復帰時に自動でネットワークを診断できます。出口 IP の品質、遅延、DNS 比較、主要サービスの到達性をまとめて確認できます。",
+    "highlights": [
+      "ip-api・ipwho.is・ipapi.is・ipinfo の 4 ソースを統合して出口 IP の清浄度スコアとリスク評価を算出し、IP マスク表示にも対応します。",
+      "プロキシ・直結の HTTP 往復遅延と実 TCP+TLS ハンドシェイク時間を分けて計測し、システム DNS と 1.1.1.1 の比較および HTTP/3・UDP 443 近似検査を行います。",
+      "Netflix・Disney+・Spotify・TikTok・YouTube・Prime Video と ChatGPT・Claude・Gemini・DeepSeek・Grok・Perplexity の計 12 サービスを検査し、変化や復旧を通知します。",
+      "共有画像や診断 JSON の保存、バッテリー休止時の自動停止に加え、任意で Surge HTTP API やリモートスナップショットから現在のポリシー・ノード・プロトコルを取得できます。"
+    ],
+    "requirements": "公開ネットワークの検査のみでアカウント不要です。現在のポリシーやノード情報を表示する場合は、任意で Surge HTTP API と x-key またはリモートスナップショット URL を設定できます。"
+  },
+  "ko": {
+    "summary": "출구 IP 청정도, 프록시·직결 지연, TLS·DNS·UDP 443 및 12개 스트리밍·AI 서비스 상태를 한눈에 진단하세요.",
+    "overview": "메뉴 막대, 패널, 노치, 데스크톱 위젯에서 15분마다 그리고 네트워크 전환·절전 복귀 시 자동으로 네트워크를 진단합니다. 출구 IP 위험도, 프록시와 직결 지연, DNS 비교, 주요 서비스 접근 가능 여부를 한 화면에서 확인하세요.",
+    "highlights": [
+      "ip-api, ipwho.is, ipapi.is, ipinfo 4개 소스를 통합해 출구 IP 청정도 점수와 위험 등급을 계산하며 개인정보 보호용 IP 마스킹을 지원합니다.",
+      "프록시·직결 HTTP 왕복 지연과 실제 TCP+TLS 핸드셰이크 시간을 구분해 측정하고, 시스템 DNS와 1.1.1.1 비교 및 HTTP/3·UDP 443 근사 탐지를 수행합니다.",
+      "Netflix, Disney+, Spotify, TikTok, YouTube, Prime Video, ChatGPT, Claude, Gemini, DeepSeek, Grok, Perplexity 등 12개 서비스를 점검하고 상태 변화·복구 알림을 보냅니다.",
+      "공유 이미지와 전체 진단 JSON 내보내기, 배터리 절전 시 자동 일시 중지를 지원하며, 선택적으로 Surge HTTP API나 원격 스냅샷으로 실시간 정책과 노드·프로토콜을 표시합니다."
+    ],
+    "requirements": "공개 네트워크 점검으로 계정이나 키 없이 바로 동작합니다. 실시간 아웃바운드 정책과 노드 정보를 보려면 선택적으로 Surge HTTP API와 x-key 또는 원격 스냅샷 URL을 입력하세요."
+  },
+  "fr": {
+    "summary": "Diagnostiquez pureté d'IP, latence proxy/directe, TLS, DNS, UDP 443 et 12 services streaming et IA d'un coup d'œil.",
+    "overview": "Surveillez la qualité de votre réseau dans la barre des menus, le panneau, l'encoche et les widgets de bureau toutes les 15 minutes ainsi qu'à chaque changement de réseau ou réveil. Vérifiez en un regard la réputation de l'IP de sortie, les latences, le DNS et l'accès aux services.",
+    "highlights": [
+      "Combine ip-api, ipwho.is, ipapi.is et ipinfo pour calculer un score de pureté et un niveau de risque de l'IP de sortie, avec masquage d'IP optionnel.",
+      "Mesure séparément les latences HTTP proxy/directes et le handshake TCP+TLS réel, compare le DNS système à 1.1.1.1 et teste HTTP/3 ainsi qu'une sonde UDP 443 approximative.",
+      "Vérifie 12 services de streaming et d'IA (Netflix, Disney+, Spotify, TikTok, YouTube, Prime Video, ChatGPT, Claude, Gemini, DeepSeek, Grok, Perplexity) avec alertes de changement.",
+      "Exporte une image de partage ou le JSON de diagnostic complet, se met en pause sur batterie en veille et lit en option la politique et le nœud via l'API HTTP Surge ou un instantané distant."
+    ],
+    "requirements": "Fonctionne directement via des sondes réseau publiques sans compte ; ajoutez en option l'API HTTP Surge avec x-key ou une URL d'instantané distant pour afficher la politique et le nœud actifs."
+  },
+  "es": {
+    "summary": "Diagnostica pureza de IP de salida, latencia proxy/directa, TLS, DNS, UDP 443 y 12 servicios de streaming e IA.",
+    "overview": "Ejecuta diagnósticos automáticos de red desde la barra de menús, el panel, el notch y los widgets de escritorio cada 15 minutos y al cambiar de red o reanudar el equipo. Comprueba en una vista la calidad de la IP, latencias, DNS y disponibilidad de servicios.",
+    "highlights": [
+      "Combina ip-api, ipwho.is, ipapi.is e ipinfo para calcular la puntuación de pureza y el riesgo de tu IP de salida, con opción para ocultar parte de la IP.",
+      "Mide la latencia HTTP proxy y directa por separado del handshake TCP+TLS real, compara el DNS del sistema con 1.1.1.1 y muestra HTTP/3 junto con una sonda aproximada UDP 443.",
+      "Comprueba 12 servicios de streaming e IA (Netflix, Disney+, Spotify, TikTok, YouTube, Prime Video, ChatGPT, Claude, Gemini, DeepSeek, Grok y Perplexity) con alertas de cambio y recuperación.",
+      "Permite exportar una imagen compartible o el JSON completo de diagnóstico, se pausa al suspender con batería y opcionalmente lee política y nodo en vivo desde la API HTTP de Surge o una instantánea remota."
+    ],
+    "requirements": "Funciona de inmediato mediante sondas de red públicas sin cuentas ni claves; opcionalmente añade la API HTTP de Surge con x-key o una URL de instantánea remota para ver política y nodo en vivo."
+  },
+  "de": {
+    "summary": "Prüfe Exit-IP-Reinheit, Proxy-/Direkt-Latenz, TLS, DNS, UDP 443 und 12 Streaming- sowie KI-Dienste auf einen Blick.",
+    "overview": "Führe automatische Netzwerkdiagnosen über Menüleiste, Panel, Notch und Desktop-Widgets alle 15 Minuten sowie bei Netzwechsel oder Aufwachen aus. Beurteile Exit-IP-Qualität, Proxy- und Direktlatenz, DNS-Abgleich und Erreichbarkeit wichtiger Dienste in einer Ansicht.",
+    "highlights": [
+      "Kombiniert ip-api, ipwho.is, ipapi.is und ipinfo zu einem Reinheitswert und Risikoprofil für die Exit-IP – auf Wunsch mit IP-Maskierung.",
+      "Misst Proxy- und direkte HTTP-Latenzen getrennt vom echten TCP+TLS-Handshake, vergleicht System-DNS mit 1.1.1.1 und prüft HTTP/3 samt näherungsweiser UDP-443-Sonde.",
+      "Prüft 12 Streaming- und KI-Dienste (Netflix, Disney+, Spotify, TikTok, YouTube, Prime Video, ChatGPT, Claude, Gemini, DeepSeek, Grok, Perplexity) inklusive Status- und Entwarnungsbenachrichtigungen.",
+      "Exportiert ein teilbares Bild oder vollständiges Diagnose-JSON, pausiert im Akkubetrieb bei Ruhezustand und liest optional Live-Regeln, Knoten und Protokolle über die Surge-HTTP-API oder einen Remote-Snapshot."
+    ],
+    "requirements": "Funktioniert direkt über öffentliche Netzwerksonden ohne Konto; optional lassen sich Surge-HTTP-API mit x-key oder eine Remote-Snapshot-URL für Live-Richtlinien und Knoten hinterlegen."
+  },
+  "pt": {
+    "summary": "Diagnostique pureza do IP de saída, latência proxy/direta, TLS, DNS, UDP 443 e 12 serviços de streaming e IA.",
+    "overview": "Execute diagnósticos automáticos de rede pela barra de menus, painel, notch e widgets de área de trabalho a cada 15 minutos e sempre que a rede mudar ou o sistema acordar. Avalie qualidade do IP de saída, latências, DNS e disponibilidade de serviços em uma única tela.",
+    "highlights": [
+      "Combina ip-api, ipwho.is, ipapi.is e ipinfo para calcular a pontuação de pureza e o nível de risco do IP de saída, com opção de mascarar o IP.",
+      "Mede latência HTTP de proxy e direta separadamente do handshake TCP+TLS real, compara o DNS do sistema com 1.1.1.1 e exibe HTTP/3 junto à sondagem aproximada de UDP 443.",
+      "Testa 12 serviços de streaming e IA (Netflix, Disney+, Spotify, TikTok, YouTube, Prime Video, ChatGPT, Claude, Gemini, DeepSeek, Grok e Perplexity) com alertas de mudança e recuperação.",
+      "Exporta imagem compartilhável ou JSON completo de diagnóstico, pausa automaticamente na suspensão por bateria e opcionalmente lê política, nó e protocolo via API HTTP do Surge ou snapshot remoto."
+    ],
+    "requirements": "Funciona imediatamente por sondas públicas de rede sem conta ou chave; opcionalmente informe a API HTTP do Surge com x-key ou uma URL de snapshot remoto para exibir política e nó em tempo real."
+  }
+}

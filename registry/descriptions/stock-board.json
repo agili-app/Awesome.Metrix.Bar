@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Monitor US, Hong Kong, and China A-share quotes with intraday and daily candlestick charts across your menu bar, panel, and desktop widget.",
+    "overview": "Track a custom watchlist of US, Hong Kong, and China A-share stocks plus major indices from Eastmoney in your menu bar, panel, and desktop widget. Multi-symbol lists refresh in batches every 15 seconds sorted by percentage change, while clicking any item loads intraday and daily candlestick charts on demand. Single-symbol setups open directly into the detail view, and the menu bar stays pinned to your first ticker.",
+    "highlights": [
+      "Batch-refreshes watchlist quotes every 15 seconds via Eastmoney and loads intraday area charts and 120-day daily candlesticks on click.",
+      "Shows detailed stats including open, high, low, previous close, amplitude, volume, turnover, turnover rate, P/E, and P/B when available.",
+      "Supports flexible symbol syntax: market prefixes (US, HK, SH, SZ, BJ, IDX), numeric Eastmoney secids, or bare tickers with auto-detection.",
+      "Marks tickers hitting your custom percentage change threshold and includes small and medium desktop widgets."
+    ],
+    "requirements": "Requires internet access to Eastmoney public quote endpoints and a comma-separated symbol list; no account or API key needed."
+  },
+  "zh-Hans": {
+    "summary": "在菜单栏、面板与桌面小组件中追踪美股、港股和 A 股行情，支持分时与日 K。",
+    "overview": "通过东方财富公开行情在菜单栏、面板和桌面小组件中追踪美股、港股、A 股及主要指数。多标的模式每 15 秒批量刷新并按涨跌幅排序，点击任意标的按需查看分时走势与日 K 蜡烛图；单标的模式直接展示详情，菜单栏始终固定跟随配置中的首个标的。",
+    "highlights": [
+      "每 15 秒批量刷新自选报价，按需加载当日分时面积图与近 120 天日 K 蜡烛图。",
+      "详情页展示开盘、最高、最低、昨收、振幅，以及成交量、成交额、换手率、市盈率和市净率。",
+      "支持 US/HK/SH/SZ/BJ/IDX 前缀、东方财富市场号（如 105.AAPL）及裸代码自动识别市场。",
+      "支持自定义涨跌幅异动提醒阈值并在达标时显示标记，提供小号和中号桌面小组件。"
+    ],
+    "requirements": "需要联网访问东方财富公开行情接口并填写自选标的列表，无需账号或 API 密钥。"
+  },
+  "zh-Hant": {
+    "summary": "在選單列、面板與桌面小工具中追蹤美股、港股與 A 股行情，支援分時與日 K。",
+    "overview": "透過東方財富公開報價在選單列、面板與桌面小工具即時查看美股、港股、A 股及主要指數。多標的模式每 15 秒批次更新並依漲跌幅排序，點擊任一標的按需載入分時走勢與日 K 線；單標的模式直接顯示詳情，選單列則固定跟隨設定中的第一檔標的。",
+    "highlights": [
+      "每 15 秒批次更新自選報價，點擊後按需載入當日分時圖與近 120 日日 K 蠟燭圖。",
+      "詳情頁呈現開盤、最高、最低、昨收、振幅，以及成交量、成交額、換手率、本益比與股價淨值比。",
+      "支援 US/HK/SH/SZ/BJ/IDX 前綴、東方財富市場代碼及裸代碼自動判斷市場。",
+      "可自訂漲跌幅異動提醒門檻並於達標時加上標記，同時提供小號與中號桌面小工具。"
+    ],
+    "requirements": "需連線存取東方財富公開行情介面並設定自選標的清單，無需帳號或 API 金鑰。"
+  },
+  "ja": {
+    "summary": "米国・香港・中国A株の株価と日中・日足チャートをメニューバー、パネル、デスクトップウィジェットで確認できます。",
+    "overview": "Eastmoneyの公開データを使い、米国株・香港株・中国A株および主要指数のウォッチリストをメニューバー、パネル、デスクトップウィジェットで監視できます。複数銘柄は15秒ごとに一括更新して騰落率順に並べ、クリック時に日中チャートと日足ローソク足を読み込みます。単一銘柄では詳細を直接表示し、メニューバーは先頭銘柄を固定表示します。",
+    "highlights": [
+      "15秒ごとに複数銘柄を一括取得し、クリック時に当日の日中エリアチャートと直近120日の日足ローソク足を表示。",
+      "始値・高値・安値・前日終値・値幅に加え、出来高・売買代金・回転率・PER・PBRを確認可能。",
+      "US/HK/SH/SZ/BJ/IDX接頭辞、Eastmoney市場コード、コード単体入力による自動市場判別に対応。",
+      "設定した騰落率しきい値を超えた銘柄に警告マークを表示し、小・中サイズのデスクトップウィジェットに対応。"
+    ],
+    "requirements": "Eastmoney公開APIへのインターネット接続と監視銘柄リストの設定が必要です。アカウントやAPIキーは不要です。"
+  },
+  "ko": {
+    "summary": "메뉴 막대, 패널, 데스크톱 위젯에서 미국·홍콩·중국 A주 시세와 분봉·일봉 차트를 확인합니다.",
+    "overview": "Eastmoney 공개 시세를 통해 미국·홍콩·중국 A주와 주요 지수를 메뉴 막대, 패널, 데스크톱 위젯에서 추적할 수 있습니다. 여러 종목은 15초마다 일괄 갱신해 등락률순으로 정렬하며 클릭 시 장중 차트와 일봉 캔들 차트를 불러옵니다. 단일 종목은 상세 화면을 바로 열고 메뉴 막대는 첫 번째 설정 종목을 고정 표시합니다.",
+    "highlights": [
+      "15초마다 관심 종목 시세를 일괄 새로고침하고 클릭 시 당일 분봉 영역 차트와 최근 120일 일봉 캔들 차트를 표시합니다.",
+      "시가·고가·저가·전일 종가·변동폭과 함께 거래량·거래대금·회전율·PER·PBR 지표를 제공합니다.",
+      "US/HK/SH/SZ/BJ/IDX 접두사, Eastmoney 시장 코드, 순수 티커 자동 시장 감지를 모두 지원합니다.",
+      "설정한 등락률 임계값 도달 시 경고 표시를 띄우며 소형·중형 데스크톱 위젯을 제공합니다."
+    ],
+    "requirements": "Eastmoney 공개 시세 API에 접속할 인터넷 연결과 종목 목록 설정이 필요하며 계정이나 API 키는 필요하지 않습니다."
+  },
+  "fr": {
+    "summary": "Suivez actions US, Hong Kong et Chine A avec graphiques intrajournaliers et chandeliers dans la barre des menus, le panneau et le widget de bureau.",
+    "overview": "Surveillez votre liste d'actions américaines, hongkongaises, chinoises (A-shares) et d'indices majeurs via Eastmoney dans la barre des menus, le panneau et le widget de bureau. Les listes actualisent les cours par lot toutes les 15 secondes triés par variation, et un clic charge le graphique intrajournalier et les chandeliers quotidiens. Avec un seul titre, la vue détaillée s'ouvre directement.",
+    "highlights": [
+      "Actualise les cours par lot toutes les 15 secondes via Eastmoney et charge à la demande le graphique intrajournalier et les chandeliers sur 120 jours.",
+      "Affiche ouverture, haut, bas, clôture précédente, amplitude ainsi que volume, montant échangé, rotation, PER et P/B selon disponibilité.",
+      "Accepte les préfixes de marché (US, HK, SH, SZ, BJ, IDX), les identifiants numériques Eastmoney ou des codes bruts avec détection automatique.",
+      "Signale les titres dépassant votre seuil de variation configurable et propose des widgets de bureau petit et moyen format."
+    ],
+    "requirements": "Nécessite un accès Internet aux flux publics Eastmoney et une liste de symboles séparés par des virgules ; aucun compte ni clé API requis."
+  },
+  "es": {
+    "summary": "Sigue cotizaciones de EE. UU., Hong Kong y China A con gráficos intradía y velas diarias en la barra de menús, el panel y el widget de escritorio.",
+    "overview": "Supervisa acciones de EE. UU., Hong Kong, China A e índices principales desde Eastmoney en la barra de menús, el panel y el widget de escritorio. Con varios valores se actualizan por lotes cada 15 segundos ordenados por variación y, al hacer clic, se cargan el gráfico intradía y las velas diarias; con un solo valor se abre directamente la vista detallada.",
+    "highlights": [
+      "Actualiza la lista por lotes cada 15 segundos con Eastmoney y carga bajo demanda el gráfico intradía y las velas diarias de 120 días.",
+      "Muestra apertura, máximo, mínimo, cierre previo y amplitud, además de volumen, importe negociado, rotación, PER y P/B cuando están disponibles.",
+      "Admite prefijos de mercado (US, HK, SH, SZ, BJ, IDX), códigos numéricos de Eastmoney o símbolos simples con detección automática.",
+      "Marca los valores que alcanzan tu umbral de variación configurable e incluye widgets de escritorio en tamaño pequeño y mediano."
+    ],
+    "requirements": "Requiere acceso a Internet a los datos públicos de Eastmoney y una lista de símbolos separados por comas; sin cuenta ni clave API."
+  },
+  "de": {
+    "summary": "Verfolge US-, Hongkong- und China-A-Aktien mit Intraday- und Tages-Candlesticks in Menüleiste, Panel und Desktop-Widget.",
+    "overview": "Überwache eine eigene Liste aus US-, Hongkong- und China-A-Aktien sowie großen Indizes über Eastmoney in der Menüleiste, im Panel und im Desktop-Widget. Mehrere Titel werden alle 15 Sekunden gebündelt aktualisiert und nach Veränderung sortiert; ein Klick lädt Intraday- und Tages-Kerzencharts bei Bedarf. Bei einem einzelnen Wert öffnet sich direkt die Detailansicht.",
+    "highlights": [
+      "Aktualisiert Watchlist-Kurse alle 15 Sekunden per Sammelaufruf über Eastmoney und lädt Intraday- sowie 120-Tage-Candlestick-Charts per Klick.",
+      "Zeigt Eröffnung, Hoch, Tief, Vortagesschluss, Spanne sowie verfügbare Kennzahlen wie Volumen, Umsatz, Umschlag, KGV und KBV.",
+      "Unterstützt Marktpräfixe (US, HK, SH, SZ, BJ, IDX), numerische Eastmoney-IDs oder reine Codes mit automatischer Markterkennung.",
+      "Hebt Werte ab deiner konfigurierbaren Veränderungsschwelle hervor und bietet kleine sowie mittlere Desktop-Widgets."
+    ],
+    "requirements": "Benötigt Internetzugriff auf öffentliche Eastmoney-Kursdaten und eine kommagetrennte Symbolliste; kein Konto oder API-Schlüssel nötig."
+  },
+  "pt": {
+    "summary": "Monitore ações dos EUA, Hong Kong e China A com gráficos intradiários e velas diárias na barra de menus, no painel e no widget de área de trabalho.",
+    "overview": "Acompanhe ações dos EUA, de Hong Kong, da China A e grandes índices pela Eastmoney na barra de menus, no painel e no widget de área de trabalho. Listas com vários ativos atualizam em lote a cada 15 segundos ordenadas por variação, carregando gráfico intradiário e velas diárias ao clicar. Com um único ativo, abre direto nos detalhes e a barra de menus fixa o primeiro código.",
+    "highlights": [
+      "Atualiza cotações em lote a cada 15 segundos via Eastmoney e carrega gráfico intradiário e velas diárias de 120 dias sob demanda.",
+      "Exibe abertura, máxima, mínima, fechamento anterior, amplitude e dados disponíveis de volume, giro financeiro, rotatividade, P/L e P/VP.",
+      "Aceita prefixos de mercado (US, HK, SH, SZ, BJ, IDX), códigos numéricos da Eastmoney ou códigos puros com detecção automática.",
+      "Sinaliza ativos que atingem o limite configurável de variação percentual e inclui widgets de área de trabalho nos tamanhos pequeno e médio."
+    ],
+    "requirements": "Requer acesso à Internet aos dados públicos da Eastmoney e uma lista de códigos separados por vírgula; sem conta ou chave de API."
+  }
+}

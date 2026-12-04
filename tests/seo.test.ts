@@ -9,7 +9,7 @@ import {
   OG_HEIGHT,
   OG_WIDTH,
 } from "../src/og.ts";
-import type { Dashboard } from "../src/registry.ts";
+import type { Dashboard, Manifest } from "../src/registry.ts";
 import { dashboardHead, homeHead, siteURL } from "../src/seo.ts";
 
 function structured(head: ReturnType<typeof homeHead>) {
@@ -152,12 +152,31 @@ describe("search metadata", () => {
   });
 
   it("escapes script-closing text while preserving valid JSON-LD", () => {
+    const custom: Manifest = structuredClone(manifest);
     const dashboard = {
-      ...manifest.registry.dashboards[0]!,
+      ...custom.registry.dashboards[0]!,
       description: '</script><script>alert("x")</script>',
     };
-    const head = dashboardHead(dashboard, manifest);
-    expect(head.script![0]!.innerHTML).not.toContain("<");
-    expect(structured(head)["@graph"][0].description).toBe(dashboard.description);
+    delete custom.dashboardDescriptions?.[dashboard.id];
+    const fallbackHead = dashboardHead(dashboard, custom);
+    expect(fallbackHead.script![0]!.innerHTML).not.toContain("<");
+    expect(structured(fallbackHead)["@graph"][0].description).toBe(dashboard.description);
+
+    custom.dashboardDescriptions = {
+      ...custom.dashboardDescriptions,
+      [dashboard.id]: {
+        en: {
+          summary: '</script><script>alert("curated")</script>',
+          overview: "Curated overview text for escaping test.",
+          highlights: ["First highlight item", "Second highlight item"],
+          requirements: "Requires nothing.",
+        },
+      },
+    };
+    const curatedHead = dashboardHead(dashboard, custom);
+    expect(curatedHead.script![0]!.innerHTML).not.toContain("<");
+    expect(structured(curatedHead)["@graph"][0].description).toBe(
+      '</script><script>alert("curated")</script>',
+    );
   });
 });

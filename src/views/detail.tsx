@@ -1,7 +1,7 @@
 import { css, cx } from "../../styled-system/css";
 import { grid } from "../../styled-system/patterns";
 import { button, textLink } from "../../styled-system/recipes";
-import { dashboardLinks } from "../catalog.ts";
+import { dashboardDescription, dashboardLinks, dashboardSummary } from "../catalog.ts";
 import { baseLocale, dashboardPath, localePath, type Locale } from "../i18n.ts";
 import * as m from "../paraglide/messages.js";
 import type { Dashboard, Manifest } from "../registry.ts";
@@ -12,6 +12,33 @@ import { DashboardInfo } from "./dashboard-info.tsx";
 import { DashboardPreviews } from "./dashboard-previews.tsx";
 import { ExternalArrow } from "./icons.tsx";
 import { pageContainer, Site } from "./site.tsx";
+
+const sectionDividerStyle = css({
+  borderTopWidth: "thin",
+  borderColor: "border",
+  pt: "6",
+});
+
+const overviewListStyle = css({
+  display: "grid",
+  gap: "2",
+  mt: "4",
+  pl: "5",
+  listStyleType: "disc",
+  color: "fg.muted",
+});
+
+const requirementsStyle = css({
+  mt: "4",
+  fontSize: "sm",
+  color: "fg.muted",
+});
+
+const requirementsLabelStyle = css({
+  textStyle: "eyebrow",
+  color: "fg.subtle",
+  mr: "2",
+});
 
 const verifyDetailsStyle = css({
   "& summary": { cursor: "pointer", fontWeight: "semibold", minHeight: "8" },
@@ -34,6 +61,8 @@ export function DashboardDetail({
 }) {
   const links = dashboardLinks(dashboard, manifest);
   const repository = manifest.dashboardRepositories[dashboard.id];
+  const description = dashboardDescription(dashboard, manifest, locale);
+  const summary = dashboardSummary(dashboard, manifest, locale);
   return (
     <Site manifest={manifest} locale={locale} path={dashboardPath(dashboard.id)}>
       <div className={pageContainer}>
@@ -95,7 +124,7 @@ export function DashboardDetail({
                 {dashboard.name}
               </h1>
               <p className={css({ textStyle: "lead", color: "fg.muted", whiteSpace: "pre-line" })}>
-                {dashboard.description ?? m.fallback_description({}, { locale })}
+                {summary ?? m.fallback_description({}, { locale })}
               </p>
               {links.repository && repository && (
                 <a
@@ -132,14 +161,37 @@ export function DashboardDetail({
               "& p": { color: "fg.muted" },
             })}
           >
+            {description && (
+              <section aria-labelledby="overview">
+                <h2 id="overview">{m.overview_heading({}, { locale })}</h2>
+                <p>{description.overview}</p>
+                <ul className={overviewListStyle}>
+                  {description.highlights.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <p className={requirementsStyle}>
+                  <span className={requirementsLabelStyle}>
+                    {m.requirements_label({}, { locale })}
+                  </span>
+                  {description.requirements}
+                </p>
+              </section>
+            )}
             {dashboard.docs && (
-              <section aria-labelledby="setup">
+              <section
+                aria-labelledby="setup"
+                className={description ? sectionDividerStyle : undefined}
+              >
                 <h2 id="setup">{m.setup_heading({}, { locale })}</h2>
                 <p className={css({ whiteSpace: "pre-wrap" })}>{dashboard.docs}</p>
               </section>
             )}
             <details
-              className={cx(verifyDetailsStyle, dashboard.docs && verifyDetailsDividerStyle)}
+              className={cx(
+                verifyDetailsStyle,
+                (description || dashboard.docs) && verifyDetailsDividerStyle,
+              )}
             >
               <summary>{m.verify_download({}, { locale })}</summary>
               <div

@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Track live users, product events, and pageviews from PostHog in the menu bar, panel, notch, and desktop widget.",
+    "overview": "Connect a PostHog project on US Cloud, EU Cloud, or a self-hosted instance to follow product analytics directly in Metrix.Bar. See 5-minute active users in the menu bar and notch, inspect HogQL-powered charts and top breakdowns in the panel, or pin a small, medium, or large desktop widget.",
+    "highlights": [
+      "Monitors live users from the last 5 minutes with per-minute updates across the menu bar, notch, panel, and desktop widget.",
+      "Switches across 24H, 7D, 30D, and 90D ranges with deltas for users, sessions, pageviews, events, views per session, and events per user.",
+      "Displays hourly or daily user and pageview charts alongside top events, pages, and referrers, with a shortcut to open the project in PostHog.",
+      "Sends a one-time notification when live users rise above your custom threshold and re-arms once activity drops back down."
+    ],
+    "requirements": "Requires your PostHog host (US, EU, or self-hosted), numeric project ID, and a personal API key with query read permission."
+  },
+  "zh-Hans": {
+    "summary": "在菜单栏、面板、刘海屏和桌面小组件中追踪 PostHog 项目的实时用户与产品事件。",
+    "overview": "连接 PostHog 美国云、欧盟云或自托管实例中的项目，在 Metrix.Bar 中实时掌握产品分析数据。菜单栏与刘海屏持续展示过去 5 分钟在线用户数，面板呈现趋势图表与热门排行，并提供小、中、大三种桌面小组件。",
+    "highlights": [
+      "每分钟轮询过去 5 分钟的实时在线用户数，同步显示在菜单栏、刘海屏、面板与桌面小组件中。",
+      "支持 24H、7D、30D、90D 周期切换，呈现用户、会话、页面浏览量、事件数、每次会话浏览量、人均事件及上期同比。",
+      "提供按小时或按天的用户与页面浏览量柱状图，以及热门事件、页面与引荐来源排行，支持一键在 PostHog 中打开项目。",
+      "支持自定义实时用户阈值提醒，超过阈值时发送一次通知，回落至阈值及以下后下次再超重新提醒。"
+    ],
+    "requirements": "需要 PostHog 主机地址（美国云、欧盟云或自托管地址）、数字形式的项目 ID，以及具有 query 读取权限的个人 API 密钥。"
+  },
+  "zh-Hant": {
+    "summary": "在選單列、面板、瀏海螢幕與桌面小工具中追蹤 PostHog 專案的即時使用者與產品事件。",
+    "overview": "連接 PostHog 美國雲、歐盟雲或自行架設執行個體中的專案，在 Metrix.Bar 中即時查看產品分析指標。選單列與瀏海螢幕顯示過去 5 分鐘線上使用者數，面板提供趨勢圖表與排行，另支援小、中、大三種桌面小工具。",
+    "highlights": [
+      "每分鐘輪詢過去 5 分鐘的即時線上使用者數，同步顯示於選單列、瀏海螢幕、面板與桌面小工具。",
+      "可切換 24H、7D、30D、90D 週期，檢視使用者、工作階段、頁面瀏覽量、事件、每次工作階段瀏覽量、每位使用者事件數與上期變化。",
+      "提供按小時或按日的使用者與頁面瀏覽量長條圖，以及事件、頁面與參照來源排行，並可一鍵在 PostHog 開啟專案。",
+      "可設定即時使用者門檻通知，超過門檻時提醒一次，回落至門檻以下後再次超過時重新通知。"
+    ],
+    "requirements": "需要 PostHog 主機位址（美國、歐盟或自行架設來源）、數字形式的專案 ID，以及具有 query 讀取權限的個人 API 金鑰。"
+  },
+  "ja": {
+    "summary": "PostHog プロジェクトのリアルタイムユーザー数とプロダクトイベントをメニューバー、パネル、ノッチ、デスクトップウィジェットで確認できます。",
+    "overview": "US クラウド、EU クラウド、またはセルフホストの PostHog プロジェクトを接続し、プロダクト分析を Metrix.Bar で追跡できます。メニューバーとノッチに直近 5 分間のオンラインユーザーを表示し、パネルでグラフや内訳を確認できるほか、小・中・大のデスクトップウィジェットにも対応します。",
+    "highlights": [
+      "直近 5 分間のリアルタイムユーザー数を毎分更新し、メニューバー、ノッチ、パネル、デスクトップウィジェットに表示します。",
+      "24H・7D・30D・90D を切り替え、ユーザー、セッション、ページビュー、イベント、セッションあたり閲覧数、ユーザーあたりイベント数と前期比を確認できます。",
+      "時間別・日別のユーザー・ページビューグラフとイベント、ページ、参照元のランキングを表示し、PostHog 本体のプロジェクトもすぐ開けます。",
+      "リアルタイムユーザー数が設定したしきい値を超えると一度通知し、しきい値以下に戻った後の再超過で再び通知します。"
+    ],
+    "requirements": "PostHog のホスト（US・EU・セルフホスト）、数値のプロジェクト ID、query 読み取り権限を持つ個人 API キーが必要です。"
+  },
+  "ko": {
+    "summary": "메뉴 막대, 패널, 노치, 데스크톱 위젯에서 PostHog 프로젝트의 실시간 사용자와 제품 이벤트를 추적할 수 있습니다.",
+    "overview": "US 클라우드, EU 클라우드 또는 자체 호스팅 PostHog 프로젝트를 연결해 제품 분석 지표를 Metrix.Bar에서 바로 확인할 수 있습니다. 메뉴 막대와 노치에 최근 5분간 실시간 사용자 수를 표시하고, 패널에서 차트와 순위를 살펴보며 소·중·대 데스크톱 위젯도 배치할 수 있습니다.",
+    "highlights": [
+      "최근 5분간 실시간 사용자 수를 매분 조회해 메뉴 막대, 노치, 패널, 데스크톱 위젯에 표시합니다.",
+      "24H, 7D, 30D, 90D 기간을 전환하며 사용자, 세션, 페이지뷰, 이벤트, 세션당 조회수, 사용자당 이벤트와 전기 대비 변화를 확인합니다.",
+      "시간별·일별 사용자 및 페이지뷰 막대 차트와 인기 이벤트, 페이지, 리퍼러 순위를 제공하며 PostHog 프로젝트로 바로 이동할 수 있습니다.",
+      "실시간 사용자 수가 설정한 기준을 넘으면 1회 알림을 보내고, 기준 이하로 내려간 뒤 다시 넘을 때 재알림합니다."
+    ],
+    "requirements": "PostHog 호스트(US, EU 또는 자체 호스팅), 숫자 형식의 프로젝트 ID, query 읽기 권한이 있는 개인 API 키가 필요합니다."
+  },
+  "fr": {
+    "summary": "Suivez les utilisateurs en direct, événements et pages vues PostHog dans la barre des menus, le panneau, l'encoche et le widget de bureau.",
+    "overview": "Connectez un projet PostHog (US, EU ou auto-hébergé) pour suivre vos analyses produit directement dans Metrix.Bar. Consultez les utilisateurs actifs des 5 dernières minutes dans la barre des menus et l'encoche, explorez les graphiques dans le panneau ou ajoutez un widget de bureau petit, moyen ou grand.",
+    "highlights": [
+      "Actualise chaque minute les utilisateurs en ligne sur les 5 dernières minutes dans la barre des menus, l'encoche et le panneau.",
+      "Bascule entre 24H, 7D, 30D et 90D avec variations pour utilisateurs, sessions, pages vues, événements, vues par session et événements par utilisateur.",
+      "Affiche des graphiques horaires ou quotidiens avec les principaux événements, pages et référents, plus un raccourci vers le projet dans PostHog.",
+      "Envoie une notification unique lorsque les utilisateurs en direct dépassent votre seuil et se réarme dès que le nombre redescend."
+    ],
+    "requirements": "Nécessite votre hôte PostHog (US, EU ou auto-hébergé), l'ID numérique du projet et une clé API personnelle avec accès en lecture query."
+  },
+  "es": {
+    "summary": "Sigue usuarios en vivo, eventos y vistas de página de PostHog desde la barra de menús, el panel, el notch y el widget de escritorio.",
+    "overview": "Conecta un proyecto de PostHog en EE. UU., UE o autoalojado para seguir la analítica de producto directamente en Metrix.Bar. Consulta usuarios activos de los últimos 5 minutos en la barra de menús y el notch, revisa gráficos y desgloses en el panel o fija un widget de escritorio pequeño, mediano o grande.",
+    "highlights": [
+      "Consulta cada minuto los usuarios activos de los últimos 5 minutos en la barra de menús, el notch, el panel y el widget de escritorio.",
+      "Alterna entre 24H, 7D, 30D y 90D con comparativa de usuarios, sesiones, páginas vistas, eventos, vistas por sesión y eventos por usuario.",
+      "Muestra gráficos por hora o por día junto con los principales eventos, páginas y referentes, con acceso directo al proyecto en PostHog.",
+      "Envía una notificación única cuando los usuarios en vivo superan tu umbral y vuelve a activarse al bajar por debajo."
+    ],
+    "requirements": "Requiere el host de PostHog (US, EU o autoalojado), el ID numérico del proyecto y una clave API personal con permiso de lectura query."
+  },
+  "de": {
+    "summary": "Verfolge Live-Nutzer, Produkt-Events und Seitenaufrufe aus PostHog in Menüleiste, Panel, Notch und Desktop-Widget.",
+    "overview": "Verbinde ein PostHog-Projekt aus der US-Cloud, EU-Cloud oder einer selbst gehosteten Instanz, um Produktanalysen direkt in Metrix.Bar im Blick zu behalten. Menüleiste und Notch zeigen aktive Nutzer der letzten 5 Minuten, das Panel bietet Diagramme und Top-Listen, ergänzt durch kleine, mittlere und große Desktop-Widgets.",
+    "highlights": [
+      "Fragt aktive Nutzer der letzten 5 Minuten minütlich ab und zeigt sie in Menüleiste, Notch, Panel und Desktop-Widget.",
+      "Wechselt zwischen 24H, 7D, 30D und 90D mit Vergleichswerten für Nutzer, Sitzungen, Seitenaufrufe, Events, Aufrufe pro Sitzung und Events pro Nutzer.",
+      "Visualisiert stündliche oder tägliche Nutzer- und Aufrufzahlen samt Top-Events, Seiten und Referrern mit Direktlink ins PostHog-Projekt.",
+      "Benachrichtigt einmalig beim Überschreiten deines Nutzerschwellenwerts und schaltet sich nach dem Absinken erneut scharf."
+    ],
+    "requirements": "Erfordert deinen PostHog-Host (US, EU oder selbst gehostet), die numerische Projekt-ID und einen persönlichen API-Schlüssel mit query-Leserecht."
+  },
+  "pt": {
+    "summary": "Acompanhe usuários ao vivo, eventos e visualizações do PostHog na barra de menus, painel, notch e widget de área de trabalho.",
+    "overview": "Conecte um projeto do PostHog nas nuvens dos EUA, UE ou auto-hospedado para acompanhar a análise de produto no Metrix.Bar. Veja usuários ativos dos últimos 5 minutos na barra de menus e no notch, explore gráficos e rankings no painel ou fixe um widget de área de trabalho pequeno, médio ou grande.",
+    "highlights": [
+      "Atualiza a cada minuto os usuários ativos dos últimos 5 minutos na barra de menus, notch, painel e widget de área de trabalho.",
+      "Alterna entre 24H, 7D, 30D e 90D com variação de usuários, sessões, visualizações, eventos, visualizações por sessão e eventos por usuário.",
+      "Exibe gráficos por hora ou por dia com os principais eventos, páginas e referenciadores, além de atalho para abrir o projeto no PostHog.",
+      "Envia notificação única quando os usuários ao vivo superam o limite definido e rearma automaticamente após a queda."
+    ],
+    "requirements": "Requer o host do PostHog (US, EU ou auto-hospedado), o ID numérico do projeto e uma chave de API pessoal com permissão de leitura query."
+  }
+}

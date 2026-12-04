@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Track X follower counts in your menu bar with a dot-matrix panel, 7-day delta, and 14-day trend chart.",
+    "overview": "Follow one or more X accounts from Metrix.Bar's menu bar and flyout panel in a Lobe MyGo-inspired 5×7 dot-matrix layout that adapts to light and dark mode. The menu bar shows your first account's follower count, while the panel presents an animated counter, verified badges, a 14-day area chart, and a multi-account list.",
+    "highlights": [
+      "Displays the first configured X account's follower count in the menu bar and refreshes every 10 minutes, with quick actions to refresh or open on X.",
+      "Renders headings, labels, stats, and an animated follower readout in a 5×7 dot matrix alongside official X verification badges and Following, Posts, and Joined figures.",
+      "Samples follower counts daily on your device to calculate the 7-day delta and plot a 14-day area chart with a 7-day baseline reference line.",
+      "Tracks multiple X accounts in a compact list—click any row to switch the main readout (remembered locally) or double-click to open the profile on X."
+    ],
+    "requirements": "Enter one or more X usernames (without @) in settings; no X login or API key needed—data loads via the public FxTwitter API and avatars via unavatar.io."
+  },
+  "zh-Hans": {
+    "summary": "在菜单栏与点阵风格面板中追踪一个或多个 X 账号的粉丝数、7 天涨跌与 14 天趋势图。",
+    "overview": "在 Metrix.Bar 的菜单栏和面板中追踪 X 账号粉丝变化，采用跟随系统深浅色的 Lobe MyGo 点阵风格。菜单栏常驻显示首个账号的粉丝数，面板主读数呈现带滚动动画的点阵粉丝数、认证徽章、近 14 天面积图与多账号切换列表。",
+    "highlights": [
+      "菜单栏显示首个配置账号的粉丝数并每 10 分钟刷新，右键支持一键刷新或在 X 中打开主页。",
+      "标题、标签、统计项及带滚动动画的粉丝主读数均以 5×7 点阵绘制，并显示官方 X 认证徽章与 Following、Posts、Joined 数值。",
+      "每天在本地采样记录粉丝数，自动计算近 7 天涨跌并绘制近 14 天粉丝趋势面积图（含 7 天起算基准线）。",
+      "支持同时追踪多个 X 账号，单击列表行切换主读数并记住选择，双击直接在 X 中打开对应主页。"
+    ],
+    "requirements": "只需在设置中填写一个或多个 X 用户名（不带 @），无需登录或 API Key，联网通过公开 FxTwitter API 获取数据并通过 unavatar.io 加载头像。"
+  },
+  "zh-Hant": {
+    "summary": "在選單列與點陣風格面板中追蹤一個或多個 X 帳號的粉絲數、7 天漲跌與 14 天趨勢圖。",
+    "overview": "在 Metrix.Bar 的選單列與面板中追蹤 X 帳號粉絲變化，採用跟隨系統淺色與深色的 Lobe MyGo 點陣風格。選單列常駐顯示首個帳號的粉絲數，面板主讀數呈現帶滾動動畫的點陣粉絲數、認證徽章、近 14 天面積圖與多帳號切換清單。",
+    "highlights": [
+      "選單列顯示首個設定帳號的粉絲數並每 10 分鐘更新，右鍵支援立即重新整理或在 X 中開啟個人頁面。",
+      "標題、標籤、統計項與帶滾動動畫的粉絲主讀數皆以 5×7 點陣繪製，並顯示官方 X 認證徽章及 Following、Posts、Joined 數值。",
+      "每天於本機取樣紀錄粉絲數，自動計算近 7 天漲跌並繪製近 14 天粉絲趨勢面積圖（標示 7 天起算基準線）。",
+      "支援同時追蹤多個 X 帳號，單擊清單列切換主讀數並記住選擇，雙擊直接於 X 中開啟該帳號頁面。"
+    ],
+    "requirements": "只需於設定中填寫一個或多個 X 使用者名稱（不帶 @），無需登入或 API Key，連網透過公開 FxTwitter API 取得資料並經 unavatar.io 載入頭像。"
+  },
+  "ja": {
+    "summary": "メニューバーとドットマトリクスパネルで X のフォロワー数、7 日間増減、14 日間推移を追跡できます。",
+    "overview": "システムのライト・ダーク外観に連動する Lobe MyGo 風 5×7 ドットマトリクス表示で、Metrix.Bar のメニューバーとパネルから X アカウントのフォロワーを追跡できます。メニューバーに先頭アカウントのフォロワー数を表示し、パネルで数値アニメーション、認証バッジ、14 日間エリアチャート、複数アカウント一覧を確認できます。",
+    "highlights": [
+      "メニューバーに設定した最初の X アカウントのフォロワー数を 10 分ごとに更新表示し、右クリックで更新や X で開く操作が可能です。",
+      "見出し・ラベル・統計値とロールアニメーション付きフォロワー数を 5×7 ドットで描画し、公式認証バッジや Following・Posts・Joined を表示します。",
+      "ローカルで毎日フォロワー数を記録し、直近 7 日間の増減と 7 日基準線付きの 14 日間エリアチャートを描画します。",
+      "複数アカウントを一覧管理でき、クリックでメイン表示を切り替え（選択を記憶）、ダブルクリックで X のプロフィールを開けます。"
+    ],
+    "requirements": "設定に 1 つ以上の X ユーザー名（@ なし）を入力するだけで利用でき、ログインや API キーは不要です（公開 FxTwitter API と unavatar.io を使用）。"
+  },
+  "ko": {
+    "summary": "메뉴 막대와 도트 매트릭스 패널에서 X 팔로워 수, 7일 증감, 14일 추이 차트를 추적할 수 있습니다.",
+    "overview": "시스템 라이트·다크 모드에 맞춰 동작하는 Lobe MyGo 스타일 5×7 도트 매트릭스 디자인으로 Metrix.Bar의 메뉴 막대와 패널에서 X 계정 팔로워를 추적할 수 있습니다. 메뉴 막대에 첫 번째 계정의 팔로워 수를 표시하고, 패널에서는 애니메이션 카운터, 공식 인증 배지, 14일 면적 차트, 다중 계정 목록을 제공합니다.",
+    "highlights": [
+      "메뉴 막대에 첫 번째 X 계정의 팔로워 수를 10분마다 갱신해 표시하며 우클릭으로 새로고침하거나 X에서 바로 열 수 있습니다.",
+      "제목·라벨·통계치와 롤링 애니메이션 팔로워 수치를 5×7 도트로 렌더링하고 공식 X 인증 배지 및 Following·Posts·Joined를 함께 보여 줍니다.",
+      "로컬에서 매일 팔로워 수를 샘플링해 최근 7일 증감을 계산하고 7일 기준선이 포함된 14일 추이 면적 차트를 그립니다.",
+      "여러 X 계정을 한 줄 목록으로 추적하며 클릭하면 메인 표시 계정이 전환(로컬 저장)되고 더블클릭하면 X 프로필이 열립니다."
+    ],
+    "requirements": "설정에 @ 없이 X 사용자 이름을 하나 이상 입력하면 되며 로그인이나 API 키는 필요 없습니다(공개 FxTwitter API 및 unavatar.io 사용)."
+  },
+  "fr": {
+    "summary": "Suivez vos abonnés X dans la barre des menus avec un panneau matriciel, la variation sur 7 jours et un graphique sur 14 jours.",
+    "overview": "Suivez un ou plusieurs comptes X depuis la barre des menus et le panneau de Metrix.Bar avec un affichage matriciel 5×7 inspiré de Lobe MyGo adapté aux thèmes clair et sombre. La barre des menus affiche le premier compte, tandis que le panneau réunit compteur animé, badges vérifiés, graphique en aire sur 14 jours et liste multi-comptes.",
+    "highlights": [
+      "Affiche le nombre d'abonnés du premier compte X dans la barre des menus avec actualisation toutes les 10 minutes et accès rapide vers X.",
+      "Affiche titres, libellés, statistiques et compteur animé en matrice de points 5×7 avec badge vérifié officiel et données Following, Posts et Joined.",
+      "Enregistre un relevé quotidien local pour calculer la variation sur 7 jours et tracer un graphique en aire sur 14 jours avec ligne de référence.",
+      "Permet de suivre plusieurs comptes X : un clic change le compte principal (mémorisé en local) et un double-clic ouvre le profil sur X."
+    ],
+    "requirements": "Indiquez un ou plusieurs noms d'utilisateur X (sans @) dans les réglages ; sans connexion ni clé API, les données proviennent de l'API publique FxTwitter et les avatars d'unavatar.io."
+  },
+  "es": {
+    "summary": "Sigue seguidores de X en la barra de menús con un panel matricial, variación de 7 días y gráfico de 14 días.",
+    "overview": "Supervisa una o varias cuentas de X desde la barra de menús y el panel de Metrix.Bar con una estética matricial 5×7 estilo Lobe MyGo que sigue el tema claro u oscuro. La barra de menús muestra los seguidores de la primera cuenta y el panel incluye contador animado, insignias verificadas, gráfico de área de 14 días y lista multicuenta.",
+    "highlights": [
+      "Muestra en la barra de menús los seguidores de la primera cuenta configurada con actualización cada 10 minutos y acceso rápido a X.",
+      "Dibuja títulos, etiquetas, estadísticas y el contador animado en matriz de puntos 5×7 junto a la insignia oficial de X y Following, Posts y Joined.",
+      "Registra muestras diarias en local para calcular el cambio de 7 días y dibujar un gráfico de área de 14 días con línea de referencia.",
+      "Permite seguir varias cuentas de X: haz clic en una fila para mostrarla como principal (se recuerda en local) o doble clic para abrirla en X."
+    ],
+    "requirements": "Solo necesitas indicar uno o varios nombres de usuario de X (sin @); no requiere inicio de sesión ni clave de API y usa la API pública de FxTwitter junto con unavatar.io."
+  },
+  "de": {
+    "summary": "Verfolgt X-Follower in der Menüleiste mit Punktmatrix-Panel, 7-Tage-Delta und 14-Tage-Trenddiagramm.",
+    "overview": "Beobachte ein oder mehrere X-Konten in Menüleiste und Panel von Metrix.Bar im hell- und dunkeltauglichen 5×7-Punktmatrix-Stil (Lobe MyGo). Die Menüleiste zeigt die Follower-Zahl des ersten Kontos, während das Panel animierten Zähler, Verifizierungsabzeichen, 14-Tage-Flächendiagramm und eine Kontoliste bietet.",
+    "highlights": [
+      "Zeigt die Follower des ersten konfigurierten X-Kontos alle 10 Minuten aktualisiert in der Menüleiste samt Schnellzugriff auf X.",
+      "Rendert Titel, Beschriftungen, Kennzahlen und den animierten Zähler als 5×7-Punktmatrix mit offiziellem X-Haken sowie Following, Posts und Joined.",
+      "Speichert tägliche Messwerte lokal, um das 7-Tage-Delta zu berechnen und ein 14-Tage-Flächendiagramm mit 7-Tage-Referenzlinie zu zeichnen.",
+      "Verfolgt mehrere X-Konten in einer Liste: ein Klick wechselt die Hauptanzeige (lokal gemerkt), ein Doppelklick öffnet das Profil auf X."
+    ],
+    "requirements": "Trage einfach einen oder mehrere X-Benutzernamen (ohne @) ein; kein Login oder API-Schlüssel nötig – Daten kommen über die öffentliche FxTwitter-API und Avatare über unavatar.io."
+  },
+  "pt": {
+    "summary": "Acompanhe seguidores do X na barra de menus com painel matricial, variação de 7 dias e gráfico de 14 dias.",
+    "overview": "Monitore uma ou mais contas do X na barra de menus e no painel do Metrix.Bar em um visual matricial 5×7 inspirado no Lobe MyGo que acompanha o tema claro e escuro. A barra de menus exibe os seguidores da primeira conta, enquanto o painel mostra contador animado, selo verificado, gráfico de área de 14 dias e lista de contas.",
+    "highlights": [
+      "Exibe na barra de menus os seguidores da primeira conta configurada, com atualização a cada 10 minutos e atalhos para atualizar ou abrir no X.",
+      "Desenha títulos, rótulos, estatísticas e o contador animado em matriz de pontos 5×7, além do selo oficial do X e dados de Following, Posts e Joined.",
+      "Registra amostras diárias localmente para calcular a variação de 7 dias e traçar um gráfico de área de 14 dias com linha de referência.",
+      "Acompanha várias contas do X em uma lista: um clique alterna a leitura principal (salva localmente) e um clique duplo abre o perfil no X."
+    ],
+    "requirements": "Informe um ou mais nomes de usuário do X (sem @) nas configurações; não exige login nem chave de API, usando a API pública FxTwitter e avatares via unavatar.io."
+  }
+}

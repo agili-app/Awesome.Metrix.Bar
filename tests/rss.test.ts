@@ -3,7 +3,7 @@ import { parseRssFeed } from "feedsmith";
 import { describe, expect, it } from "vite-plus/test";
 import generated from "../.generated/manifest.json";
 import generatedOg from "../.generated/og.json";
-import { dashboardPreviews } from "../src/catalog.ts";
+import { dashboardDescription, dashboardPreviews, dashboardSummary } from "../src/catalog.ts";
 import { dashboardPath } from "../src/i18n.ts";
 import {
   dashboardOgImagePath,
@@ -88,6 +88,16 @@ describe("RSS feed generation", () => {
         expect(item.content?.encoded).toContain(siteURL(manifest, preview.path));
       } else {
         expect(item.content?.encoded).not.toContain("<img ");
+      }
+      const editorial = dashboardDescription(dashboard, manifest, "en");
+      expect(item.description).toBe(
+        dashboardSummary(dashboard, manifest, "en") ??
+          `${dashboard.name} — a community dashboard for Metrix.Bar.`,
+      );
+      if (editorial) {
+        const renderedText = load(item.content!.encoded!).text();
+        expect(renderedText).toContain(editorial.overview);
+        expect(renderedText).toContain(editorial.requirements);
       }
       expect(item.content?.encoded).toContain(siteURL(manifest, dashboardPath(dashboard.id)));
     }

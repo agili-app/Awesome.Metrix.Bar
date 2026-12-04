@@ -96,9 +96,12 @@ describe("global CMDK command search", () => {
       await act(async () => {
         setInputValue(input(), "腾讯");
       });
-      const tencentItem = dialog()!.querySelector<HTMLAnchorElement>('[data-slot="command-item"]')!;
-      expect(tencentItem.getAttribute("href")).toBe("/dashboards/pulse");
-      expect(tencentItem.textContent).toContain("腾讯");
+      const tencentItems = [
+        ...dialog()!.querySelectorAll<HTMLAnchorElement>('[data-slot="command-item"]'),
+      ];
+      const pulseItem = tencentItems.find((el) => el.getAttribute("href") === "/dashboards/pulse");
+      expect(pulseItem).toBeDefined();
+      expect(pulseItem!.textContent).toContain("腾讯");
 
       // Dispatch catalog filter action on homepage
       const dispatched: string[] = [];

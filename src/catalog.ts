@@ -1,7 +1,24 @@
 import { normalizeCategory, DEFAULT_CATEGORY } from "./catalog-controls.ts";
 import type { Locale } from "./i18n.ts";
 import { installLink } from "./metrix.ts";
-import type { Dashboard, Manifest, PreviewVariant } from "./registry.ts";
+import type { Dashboard, DashboardDescription, Manifest, PreviewVariant } from "./registry.ts";
+
+export function dashboardDescription(
+  dashboard: Pick<Dashboard, "id">,
+  manifest: Pick<Manifest, "dashboardDescriptions">,
+  locale: Locale = "en",
+): DashboardDescription | undefined {
+  const localized = manifest.dashboardDescriptions?.[dashboard.id];
+  return localized?.[locale] ?? localized?.en;
+}
+
+export function dashboardSummary(
+  dashboard: Pick<Dashboard, "id" | "description">,
+  manifest: Pick<Manifest, "dashboardDescriptions">,
+  locale: Locale = "en",
+): string | undefined {
+  return dashboardDescription(dashboard, manifest, locale)?.summary ?? dashboard.description;
+}
 
 export function dashboardPreviews(
   dashboard: Dashboard,

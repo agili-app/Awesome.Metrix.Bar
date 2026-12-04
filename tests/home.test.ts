@@ -102,6 +102,7 @@ describe("catalog and dashboard pages", () => {
     dashboard.homepage = 'https://example.com/?q=" onclick="alert(1)';
     dashboard.description = "<strong>Untrusted summary</strong>";
     dashboard.docs = '<script>alert("docs")</script>\nSetup instructions';
+    delete custom.dashboardDescriptions?.[dashboard.id];
     expect(renderHome(custom)).toContain("Another collection");
     const body = renderDetail(dashboard, custom);
     expect(body).toContain("&lt;script&gt;");
@@ -111,6 +112,25 @@ describe("catalog and dashboard pages", () => {
     expect(body).toContain("&lt;strong&gt;Untrusted summary&lt;/strong&gt;");
     expect(body).toContain("Setup instructions");
     expect(body).not.toContain('" onclick="');
+
+    custom.dashboardDescriptions = {
+      ...custom.dashboardDescriptions,
+      [dashboard.id]: {
+        en: {
+          summary: "<em>Curated summary</em>",
+          overview: "<script>alert(1)</script> Overview text",
+          highlights: ["<b>First highlight</b>", "Second highlight"],
+          requirements: "<i>Local only</i>",
+        },
+      },
+    };
+    const curatedBody = renderDetail(dashboard, custom);
+    expect(curatedBody).not.toContain("<em>");
+    expect(curatedBody).not.toContain("<b>");
+    expect(curatedBody).not.toContain("<i>");
+    expect(curatedBody).toContain("&lt;em&gt;Curated summary&lt;/em&gt;");
+    expect(curatedBody).toContain("&lt;b&gt;First highlight&lt;/b&gt;");
+    expect(curatedBody).toContain("&lt;i&gt;Local only&lt;/i&gt;");
   });
 
   it("preserves install and direct-download actions on every detail page", () => {
@@ -161,6 +181,7 @@ describe("catalog and dashboard pages", () => {
     const plain = renderDetail(minimal, manifest);
     expect(plain).not.toContain("<img");
     expect(plain).not.toContain("undefined");
+    expect(load(plain)("#overview")).toHaveLength(0);
     expect(load(plain)("#setup")).toHaveLength(0);
     expect(plain).toContain(minimal.sha256);
   });

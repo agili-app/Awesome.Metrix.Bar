@@ -56,6 +56,15 @@ export interface DashboardPreview extends PreviewVariant {
   locales?: Record<string, PreviewVariant>;
 }
 
+export interface DashboardDescription {
+  summary: string;
+  overview: string;
+  highlights: string[];
+  requirements: string;
+}
+
+export type LocalizedDashboardDescriptions = Record<string, DashboardDescription>;
+
 export interface Manifest {
   registryURL: string;
   registry: Registry;
@@ -63,6 +72,7 @@ export interface Manifest {
   assets: Record<string, Asset>;
   dashboardRepositories: Record<string, string>;
   dashboardPreviews: Record<string, DashboardPreview[]>;
+  dashboardDescriptions?: Record<string, LocalizedDashboardDescriptions>;
   dashboardPublishedAt: Record<string, string>;
   projectStars: Record<string, number | null>;
 }

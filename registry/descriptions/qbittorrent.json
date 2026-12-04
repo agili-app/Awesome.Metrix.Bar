@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Monitor qBittorrent speeds and tasks from your menu bar, drag in .torrent files, and control transfers.",
+    "overview": "Keep an eye on your qBittorrent downloads and uploads from Metrix.Bar's menu bar and panel. View live transfer rates, manage individual tasks, track daily and all-time traffic plus free disk space, drag and drop .torrent files to add jobs, and toggle pause or alternative speed limits from the context menu.",
+    "highlights": [
+      "Menu bar shows automatic speed, download, upload, or active count, with adaptive polling (3s downloading, 10s uploading, 20s idle) via WebUI API v2.",
+      "Panel lists up to 40 active tasks with progress bars, ETA, per-task pause/resume, daily and cumulative traffic, free disk space, and an alt-speed toggle.",
+      "Drag .torrent files onto the menu bar icon or panel (or use the system share menu for files and magnet links) with an optional save path.",
+      "Right-click menu offers refresh, pause/resume all, alternative speed limits, and Open WebUI, plus optional system notifications when downloads finish."
+    ],
+    "requirements": "Requires qBittorrent with WebUI enabled, its WebUI URL, and either a qBittorrent 5.x API key (qbt_) or WebUI username and password; needs Metrix.Bar 0.2.0 or later."
+  },
+  "zh-Hans": {
+    "summary": "在菜单栏监控 qBittorrent 传输速率与任务队列，支持拖拽种子添加任务和右键快捷控制。",
+    "overview": "在 Metrix.Bar 的菜单栏和面板中随时查看并管理 qBittorrent。实时显示下载/上传速度、任务进度、今日与累计流量及磁盘剩余空间，支持直接拖拽 .torrent 文件添加任务、单任务暂停/继续，以及右键全部暂停或切换备用限速。",
+    "highlights": [
+      "菜单栏可选显示自动速率、下载、上传或活动任务数，基于 WebUI API v2 增量同步并按活跃状态自适应轮询（下载 3 秒、上传 10 秒、空闲 20 秒）。",
+      "面板展示最多 40 条排序任务、进度条、预计剩余时间与单任务暂停/继续，底部汇总今日及累计流量、剩余磁盘空间和备用限速开关。",
+      "支持将 .torrent 文件直接拖拽到菜单栏图标或面板添加任务（可指定主机保存目录），也支持通过系统分享菜单添加种子与磁力链接。",
+      "右键菜单提供刷新、全部暂停/继续、切换备用限速与打开 WebUI，下载完成转为做种时可发送系统通知。"
+    ],
+    "requirements": "需在 qBittorrent 中启用 WebUI 并填写地址，提供 qBittorrent 5.x API Key（qbt_ 开头）或 WebUI 用户名与密码；要求 Metrix.Bar 0.2.0 及以上版本。"
+  },
+  "zh-Hant": {
+    "summary": "在選單列監控 qBittorrent 傳輸速率與任務佇列，支援拖曳種子加入任務與右鍵快捷控制。",
+    "overview": "在 Metrix.Bar 的選單列與面板中隨時查看並管理 qBittorrent。即時顯示下載／上傳速度、任務進度、今日與累計流量及磁碟剩餘空間，支援直接拖曳 .torrent 檔案加入任務、單任務暫停／繼續，以及右鍵全部暫停或切換備用限速。",
+    "highlights": [
+      "選單列可選顯示自動速率、下載、上傳或活動任務數，透過 WebUI API v2 增量同步並依狀態調整更新頻率（下載 3 秒、上傳 10 秒、閒置 20 秒）。",
+      "面板最多列出 40 筆排序任務、進度條、預估剩餘時間與單任務暫停／繼續，底部彙整今日與累計流量、剩餘磁碟空間及備用限速開關。",
+      "支援將 .torrent 檔案直接拖曳至選單列圖示或面板加入任務（可指定主機儲存目錄），也支援透過系統分享選單加入種子與磁力連結。",
+      "右鍵選單提供重新整理、全部暫停／繼續、切換備用限速與開啟 WebUI，任務下載完成轉為做種時可發送系統通知。"
+    ],
+    "requirements": "需在 qBittorrent 中啟用 WebUI 並填寫位址，提供 qBittorrent 5.x API Key（qbt_ 開頭）或 WebUI 使用者名稱與密碼；要求 Metrix.Bar 0.2.0 及以上版本。"
+  },
+  "ja": {
+    "summary": "メニューバーで qBittorrent の速度やタスクを監視し、.torrent のドラッグ追加や右クリック操作ができます。",
+    "overview": "Metrix.Bar のメニューバーとパネルから qBittorrent のダウンロード・アップロードを監視して操作できます。転送速度、タスク一覧、当日・累計転送量、空き容量を確認でき、.torrent ファイルのドラッグ＆ドロップ追加や右クリックでの一括制御にも対応します。",
+    "highlights": [
+      "メニューバーは自動・ダウンロード・アップロード・稼働数から表示を選択可能で、WebUI API v2 により状態に応じて 3 秒・10 秒・20 秒間隔で更新します。",
+      "パネルで最大 40 件のタスク進捗・残り時間・個別一時停止/再開に加え、当日と累計の転送量、ディスク空き容量、代替速度制限スイッチを確認できます。",
+      "メニューバーアイコンやパネルへの .torrent ドラッグ＆ドロップ（保存先指定可）と、システム共有メニューからのファイル・マグネットリンク追加に対応します。",
+      "右クリックメニューから更新、すべて一時停止/再開、代替速度制限の切替、WebUI を開く操作ができ、完了時のシステム通知も設定可能です。"
+    ],
+    "requirements": "WebUI を有効にした qBittorrent の URL と、qBittorrent 5.x の API キー（qbt_）またはユーザー名・パスワードが必要です（Metrix.Bar 0.2.0 以降対応）。"
+  },
+  "ko": {
+    "summary": "메뉴 막대에서 qBittorrent 속도와 작업을 모니터링하고 .torrent 드래그 추가와 우클릭 제어를 지원합니다.",
+    "overview": "Metrix.Bar의 메뉴 막대와 패널에서 qBittorrent 다운로드와 업로드를 실시간으로 확인하고 관리할 수 있습니다. 전송 속도, 작업 진행률, 오늘·누적 트래픽, 남은 디스크 용량을 한눈에 보며 .torrent 파일 드래그 추가와 우클릭 메뉴 제어를 제공합니다.",
+    "highlights": [
+      "메뉴 막대에 자동·다운로드·업로드 속도 또는 활성 작업 수를 표시하며 WebUI API v2로 상태에 따라 3초·10초·20초 간격으로 갱신합니다.",
+      "패널에 최대 40개 작업의 진행률·남은 시간·개별 일시정지/재개와 오늘·누적 트래픽, 남은 디스크 공간, 대체 속도 제한 스위치를 표시합니다.",
+      "메뉴 막대 아이콘이나 패널에 .torrent 파일을 드래그해 추가(저장 경로 지정 가능)하거나 시스템 공유 메뉴로 파일과 마그넷 링크를 보낼 수 있습니다.",
+      "우클릭 메뉴에서 새로고침, 전체 일시정지/재개, 대체 속도 제한 전환, WebUI 열기를 제공하며 다운로드 완료 시 시스템 알림을 보낼 수 있습니다."
+    ],
+    "requirements": "WebUI가 활성화된 qBittorrent 주소와 qBittorrent 5.x API 키(qbt_) 또는 사용자 이름·비밀번호가 필요하며 Metrix.Bar 0.2.0 이상을 요구합니다."
+  },
+  "fr": {
+    "summary": "Surveillez qBittorrent depuis la barre des menus, ajoutez des .torrent par glisser-déposer et contrôlez la file.",
+    "overview": "Suivez vos téléchargements et envois qBittorrent dans la barre des menus et le panneau de Metrix.Bar. Consultez les débits en direct, l'avancement des tâches, le trafic journalier et cumulé ainsi que l'espace disque libre, ajoutez des fichiers .torrent par glisser-déposer et pilotez la file au clic droit.",
+    "highlights": [
+      "La barre des menus affiche débit auto, réception, envoi ou tâches actives, avec synchronisation incrémentale WebUI API v2 (3 s, 10 s ou 20 s).",
+      "Le panneau liste jusqu'à 40 tâches avec progression, temps restant, pause/reprise individuelle, trafic du jour/total, espace libre et limite alternative.",
+      "Ajoutez des fichiers .torrent en les glissant sur l'icône ou le panneau (dossier cible optionnel) ou via le menu Partager pour fichiers et liens magnet.",
+      "Le menu contextuel permet d'actualiser, tout mettre en pause/reprendre, basculer la limite alternative et ouvrir la WebUI, avec alertes de fin de téléchargement."
+    ],
+    "requirements": "Nécessite qBittorrent avec la WebUI activée, son URL ainsi qu'une clé API qBittorrent 5.x (qbt_) ou un identifiant et mot de passe ; requiert Metrix.Bar 0.2.0 ou ultérieur."
+  },
+  "es": {
+    "summary": "Supervisa qBittorrent desde la barra de menús, arrastra archivos .torrent y controla la cola con el menú contextual.",
+    "overview": "Controla las descargas y subidas de qBittorrent desde la barra de menús y el panel de Metrix.Bar. Consulta velocidades en tiempo real, progreso de tareas, tráfico diario y total más espacio libre en disco, añade archivos .torrent arrastrándolos y gestiona pausas o límites desde el menú contextual.",
+    "highlights": [
+      "La barra de menús muestra velocidad automática, bajada, subida o tareas activas, con sincronización incremental WebUI API v2 (3 s, 10 s o 20 s).",
+      "El panel muestra hasta 40 tareas con progreso, tiempo restante, pausa/reanudación individual, tráfico diario y acumulado, espacio libre y límite alternativo.",
+      "Arrastra archivos .torrent al icono o al panel (con ruta de guardado opcional) o usa el menú Compartir del sistema para archivos y enlaces magnet.",
+      "El menú contextual permite actualizar, pausar/reanudar todo, alternar límites alternativos y abrir la WebUI, con notificaciones opcionales al finalizar."
+    ],
+    "requirements": "Requiere qBittorrent con WebUI activada, su URL y una clave API de qBittorrent 5.x (qbt_) o usuario y contraseña; necesita Metrix.Bar 0.2.0 o superior."
+  },
+  "de": {
+    "summary": "Überwacht qBittorrent in der Menüleiste, nimmt .torrent-Dateien per Drag-and-Drop an und steuert Aufgaben.",
+    "overview": "Behalte Downloads und Uploads von qBittorrent in Menüleiste und Panel von Metrix.Bar im Blick. Prüfe Live-Raten, Aufgabenfortschritt, Tages- und Gesamttraffic sowie freien Speicherplatz, füge .torrent-Dateien per Drag-and-Drop hinzu und steuere Pausen oder Tempolimits über das Kontextmenü.",
+    "highlights": [
+      "Die Menüleiste zeigt Auto-Tempo, Download, Upload oder aktive Aufgaben mit adaptivem WebUI-API-v2-Abruf (3 s, 10 s oder 20 s).",
+      "Das Panel listet bis zu 40 Aufgaben mit Fortschritt, Restzeit, Einzel-Pause/Start, Tages-/Gesamttraffic, freiem Speicherplatz und alternativem Tempolimit.",
+      "Ziehe .torrent-Dateien auf das Menüleisten-Symbol oder ins Panel (mit optionalem Zielordner) oder nutze das Teilen-Menü für Dateien und Magnet-Links.",
+      "Das Kontextmenü bietet Aktualisieren, Alle pausieren/fortsetzen, alternatives Tempolimit und WebUI öffnen sowie optionale Abschluss-Benachrichtigungen."
+    ],
+    "requirements": "Erfordert qBittorrent mit aktivierter WebUI, deren URL sowie einen qBittorrent-5.x-API-Schlüssel (qbt_) oder Benutzername und Passwort; benötigt Metrix.Bar 0.2.0 oder neuer."
+  },
+  "pt": {
+    "summary": "Monitore o qBittorrent na barra de menus, arraste arquivos .torrent para adicionar tarefas e controle a fila.",
+    "overview": "Acompanhe downloads e uploads do qBittorrent pela barra de menus e pelo painel do Metrix.Bar. Veja velocidades em tempo real, progresso das tarefas, tráfego diário e acumulado, espaço livre em disco, arraste arquivos .torrent para adicionar tarefas e use o menu de contexto para pausar ou limitar.",
+    "highlights": [
+      "A barra de menus exibe velocidade automática, download, upload ou tarefas ativas, com sincronização incremental via WebUI API v2 (3 s, 10 s ou 20 s).",
+      "O painel lista até 40 tarefas com barra de progresso, tempo restante, pausa/retomada individual, tráfego diário e total, espaço livre e limite alternativo.",
+      "Arraste arquivos .torrent para o ícone da barra de menus ou painel (com pasta de destino opcional) ou use o menu Compartilhar para arquivos e links magnet.",
+      "O menu de contexto oferece atualizar, pausar/retomar tudo, alternar limite alternativo e abrir a WebUI, além de notificações opcionais ao concluir."
+    ],
+    "requirements": "Requer qBittorrent com WebUI ativada, URL da WebUI e uma chave de API do qBittorrent 5.x (qbt_) ou usuário e senha; exige Metrix.Bar 0.2.0 ou superior."
+  }
+}

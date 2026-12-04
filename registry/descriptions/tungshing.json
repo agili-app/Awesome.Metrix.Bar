@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "View the daily Chinese lunar date, moon phase, auspicious activities, and hourly almanac from your menu bar.",
+    "overview": "Check the traditional Chinese almanac (Tung Shing) directly in Metrix.Bar's menu bar and panel. The menu bar pairs a dynamic moon phase icon with today's lunar date, while the panel shows sexagenary pillars, solar terms, daily dos and don'ts, expandable almanac details, and a 13-slot hourly breakdown.",
+    "highlights": [
+      "Displays an 8-phase moon icon and lunar date in the menu bar, configurable as month-and-day or day only.",
+      "Shows solar and lunar dates, year/month/day pillars, festivals, solar terms, and daily auspicious and inauspicious items in the panel.",
+      "Expandable details cover Nayin, daily clash, presiding deity, 28 Mansions, auspicious/inauspicious spirits, and Peng Zu taboos.",
+      "Browse any date with previous/next controls or a calendar popover, and inspect all 13 traditional hourly periods with directions and taboos."
+    ],
+    "requirements": "Computed locally using your system time zone with no account or API key; internet access to esm.sh is only needed once on first use to load the calendar library."
+  },
+  "zh-Hans": {
+    "summary": "在菜单栏查看农历月相与日期，展开面板查阅每日宜忌、黄历详情与时辰吉凶。",
+    "overview": "在 Metrix.Bar 的菜单栏和面板中随时查阅传统黄历。菜单栏以动态月相图标搭配当日农历日期，面板呈现干支三柱、节气节日、每日宜忌与可展开的黄历详情，并附有全天 13 档时辰吉凶、喜财福方位和任意日期翻查。",
+    "highlights": [
+      "菜单栏显示 8 档动态月相与农历日期，可设置显示“农历月日”或“仅农历日”，右键可回到今天或刷新。",
+      "面板展示公历与农历、干支三柱、传统节日、节气天数、黄道/黑道吉凶以及每日宜忌。",
+      "可展开黄历详情查看纳音、冲煞、值神、建除、二十八星宿、胎神、吉凶神与彭祖百忌。",
+      "内置全天 13 档时辰网格（细分子正与子初），点击即可查看各时辰干支、冲煞、喜财福方位及宜忌，并支持日历任意选日。"
+    ],
+    "requirements": "黄历按本机时区在本地计算，无需账号或 API Key；仅首次使用时需联网从 esm.sh 加载一次历法计算库。"
+  },
+  "zh-Hant": {
+    "summary": "在選單列查看農曆月相與日期，展開面板查閱每日宜忌、黃曆詳情與時辰吉凶。",
+    "overview": "在 Metrix.Bar 的選單列與面板中隨時查閱傳統黃曆。選單列以動態月相圖示搭配當日農曆日期，面板呈現干支三柱、節氣節日、每日宜忌與可展開的黃曆詳情，並附有全天 13 檔時辰吉凶、喜財福方位及任意日期翻查。",
+    "highlights": [
+      "選單列顯示 8 檔動態月相與農曆日期，可設定顯示「農曆月日」或「僅農曆日」，右鍵可回到今天或重新整理。",
+      "面板展示國曆與農曆、干支三柱、傳統節日、節氣天數、黃道／黑道吉凶以及每日宜忌。",
+      "可展開黃曆詳情查看納音、沖煞、值神、建除、二十八星宿、胎神、吉凶神與彭祖百忌。",
+      "內建全天 13 檔時辰格線（細分子正與子初），點選即可查看各時辰干支、沖煞、喜財福方位與宜忌，並支援行事曆任意選日。"
+    ],
+    "requirements": "黃曆依本機時區在本地計算，無需帳號或 API Key；僅首次使用時需連網自 esm.sh 載入一次曆法計算庫。"
+  },
+  "ja": {
+    "summary": "メニューバーで旧暦日付と月相を確認し、パネルで毎日の宜忌や時間帯ごとの吉凶を閲覧できます。",
+    "overview": "Metrix.Bar のメニューバーとパネルから中国の伝統暦（黄暦・通勝）をいつでも確認できます。メニューバーに月相アイコンと旧暦日付を表示し、パネルでは干支三柱、節気、毎日の宜忌、詳細な暦注、13 区分の時辰ごとの吉凶と方位を閲覧でき、日付の切り替えにも対応します。",
+    "highlights": [
+      "メニューバーに 8 段階の月相アイコンと旧暦日付を表示し、月日表示または日のみ表示を選択できます。",
+      "パネルで新暦・旧暦、干支の年・月・日、伝統行事、二十四節気の日数、黄道・黒道の吉凶と毎日の宜忌を確認できます。",
+      "展開可能な詳細欄に納音、沖煞、値神、建除十二直、二十八宿、胎神、吉凶神、彭祖百忌をまとめています。",
+      "子正・子初を分けた 13 区分の時辰グリッドで各時間帯の干支・沖煞・吉神方位・宜忌を確認でき、カレンダーから任意の日付も選べます。"
+    ],
+    "requirements": "アカウントや API キーは不要で、システムのタイムゾーンに基づきローカルで計算します。初回のみ計算ライブラリの読み込みに esm.sh への接続が必要です。"
+  },
+  "ko": {
+    "summary": "메뉴 막대에서 음력 날짜와 달의 위상을 보고 패널에서 일일 길흉, 의기, 시진별 운세를 확인할 수 있습니다.",
+    "overview": "Metrix.Bar의 메뉴 막대와 패널에서 전통 중국 황력(통승)을 바로 조회할 수 있습니다. 메뉴 막대에 달의 위상 아이콘과 오늘의 음력 날짜를 표시하고, 패널에서는 간지 삼주, 절기, 일일 의기, 펼칠 수 있는 황력 상세 정보, 13구간 시진별 길흉과 방위를 날짜를 이동하며 확인할 수 있습니다.",
+    "highlights": [
+      "메뉴 막대에 8단계 달 위상 아이콘과 음력 날짜를 표시하며 음력 월일 또는 일만 표시하도록 설정할 수 있습니다.",
+      "패널에서 양력·음력, 간지 삼주, 전통 명절, 절기 경과일, 황도·흑도 길흉과 일일 의기를 보여 줍니다.",
+      "황력 상세 보기를 펼치면 납음, 충살, 직신, 건제, 28수, 태신, 길흉신, 팽조백기까지 확인할 수 있습니다.",
+      "자정·자초를 나눈 13구간 시진 격자에서 시간대별 간지·방위·의기를 조회하고 달력 팝오버로 원하는 날짜를 고를 수 있습니다."
+    ],
+    "requirements": "계정이나 API 키 없이 시스템 시간대 기준으로 로컬에서 계산하며, 최초 사용 시 계산 라이브러리를 불러오기 위해 esm.sh 연결이 한 번 필요합니다."
+  },
+  "fr": {
+    "summary": "Consultez la date lunaire, la phase de la lune, les activités propices et l'almanach horaire depuis la barre des menus.",
+    "overview": "Parcourez l'almanach chinois traditionnel (Tung Shing) dans la barre des menus et le panneau de Metrix.Bar. La barre des menus associe une icône de phase lunaire à la date lunaire du jour, tandis que le panneau détaille les piliers sexagésimaux, termes solaires, conseils du jour, rubriques détaillées et créneaux horaires.",
+    "highlights": [
+      "Affiche une icône à 8 phases lunaires et la date lunaire dans la barre des menus, au format mois-jour ou jour seul.",
+      "Présente dans le panneau les dates solaire et lunaire, les piliers année/mois/jour, fêtes, termes solaires et activités à privilégier ou éviter.",
+      "Section dépliable regroupant Nayin, signes en conflit, divinité du jour, 28 loges lunaires, esprits et tabous de Peng Zu.",
+      "Grille des 13 tranches horaires traditionnelles avec directions auspicieuses et tabous, plus navigation jour par jour ou via le calendrier."
+    ],
+    "requirements": "Calculé localement selon le fuseau horaire du système sans compte ni clé API ; seul le premier lancement nécessite un accès réseau à esm.sh pour charger la bibliothèque."
+  },
+  "es": {
+    "summary": "Consulta la fecha lunar, la fase lunar, las actividades propicias y el almanaque por horas desde la barra de menús.",
+    "overview": "Consulta el almanaque chino tradicional (Tung Shing) desde la barra de menús y el panel de Metrix.Bar. La barra de menús combina un icono dinámico de fase lunar con la fecha lunar de hoy, y el panel muestra pilares sexagesimales, términos solares, recomendaciones diarias, detalles desplegables y un desglose en 13 franjas horarias.",
+    "highlights": [
+      "Muestra un icono de 8 fases lunares y la fecha lunar en la barra de menús, configurable como mes y día o solo día.",
+      "Presenta en el panel fechas solar y lunar, pilares de año/mes/día, festividades, términos solares y actividades propicias o desfavorables.",
+      "Detalles desplegables con Nayin, signos en conflicto, deidad regente, 28 mansiones, espíritus y tabúes de Peng Zu.",
+      "Incluye 13 franjas horarias tradicionales con direcciones auspiciosas y navegación a cualquier fecha mediante botones o selector de calendario."
+    ],
+    "requirements": "Se calcula en local según tu zona horaria sin cuenta ni clave de API; solo requiere acceso a esm.sh la primera vez para cargar la biblioteca."
+  },
+  "de": {
+    "summary": "Zeigt Monddatum, Mondphase, Tagesempfehlungen und Stunden-Almanach direkt in Menüleiste und Panel.",
+    "overview": "Schlage den traditionellen chinesischen Almanach (Tung Shing) in Menüleiste und Panel von Metrix.Bar nach. Die Menüleiste kombiniert ein dynamisches Mondphasen-Symbol mit dem heutigen Monddatum, während das Panel Himmelsstämme und Erdzweige, Sonnenbegriffe, Tagesempfehlungen, ausklappbare Details und 13 Zeitabschnitte zeigt.",
+    "highlights": [
+      "Zeigt ein 8-stufiges Mondphasen-Symbol samt Monddatum in der Menüleiste, wahlweise als Monat und Tag oder nur Tag.",
+      "Listet im Panel Sonnen- und Monddatum, Jahres-/Monats-/Tagespfeiler, Feste, Sonnenbegriffe sowie günstige und ungünstige Aktivitäten.",
+      "Ausklappbare Almanach-Details umfassen Nayin, Konfliktzeichen, Tagesgottheit, 28 Mondstationen, Geister und Peng-Zu-Tabus.",
+      "13 traditionelle Stundenabschnitte mit günstigen Himmelsrichtungen und Tabus sowie Datumswechsel per Pfeiltasten oder Kalender-Auswahl."
+    ],
+    "requirements": "Wird ohne Konto oder API-Schlüssel lokal nach Systemzeitzone berechnet; nur beim ersten Start ist eine Verbindung zu esm.sh zum Laden der Rechenbibliothek nötig."
+  },
+  "pt": {
+    "summary": "Consulte a data lunar, fase da lua, atividades propícias e o almanaque por horários na barra de menus.",
+    "overview": "Consulte o almanaque chinês tradicional (Tung Shing) na barra de menus e no painel do Metrix.Bar. A barra de menus combina um ícone dinâmico de fase lunar com a data lunar de hoje, enquanto o painel exibe pilares sexagesimais, termos solares, recomendações diárias, detalhes expansíveis e 13 faixas horárias.",
+    "highlights": [
+      "Exibe ícone de 8 fases lunares e a data lunar na barra de menus, configurável como mês e dia ou apenas o dia.",
+      "Mostra no painel datas solar e lunar, pilares de ano/mês/dia, festivais, termos solares e ações recomendadas ou a evitar.",
+      "Detalhes expansíveis incluem Nayin, signos em conflito, divindade regente, 28 mansões lunares, espíritos e tabus de Peng Zu.",
+      "Grade com 13 períodos horários tradicionais, direções auspiciosas e navegação para qualquer data por setas ou seletor de calendário."
+    ],
+    "requirements": "Calculado localmente pelo fuso horário do sistema, sem conta nem chave de API; o acesso à rede para esm.sh só é necessário no primeiro uso para carregar a biblioteca."
+  }
+}

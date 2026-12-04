@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Check today's date in the menu bar, browse monthly calendars in the panel, or keep today visible with a desktop widget.",
+    "overview": "Keep a local calendar close at hand in Metrix.Bar without opening a separate app. The menu bar shows today's date, the panel lets you switch months, pick any day, and jump back to today, and small and medium desktop widgets keep the current date or monthly grid on screen.",
+    "highlights": [
+      "Shows today's date in the menu bar and refreshes every minute using your local time zone.",
+      "Provides a fixed six-row Monday-first monthly panel with month switching, day selection, and a one-click return to today.",
+      "Includes small and medium desktop widgets displaying today's date card or the current month's grid.",
+      "Runs completely offline with zero permissions, no network access, and no configuration."
+    ],
+    "requirements": "No setup, permissions, or network access required; works locally right after installation."
+  },
+  "zh-Hans": {
+    "summary": "在菜单栏查看今日日期，展开面板翻阅月历与选择日期，或添加桌面小组件常驻显示。",
+    "overview": "在 Metrix.Bar 中随时查看本地日历，无需打开独立日历应用。菜单栏显示今天日期并每分钟更新，面板支持前后翻月、点选日期和一键回到今天，同时提供小号与中号桌面小组件展示当日日期或当月月历。",
+    "highlights": [
+      "菜单栏实时显示今天的月与日，按系统本地时区每分钟自动刷新。",
+      "面板采用周一开列的固定六行月历，支持翻月、点选跨月日期并一键回到今天。",
+      "提供小号（今日日期与星期）和中号（当月月历网格）两种桌面小组件，始终跟随本机当天日期。",
+      "纯本机运行，零权限、零网络请求、零配置，安装即可使用。"
+    ],
+    "requirements": "无需任何配置、权限或网络连接，纯本机运行，安装即可直接使用。"
+  },
+  "zh-Hant": {
+    "summary": "在選單列查看今日日期，展開面板翻閱月曆與選擇日期，或加入桌面小工具常駐顯示。",
+    "overview": "在 Metrix.Bar 中隨時查看本機行事曆，無需開啟獨立日曆應用。選單列顯示今天日期並每分鐘更新，面板支援前後翻月、點選日期與一鍵回到今天，同時提供小號與中號桌面小工具顯示當日日期或當月月曆。",
+    "highlights": [
+      "選單列即時顯示今天的月與日，依系統本機時區每分鐘自動更新。",
+      "面板採用週一開列的固定六行月曆，支援翻月、點選跨月日期並一鍵回到今天。",
+      "提供小號（今日日期與星期）及中號（當月月曆格線）兩種桌面小工具，始終跟隨本機當天日期。",
+      "純本機執行，零權限、零網路請求、零設定，安裝即可使用。"
+    ],
+    "requirements": "無需任何設定、權限或網路連線，純本機執行，安裝即可直接使用。"
+  },
+  "ja": {
+    "summary": "メニューバーで今日の日付を確認し、パネルの月間カレンダーやデスクトップウィジェットで日付を閲覧できます。",
+    "overview": "別アプリを開かずに Metrix.Bar 上でローカルカレンダーを手軽に確認できます。メニューバーに今日の日付を表示し、パネルで月の切り替え・日付選択・今日への復帰を行えるほか、小・中のデスクトップウィジェットで当日の日付や今月の月間グリッドを常駐表示できます。",
+    "highlights": [
+      "メニューバーに今日の日付を表示し、ローカルタイムゾーンで毎分自動更新します。",
+      "月曜始まり・固定 6 行の月間カレンダーパネルで、前後月の移動、日付選択、今日へのワンクリック復帰が可能です。",
+      "当日の日付カードを表示する小サイズと、今月の月間グリッドを表示する中サイズのデスクトップウィジェットに対応します。",
+      "権限・ネットワーク通信・初期設定はすべて不要で、完全にローカルで動作します。"
+    ],
+    "requirements": "設定・権限・ネットワーク接続はいずれも不要で、インストール後すぐにローカルで動作します。"
+  },
+  "ko": {
+    "summary": "메뉴 막대에서 오늘 날짜를 확인하고 패널 월간 달력이나 데스크톱 위젯으로 날짜를 살펴볼 수 있습니다.",
+    "overview": "별도 캘린더 앱을 열지 않고 Metrix.Bar에서 로컬 달력을 바로 확인할 수 있습니다. 메뉴 막대에 오늘 날짜를 표시하며, 패널에서는 월 이동과 날짜 선택, 오늘로 돌아가기를 지원하고 소형·중형 데스크톱 위젯으로 오늘 날짜와 이번 달 달력을 바탕화면에 띄워 둘 수 있습니다.",
+    "highlights": [
+      "메뉴 막대에 오늘 날짜를 표시하며 로컬 시간대 기준으로 매분 자동 갱신합니다.",
+      "월요일 시작 고정 6주 월간 패널에서 이전·다음 달 탐색, 날짜 선택, 오늘로 한 번에 돌아가기를 지원합니다.",
+      "오늘 날짜 카드를 보여 주는 소형과 이번 달 달력 격자를 보여 주는 중형 데스크톱 위젯을 제공합니다.",
+      "권한, 네트워크 연결, 별도 설정 없이 완전히 로컬에서 동작합니다."
+    ],
+    "requirements": "별도 설정, 권한, 네트워크 연결 없이 설치 후 바로 로컬에서 사용할 수 있습니다."
+  },
+  "fr": {
+    "summary": "Consultez la date du jour dans la barre des menus, parcourez les mois dans le panneau ou affichez un widget de bureau.",
+    "overview": "Gardez un calendrier local à portée de clic dans Metrix.Bar sans ouvrir d'application dédiée. La barre des menus affiche la date du jour, le panneau permet de changer de mois, sélectionner une date et revenir à aujourd'hui, et les widgets de bureau petit et moyen affichent la date ou le mois en cours.",
+    "highlights": [
+      "Affiche la date du jour dans la barre des menus avec actualisation chaque minute selon votre fuseau horaire.",
+      "Panneau mensuel fixe sur six semaines débutant le lundi, avec changement de mois, sélection de date et retour rapide à aujourd'hui.",
+      "Inclut un petit widget de bureau pour la date du jour et un widget moyen affichant la grille du mois en cours.",
+      "Fonctionne entièrement en local, sans autorisation, sans accès réseau et sans configuration."
+    ],
+    "requirements": "Aucune configuration, autorisation ni connexion réseau requise ; fonctionne localement dès l'installation."
+  },
+  "es": {
+    "summary": "Consulta la fecha de hoy en la barra de menús, recorre meses en el panel o fija un widget de escritorio.",
+    "overview": "Ten un calendario local a mano en Metrix.Bar sin abrir otra aplicación. La barra de menús muestra la fecha de hoy, el panel permite cambiar de mes, seleccionar cualquier día y volver a hoy, y los widgets de escritorio pequeño y mediano mantienen visible la fecha o la cuadrícula del mes actual.",
+    "highlights": [
+      "Muestra la fecha actual en la barra de menús y se actualiza cada minuto según tu zona horaria local.",
+      "Panel mensual fijo de seis filas con inicio en lunes, cambio de mes, selección de días y botón para volver a hoy.",
+      "Ofrece un widget de escritorio pequeño con la fecha del día y uno mediano con la cuadrícula del mes en curso.",
+      "Funciona completamente sin conexión, sin permisos adicionales, sin acceso a la red y sin configuración."
+    ],
+    "requirements": "No requiere configuración, permisos ni conexión a internet; funciona en local nada más instalarlo."
+  },
+  "de": {
+    "summary": "Zeigt das heutige Datum in der Menüleiste, bietet ein Monats-Panel zum Blättern sowie ein Desktop-Widget.",
+    "overview": "Halte einen lokalen Kalender direkt in Metrix.Bar griffbereit, ohne eine eigene Kalender-App zu öffnen. Die Menüleiste zeigt das heutige Datum, im Panel blätterst du durch Monate, wählst beliebige Tage und springst zu heute zurück, während ein kleines und mittleres Desktop-Widget Tag oder Monat sichtbar halten.",
+    "highlights": [
+      "Zeigt das heutige Datum in der Menüleiste und aktualisiert jede Minute nach deiner lokalen Zeitzone.",
+      "Monats-Panel mit sechs festen Zeilen ab Montag, Monatswechsel, Datumsauswahl und Sprung zurück zu heute.",
+      "Enthält ein kleines Desktop-Widget mit Tageskarte sowie ein mittleres Desktop-Widget mit aktuellem Monatsraster.",
+      "Läuft vollständig offline ohne Berechtigungen, ohne Netzwerkzugriff und ohne Einrichtung."
+    ],
+    "requirements": "Keine Einrichtung, Berechtigungen oder Netzwerkverbindung nötig; funktioniert sofort lokal nach der Installation."
+  },
+  "pt": {
+    "summary": "Veja a data de hoje na barra de menus, navegue pelos meses no painel ou mantenha um widget de área de trabalho.",
+    "overview": "Mantenha um calendário local acessível no Metrix.Bar sem abrir outro aplicativo. A barra de menus exibe a data de hoje, o painel permite trocar de mês, selecionar qualquer dia e voltar para hoje, e os widgets de área de trabalho pequeno e médio mantêm a data atual ou a grade mensal sempre visíveis.",
+    "highlights": [
+      "Exibe a data de hoje na barra de menus com atualização a cada minuto no seu fuso horário local.",
+      "Painel mensal fixo de seis semanas começando na segunda-feira, com navegação entre meses, seleção de dia e retorno rápido a hoje.",
+      "Inclui um widget de área de trabalho pequeno com o cartão do dia e um médio com a grade do mês atual.",
+      "Funciona totalmente offline, sem permissões, sem acesso à rede e sem configuração."
+    ],
+    "requirements": "Nenhuma configuração, permissão ou acesso à rede é necessário; funciona localmente assim que instalado."
+  }
+}

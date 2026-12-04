@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Track Google Antigravity (Gemini/Argon) quota reset announcements from agyresets.com in your menu bar and panel with instant alerts.",
+    "overview": "Polls the public agyresets.com API every two minutes to track Google Antigravity (Gemini/Argon) quota reset announcements compiled from @_mohansolo's posts, showing days since the last reset in the menu bar. Open the panel to switch between Local and UTC time and view model/plan/trigger tags, watchlist predictions, interval statistics, a four-month reset calendar, and the latest three announcements.",
+    "highlights": [
+      "Checks agyresets.com every 2 minutes and displays days since the last Antigravity quota reset right in the menu bar.",
+      "Fires a toggleable system notification when a new announcement appears after initial load, clicking through to the source post on X.",
+      "Shows Local/UTC timestamps, model, plan, and trigger labels (Incident, Release, Weekly quota), total resets, average interval, longest gap, and a four-month calendar.",
+      "Supports copying a panel screenshot to the clipboard, caches responses for offline fallback, and follows Metrix.Bar's display language."
+    ],
+    "requirements": "Requires only internet access to the public agyresets.com API; no account, sign-in, or API key is needed."
+  },
+  "zh-Hans": {
+    "summary": "在菜单栏和面板中追踪 agyresets.com 的 Antigravity 额度重置公告与日历，新公告发布时即时通知。",
+    "overview": "每 2 分钟轮询 agyresets.com 公开 API（整理自 @_mohansolo 推文的 Google Antigravity Gemini/Argon 额度重置公告），在菜单栏显示距离上次重置的天数。面板支持本地与 UTC 时区切换，展示模型/套餐/触发原因标签、值守预测、统计指标、近 4 个月重置日历及最近 3 条可直达 X 的公告。",
+    "highlights": [
+      "每 2 分钟检查 agyresets.com 公开接口，在菜单栏显示距离上次 Antigravity 额度重置的天数。",
+      "首次加载记录最新公告后，每次出现新公告时发送系统通知（可在设置中开关），点击直达 X 原帖。",
+      "面板展示本地/UTC 时间、模型与套餐及触发原因标签（事故、发版、每周额度）、累计次数、平均与最长间隔及近 4 个月日历。",
+      "支持一键复制面板截图、离线时回退展示缓存数据，且界面语言跟随 Metrix.Bar 显示语言。"
+    ],
+    "requirements": "仅需联网访问 agyresets.com 公开 API，无需账号、登录或 API Key。"
+  },
+  "zh-Hant": {
+    "summary": "在選單列與面板中追蹤 agyresets.com 的 Antigravity 額度重置公告與日曆，新公告發佈時即時通知。",
+    "overview": "每 2 分鐘輪詢 agyresets.com 公開 API（彙整自 @_mohansolo 貼文的 Google Antigravity Gemini/Argon 額度重置公告），於選單列顯示距離上次重置的天數。面板支援本機與 UTC 時區切換，提供模型／方案／觸發原因標籤、值守預測、統計指標、近 4 個月重置日曆與最近 3 則公告。",
+    "highlights": [
+      "每 2 分鐘檢查 agyresets.com 公開介面，在選單列顯示距離上次 Antigravity 額度重置已過天數。",
+      "首次載入記錄最新公告後，偵測到新公告即發送系統通知（可於設定關閉），點擊可開啟 X 原文。",
+      "面板呈現本機／UTC 時間、模型、方案與觸發原因標籤（事故、發版、每週額度）、總次數、平均與最長間隔及近 4 個月日曆。",
+      "支援一鍵複製面板截圖、離線時改顯示快取資料，介面語言跟隨 Metrix.Bar 顯示語言。"
+    ],
+    "requirements": "僅需連線存取 agyresets.com 公開 API，無須帳號、登入或 API 金鑰。"
+  },
+  "ja": {
+    "summary": "agyresets.com の Antigravity クォータリセット告知と履歴をメニューバーとパネルで追い、新着時にシステム通知を受け取れます。",
+    "overview": "@_mohansolo の投稿から Google Antigravity（Gemini/Argon）のクォータリセット告知を集約する公開 agyresets.com API を 2 分ごとに確認し、前回からの経過日数をメニューバーに表示します。パネルでは現地／UTC 切替、モデル・プラン・要因ラベル、予測ウォッチ、統計値、4 か月カレンダー、最新 3 件の告知を確認できます。",
+    "highlights": [
+      "agyresets.com を 2 分ごとにチェックし、最新の Antigravity リセットからの経過日数をメニューバーに表示します。",
+      "初回読み込み後に新しい告知が出るとシステム通知を送り（設定で切替可能）、クリックで X の元投稿を開けます。",
+      "パネルで現地／UTC 切替、対象モデル・プラン・要因（障害・リリース・週次枠）、回数・平均間隔・最長間隔と 4 か月カレンダーを表示します。",
+      "パネルのスクリーンショットをクリップボードへコピーでき、オフライン時のキャッシュ表示と Metrix.Bar 表示言語に対応します。"
+    ],
+    "requirements": "agyresets.com の公開 API へのインターネット接続のみが必要で、アカウントやログイン、API キーは不要です。"
+  },
+  "ko": {
+    "summary": "agyresets.com의 Antigravity 할당량 초기화 공지와 달력을 메뉴 막대와 패널에서 추적하고 새 공지 알림을 받습니다.",
+    "overview": "@_mohansolo의 게시물에서 Google Antigravity(Gemini/Argon) 할당량 초기화 공지를 수집하는 공개 agyresets.com API를 2분마다 확인해 마지막 초기화 이후 일수를 메뉴 막대에 표시합니다. 패널에서는 로컬/UTC 전환, 모델·플랜·원인 태그, 예측 워치리스트, 통계, 4개월 달력과 최신 공지 3건을 볼 수 있습니다.",
+    "highlights": [
+      "2분마다 agyresets.com을 조회해 최근 Antigravity 할당량 초기화 이후 경과 일수를 메뉴 막대에 표시합니다.",
+      "첫 로드 이후 새 초기화 공지가 등록되면 시스템 알림을 보내며(설정에서 전환 가능) 클릭 시 X 원문으로 이동합니다.",
+      "패널에서 로컬/UTC 시간, 모델·플랜·트리거(장애·릴리스·주간 할당량) 태그, 총 횟수·평균/최장 간격 및 4개월 달력을 제공합니다.",
+      "패널 스크린샷 클립보드 복사, 오프라인 캐시 폴백 및 Metrix.Bar 표시 언어 자동 연동을 지원합니다."
+    ],
+    "requirements": "공개 agyresets.com API에 접속할 인터넷 연결만 있으면 되며 계정, 로그인 또는 API 키가 필요하지 않습니다."
+  },
+  "fr": {
+    "summary": "Suivez les annonces de réinitialisation Google Antigravity d'agyresets.com dans la barre des menus et le panneau, avec alertes système.",
+    "overview": "Interroge toutes les deux minutes l'API publique d'agyresets.com (compilant les publications de @_mohansolo sur les réinitialisations Google Antigravity Gemini/Argon) et affiche les jours écoulés dans la barre des menus. Le panneau propose la bascule Local/UTC, les étiquettes de modèle, d'offre et de déclencheur, les statistiques d'intervalle, un calendrier sur quatre mois et les trois dernières annonces.",
+    "highlights": [
+      "Interroge agyresets.com toutes les 2 minutes et affiche dans la barre des menus les jours écoulés depuis le dernier reset Antigravity.",
+      "Déclenche une notification système désactivable à chaque nouvelle annonce après le premier chargement, avec lien direct vers X.",
+      "Affiche dans le panneau l'heure locale ou UTC, les étiquettes modèle/offre/cause (incident, version, quota hebdomadaire), total, intervalle moyen, plus long écart et calendrier sur 4 mois.",
+      "Permet de copier une capture du panneau dans le presse-papiers, conserve un cache hors ligne et suit la langue d'affichage de Metrix.Bar."
+    ],
+    "requirements": "Nécessite uniquement un accès Internet à l'API publique agyresets.com ; aucun compte, aucune connexion ni aucune clé API n'est requis."
+  },
+  "es": {
+    "summary": "Sigue los anuncios de reinicio de cuota de Google Antigravity desde agyresets.com en la barra de menús y el panel, con alertas del sistema.",
+    "overview": "Consulta cada dos minutos la API pública de agyresets.com, que recopila los anuncios de reinicio de Google Antigravity (Gemini/Argon) publicados por @_mohansolo, mostrando en la barra de menús los días desde el último reinicio. El panel ofrece selector Local/UTC, etiquetas de modelo, plan y causa, previsiones, estadísticas, calendario de cuatro meses y los últimos tres anuncios.",
+    "highlights": [
+      "Consulta agyresets.com cada 2 minutos y muestra en la barra de menús los días transcurridos desde el último reinicio de Antigravity.",
+      "Envía una notificación del sistema (configurable en ajustes) al detectar un nuevo anuncio tras la carga inicial, abriendo la publicación en X.",
+      "Incluye hora local/UTC, etiquetas de modelo, plan y motivo (incidente, lanzamiento, cuota semanal), total de reinicios, intervalo medio, mayor brecha y calendario de 4 meses.",
+      "Copia capturas del panel al portapapeles, utiliza caché local sin conexión y sigue el idioma configurado en Metrix.Bar."
+    ],
+    "requirements": "Solo requiere acceso a Internet para consultar la API pública de agyresets.com; no necesita cuenta, inicio de sesión ni clave API."
+  },
+  "de": {
+    "summary": "Verfolge Google-Antigravity-Kontingent-Resets von agyresets.com in Menüleiste und Panel mit Systembenachrichtigungen bei neuen Meldungen.",
+    "overview": "Fragt alle zwei Minuten die öffentliche API von agyresets.com ab, die Google-Antigravity-Reset-Meldungen (Gemini/Argon) aus Beiträgen von @_mohansolo sammelt, und zeigt die Tage seit dem letzten Reset in der Menüleiste an. Das Panel bietet Ortszeit/UTC-Umschaltung, Modell-/Tarif-/Auslöser-Labels, Watchlist-Prognosen, Intervallstatistiken, Vier-Monats-Kalender und die letzten drei Meldungen.",
+    "highlights": [
+      "Prüft agyresets.com alle 2 Minuten und zeigt in der Menüleiste die vergangenen Tage seit dem letzten Antigravity-Reset.",
+      "Sendet nach dem ersten Laden eine abschaltbare Systembenachrichtigung bei jeder neuen Meldung und öffnet per Klick den Originalbeitrag auf X.",
+      "Zeigt im Panel Ortszeit/UTC, Modell-, Tarif- und Auslöser-Badges (Vorfall, Release, Wochenkontingent), Gesamtzahl, Durchschnittsintervall, längste Pause und 4-Monats-Kalender.",
+      "Kopiert Panel-Screenshots in die Zwischenablage, greift offline auf zwischengespeicherte Antworten zurück und folgt der Metrix.Bar-Sprache."
+    ],
+    "requirements": "Erfordert lediglich Internetzugang zur öffentlichen API von agyresets.com; Konto, Anmeldung oder API-Schlüssel sind nicht nötig."
+  },
+  "pt": {
+    "summary": "Acompanhe anúncios de reinício de cota do Google Antigravity de agyresets.com na barra de menus e no painel, com alertas do sistema.",
+    "overview": "Consulta a cada dois minutos a API pública de agyresets.com, que reúne os anúncios de reinício do Google Antigravity (Gemini/Argon) dos posts de @_mohansolo, mostrando na barra de menus os dias desde o último reinício. No painel há alternância Local/UTC, rótulos de modelo, plano e gatilho, previsões, estatísticas de intervalo, calendário de quatro meses e os três anúncios mais recentes.",
+    "highlights": [
+      "Consulta agyresets.com a cada 2 minutos e exibe na barra de menus os dias desde o último reinício de cota do Antigravity.",
+      "Envia uma notificação do sistema (configurável nos ajustes) ao surgir um novo anúncio após a carga inicial, abrindo o post no X ao clicar.",
+      "Exibe no painel hora local/UTC, etiquetas de modelo, plano e motivo (incidente, lançamento, cota semanal), total, intervalo médio, maior lacuna e calendário de 4 meses.",
+      "Copia capturas do painel para a área de transferência, usa cache local em modo offline e acompanha o idioma do Metrix.Bar."
+    ],
+    "requirements": "Requer apenas acesso à internet para consultar a API pública de agyresets.com; não exige conta, login nem chave de API."
+  }
+}

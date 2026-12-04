@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Manage local or remote Magpie AI agents, switch models and effort levels, and track quota allowances from your menu bar.",
+    "overview": "Control a local or server-hosted Magpie instance without leaving your workflow across the menu bar, panel, notch, and desktop widgets. Connect or disconnect AI agents, switch their models and reasoning effort, and keep an eye on provider allowances and today's usage.",
+    "highlights": [
+      "Connect or disconnect AI agents and change each agent's model and reasoning effort directly from the panel, with filtering, hiding, and custom ordering.",
+      "Track remaining provider allowances with reset countdowns, optional low-quota (<10%) and reset alerts, and an optional daily requests, token, and cost view.",
+      "Switch menu bar readouts between allowance, today's usage, or icon-only mode, and surface live status across the notch and small, medium, and large desktop widgets.",
+      "Protect privacy with automatic account and email blurring that re-hides when the panel collapses, and switch between local auto-discovery and remote server access."
+    ],
+    "requirements": "Requires Metrix.Bar 0.2.0+ and a running local or remote Magpie instance with browser access enabled (remote connections require the base URL and Web Key)."
+  },
+  "zh-Hans": {
+    "summary": "在菜单栏管理本机或远程 Magpie，切换 AI Agent 模型与推理强度并实时追踪额度。",
+    "overview": "通过菜单栏、面板、刘海屏和桌面小组件控制本机或远程服务器上的 Magpie 实例。无需打开网页即可接入或断开 AI Agent、切换模型与推理强度，并随时掌握各服务商配额余额与今日用量。",
+    "highlights": [
+      "在面板直接接入或断开 AI Agent、切换模型与推理强度，并支持按状态筛选、隐藏与自定义排序。",
+      "实时追踪各服务商配额剩余与重置倒计时，支持低于 10% 或重置提醒，并可按需展示今日请求数、Token 与费用。",
+      "菜单栏可切换展示额度、今日用量或仅图标，同时支持刘海屏与小、中、大号桌面小组件。",
+      "支持账号与邮箱自动模糊隐藏（收起面板后自动重新遮蔽），可在连接本机或远程服务器之间灵活切换。"
+    ],
+    "requirements": "需要 Metrix.Bar 0.2.0 及以上版本，以及已开启浏览器访问的本机或远程 Magpie 实例（远程模式需填写地址和 Web Key）。"
+  },
+  "zh-Hant": {
+    "summary": "在選單列管理本機或遠端 Magpie，切換 AI Agent 模型與推理強度並追蹤額度。",
+    "overview": "透過選單列、面板、瀏海螢幕與桌面小工具控制本機或遠端伺服器上的 Magpie 執行個體。無須開啟網頁即可接入或斷開 AI Agent、切換模型與推理強度，並隨時掌握各服務商配額餘額與今日用量。",
+    "highlights": [
+      "直接在面板中接入或斷開 AI Agent、切換模型與推理強度，並支援依狀態篩選、隱藏與自訂排序。",
+      "即時追蹤各服務商配額剩餘與重置倒數，支援低於 10% 或重置提醒，並可選擇顯示今日請求數、Token 與費用。",
+      "選單列可切換顯示額度、今日用量或僅圖示，同時支援瀏海螢幕與小、中、大尺寸桌面小工具。",
+      "內建帳號與電子郵件自動模糊遮蔽（收合面板後自動重新隱藏），可在連線本機或遠端伺服器間自由切換。"
+    ],
+    "requirements": "需要 Metrix.Bar 0.2.0 以上版本，以及已啟用瀏覽器存取的本機或遠端 Magpie 執行個體（遠端模式需填寫網址與 Web Key）。"
+  },
+  "ja": {
+    "summary": "ローカルやリモートの Magpie をメニューバーから操作し、モデル切替や残量確認ができます。",
+    "overview": "メニューバー、パネル、ノッチ、デスクトップウィジェットからローカルまたはサーバー上の Magpie を制御できます。AI エージェントの接続・切断やモデルと推論強度の変更、各プロバイダの残量や本日の利用状況の確認をまとめて行えます。",
+    "highlights": [
+      "パネルから AI エージェントの接続・切断やモデル・推論強度の切替ができ、状態フィルタや非表示、並び替えにも対応します。",
+      "各プロバイダの残量とリセットまでのカウントダウンを追跡し、残量 10% 未満やリセット時の通知、本日のリクエスト数・トークン・コスト表示にも対応します。",
+      "メニューバー表示を残量・本日の利用量・アイコンのみから選べ、ノッチおよび小・中・大のデスクトップウィジェットにも表示できます。",
+      "メールアドレスやアカウント名を自動でぼかして保護（パネルを閉じると再非表示）でき、ローカル自動接続とリモート接続を切り替えられます。"
+    ],
+    "requirements": "Metrix.Bar 0.2.0 以降と、ブラウザアクセスを有効にしたローカルまたはリモートの Magpie が必要です（リモート接続には URL と Web キーが必要）。"
+  },
+  "ko": {
+    "summary": "메뉴 막대에서 로컬·원격 Magpie 에이전트 연결, 모델 전환, 할당량을 관리하세요.",
+    "overview": "메뉴 막대, 패널, 노치, 데스크톱 위젯에서 로컬 또는 원격 서버의 Magpie를 바로 제어할 수 있습니다. 웹 화면을 열지 않고도 AI 에이전트를 연결·해제하고 모델과 추론 강도를 전환하며 공급자별 잔여 할당량과 오늘의 사용량을 확인하세요.",
+    "highlights": [
+      "패널에서 AI 에이전트를 연결·해제하고 모델 및 추론 강도를 즉시 전환하며, 필터링·숨기기·순서 정렬을 지원합니다.",
+      "공급자별 잔여 할당량과 초기화 카운트다운을 추적하고, 10% 미만 및 초기화 알림과 오늘의 요청 수·토큰·비용 표시를 선택할 수 있습니다.",
+      "메뉴 막대 표시를 할당량·오늘의 사용량·아이콘 전용 중에서 선택하고, 노치와 소·중·대형 데스크톱 위젯에서도 상태를 확인합니다.",
+      "계정과 이메일을 자동으로 흐리게 가려 개인정보를 보호하며(패널을 닫으면 다시 숨김), 로컬 자동 연결과 원격 서버 연결을 전환할 수 있습니다."
+    ],
+    "requirements": "Metrix.Bar 0.2.0 이상과 브라우저 액세스가 활성화된 로컬 또는 원격 Magpie 인스턴스가 필요합니다(원격 연결 시 URL과 웹 키 필요)."
+  },
+  "fr": {
+    "summary": "Pilotez Magpie en local ou à distance : changez les modèles des agents, connectez-les et suivez vos quotas.",
+    "overview": "Contrôlez votre instance Magpie locale ou distante depuis la barre des menus, le panneau, l'encoche et les widgets de bureau. Connectez ou déconnectez vos agents IA, ajustez leurs modèles et niveaux d'effort, et gardez un œil sur vos quotas et votre consommation du jour.",
+    "highlights": [
+      "Connectez ou déconnectez les agents IA et modifiez leur modèle ou niveau d'effort directement depuis le panneau, avec filtrage, masquage et tri personnalisé.",
+      "Suivez les quotas restants avec compte à rebours de réinitialisation, alertes sous 10 % ou lors du renouvellement, et affichage optionnel des requêtes, jetons et coûts du jour.",
+      "Choisissez d'afficher le quota, l'usage du jour ou l'icône seule dans la barre des menus, avec prise en charge de l'encoche et des widgets de bureau petit, moyen et grand.",
+      "Floutez automatiquement les adresses e-mail et noms de comptes (masqués de nouveau à la fermeture du panneau) et basculez entre accès local et serveur distant."
+    ],
+    "requirements": "Nécessite Metrix.Bar 0.2.0+ et une instance Magpie locale ou distante avec l'accès navigateur activé (URL de base et Web Key requis à distance)."
+  },
+  "es": {
+    "summary": "Controla Magpie local o remoto desde la barra de menús: cambia modelos de agentes, conéctalos y revisa cuotas.",
+    "overview": "Gestiona tu instancia local o remota de Magpie desde la barra de menús, el panel, el notch y los widgets de escritorio. Conecta o desconecta agentes de IA, cambia sus modelos y nivel de esfuerzo, y supervisa tus cuotas restantes junto con el uso diario.",
+    "highlights": [
+      "Conecta o desconecta agentes de IA y cambia su modelo y esfuerzo de razonamiento desde el panel, con filtros, ocultación y orden personalizado.",
+      "Supervisa las cuotas restantes con cuenta atrás de reinicio, avisos por debajo del 10 % o al renovarse, y vista opcional de solicitudes, tokens y coste diario.",
+      "Configura la barra de menús para mostrar cuota, uso de hoy o solo icono, además de vistas adaptadas para el notch y widgets de escritorio pequeño, mediano y grande.",
+      "Protege tu privacidad difuminando cuentas y correos (se ocultan de nuevo al cerrar el panel) y alterna entre la instancia local y un servidor remoto."
+    ],
+    "requirements": "Requiere Metrix.Bar 0.2.0+ y una instancia local o remota de Magpie con acceso desde navegador habilitado (el modo remoto requiere URL base y Web Key)."
+  },
+  "de": {
+    "summary": "Steuere lokales oder entferntes Magpie: Modelle und Denkaufwand wechseln, Agenten verbinden und Kontingente prüfen.",
+    "overview": "Verwalte eine lokale oder auf einem Server laufende Magpie-Instanz über Menüleiste, Panel, Notch und Desktop-Widgets. Verbinde oder trenne KI-Agenten, wechsle Modelle sowie Denkaufwand und behalte Kontingente und die heutige Nutzung jederzeit im Blick.",
+    "highlights": [
+      "Verbinde oder trenne KI-Agenten und wechsle Modell sowie Denkaufwand direkt im Panel, inklusive Filter, Ausblenden und eigener Sortierung.",
+      "Verfolge verbleibende Kontingente mit Reset-Countdown, Hinweisen unter 10 % oder nach Rücksetzung sowie optionaler Tagesübersicht für Anfragen, Tokens und Kosten.",
+      "Wähle für die Menüleiste Kontingent, heutige Nutzung oder nur das Symbol und nutze die Notch sowie kleine, mittlere und große Desktop-Widgets.",
+      "Schütze Konten und E-Mail-Adressen durch automatisches Weichzeichnen (wird beim Schließen des Panels wieder verborgen) und wechsle flexibel zwischen lokal und entfernt."
+    ],
+    "requirements": "Erfordert Metrix.Bar 0.2.0+ und eine laufende lokale oder entfernte Magpie-Instanz mit aktiviertem Browserzugriff (entfernt zusätzlich Basis-URL und Web-Schlüssel)."
+  },
+  "pt": {
+    "summary": "Controle o Magpie local ou remoto pela barra de menus: troque modelos de agentes, conecte-os e acompanhe cotas.",
+    "overview": "Gerencie sua instância local ou remota do Magpie na barra de menus, no painel, no notch e nos widgets de área de trabalho. Conecte ou desconecte agentes de IA, ajuste modelos e níveis de esforço e acompanhe cotas restantes e o uso de hoje.",
+    "highlights": [
+      "Conecte ou desconecte agentes de IA e troque o modelo e o esforço de raciocínio direto no painel, com filtros, ocultação e ordenação personalizada.",
+      "Acompanhe cotas restantes com contagem regressiva para renovação, alertas abaixo de 10% ou ao reiniciar e visão opcional de requisições, tokens e custo diário.",
+      "Escolha exibir cota, uso de hoje ou apenas ícone na barra de menus, com suporte ao notch e a widgets de área de trabalho pequeno, médio e grande.",
+      "Desfoque contas e e-mails automaticamente para privacidade (ocultados novamente ao fechar o painel) e alterne entre a instância local e um servidor remoto."
+    ],
+    "requirements": "Requer Metrix.Bar 0.2.0+ e uma instância local ou remota do Magpie com acesso pelo navegador ativado (o modo remoto exige URL base e Web Key)."
+  }
+}

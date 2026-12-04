@@ -38,14 +38,14 @@ description: Find Metrix.Bar dashboards, read setup requirements, and obtain ver
 
 In WebMCP-capable browsers, UI SDK exposes \`snapshot\`, \`query\`, and \`act\` for the page's Add registry, Install, and Download controls. Use their accessible labels in the current page language. Installation links open the local app; reading the catalog and downloading a file do not install it.
 
-The site supports ${locales.join(", ")}. English paths are unprefixed; other pages use /<locale> and /<locale>/dashboards/<id>. Registry and download URLs are unprefixed. Dashboard descriptions and setup notes retain their original language.
+The site supports ${locales.join(", ")}. English paths are unprefixed; other pages use /<locale> and /<locale>/dashboards/<id>. Registry and download URLs are unprefixed. Curated dashboard introductions are localized; upstream setup notes retain their original language.
 `;
   const digest = await sha256Hex(skill);
   return {
     "/llms.txt": {
       body: [
         `# ${escapeMarkdown(manifest.registry.name)}\n\n> ${SITE_DESCRIPTION}`,
-        "Dashboard descriptions and setup notes retain their upstream language. Follow setup requirements and upstream licenses; downloads do not install dashboards.",
+        "Curated dashboard introductions are localized; upstream setup notes retain their original language. Follow setup requirements and upstream licenses; downloads do not install dashboards.",
         "## Catalog",
         dashboardList(manifest),
         `## Resources\n\n- [Registry](${manifest.registryURL}): Official Metrix.Bar registry JSON.\n- [Full documentation](${siteURL(manifest, "/llms-full.txt")}): All dashboard metadata and setup notes.\n- [Agent skill](${siteURL(manifest, SKILL_PATH)}): Discovery, verification, and installation workflow.\n- [API description](${siteURL(manifest, "/openapi.json")}): Read-only public endpoints.`,

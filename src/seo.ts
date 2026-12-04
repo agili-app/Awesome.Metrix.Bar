@@ -1,4 +1,5 @@
 import type { HeadDescriptor } from "void";
+import { dashboardSummary } from "./catalog.ts";
 import { baseLocale, dashboardPath, locales, localePath, type Locale } from "./i18n.ts";
 import {
   dashboardOgImagePath,
@@ -116,7 +117,8 @@ export function dashboardHead(
   const label = duplicateName ? `${dashboard.name} (${dashboard.id})` : dashboard.name;
   const title = `${label} | ${manifest.registry.name}`;
   const description =
-    dashboard.description ?? m.dashboard_fallback_description({ name: dashboard.name }, { locale });
+    dashboardSummary(dashboard, manifest, locale) ??
+    m.dashboard_fallback_description({ name: dashboard.name }, { locale });
   return buildHead(
     manifest,
     path,

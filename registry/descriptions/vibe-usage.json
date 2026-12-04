@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Monitor AI token spend, active coding time, usage trends, and optional subscription quotas from vibefriends.com across all Metrix.Bar surfaces.",
+    "overview": "Pulls your AI coding cost, token count, and active time from vibefriends.com every two minutes across Today, 24H, 7D, 30D, 90D, or custom date ranges. Inspect trend curves, period comparisons, a 13-week heatmap, and multi-dimensional breakdowns in the panel, alongside live summaries in the menu bar, notch, and small, medium, or large desktop widgets. You can also show an optional quota card for Claude, Codex, Gemini, and Grok.",
+    "highlights": [
+      "Tracks estimated cost, total tokens, and active time with period-over-period comparisons across Today, 24H, 7D, 30D, 90D, and custom dates.",
+      "Expands in the panel to show a 13-week token heatmap, model/device/tool/token-mix distributions, and filters by tool, model, project, device, or date.",
+      "Includes an optional subscription quota card for Claude, Codex, Gemini, and Grok with burn-pace forecasts and used/remaining display toggle.",
+      "Supports configurable daily cost and token threshold alerts (including notch alerts), panel screenshot copy/save, and share card export."
+    ],
+    "requirements": "Requires a `vibe-usage` CLI login (~/.vibe-usage/config.json) or a `vbu_` API key from vibefriends.com; the optional quota card also uses local Claude, Codex, Gemini, or Grok credentials."
+  },
+  "zh-Hans": {
+    "summary": "在菜单栏、面板、刘海屏与桌面小组件中追踪 vibefriends.com 的 AI 费用、Token 用量、活跃时长与可选订阅配额。",
+    "overview": "每 2 分钟从 vibefriends.com 同步 AI 编程的估算费用、Token 总量与活跃时长，支持今天、24H、7D、30D、90D 与自定义日期范围。可在菜单栏、面板、刘海屏以及小、中、大号桌面小组件查看实时摘要、趋势曲线、环比变化与多维度分布，并可选开启 Claude、Codex、Gemini、Grok 订阅配额卡。",
+    "highlights": [
+      "按今天、24H、7D、30D、90D 及自定义日期统计估算费用、总 Token、活跃时长与环比变化，并提供趋势曲线。",
+      "展开面板详情可查看近 13 周活动热力图，以及按模型、Token 构成（缓存/输入/输出）、设备与工具的分布和多维筛选。",
+      "内置可选订阅配额卡，可同时监测 Claude、Codex、Gemini 与 Grok 的额度进度、消耗速率预测及已用/剩余切换。",
+      "支持今日费用与 Token 阈值提醒（含刘海屏提醒）、复制或保存面板截图及导出分享卡，界面跟随 Metrix.Bar 语言。"
+    ],
+    "requirements": "需要本机已登录 `vibe-usage` CLI（~/.vibe-usage/config.json）或在设置中填写 vibefriends.com 的 `vbu_` API Key；可选订阅配额卡另需本地 Claude、Codex、Gemini 或 Grok 凭据。"
+  },
+  "zh-Hant": {
+    "summary": "在選單列、面板、瀏海螢幕與桌面小工具中追蹤 vibefriends.com 的 AI 費用、Token 用量、活躍時長與選用訂閱配額。",
+    "overview": "每 2 分鐘從 vibefriends.com 同步 AI 程式設計的預估費用、Token 總量與活躍時長，支援今日、24H、7D、30D、90D 與自訂日期區間。可透過選單列、面板、瀏海螢幕及小、中、大號桌面小工具檢視即時摘要、趨勢曲線、前期比較與多維度分布，並可選配 Claude、Codex、Gemini、Grok 訂閱配額卡。",
+    "highlights": [
+      "依今日、24H、7D、30D、90D 及自訂日期統計預估費用、總 Token、活躍時長與前期比較，並繪製趨勢曲線。",
+      "展開面板細節即可檢視近 13 週活動熱力圖，以及依模型、Token 組成（快取／輸入／輸出）、裝置與工具的分布及多維篩選。",
+      "內建選用訂閱配額卡，可同時追蹤 Claude、Codex、Gemini 與 Grok 的額度進度、消耗速率預測與已用／剩餘切換。",
+      "支援今日費用與 Token 門檻通知（含瀏海螢幕提醒）、複製或儲存面板截圖及匯出分享卡，介面跟隨 Metrix.Bar 顯示語言。"
+    ],
+    "requirements": "需要本機已登入 `vibe-usage` CLI（~/.vibe-usage/config.json）或設定 vibefriends.com 的 `vbu_` API 金鑰；選用訂閱配額卡另需本機 Claude、Codex、Gemini 或 Grok 憑證。"
+  },
+  "ja": {
+    "summary": "vibefriends.com の AI 消費・稼働時間と任意のサブスク枠をメニューバー、パネル、ノッチ、デスクトップウィジェットで監視します。",
+    "overview": "vibefriends.com から AI コーディングの推定コスト、総トークン数、アクティブ時間を 2 分ごとに取得し、今日・24H・7D・30D・90D や任意期間で比較できます。メニューバー、パネル、ノッチ、小・中・大のデスクトップウィジェットに対応し、詳細パネルの 13 週間ヒートマップや多軸フィルター、Claude・Codex・Gemini・Grok の任意クォータカードも備えます。",
+    "highlights": [
+      "今日・24H・7D・30D・90D・任意期間の推定コスト、トークン数、アクティブ時間、前期比と推移カーブを表示します。",
+      "詳細を展開すると 13 週間のトークンヒートマップ、モデル・トークン構成・デバイス・ツール別内訳と複数条件フィルターが使えます。",
+      "Claude、Codex、Gemini、Grok のサブスクリプション枠を消費ペース予測や使用量／残量切替付きで併記できる任意カードを備えます。",
+      "日次コスト・トークンしきい値通知（ノッチ通知対応）、パネル画像のコピー／保存、共有カードの書き出しに対応します。"
+    ],
+    "requirements": "`vibe-usage` CLI のログイン情報（~/.vibe-usage/config.json）または vibefriends.com の `vbu_` API キーが必要です。任意のクォータカードには各ローカル CLI 認証情報を使用します。"
+  },
+  "ko": {
+    "summary": "vibefriends.com의 AI 비용·토큰·활동 시간과 구독 할당량을 메뉴 막대·패널·노치·데스크톱 위젯에서 추적합니다.",
+    "overview": "2분마다 vibefriends.com에서 AI 코딩 예상 비용, 총 토큰, 활동 시간을 불러와 오늘·24H·7D·30D·90D 및 사용자 지정 기간으로 비교합니다. 메뉴 막대, 패널, 노치, 소·중·대형 데스크톱 위젯에서 실시간 요약을 확인하고, 상세 패널에서 13주 히트맵·다차원 필터·선택형 Claude/Codex/Gemini/Grok 할당량 카드를 함께 볼 수 있습니다.",
+    "highlights": [
+      "오늘, 24H, 7D, 30D, 90D 및 사용자 지정 기간의 예상 비용, 총 토큰, 활동 시간, 전기 대비 변화와 추이 곡선을 표시합니다.",
+      "상세 보기에서 13주 토큰 활동 히트맵과 모델·토큰 구성(캐시/입력/출력)·기기·도구별 분포 및 다차원 필터를 제공합니다.",
+      "Claude, Codex, Gemini, Grok의 구독 할당량과 소진 속도 예측, 사용량/잔여량 전환을 지원하는 선택형 카드를 포함합니다.",
+      "일일 비용·토큰 임계값 알림(노치 알림 포함), 패널 스크린샷 복사·저장, 공유 카드 내보내기를 지원합니다."
+    ],
+    "requirements": "`vibe-usage` CLI 로그인(~/.vibe-usage/config.json) 또는 vibefriends.com의 `vbu_` API 키가 필요하며, 선택형 구독 할당량 카드는 로컬 Claude·Codex·Gemini·Grok 자격 증명을 추가로 읽습니다."
+  },
+  "fr": {
+    "summary": "Suivez dépenses IA, tokens, temps actif et quotas optionnels depuis vibefriends.com dans la barre des menus, le panneau, l'encoche et le widget de bureau.",
+    "overview": "Récupère toutes les deux minutes vos coûts estimés, tokens et temps actif depuis vibefriends.com sur Aujourd'hui, 24H, 7J, 30J, 90J ou une plage personnalisée. Consultez courbes de tendance, comparaisons et carte thermique sur 13 semaines dans le panneau, ainsi que vos résumés dans la barre des menus, l'encoche et les widgets de bureau (petit, moyen, grand), avec carte de quotas optionnelle.",
+    "highlights": [
+      "Suit le coût estimé, le total de tokens et le temps actif avec comparaisons par période sur Aujourd'hui, 24H, 7J, 30J, 90J et dates personnalisées.",
+      "Déploie une carte thermique sur 13 semaines, les répartitions par modèle, composition de tokens, appareil et outil, ainsi que des filtres multicritères.",
+      "Ajoute en option une carte de quotas Claude, Codex, Gemini et Grok avec prévision de rythme et bascule utilisé/restant.",
+      "Prend en charge les alertes quotidiennes de coût ou de tokens (y compris dans l'encoche), la capture du panneau et l'export de carte de partage."
+    ],
+    "requirements": "Nécessite une connexion `vibe-usage` CLI (~/.vibe-usage/config.json) ou une clé API `vbu_` de vibefriends.com ; la carte de quotas optionnelle utilise aussi les identifiants locaux Claude, Codex, Gemini ou Grok."
+  },
+  "es": {
+    "summary": "Supervisa gasto de tokens IA, tiempo activo, tendencias y cuotas opcionales de vibefriends.com en barra de menús, panel, notch y widget de escritorio.",
+    "overview": "Sincroniza cada dos minutos tu gasto estimado, total de tokens y tiempo activo desde vibefriends.com para Hoy, 24H, 7D, 30D, 90D o fechas personalizadas. Revisa curvas de tendencia, comparativas, mapa de calor de 13 semanas y desgloses en el panel junto a vistas rápidas en la barra de menús, el notch y widgets de escritorio (pequeño, mediano y grande), más una tarjeta opcional de cuotas.",
+    "highlights": [
+      "Registra coste estimado, tokens totales y tiempo activo con comparativas frente al periodo anterior en Hoy, 24H, 7D, 30D, 90D y rangos personalizados.",
+      "Despliega en el panel un mapa de calor de 13 semanas, distribuciones por modelo, mezcla de tokens, dispositivo y herramienta, y filtros combinables.",
+      "Incluye una tarjeta opcional de cuotas de suscripción para Claude, Codex, Gemini y Grok con estimación de ritmo y modo usado o restante.",
+      "Admite alertas diarias de gasto y tokens (con avisos en el notch), copia o guardado de capturas del panel y exportación de tarjeta para compartir."
+    ],
+    "requirements": "Requiere una sesión local de `vibe-usage` CLI (~/.vibe-usage/config.json) o una clave API `vbu_` de vibefriends.com; la tarjeta de cuotas opcional usa además credenciales locales de Claude, Codex, Gemini o Grok."
+  },
+  "de": {
+    "summary": "Verfolge KI-Token-Kosten, aktive Zeit, Trends und optionale Abo-Kontingente von vibefriends.com in Menüleiste, Panel, Notch und Desktop-Widget.",
+    "overview": "Ruft alle zwei Minuten geschätzte Kosten, Token-Summen und aktive Zeit von vibefriends.com für Heute, 24H, 7T, 30T, 90T oder eigene Zeiträume ab. Prüfe Verlaufskurven, Periodenvergleiche, eine 13-Wochen-Heatmap und Filter im Panel sowie Live-Zusammenfassungen in Menüleiste, Notch und kleinem, mittlerem oder großem Desktop-Widget, optional ergänzt um Abo-Kontingente.",
+    "highlights": [
+      "Erfasst geschätzte Kosten, Gesamt-Tokens und aktive Zeit inklusive Periodenvergleich für Heute, 24H, 7T, 30T, 90T und eigene Datumsbereiche.",
+      "Erweitert das Panel um eine 13-Wochen-Heatmap, Verteilungen nach Modell, Token-Mix, Gerät und Tool sowie kombinierbare Filter.",
+      "Zeigt optional eine Abo-Kontingentkarte für Claude, Codex, Gemini und Grok mit Verbrauchsprognose und Umschaltung zwischen verbraucht und übrig.",
+      "Unterstützt konfigurierbare Tageswarnungen für Kosten und Tokens (auch in der Notch), Panel-Screenshots sowie den Export von Share-Karten."
+    ],
+    "requirements": "Erfordert eine lokale `vibe-usage`-CLI-Anmeldung (~/.vibe-usage/config.json) oder einen `vbu_`-API-Schlüssel von vibefriends.com; die optionale Kontingentkarte nutzt zusätzlich lokale Claude-, Codex-, Gemini- oder Grok-Zugangsdaten."
+  },
+  "pt": {
+    "summary": "Monitore gastos de tokens IA, tempo ativo, tendências e cotas opcionais do vibefriends.com na barra de menus, painel, notch e widget de área de trabalho.",
+    "overview": "Sincroniza a cada dois minutos o custo estimado, o total de tokens e o tempo ativo de vibefriends.com para Hoje, 24H, 7D, 30D, 90D ou datas personalizadas. Veja curvas de tendência, comparações, mapa de calor de 13 semanas e filtros no painel junto a resumos na barra de menus, no notch e nos widgets de área de trabalho (pequeno, médio e grande), além de um cartão opcional de cotas.",
+    "highlights": [
+      "Acompanha custo estimado, total de tokens e tempo ativo com comparações entre períodos para Hoje, 24H, 7D, 30D, 90D e intervalos personalizados.",
+      "Expande no painel um mapa de calor de 13 semanas, divisões por modelo, composição de tokens, dispositivo e ferramenta, além de filtros combináveis.",
+      "Oferece cartão opcional de cotas para Claude, Codex, Gemini e Grok com previsão de ritmo e alternância entre usado e restante.",
+      "Suporta alertas diários de custo e tokens (com aviso no notch), cópia ou salvamento de captura do painel e exportação de cartão de compartilhamento."
+    ],
+    "requirements": "Requer login local do `vibe-usage` CLI (~/.vibe-usage/config.json) ou uma chave de API `vbu_` de vibefriends.com; o cartão opcional de cotas também utiliza credenciais locais de Claude, Codex, Gemini ou Grok."
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Track S.EE usage and share short links, text, screenshots, and files via the menu bar, panel, notch, desktop widget, or right-click.",
+    "overview": "Connect your S.EE account to monitor link traffic and storage usage while sharing URLs, text snippets, screenshots, and files from Metrix.Bar. Drop items onto the panel, menu bar, or notch, upload from your file manager right-click menu, or view stats in a desktop widget.",
+    "highlights": [
+      "Shortens clipboard URLs or publishes text snippets from the panel bar, and accepts drops, Cmd/Ctrl+V paste, region screenshots, and Finder or File Explorer right-click sharing (up to 64 files).",
+      "Uploads files up to 4 MiB directly and streams larger files in chunks over TUS, with a quick private-upload toggle and live progress in the menu bar and notch.",
+      "Tracks today and monthly shares, short-link visits, storage quota, a 14-day activity chart, cached image thumbnails, recent shares, and top links.",
+      "Cycles URL, Markdown, and HTML copy formats, previews QR codes, deletes items from S.EE, and copies recent links from the menu bar right-click menu."
+    ],
+    "requirements": "Requires an S.EE API token created at s.ee; a default short-link domain (defaults to s.ee), auto-copy, and default private uploads are optional."
+  },
+  "zh-Hans": {
+    "summary": "查看 S.EE 用量与访问统计，并通过菜单栏、面板、刘海屏、桌面小组件或右键快速分享短链、文本与文件。",
+    "overview": "连接你的 S.EE 账户，在 Metrix.Bar 中一站式查看分享用量与短链流量，并随时完成链接、文本、截图和文件上传。支持在面板、菜单栏与刘海屏直接拖入或粘贴上传，提供文件管理器右键分享与小、中、大桌面小组件。",
+    "highlights": [
+      "面板顶栏自动预填剪贴板网址一键缩链或发布文本分享，并支持面板、菜单栏与刘海屏拖放、Cmd/Ctrl+V 粘贴、区域截图及文件管理器右键批量上传（最多 64 个文件）。",
+      "4 MiB 以内文件直传，更大文件通过 TUS 协议流式分片上传；支持随时切换私有文件上传，并在菜单栏和刘海屏实时显示进度。",
+      "可切换查看今日/本月分享数、短链访问与存储占用，附近 14 天分享柱状图、本地缓存图片缩略图、最近分享与热门短链排行。",
+      "一键切换 URL、Markdown、HTML 复制格式；菜单栏右键可快速分享剪贴板或复制最近记录，右键任意条目可预览二维码或永久删除。"
+    ],
+    "requirements": "需要在 s.ee 创建的 S.EE API 令牌；自定义默认短链域名（留空使用 s.ee）、分享后自动复制与默认私有上传为可选项。"
+  },
+  "zh-Hant": {
+    "summary": "檢視 S.EE 用量與訪問統計，並透過選單列、面板、瀏海螢幕、桌面小工具或右鍵快速分享短網址、文字與檔案。",
+    "overview": "連接你的 S.EE 帳號，在 Metrix.Bar 中隨時掌握分享用量與短網址流量，並快速分享網址、文字、螢幕截圖與檔案。支援拖放至面板、選單列與瀏海螢幕上傳，並提供檔案管理員右鍵分享與小、中、大桌面小工具。",
+    "highlights": [
+      "面板頂欄自動預填剪貼簿網址一鍵縮鏈或發佈文字，並支援拖放至面板、選單列與瀏海螢幕、Cmd/Ctrl+V 貼上、區域截圖及檔案管理員右鍵批次上傳（最多 64 個檔案）。",
+      "4 MiB 以內檔案直接上傳，較大檔案透過 TUS 協定串流分塊上傳；支援即時切換私有上傳，並在選單列與瀏海螢幕顯示進度。",
+      "可切換檢視今日/本月分享數、短網址造訪與儲存空間，附近 14 天分享長條圖、本機快取縮圖、近期分享與熱門短網址排行。",
+      "一鍵切換 URL、Markdown、HTML 拷貝格式；選單列右鍵可分享剪貼簿或拷貝近期連結，右鍵任一項目可預覽 QR Code 或永久刪除。"
+    ],
+    "requirements": "需要在 s.ee 建立的 S.EE API 權杖；預設短網址網域（留空使用 s.ee）、分享後自動拷貝與預設私有上傳皆為選填。"
+  },
+  "ja": {
+    "summary": "S.EE の利用状況を確認し、メニューバー、パネル、ノッチ、デスクトップウィジェットや右クリックから URL・テキスト・ファイルを共有できます。",
+    "overview": "S.EE アカウントを接続し、Metrix.Bar 上で利用量と人気リンクの推移を追いながら、URL、テキスト、スクリーンショット、ファイルを素早く共有できます。パネル、メニューバー、ノッチへのドラッグ＆ドロップやファイル管理アプリの右クリック共有、小・中・大のデスクトップウィジェットに対応します。",
+    "highlights": [
+      "パネル上部でクリップボードの URL 短縮やテキスト共有ができ、パネル・メニューバー・ノッチへのドロップ、Cmd/Ctrl+V 貼り付け、範囲スクリーンショット、右クリックからの最大 64 件の一括アップロードに対応します。",
+      "4 MiB 以下のファイルは直接アップロードし、より大きなファイルは TUS でチャンク分割送信します。非公開アップロード切替やメニューバー・ノッチでの進捗表示も備えます。",
+      "今日・今月の共有数、リンク訪問数、ストレージ使用量、14 日間の推移グラフ、サムネイルキャッシュ付き履歴と人気リンク順位を確認できます。",
+      "URL・Markdown・HTML のコピー形式切替、QR コード表示、S.EE からの完全削除に加え、メニューバー右クリックからクリップボード共有や最近のリンク複製が行えます。"
+    ],
+    "requirements": "s.ee で発行した S.EE API トークンが必要です。デフォルト短縮ドメイン（空欄時は s.ee）、自動コピー、非公開アップロード設定は任意です。"
+  },
+  "ko": {
+    "summary": "S.EE 사용량을 확인하고 메뉴 막대, 패널, 노치, 데스크톱 위젯과 우클릭으로 단축 링크·텍스트·파일을 공유할 수 있습니다.",
+    "overview": "S.EE 계정을 연결해 Metrix.Bar에서 사용량과 단축 링크 조회수를 확인하면서 URL, 텍스트, 스크린샷, 파일을 바로 공유할 수 있습니다. 패널·메뉴 막대·노치 드래그 앤 드롭, 파일 탐색기 우클릭 공유, 소·중·대 데스크톱 위젯을 모두 지원합니다.",
+    "highlights": [
+      "패널 상단에서 클립보드 URL 단축과 텍스트 공유가 가능하며, 패널·메뉴 막대·노치 드롭, Cmd/Ctrl+V 붙여넣기, 영역 캡처, 파일 관리자 우클릭 일괄 업로드(최대 64개)를 지원합니다.",
+      "4 MiB 이하 파일은 직접 업로드하고 대용량 파일은 TUS 분할 스트리밍으로 전송하며, 비공개 업로드 전환과 메뉴 막대·노치 실시간 진행률 표시를 제공합니다.",
+      "오늘/이번 달 공유 수, 단축 링크 방문 수, 저장 공간 사용량, 14일 공유 추이 차트, 썸네일 캐시가 적용된 최근 공유와 인기 링크 순위를 확인할 수 있습니다.",
+      "URL·Markdown·HTML 복사 형식 전환, QR 코드 미리보기, S.EE 영구 삭제 및 메뉴 막대 우클릭으로 클립보드 공유와 최근 링크 복사를 지원합니다."
+    ],
+    "requirements": "s.ee에서 발급한 S.EE API 토큰이 필요하며, 기본 단축 도메인(미입력 시 s.ee), 자동 복사, 기본 비공개 업로드 설정은 선택 사항입니다."
+  },
+  "fr": {
+    "summary": "Suivez votre usage S.EE et partagez liens, texte et fichiers via la barre des menus, le panneau, l'encoche, le widget de bureau ou le clic droit.",
+    "overview": "Connectez votre compte S.EE pour suivre votre trafic et votre stockage tout en partageant URL, extraits de texte, captures d'écran et fichiers depuis Metrix.Bar. Déposez vos éléments sur le panneau, la barre des menus ou l'encoche, partagez par clic droit dans le gestionnaire de fichiers ou consultez vos chiffres sur un widget de bureau.",
+    "highlights": [
+      "Raccourcit les URL du presse-papiers ou publie du texte depuis le panneau, et accepte le glisser-déposer, Cmd/Ctrl+V, la capture d'écran et le clic droit dans Finder ou l'Explorateur (jusqu'à 64 fichiers).",
+      "Envoie directement les fichiers jusqu'à 4 Mio et transfère les fichiers volumineux par blocs via TUS, avec bascule d'envoi privé et progression dans la barre des menus et l'encoche.",
+      "Suit les partages du jour et du mois, les visites de liens, le stockage, un graphique sur 14 jours, les miniatures en cache, les partages récents et les meilleurs liens.",
+      "Alterne les formats de copie URL, Markdown et HTML, affiche un code QR, supprime des éléments sur S.EE et copie les liens récents depuis le menu contextuel de la barre des menus."
+    ],
+    "requirements": "Nécessite un jeton API S.EE créé sur s.ee ; le domaine par défaut (s.ee si vide), la copie automatique et l'envoi privé par défaut sont facultatifs."
+  },
+  "es": {
+    "summary": "Consulta tu uso de S.EE y comparte enlaces, texto y archivos desde la barra de menús, el panel, el notch, el widget de escritorio o el clic derecho.",
+    "overview": "Conecta tu cuenta de S.EE para controlar tráfico y almacenamiento mientras compartes URLs, fragmentos de texto, capturas de pantalla y archivos desde Metrix.Bar. Arrastra contenido al panel, la barra de menús o el notch, sube archivos desde el menú contextual del gestor de archivos o consulta estadísticas en el widget de escritorio.",
+    "highlights": [
+      "Acorta URLs del portapapeles o publica texto desde el panel, y admite arrastrar y soltar, pegar con Cmd/Ctrl+V, captura de región y clic derecho en Finder o Explorador (hasta 64 archivos).",
+      "Sube directamente archivos de hasta 4 MiB y transmite archivos grandes por fragmentos con TUS, con interruptor de subida privada y progreso en la barra de menús y el notch.",
+      "Muestra envíos de hoy y del mes, visitas de enlaces, uso de almacenamiento, gráfico de 14 días, miniaturas en caché, elementos recientes y enlaces más visitados.",
+      "Alterna formatos de copia URL, Markdown y HTML, muestra códigos QR, elimina elementos en S.EE y permite copiar enlaces recientes desde el clic derecho en la barra de menús."
+    ],
+    "requirements": "Requiere un token API de S.EE creado en s.ee; el dominio por defecto (s.ee si queda vacío), la copia automática y la subida privada predeterminada son opcionales."
+  },
+  "de": {
+    "summary": "Behalte S.EE-Nutzung im Blick und teile Kurzlinks, Text, Screenshots und Dateien über Menüleiste, Panel, Notch, Desktop-Widget oder Rechtsklick.",
+    "overview": "Verbinde dein S.EE-Konto, um Link-Traffic und Speicherverbrauch zu überwachen und URLs, Texte, Screenshots sowie Dateien direkt aus Metrix.Bar zu teilen. Ziehe Inhalte auf Panel, Menüleiste oder Notch, nutze das Rechtsklick-Menü im Dateimanager oder pinne ein Desktop-Widget an.",
+    "highlights": [
+      "Kürzt URLs aus der Zwischenablage oder teilt Text direkt im Panel und unterstützt Drag-and-drop, Cmd/Ctrl+V, Bereichs-Screenshots sowie Rechtsklick im Finder oder Explorer (bis zu 64 Dateien).",
+      "Lädt Dateien bis 4 MiB direkt und größere Dateien stückweise per TUS-Streaming hoch, inklusive Umschalter für private Uploads und Fortschritt in Menüleiste und Notch.",
+      "Zeigt heutige und monatliche Freigaben, Link-Aufrufe, Speicherbelegung, 14-Tage-Diagramm, lokal zwischengespeicherte Vorschaubilder sowie letzte und beliebteste Links.",
+      "Wechselt zwischen URL-, Markdown- und HTML-Kopierformat, zeigt QR-Codes an, löscht Einträge aus S.EE und kopiert aktuelle Links über das Menüleisten-Kontextmenü."
+    ],
+    "requirements": "Erfordert ein bei s.ee erstelltes S.EE-API-Token; eine Standard-Kurzlink-Domain (sonst s.ee), automatisches Kopieren und private Standard-Uploads sind optional."
+  },
+  "pt": {
+    "summary": "Acompanhe o uso do S.EE e compartilhe links, texto e arquivos pela barra de menus, painel, notch, widget de área de trabalho ou botão direito.",
+    "overview": "Conecte sua conta do S.EE para monitorar visitas de links e armazenamento enquanto compartilha URLs, textos, capturas de tela e arquivos no Metrix.Bar. Arraste itens para o painel, barra de menus ou notch, envie pelo botão direito no gerenciador de arquivos ou acompanhe tudo no widget de área de trabalho.",
+    "highlights": [
+      "Encurta URLs da área de transferência ou publica textos direto no painel e aceita arrastar e soltar, Cmd/Ctrl+V, captura de região e envio pelo botão direito no Finder ou Explorador (até 64 arquivos).",
+      "Envia diretamente arquivos de até 4 MiB e transmite arquivos maiores em partes via TUS, com alternância rápida para envio privado e progresso na barra de menus e no notch.",
+      "Exibe envios de hoje e do mês, visitas de links, cota de armazenamento, gráfico de 14 dias, miniaturas em cache, envios recentes e links mais acessados.",
+      "Alterna formatos de cópia entre URL, Markdown e HTML, gera prévia de QR code, exclui itens do S.EE e copia links recentes pelo menu de contexto da barra de menus."
+    ],
+    "requirements": "Requer um token de API do S.EE criado em s.ee; domínio padrão para links curtos (padrão s.ee), cópia automática e envio privado padrão são opcionais."
+  }
+}

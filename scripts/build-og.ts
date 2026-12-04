@@ -4,7 +4,7 @@ import { dirname, join, resolve } from "node:path";
 import { render, type RenderOptions } from "takumi-js";
 import type { Node } from "takumi-js/helpers";
 import { avatarPath } from "../src/authors.ts";
-import { dashboardIcon, dashboardPreviews } from "../src/catalog.ts";
+import { dashboardIcon, dashboardPreviews, dashboardSummary } from "../src/catalog.ts";
 import { locales } from "../src/i18n.ts";
 import { dashboardOgImagePath, homeOgImagePath, OG_HEIGHT, OG_WIDTH } from "../src/og.ts";
 import * as m from "../src/paraglide/messages.js";
@@ -158,7 +158,9 @@ export async function buildOgImages(
         siteName,
         host,
         name: dashboard.name,
-        description: dashboard.description ?? m.fallback_description({}, { locale: "en" }),
+        description:
+          dashboardSummary(dashboard, manifest, "en") ??
+          m.fallback_description({}, { locale: "en" }),
         version: dashboard.version,
         category: dashboard.category,
         author: dashboard.author,

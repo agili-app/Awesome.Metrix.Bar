@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import type { CheerioAPI } from "cheerio";
 import { avatarPath } from "../src/authors.ts";
-import { dashboardPreviews, sortedDashboards } from "../src/catalog.ts";
+import {
+  dashboardDescription,
+  dashboardPreviews,
+  dashboardSummary,
+  sortedDashboards,
+} from "../src/catalog.ts";
 import { dashboardPath, locales, localePath, type Locale } from "../src/i18n.ts";
 import { installLink, registryLink } from "../src/metrix.ts";
 import * as m from "../src/paraglide/messages.js";
@@ -51,11 +56,9 @@ export async function verifyCatalog(
     const card = cards.filter((_, element) => home(element).find("h3 a").attr("href") === path);
     assert.equal(card.find("h3 a").text(), dashboard.name, `${dashboard.id}: wrong catalog name`);
     assert.equal(card.find(install).text(), m.install({}, { locale }));
-    if (dashboard.description)
-      assert(
-        card.text().includes(dashboard.description),
-        `${dashboard.id}: missing catalog description`,
-      );
+    const expectedSummary = dashboardSummary(dashboard, manifest, locale);
+    if (expectedSummary)
+      assert(card.text().includes(expectedSummary), `${dashboard.id}: missing catalog description`);
     const repository = manifest.dashboardRepositories[dashboard.id];
     const badge = card.find(".project-stars");
     assert.equal(
@@ -70,7 +73,12 @@ export async function verifyCatalog(
     );
     assert.equal(badge.find("svg").length, 1, `${dashboard.id}: missing SVG badge`);
     const page = await verifyPage(path, dashboardHead(dashboard, manifest, locale));
-    verifyDashboard(page, dashboard, manifest.registryURL);
+    verifyDashboard(
+      page,
+      dashboard,
+      manifest.registryURL,
+      dashboardDescription(dashboard, manifest, locale),
+    );
     verifyLanguages(page, dashboardPath(dashboard.id), locale);
     assert.equal(page("main").find(install).text(), m.install_in_app({}, { locale }));
     assert.equal(page("a[download]").text(), m.download_bar({}, { locale }));

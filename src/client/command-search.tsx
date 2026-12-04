@@ -26,7 +26,12 @@ import {
   commandDashboardHref,
   type CommandSearchData,
 } from "../command-search.ts";
-import type { SearchDocument, SearchEngine, SearchHit } from "../search.ts";
+import {
+  searchDocumentSummary,
+  type SearchDocument,
+  type SearchEngine,
+  type SearchHit,
+} from "../search.ts";
 import { CloseIcon, SearchIcon } from "../views/icons.tsx";
 import * as styles from "./command-search-styles.ts";
 import { getSearchEngine } from "./search-engine.ts";
@@ -75,8 +80,8 @@ function CommandSearchDialog({
     if (!trimmed) {
       return engine.documents.map((document) => ({ document, score: 0 }));
     }
-    return engine.search(trimmed);
-  }, [engine, trimmed]);
+    return engine.search(trimmed, data.locale);
+  }, [engine, trimmed, data.locale]);
 
   const firstValue = entries[0]?.document.id ?? null;
 
@@ -155,7 +160,7 @@ function CommandSearchDialog({
                 <CommandGroupLabel>{data.labels.dashboards}</CommandGroupLabel>
                 {entries.map(({ document: doc, snippet }) => {
                   const href = commandDashboardHref(data.dashboardHrefPrefix, doc.id);
-                  const summary = snippet ?? doc.description;
+                  const summary = snippet ?? searchDocumentSummary(doc, data.locale);
                   return (
                     <CommandItem
                       key={doc.id}

@@ -3,8 +3,13 @@ import { describe, expect, it } from "vite-plus/test";
 import manifest from "../.generated/manifest.json";
 import { agentDocuments, SKILL_PATH } from "../src/agents/documents.ts";
 import { agentResponse, prefersMarkdown } from "../src/agents/http.ts";
-import { markdownPage } from "../src/agents/markdown.ts";
-import { dashboardLinks, dashboardPreviews } from "../src/catalog.ts";
+import { escapeMarkdown, markdownPage } from "../src/agents/markdown.ts";
+import {
+  dashboardDescription,
+  dashboardLinks,
+  dashboardPreviews,
+  dashboardSummary,
+} from "../src/catalog.ts";
 import { dashboardPath, locales, localePath } from "../src/i18n.ts";
 
 const documents = await agentDocuments(manifest);
@@ -80,8 +85,15 @@ describe("Markdown pages", () => {
     for (const dashboard of manifest.registry.dashboards) {
       expect(catalog).toContain(dashboardPath(dashboard.id, locale));
       const page = markdownPage(manifest, dashboardPath(dashboard.id, locale));
+      const editorial = dashboardDescription(dashboard, manifest, locale);
+      const summary = dashboardSummary(dashboard, manifest, locale);
       expect(page).toContain(dashboard.sha256);
       expect(page).toContain(dashboardLinks(dashboard, manifest).install);
+      if (summary) expect(catalog).toContain(escapeMarkdown(summary));
+      if (editorial) {
+        expect(page).toContain(escapeMarkdown(editorial.overview));
+        expect(page).toContain(escapeMarkdown(editorial.requirements));
+      }
       if (dashboard.docs) expect(page).toContain(dashboard.docs);
       for (const preview of dashboardPreviews(dashboard, manifest, locale)) {
         expect(page).toContain(preview.path);

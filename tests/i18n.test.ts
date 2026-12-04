@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { load } from "cheerio";
 import { describe, expect, it } from "vite-plus/test";
 import manifest from "../.generated/manifest.json";
+import { dashboardDescription } from "../src/catalog.ts";
 import { baseLocale, dashboardPath, languageNames, locales, localePath } from "../src/i18n.ts";
 import * as m from "../src/paraglide/messages.js";
 import { dashboardHead, homeHead, siteURL } from "../src/seo.ts";
@@ -89,11 +90,18 @@ describe("localized pages", () => {
       const home = load(renderToStaticMarkup(createElement(Home, { manifest, locale })));
       expect(home("h1").text()).toBe(expectedHeadings[locale]);
       const dashboard = manifest.registry.dashboards.find(({ id }) => id === "komari")!;
+      const editorial = dashboardDescription(dashboard, manifest, locale)!;
       const page = load(
         renderToStaticMarkup(createElement(DashboardDetail, { dashboard, manifest, locale })),
       );
       expect(page("main h1").text()).toBe(dashboard.name);
-      expect(page("main").text()).toContain(dashboard.description);
+      expect(page("main").text()).toContain(editorial.summary);
+      expect(page("main").text()).toContain(editorial.overview);
+      for (const highlight of editorial.highlights) {
+        expect(page("main").text()).toContain(highlight);
+      }
+      expect(page("main").text()).toContain(editorial.requirements);
+      expect(page("#overview").text()).toBe(m.overview_heading({}, { locale }));
       expect(page("main").text()).toContain(dashboard.docs);
       expect(page("a[download]").attr("href")).toBe(
         new URL(dashboard.file, manifest.registryURL).pathname,

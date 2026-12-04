@@ -1,7 +1,7 @@
 import { css, cx } from "../../styled-system/css";
 import { hstack } from "../../styled-system/patterns";
 import { badge, button, card, textLink } from "../../styled-system/recipes";
-import { dashboardLinks } from "../catalog.ts";
+import { dashboardLinks, dashboardSummary } from "../catalog.ts";
 import { normalizeCategory } from "../catalog-controls.ts";
 import { dashboardPath, type Locale } from "../i18n.ts";
 import * as m from "../paraglide/messages.js";
@@ -66,7 +66,7 @@ export function DashboardCard({
         )}
       </div>
       <p className={classes.body}>
-        {dashboard.description ?? m.fallback_description({}, { locale })}
+        {dashboardSummary(dashboard, manifest, locale) ?? m.fallback_description({}, { locale })}
       </p>
       <DashboardPreviewCover dashboard={dashboard} manifest={manifest} locale={locale} />
       {dashboard.category && (

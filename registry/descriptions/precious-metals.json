@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Track international and Shanghai gold, silver, platinum, palladium, and derived spreads in your menu bar and panel.",
+    "overview": "Follow live international gold, silver, platinum, and palladium alongside Shanghai Gold Exchange quotes directly in your menu bar and panel. The menu bar highlights Shanghai gold Au9999 (falling back to XAU/USD), while the panel adds 10-day close trends for Shanghai rows plus derived gold-silver ratio, Shanghai-London premium, DXY, and USD/CNY. Cached values remain visible if a source temporarily fails.",
+    "highlights": [
+      "Displays live Sina Finance quotes for XAU/USD, XAG/USD, platinum, palladium, DXY, and USD/CNY with 1-minute updates.",
+      "Tracks Shanghai gold Au9999, Au(T+D), and silver Ag(T+D) from jinjia68 daily tables with real 10-trading-day close trend lines.",
+      "Calculates the live gold-silver ratio and Shanghai-London gold premium converted via the current USD/CNY exchange rate.",
+      "Shows daily change and high/low per row and preserves the last valid snapshot locally whenever a data source fails."
+    ],
+    "requirements": "Requires internet access to Sina Finance and jinjia68 public quote pages; no account, API key, or configuration needed."
+  },
+  "zh-Hans": {
+    "summary": "在菜单栏与面板中追踪国际和上海金银铂钯行情，以及金银比、内外盘溢价与汇率。",
+    "overview": "在菜单栏和面板中同步查看国际现货与期货金银铂钯及上海黄金交易所报价。菜单栏默认展示上海金 Au9999（元/克）与涨跌幅，面板完整列出国际与上海盘行情、上海品种近 10 日收盘走势，以及金银比、内外盘溢价、美元指数和美元/人民币。任一数据源失败时自动保留上次有效报价。",
+    "highlights": [
+      "通过新浪财经公开接口每分钟刷新国际金 XAU/USD、国际银 XAG/USD、铂金、钯金、美元指数 DXY 与 USD/CNY。",
+      "接入金价68 日频表追踪上海金 Au9999、Au(T+D) 和上海银 Ag(T+D)，附带近 10 个交易日真实收盘走势图。",
+      "自动计算金银比以及上海金按实时汇率折算后的内外盘溢价，每行展示日内高低价与涨跌幅。",
+      "本地缓存上次有效行情并标注更新时间，单个来源异常时不影响其余品种正常显示。"
+    ],
+    "requirements": "需要联网访问新浪财经与金价68 公开数据，无需账号、API 密钥或额外配置。"
+  },
+  "zh-Hant": {
+    "summary": "在選單列與面板中追蹤國際與上海金銀鉑鈀報價，以及金銀比、內外盤溢價與匯率。",
+    "overview": "在選單列與面板中同步掌握國際金銀鉑鈀及上海黃金交易所報價。選單列預設顯示上海金 Au9999 與漲跌幅，面板完整呈現國際與上海盤行情、上海品種近 10 日收盤走勢，以及金銀比、內外盤溢價、美元指數與美元/人民幣。任一來源失敗時會自動保留上次有效快照。",
+    "highlights": [
+      "透過新浪財經公開即時行情每分鐘更新國際金 XAU/USD、國際銀 XAG/USD、鉑金、鈀金、美元指數 DXY 與 USD/CNY。",
+      "由金價68 日頻表取得上海金 Au9999、Au(T+D) 與上海銀 Ag(T+D)，並附帶近 10 個交易日真實收盤走勢。",
+      "即時計算金銀比與上海金依匯率換算後的滬倫溢價，每列皆顯示日內高低價與漲跌幅度。",
+      "本機快取上次有效行情並標示更新時間，單一來源異常時不影響其餘報價顯示。"
+    ],
+    "requirements": "需連線存取新浪財經與金價68 公開頁面，無需帳號、API 金鑰或額外設定。"
+  },
+  "ja": {
+    "summary": "国際・上海の金・銀・プラチナ・パラジウム相場と金銀比・内外価格差をメニューバーとパネルで追跡します。",
+    "overview": "国際貴金属相場と上海黄金交易所（SGE）の価格をメニューバーとパネルでまとめて確認できます。メニューバーに上海金Au9999を表示し、パネルでは国際・上海の各銘柄に加え、上海3銘柄の10営業日終値推移、金銀比、上海・ロンドン価格差、ドル指数（DXY）、USD/CNYを一覧表示します。取得失敗時も直前の有効データを保持します。",
+    "highlights": [
+      "Sina Financeの公開データで国際金・銀・プラチナ・パラジウム、DXY、USD/CNYを1分ごとに更新。",
+      "jinjia68の日次表から上海金Au9999・Au(T+D)・上海銀Ag(T+D)を取得し、10営業日の実終値トレンド線を表示。",
+      "金銀比および現在のUSD/CNYレートで換算した上海・ロンドン金価格差（プレミアム）を自動算出。",
+      "各行に日中高値・安値と騰落を表示し、一部ソースの通信失敗時もローカルキャッシュで表示を維持。"
+    ],
+    "requirements": "Sina Financeおよびjinjia68の公開データへのインターネット接続が必要です。アカウント、APIキー、事前設定は不要です。"
+  },
+  "ko": {
+    "summary": "메뉴 막대와 패널에서 국제·상하이 금·은·백금·팔라듐 시세와 금은비·내외 가격차를 추적합니다.",
+    "overview": "국제 귀금속 시세와 상하이 금거래소(SGE) 가격을 메뉴 막대와 패널에서 한눈에 확인할 수 있습니다. 메뉴 막대에 상하이 금 Au9999를 표시하고, 패널에서는 국제·상하이 종목과 상하이 3종목의 10거래일 종가 추이, 금은비, 상하이-런던 프리미엄, 달러 인덱스(DXY), USD/CNY 환율을 제공합니다. 일시적 오류 시에도 마지막 정상 시세를 유지합니다.",
+    "highlights": [
+      "Sina Finance 공개 시세로 XAU/USD, XAG/USD, 백금, 팔라듐, DXY, USD/CNY를 1분마다 갱신합니다.",
+      "jinjia68 일별 표에서 상하이 금 Au9999·Au(T+D)와 상하이 은 Ag(T+D)를 가져와 10거래일 종가 추이선을 표시합니다.",
+      "실시간 USD/CNY 환율로 환산한 상하이-런던 금 프리미엄과 금은비를 자동으로 계산합니다.",
+      "항목별 일중 고가·저가와 등락을 보여주며 일부 소스 실패 시에도 로컬 캐시 값으로 안정적으로 유지합니다."
+    ],
+    "requirements": "Sina Finance와 jinjia68 공개 시세 페이지에 접속할 인터넷 연결이 필요하며 계정, API 키, 별도 설정은 필요하지 않습니다."
+  },
+  "fr": {
+    "summary": "Suivez l'or, l'argent, le platine et le palladium (internationaux et Shanghai) avec ratios et primes dans la barre des menus et le panneau.",
+    "overview": "Suivez les cours internationaux de l'or, de l'argent, du platine et du palladium ainsi que les cotations de Shanghai dans la barre des menus et le panneau. La barre des menus affiche l'or de Shanghai Au9999, tandis que le panneau réunit toutes les cotations, les tendances sur 10 séances des lignes de Shanghai, le ratio or/argent, la prime Shanghai-Londres, le DXY et USD/CNY.",
+    "highlights": [
+      "Actualise chaque minute XAU/USD, XAG/USD, platine, palladium, DXY et USD/CNY via les flux publics Sina Finance.",
+      "Suit l'or Au9999, Au(T+D) et l'argent Ag(T+D) de Shanghai via jinjia68 avec courbes réelles des 10 dernières clôtures.",
+      "Calcule automatiquement le ratio or/argent et la prime Shanghai-Londres convertie au taux USD/CNY en cours.",
+      "Affiche variation et plus haut/plus bas du jour par ligne et conserve localement le dernier instantané valide en cas d'échec réseau."
+    ],
+    "requirements": "Nécessite un accès Internet aux pages publiques de Sina Finance et jinjia68 ; aucun compte, clé API ni configuration requis."
+  },
+  "es": {
+    "summary": "Sigue oro, plata, platino y paladio internacionales y de Shanghái con ratio oro/plata y prima en la barra de menús y el panel.",
+    "overview": "Consulta cotizaciones internacionales de oro, plata, platino y paladio junto con los precios de Shanghái directamente en la barra de menús y el panel. La barra de menús destaca el oro de Shanghái Au9999, y el panel añade tendencias de cierre de 10 días para Shanghái, ratio oro/plata, prima Shanghái-Londres, índice DXY y USD/CNY, conservando los últimos datos válidos ante fallos.",
+    "highlights": [
+      "Actualiza cada minuto XAU/USD, XAG/USD, platino, paladio, DXY y USD/CNY desde cotizaciones públicas de Sina Finance.",
+      "Sigue oro Au9999, Au(T+D) y plata Ag(T+D) de Shanghái en tablas diarias de jinjia68 con tendencia real de los últimos 10 cierres.",
+      "Calcula en tiempo real el ratio oro/plata y la prima Shanghái-Londres convirtiendo Au9999 según el tipo de cambio USD/CNY.",
+      "Muestra variación y máximo/mínimo diario por fila y guarda localmente la última captura válida si una fuente falla temporalmente."
+    ],
+    "requirements": "Requiere acceso a Internet a los datos públicos de Sina Finance y jinjia68; sin cuenta, clave API ni configuración previa."
+  },
+  "de": {
+    "summary": "Verfolge Gold, Silber, Platin und Palladium (international und Shanghai) samt Gold-Silber-Ratio und Aufgeld in Menüleiste und Panel.",
+    "overview": "Behalte internationale Kurse für Gold, Silber, Platin und Palladium zusammen mit Shanghai-Gold-Notierungen in der Menüleiste und im Panel im Blick. Die Menüleiste zeigt Shanghai-Gold Au9999, während das Panel 10-Tage-Schlusskurstrends für Shanghai-Werte sowie Gold-Silber-Ratio, Shanghai-London-Aufgeld, DXY und USD/CNY ergänzt. Bei Abruffehlern bleiben die letzten gültigen Werte erhalten.",
+    "highlights": [
+      "Aktualisiert XAU/USD, XAG/USD, Platin, Palladium, DXY und USD/CNY minütlich über öffentliche Sina-Finance-Kurse.",
+      "Erfasst Shanghai-Gold Au9999, Au(T+D) und Silber Ag(T+D) aus täglichen jinjia68-Tabellen inklusive echter 10-Tage-Schlusskurslinie.",
+      "Berechnet Gold-Silber-Ratio sowie das Shanghai-London-Aufgeld anhand des aktuellen USD/CNY-Wechselkurses.",
+      "Zeigt Tagesänderung sowie Tageshoch und -tief je Zeile und behält lokal den letzten gültigen Stand bei Ausfällen einer Quelle."
+    ],
+    "requirements": "Benötigt Internetzugriff auf öffentliche Kursdaten von Sina Finance und jinjia68; kein Konto, API-Schlüssel oder Setup erforderlich."
+  },
+  "pt": {
+    "summary": "Acompanhe ouro, prata, platina e paládio internacionais e de Xangai, razão ouro/prata e ágio na barra de menus e no painel.",
+    "overview": "Monitore cotações internacionais de ouro, prata, platina e paládio junto aos preços de Xangai na barra de menus e no painel. A barra de menus exibe o ouro de Xangai Au9999, enquanto o painel reúne todas as cotações, tendências de 10 fechamentos para Xangai, razão ouro/prata, ágio Xangai-Londres, índice DXY e USD/CNY, preservando os últimos valores válidos em caso de falha.",
+    "highlights": [
+      "Atualiza a cada minuto XAU/USD, XAG/USD, platina, paládio, DXY e USD/CNY com cotações públicas da Sina Finance.",
+      "Acompanha ouro Au9999, Au(T+D) e prata Ag(T+D) de Xangai via tabelas diárias da jinjia68 com linha real dos últimos 10 fechamentos.",
+      "Calcula a razão ouro/prata e o ágio Xangai-Londres convertendo Au9999 pela cotação atual de USD/CNY.",
+      "Mostra variação e máxima/mínima diária por linha e mantém em cache local o último estado válido quando uma fonte falha."
+    ],
+    "requirements": "Requer acesso à Internet às cotações públicas da Sina Finance e da jinjia68; sem conta, chave de API ou configuração."
+  }
+}

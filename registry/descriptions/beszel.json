@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Monitor self-hosted Beszel servers, Docker containers, systemd services, and alerts across your menu bar and widgets.",
+    "overview": "Keep watch over your self-hosted Beszel infrastructure in read-only mode across the menu bar, panel, notch, and desktop widgets. Inspect live server metrics, multi-range charts, container health, S.M.A.R.T. disks, and alert history without opening the web hub.",
+    "highlights": [
+      "Display online counts, live network rates, CPU usage, or mini sparklines in the menu bar, with 15s, 30s, or 60s refresh intervals.",
+      "Drill into any server for 1h, 12h, 24h, and 7d resource charts alongside Docker container metrics, systemd services, and S.M.A.R.T. disk status.",
+      "Show online status, CPU, or network rate in the notch with live alert activity, and configure desktop widgets for overview, a single server, or alerts.",
+      "Receive local notifications on outages or custom CPU, memory, and disk thresholds, plus optional Beszel webhook or email alert feeds via Metrix.Bar Plus Inbox."
+    ],
+    "requirements": "Requires Metrix.Bar 0.3.0+, a reachable self-hosted Beszel URL (local HTTP supported), and account credentials (a read-only user is recommended); notch and Inbox alerts require Metrix.Bar Plus."
+  },
+  "zh-Hans": {
+    "summary": "以只读方式在菜单栏、刘海屏和桌面小组件监控自托管 Beszel 主机、容器与告警。",
+    "overview": "通过菜单栏、面板、刘海屏和桌面小组件实时掌握自托管 Beszel 集群运行状态。全程只读接入，无需打开网页端即可查看多时段资源曲线、容器健康状态、systemd 服务、磁盘 S.M.A.R.T. 信息与告警记录。",
+    "highlights": [
+      "菜单栏支持在线节点数、实时网速、CPU 占用及迷你走势图等多种显示样式，刷新频率可在 15、30、60 秒间切换。",
+      "单机详情支持 1 小时、12 小时、24 小时和 7 天资源曲线，并同步展示容器负载与健康度、systemd 服务和 S.M.A.R.T. 磁盘状态。",
+      "刘海屏支持实时展示在线数、CPU 或速率并在告警时动态提醒，桌面小组件可切换集群总览、单机监控或告警列表。",
+      "支持自定义 CPU、内存与磁盘阈值触发本地通知，并可选绑定 Metrix.Bar Plus Inbox 通过 Webhook 或邮件接收 Beszel 推送告警。"
+    ],
+    "requirements": "需要 Metrix.Bar 0.3.0+、可访问的自托管 Beszel 地址（支持本地 HTTP）及账号密码（推荐只读账号）；刘海屏与 Inbox 告警收件箱需可选 Metrix.Bar Plus。"
+  },
+  "zh-Hant": {
+    "summary": "以唯讀模式在選單列、瀏海螢幕與桌面小工具監控自託管 Beszel 主機、容器與告警。",
+    "overview": "透過選單列、面板、瀏海螢幕與桌面小工具即時掌握自託管 Beszel 叢集狀態。全程採用唯讀存取，無須開啟網頁端即可查看多時段資源曲線、容器健康狀態、systemd 服務、磁碟 S.M.A.R.T. 資訊與告警紀錄。",
+    "highlights": [
+      "選單列支援線上節點數、即時網速、CPU 使用率與迷你走勢圖等多種樣式，更新頻率可在 15、30、60 秒間調整。",
+      "單機詳情提供 1 小時、12 小時、24 小時與 7 天資源圖表，並同步呈現容器負載與健康度、systemd 服務與 S.M.A.R.T. 磁碟狀態。",
+      "瀏海螢幕可即時顯示線上數、CPU 或速率並在告警時動態提示，桌面小工具可切換叢集總覽、單機監控或告警清單。",
+      "支援依自訂 CPU、記憶體與磁碟門檻發送本機通知，亦可選用 Metrix.Bar Plus Inbox 透過 Webhook 或電子郵件接收 Beszel 推播告警。"
+    ],
+    "requirements": "需要 Metrix.Bar 0.3.0+、可連線的自託管 Beszel 網址（支援本機 HTTP）與帳號密碼（建議使用唯讀帳號）；瀏海螢幕與 Inbox 告警收件匣需選購 Metrix.Bar Plus。"
+  },
+  "ja": {
+    "summary": "セルフホストの Beszel サーバー、コンテナ、アラートをメニューバーやウィジェットで監視します。",
+    "overview": "メニューバー、パネル、ノッチ、デスクトップウィジェットからセルフホストの Beszel サーバー群を読み取り専用で監視できます。ブラウザを開かずに、期間別グラフ、コンテナ稼働状況、systemd サービス、S.M.A.R.T. ディスク状態、アラート履歴を確認できます。",
+    "highlights": [
+      "メニューバーにオンライン台数・リアルタイム通信速度・CPU 使用率・ミニスパークラインを表示でき、更新間隔は 15・30・60 秒から選べます。",
+      "サーバー詳細で 1 時間・12 時間・24 時間・7 日間の推移グラフに加え、コンテナ状態、systemd サービス、S.M.A.R.T. 情報を確認できます。",
+      "ノッチにオンライン数・CPU・通信速度とアラート通知を表示でき、デスクトップウィジェットは全体概要・単一サーバー・アラートから選べます。",
+      "障害や CPU・メモリ・ディスクのしきい値超過でローカル通知を受け取れるほか、Metrix.Bar Plus Inbox で Webhook やメールのアラートも受信できます。"
+    ],
+    "requirements": "Metrix.Bar 0.3.0 以降、到達可能な Beszel サーバー URL（ローカル HTTP 対応）、アカウント資格情報（読み取り専用推奨）が必要です。ノッチと Inbox 通知は Metrix.Bar Plus 対象です。"
+  },
+  "ko": {
+    "summary": "자체 호스팅 Beszel 서버, 컨테이너, systemd 서비스와 알림을 메뉴 막대와 위젯에서 모니터링하세요.",
+    "overview": "메뉴 막대, 패널, 노치, 데스크톱 위젯에서 자체 호스팅 Beszel 서버를 읽기 전용으로 모니터링할 수 있습니다. 웹 허브를 열지 않고도 기간별 리소스 차트, 컨테이너 상태, S.M.A.R.T. 디스크 정보, 알림 내역을 한눈에 확인하세요.",
+    "highlights": [
+      "메뉴 막대에 온라인 수, 실시간 속도, CPU 사용률, 미니 스파크라인을 표시하며 15·30·60초 새로고침 주기를 지원합니다.",
+      "서버 상세 화면에서 1시간·12시간·24시간·7일 추이 차트와 Docker 컨테이너 지표, systemd 서비스, S.M.A.R.T. 디스크 상태를 확인합니다.",
+      "노치에서 온라인 수·CPU·속도와 실시간 알림을 표시하고, 데스크톱 위젯을 전체 요약·단일 서버·알림 모드로 구성할 수 있습니다.",
+      "장애 및 사용자 지정 CPU·메모리·디스크 임계치 로컬 알림을 지원하며, Metrix.Bar Plus Inbox로 Webhook·이메일 알림 피드도 수신합니다."
+    ],
+    "requirements": "Metrix.Bar 0.3.0+, 접속 가능한 Beszel 서버 URL(로컬 HTTP 지원), 계정 자격 증명(읽기 전용 권장)이 필요합니다. 노치 및 Inbox 알림은 Metrix.Bar Plus가 필요합니다."
+  },
+  "fr": {
+    "summary": "Surveillez vos serveurs Beszel, conteneurs, services systemd et alertes depuis la barre des menus et vos widgets.",
+    "overview": "Gardez un œil en lecture seule sur votre infrastructure Beszel auto-hébergée dans la barre des menus, le panneau, l'encoche et les widgets de bureau. Consultez graphiques multi-périodes, santé des conteneurs, disques S.M.A.R.T. et historique d'alertes sans ouvrir le tableau web.",
+    "highlights": [
+      "Affichez le nombre de serveurs en ligne, le débit réseau, le CPU ou des courbes miniatures dans la barre des menus avec un rafraîchissement de 15, 30 ou 60 s.",
+      "Explorez chaque hôte avec des graphiques sur 1 h, 12 h, 24 h et 7 j ainsi que les conteneurs, services systemd et états S.M.A.R.T.",
+      "Suivez l'état en ligne, le CPU ou le débit dans l'encoche avec mise en avant des alertes, et choisissez un widget de bureau vue globale, serveur ou alertes.",
+      "Recevez des alertes locales sur panne ou seuils CPU/mémoire/disque, et connectez en option un Inbox Metrix.Bar Plus par webhook ou e-mail."
+    ],
+    "requirements": "Nécessite Metrix.Bar 0.3.0+, une URL Beszel accessible (HTTP local accepté) et des identifiants (compte lecture seule recommandé) ; l'encoche et les alertes Inbox requièrent Metrix.Bar Plus."
+  },
+  "es": {
+    "summary": "Supervisa servidores Beszel, contenedores, servicios systemd y alertas desde la barra de menús y widgets.",
+    "overview": "Controla tu infraestructura Beszel autoalojada en modo solo lectura desde la barra de menús, el panel, el notch y los widgets de escritorio. Consulta gráficas por periodo, salud de contenedores, discos S.M.A.R.T. e historial de alertas sin abrir el navegador.",
+    "highlights": [
+      "Muestra nodos en línea, velocidad de red, CPU o minigráficas en la barra de menús con intervalos de actualización de 15, 30 o 60 segundos.",
+      "Abre cualquier servidor para ver tendencias de 1 h, 12 h, 24 h y 7 días junto con contenedores, servicios systemd y estado S.M.A.R.T. de discos.",
+      "Sigue nodos en línea, CPU o velocidad en el notch con avisos en vivo y configura widgets de escritorio de resumen, servidor único o alertas.",
+      "Activa notificaciones locales por caídas o umbrales de CPU, memoria y disco, más la recepción opcional de alertas por webhook o correo con Metrix.Bar Plus Inbox."
+    ],
+    "requirements": "Requiere Metrix.Bar 0.3.0+, la URL accesible de tu servidor Beszel (admite HTTP local) y credenciales (se recomienda usuario de solo lectura); el notch y las alertas Inbox requieren Metrix.Bar Plus."
+  },
+  "de": {
+    "summary": "Überwache selbst gehostete Beszel-Server, Container, systemd-Dienste und Alarme in Menüleiste und Widgets.",
+    "overview": "Behalte deine selbst gehostete Beszel-Infrastruktur schreibgeschützt über Menüleiste, Panel, Notch und Desktop-Widgets im Blick. Prüfe Server-Verläufe, Container-Zustand, systemd-Dienste, S.M.A.R.T.-Laufwerke und Alarme ganz ohne Browser-Tab.",
+    "highlights": [
+      "Zeige Online-Knoten, Netzwerkrate, CPU-Last oder kompakte Sparklines in der Menüleiste bei 15, 30 oder 60 Sekunden Aktualisierungsintervall.",
+      "Prüfe je Server Verläufe über 1 Std., 12 Std., 24 Std. und 7 Tage sowie Container-Metriken, systemd-Dienste und S.M.A.R.T.-Festplattenwerte.",
+      "Blende Online-Status, CPU oder Netzwerkrate inklusive Alarm-Hinweisen in der Notch ein und nutze Desktop-Widgets für Übersicht, Einzelserver oder Alarme.",
+      "Erhalte lokale Warnungen bei Ausfällen oder eigenen CPU-, RAM- und Speicher-Grenzwerten sowie optional Beszel-Webhook- oder E-Mail-Alarme via Metrix.Bar Plus Inbox."
+    ],
+    "requirements": "Erfordert Metrix.Bar 0.3.0+, eine erreichbare Beszel-URL (lokales HTTP unterstützt) und Zugangsdaten (schreibgeschützter Nutzer empfohlen); Notch und Inbox-Alarme erfordern Metrix.Bar Plus."
+  },
+  "pt": {
+    "summary": "Monitore servidores Beszel, contêineres, serviços systemd e alertas na barra de menus e nos widgets.",
+    "overview": "Acompanhe sua infraestrutura Beszel auto-hospedada em modo somente leitura pela barra de menus, painel, notch e widgets de área de trabalho. Veja gráficos por período, saúde de contêineres, discos S.M.A.R.T. e histórico de alertas sem abrir o navegador.",
+    "highlights": [
+      "Exiba nós online, taxa de rede, CPU ou minigráficos na barra de menus com intervalos de atualização de 15, 30 ou 60 segundos.",
+      "Inspecione cada servidor com gráficos de 1 h, 12 h, 24 h e 7 dias, além de contêineres, serviços systemd e estado S.M.A.R.T. dos discos.",
+      "Acompanhe nós online, CPU ou tráfego no notch com alertas em tempo real e configure widgets de área de trabalho para visão geral, servidor único ou alertas.",
+      "Receba notificações locais em quedas ou limites de CPU, memória e disco, além de alertas opcionais por webhook ou e-mail via Metrix.Bar Plus Inbox."
+    ],
+    "requirements": "Requer Metrix.Bar 0.3.0+, URL acessível do servidor Beszel (aceita HTTP local) e credenciais de conta (recomenda-se usuário somente leitura); notch e alertas Inbox exigem Metrix.Bar Plus."
+  }
+}

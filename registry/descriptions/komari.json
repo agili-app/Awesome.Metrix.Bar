@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Monitor self-hosted Komari servers, live bandwidth, traffic quotas, and 4-hour load and ping trends in the menu bar.",
+    "overview": "Keep track of your self-hosted Komari server fleet from the menu bar and panel with configurable 2s to 60s polling. Review online node counts, live upload and download speeds, cumulative traffic, and per-node historical trends without keeping a browser tab open.",
+    "highlights": [
+      "Customize the menu bar readout to show online nodes, aggregate bandwidth, or both, and receive desktop alerts when an online server goes offline.",
+      "Filter servers by group and sort by weight, CPU, RAM, or download speed, with live CPU, memory, disk, TCP/UDP connection, uptime, and expiry details.",
+      "Open any server to inspect 4-hour historical load, network, and ping task trends alongside OS, kernel, architecture, CPU specs, and remaining traffic quota.",
+      "Connect read-only to public Komari status pages with no credentials, or add an admin Bearer API key for private sites and hidden nodes."
+    ],
+    "requirements": "Requires a reachable self-hosted Komari server URL; public sites work without credentials, while private sites or hidden nodes require an admin API key (Komari > 1.0.3)."
+  },
+  "zh-Hans": {
+    "summary": "在菜单栏和面板实时监控自托管 Komari 多台服务器的在线状态、带宽与历史趋势。",
+    "overview": "通过菜单栏和面板持续关注自托管 Komari 集群，支持 2 至 60 秒自定义轮询。无需常驻浏览器标签，即可一目了然掌握在线节点数、实时上传下载速率、累计流量以及单机近 4 小时负载与延迟走势。",
+    "highlights": [
+      "支持自定义菜单栏显示的在线节点数与实时带宽组合，服务器从在线变为离线时自动发送桌面通知。",
+      "面板支持按分组筛选并按权重、CPU、内存或下行速率排序，集中呈现资源占用、TCP/UDP 连接数、在线时长与到期信息。",
+      "点进节点详情可查看近 4 小时负载、网络速率与 Ping 任务历史趋势，以及系统、内核、硬件规格和剩余流量配额。",
+      "公开 Komari 站点填入地址即可只读接入，私密站点或查看隐藏节点可按需配置管理端 API Key。"
+    ],
+    "requirements": "需要可访问的自托管 Komari 服务器地址；公开站点无需凭据，私密站点或隐藏节点需提供管理端 API Key（Komari > 1.0.3）。"
+  },
+  "zh-Hant": {
+    "summary": "在選單列與面板即時監控自託管 Komari 多台伺服器的線上狀態、頻寬與歷史趨勢。",
+    "overview": "透過選單列與面板持續掌握自託管 Komari 叢集狀態，支援 2 至 60 秒自訂輪詢間隔。無須常駐瀏覽器分頁，即可快速檢視線上節點數、即時上下行速率、累計流量與單機近 4 小時負載及延遲走勢。",
+    "highlights": [
+      "可自訂選單列顯示的線上節點數與即時頻寬組合，當線上伺服器斷線時自動發送桌面通知。",
+      "面板支援依群組篩選並按權重、CPU、記憶體或下行速率排序，集中展示資源使用率、TCP/UDP 連線數、運行時間與到期提醒。",
+      "點開節點詳情即可瀏覽近 4 小時負載、網路流量與 Ping 任務歷史趨勢，以及系統、核心、硬體規格與剩餘流量配額。",
+      "公開的 Komari 站點無須憑證即可唯讀連線，私密站點或隱藏節點可選填管理端 API Key 查看。"
+    ],
+    "requirements": "需要可連線的自託管 Komari 伺服器網址；公開站點無須驗證，私密站點或隱藏節點需填入管理端 API Key（Komari > 1.0.3）。"
+  },
+  "ja": {
+    "summary": "セルフホストの Komari サーバー稼働状況、リアルタイム帯域、過去4時間トレンドを監視します。",
+    "overview": "メニューバーとパネルからセルフホストの Komari サーバー群を 2〜60 秒間隔で監視できます。ブラウザを開いたままにせず、オンライン台数、リアルタイム送受信速度、累計トラフィック、各ノードの過去 4 時間トレンドをすぐ確認できます。",
+    "highlights": [
+      "メニューバーに表示するオンライン数や帯域の組み合わせを設定でき、稼働中ノードのオフライン検知時にデスクトップ通知を送ります。",
+      "グループ絞り込みや重み・CPU・メモリ・下り速度での並び替えに対応し、各ノードのリソース・TCP/UDP 接続数・稼働日数・期限を一覧できます。",
+      "ノード詳細画面で過去 4 時間の負荷・ネットワーク・Ping 履歴グラフと、OS・カーネル・CPU 仕様・残トラフィック量を確認できます。",
+      "公開 Komari サイトは認証なしで接続でき、非公開サイトや非表示ノードには管理者 API キー（Komari > 1.0.3）を追加できます。"
+    ],
+    "requirements": "到達可能なセルフホスト Komari サーバーの URL が必要です。公開サイトは認証不要、非公開サイトや非表示ノードには管理者 API キー（Komari > 1.0.3）が必要です。"
+  },
+  "ko": {
+    "summary": "자체 호스팅 Komari 서버 상태, 실시간 대역폭, 4시간 부하·핑 추이를 메뉴 막대에서 모니터링하세요.",
+    "overview": "메뉴 막대와 패널에서 자체 호스팅 Komari 서버군을 2~60초 주기로 실시간 모니터링합니다. 브라우저 탭을 열어두지 않고도 온라인 노드 수, 실시간 업·다운로드 속도, 누적 트래픽과 노드별 최근 4시간 추이를 바로 확인하세요.",
+    "highlights": [
+      "메뉴 막대에 표시할 온라인 수와 대역폭 조합을 선택할 수 있으며, 온라인 서버가 오프라인이 되면 데스크톱 알림을 보냅니다.",
+      "그룹별 필터와 가중치·CPU·메모리·다운로드 속도 정렬을 지원하며 CPU·메모리·디스크·TCP/UDP 연결·가동 시간·만료일을 표시합니다.",
+      "개별 서버를 열어 최근 4시간 부하·네트워크·Ping 기록 추이와 OS·커널·아키텍처·CPU 사양 및 잔여 트래픽을 확인할 수 있습니다.",
+      "공개 Komari 사이트는 인증 없이 읽기 전용으로 연결되며, 비공개 사이트나 숨김 노드는 관리자 API 키(Komari > 1.0.3)로 조회합니다."
+    ],
+    "requirements": "접속 가능한 자체 호스팅 Komari 서버 URL이 필요합니다. 공개 사이트는 인증이 없어도 되며, 비공개 사이트나 숨김 노드는 관리자 API 키(Komari > 1.0.3)가 필요합니다."
+  },
+  "fr": {
+    "summary": "Surveillez vos serveurs Komari, la bande passante en direct et l'historique sur 4 h depuis la barre des menus.",
+    "overview": "Suivez votre flotte de serveurs Komari auto-hébergés dans la barre des menus et le panneau avec un rafraîchissement réglable de 2 à 60 secondes. Consultez les nœuds en ligne, les débits en direct, le trafic cumulé et les tendances de chaque machine sans ouvrir le navigateur.",
+    "highlights": [
+      "Personnalisez l'affichage de la barre des menus (nœuds en ligne et bande passante) et recevez une notification de bureau dès qu'un serveur passe hors ligne.",
+      "Filtrez par groupe et triez par poids, CPU, RAM ou débit descendant, avec CPU, mémoire, disque, connexions TCP/UDP, disponibilité et échéance.",
+      "Ouvrez un nœud pour consulter les courbes sur 4 heures de charge, réseau et ping, ainsi que l'OS, le noyau, le matériel et le quota de trafic restant.",
+      "Connectez-vous en lecture seule aux pages Komari publiques sans identifiants, ou ajoutez une clé API Bearer pour les sites privés et nœuds masqués."
+    ],
+    "requirements": "Nécessite l'URL d'un serveur Komari auto-hébergé accessible ; les sites publics fonctionnent sans identifiants, les sites privés ou nœuds masqués requièrent une clé API admin (Komari > 1.0.3)."
+  },
+  "es": {
+    "summary": "Supervisa servidores Komari, ancho de banda en vivo y tendencias de carga y ping desde la barra de menús.",
+    "overview": "Controla tus servidores Komari autoalojados desde la barra de menús y el panel con sondeo configurable de 2 a 60 segundos. Consulta nodos en línea, velocidad de subida y bajada, tráfico acumulado y gráficas históricas de cada nodo sin mantener abierta la web.",
+    "highlights": [
+      "Elige qué métricas ver en la barra de menús (nodos en línea y ancho de banda) y recibe notificaciones de escritorio si un servidor cae.",
+      "Filtra por grupo y ordena por peso, CPU, RAM o descarga, viendo CPU, memoria, disco, conexiones TCP/UDP, tiempo activo y vencimiento.",
+      "Abre cada servidor para revisar tendencias de carga, red y ping de las últimas 4 horas junto con SO, kernel, especificaciones y cuota de tráfico restante.",
+      "Accede en solo lectura a sitios Komari públicos sin credenciales, o añade una clave API Bearer para sitios privados y nodos ocultos."
+    ],
+    "requirements": "Requiere la URL de un servidor Komari autoalojado accesible; los sitios públicos no necesitan credenciales y los privados o nodos ocultos requieren clave API de administrador (Komari > 1.0.3)."
+  },
+  "de": {
+    "summary": "Überwache Komari-Server, Live-Bandbreite sowie 4-Stunden-Last- und Ping-Trends direkt in der Menüleiste.",
+    "overview": "Behalte deine selbst gehosteten Komari-Server über Menüleiste und Panel im 2- bis 60-Sekunden-Takt im Blick. Prüfe Online-Knoten, aktuelle Up- und Download-Raten, Gesamttraffic sowie historische Verläufe einzelner Server ohne offenen Browser-Tab.",
+    "highlights": [
+      "Stelle die Menüleisten-Anzeige für Online-Status und Bandbreite frei ein und erhalte Desktop-Benachrichtigungen, sobald ein Server offline geht.",
+      "Filtere nach Gruppen und sortiere nach Gewicht, CPU, RAM oder Download-Rate inklusive Auslastung, TCP/UDP-Verbindungen, Uptime und Laufzeit.",
+      "Öffne einzelne Knoten für 4-Stunden-Trends zu Last, Netzwerk und Ping-Tests sowie OS-, Kernel-, Hardware-Daten und verbleibendem Traffic-Kontingent.",
+      "Verbinde dich ohne Zugangsdaten mit öffentlichen Komari-Seiten oder hinterlege einen Admin-API-Key für private Instanzen und verborgene Knoten."
+    ],
+    "requirements": "Erfordert die erreichbare URL eines selbst gehosteten Komari-Servers; öffentliche Seiten funktionieren ohne Zugangsdaten, private Seiten oder verborgene Knoten benötigen einen Admin-API-Key (Komari > 1.0.3)."
+  },
+  "pt": {
+    "summary": "Monitore servidores Komari, banda em tempo real e tendências de carga e ping na barra de menus.",
+    "overview": "Acompanhe seus servidores Komari auto-hospedados na barra de menus e no painel com atualização ajustável de 2 a 60 segundos. Veja nós online, taxas de upload e download, tráfego acumulado e tendências históricas de cada servidor sem manter abas abertas.",
+    "highlights": [
+      "Personalize na barra de menus a exibição de nós online e banda em tempo real, com notificações de área de trabalho quando um servidor fica offline.",
+      "Filtre por grupo e ordene por peso, CPU, RAM ou download, exibindo uso de CPU, memória, disco, conexões TCP/UDP, tempo ativo e vencimento.",
+      "Abra qualquer nó para ver tendências de 4 horas de carga, rede e tarefas de ping, além de SO, kernel, especificações de hardware e cota de tráfego.",
+      "Conecte-se em modo somente leitura a páginas públicas do Komari sem credenciais ou adicione uma chave API admin para sites privados e nós ocultos."
+    ],
+    "requirements": "Requer a URL acessível de um servidor Komari auto-hospedado; sites públicos dispensam credenciais, enquanto sites privados ou nós ocultos exigem chave API admin (Komari > 1.0.3)."
+  }
+}

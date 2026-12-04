@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Create a 10-minute or 1-hour disposable inbox, get new-mail alerts, and copy verification codes in one click.",
+    "overview": "Generate a receive-only TempMail.Best address right from Metrix.Bar's menu bar and read incoming mail in a split-view panel. The menu bar tracks unread counts, new-mail notifications surface detected verification codes, and messages render as plain text without remote images or scripts.",
+    "highlights": [
+      "Creates 10-minute or 1-hour receive-only inboxes with one-click address copying, countdown timer, and automatic polling stop on expiry.",
+      "Detects 4-to-8-digit verification codes and pins one-click copy buttons in the top banner, reader view, and new-mail notifications.",
+      "Refreshes every 15 seconds while open and every 60 seconds when closed, showing unread counts in the menu bar and plain-text bodies in a split panel.",
+      "Stores mailbox sessions automatically in your OS Keychain, keeps message bodies in memory only, and supports English and Simplified Chinese UI."
+    ],
+    "requirements": "Receive-only temporary inbox with no account or API key required; needs internet access to tempmail.best and Metrix.Bar 0.3.0 or later."
+  },
+  "zh-Hans": {
+    "summary": "一键创建 10 分钟或 1 小时临时邮箱，收信提醒并一键复制识别出的验证码。",
+    "overview": "在 Metrix.Bar 的菜单栏和分栏面板中快速使用 TempMail.Best 接收型临时邮箱。菜单栏显示未读邮件数，新邮件通知和顶部横幅均会突出显示自动识别的验证码，来信以纯文本呈现，不加载远程图片或脚本。",
+    "highlights": [
+      "支持创建 10 分钟或 1 小时只收件临时邮箱，点击地址即可复制，附剩余时间进度条并在到期后自动停止轮询。",
+      "自动提取 4–8 位验证码，可在顶部横幅、阅读区一键复制，并支持在系统新邮件通知中直接展示验证码。",
+      "窗口展开每 15 秒刷新、收起每 60 秒刷新，分栏呈现收件列表与纯文本正文阅读区（支持长文分页与复制正文）。",
+      "邮箱会话自动保存于系统钥匙串，邮件正文仅驻留内存，换新与删除均有二次确认，内置中英文界面。"
+    ],
+    "requirements": "无需账号或 API Key，为接收型临时邮箱（仅收件），需联网访问 tempmail.best，要求 Metrix.Bar 0.3.0 及以上版本。"
+  },
+  "zh-Hant": {
+    "summary": "一鍵建立 10 分鐘或 1 小時臨時信箱，接收新信通知並一鍵複製辨識出的驗證碼。",
+    "overview": "在 Metrix.Bar 的選單列與分欄面板中快速使用 TempMail.Best 接收型臨時信箱。選單列顯示未讀郵件數，新郵件通知與頂部橫幅都會突出顯示自動辨識的驗證碼，來信以純文字呈現，不載入遠端圖片或腳本。",
+    "highlights": [
+      "支援建立 10 分鐘或 1 小時僅收件臨時信箱，點選地址即可複製，附剩餘時間進度條並在到期後自動停止輪詢。",
+      "自動擷取 4–8 位驗證碼，可在頂部橫幅與閱讀區一鍵複製，並支援於系統新郵件通知中直接顯示驗證碼。",
+      "視窗展開每 15 秒更新、收合每 60 秒更新，分欄呈現收件清單與純文字正文閱讀區（支援長文分頁與複製內文）。",
+      "信箱工作階段自動儲存於系統鑰匙圈，郵件內文僅駐留記憶體，更換與刪除皆需二次確認，內建中英文介面。"
+    ],
+    "requirements": "無需帳號或 API Key，為接收型臨時信箱（僅收件），需連網存取 tempmail.best，要求 Metrix.Bar 0.3.0 及以上版本。"
+  },
+  "ja": {
+    "summary": "10 分・1 時間の使い捨て受信メールを作成し、通知とワンクリックで認証コードをコピーできます。",
+    "overview": "Metrix.Bar のメニューバーと分割パネルから TempMail.Best の受信専用一時メールをすぐに作成・閲覧できます。メニューバーに未読件数を表示し、新着通知や上部バナーで検出した認証コードを素早くコピーでき、本文は外部画像やスクリプトなしでプレーンテキスト表示します。",
+    "highlights": [
+      "10 分または 1 時間有効な受信専用アドレスを作成し、ワンクリックでコピー可能。残り時間バーを表示し期限切れで自動停止します。",
+      "4〜8 桁の認証コードを自動検出し、上部バナー・本文エリアのワンクリックコピーや新着メール通知に表示します。",
+      "パネルを開いている間は 15 秒ごと、閉じている間は 60 秒ごとに自動更新し、プレーンテキスト本文のページ送りや全文コピーに対応します。",
+      "セッション情報は OS キーチェーンに自動保存し、本文はメモリ内のみに保持。英語と簡体字中国語の UI に対応します。"
+    ],
+    "requirements": "アカウントや API キーは不要な受信専用一時メールです。tempmail.best へのネットワーク接続と Metrix.Bar 0.3.0 以降が必要です。"
+  },
+  "ko": {
+    "summary": "10분·1시간 임시 수신 메일을 만들고 새 메일 알림과 원클릭 인증 코드 복사를 사용할 수 있습니다.",
+    "overview": "Metrix.Bar의 메뉴 막대와 분할 패널에서 TempMail.Best 수신 전용 임시 메일함을 바로 만들고 확인할 수 있습니다. 메뉴 막대에 읽지 않은 메일 수가 표시되며, 새 메일 알림과 상단 배너에서 감지된 인증 코드를 한 번에 복사하고 원격 이미지나 스크립트 없이 일반 텍스트로 본문을 읽습니다.",
+    "highlights": [
+      "10분 또는 1시간 유효한 수신 전용 메일함을 생성해 주소를 한 번에 복사하며, 남은 시간 막대와 만료 시 자동 폴링 중지를 지원합니다.",
+      "4~8자리 인증 코드를 자동 인식해 상단 배너와 본문 영역에서 원클릭 복사할 수 있고 새 메일 시스템 알림에도 표시합니다.",
+      "패널이 열려 있으면 15초마다, 닫혀 있으면 60초마다 자동 새로고침하며 긴 본문 페이지 이동과 본문 전체 복사를 제공합니다.",
+      "세션 자격 증명은 OS 키체인에 자동 저장되고 메일 본문은 메모리에만 유지되며 영어·중국어(간체) UI를 지원합니다."
+    ],
+    "requirements": "계정이나 API 키가 필요 없는 수신 전용 임시 메일이며 tempmail.best 네트워크 연결과 Metrix.Bar 0.3.0 이상이 필요합니다."
+  },
+  "fr": {
+    "summary": "Créez une boîte jetable de 10 min ou 1 h, recevez des alertes et copiez les codes de vérification en un clic.",
+    "overview": "Générez une adresse TempMail.Best en réception seule depuis la barre des menus et le panneau scindé de Metrix.Bar. La barre des menus indique les messages non lus, les notifications mettent en avant les codes de vérification détectés et les e-mails s'affichent en texte brut sans images distantes ni scripts.",
+    "highlights": [
+      "Crée une boîte en réception seule pour 10 minutes ou 1 heure avec copie d'adresse en un clic, barre de temps restant et arrêt automatique à expiration.",
+      "Détecte les codes de vérification de 4 à 8 chiffres et les propose en copie rapide dans la bannière, le lecteur et les notifications.",
+      "Actualise toutes les 15 s panneau ouvert et toutes les 60 s fermé, avec lecture texte brut paginée et copie complète du message.",
+      "Enregistre la session dans le trousseau système, garde les messages uniquement en mémoire et propose une interface en anglais et chinois simplifié."
+    ],
+    "requirements": "Boîte temporaire en réception seule sans compte ni clé API ; nécessite un accès à tempmail.best et Metrix.Bar 0.3.0 ou ultérieur."
+  },
+  "es": {
+    "summary": "Crea un correo temporal de 10 min o 1 hora, recibe alertas y copia códigos de verificación con un clic.",
+    "overview": "Crea una bandeja TempMail.Best de solo recepción desde la barra de menús y el panel dividido de Metrix.Bar. La barra de menús muestra los correos sin leer, las notificaciones destacan los códigos de verificación detectados y los mensajes se leen en texto plano sin imágenes remotas ni scripts.",
+    "highlights": [
+      "Genera buzones de solo recepción de 10 minutos o 1 hora con copia rápida de dirección, barra de tiempo restante y detención automática al vencer.",
+      "Detecta códigos de verificación de 4 a 8 dígitos para copiarlos en un clic desde el aviso superior, el lector o las notificaciones.",
+      "Actualiza cada 15 s con el panel abierto y cada 60 s cerrado, con lectura en texto plano paginada y copia completa del cuerpo.",
+      "Guarda la sesión automáticamente en el llavero del sistema, mantiene el contenido solo en memoria e incluye interfaz en inglés y chino simplificado."
+    ],
+    "requirements": "Buzón temporal de solo recepción sin cuenta ni clave de API; requiere acceso a tempmail.best y Metrix.Bar 0.3.0 o superior."
+  },
+  "de": {
+    "summary": "Erstellt Wegwerf-Postfächer für 10 Min. oder 1 Std., meldet neue Mails und kopiert Bestätigungscodes per Klick.",
+    "overview": "Lege direkt über Menüleiste und geteiltes Panel von Metrix.Bar ein TempMail.Best-Postfach nur zum Empfang an. Die Menüleiste zählt ungelesene Nachrichten, Benachrichtigungen zeigen erkannte Bestätigungscodes an und Mails werden sicher als Klartext ohne externe Bilder oder Skripte dargestellt.",
+    "highlights": [
+      "Erstellt Empfangs-Postfächer für 10 Minuten oder 1 Stunde mit Ein-Klick-Adresskopie, Ablaufbalken und automatischem Abrufstopp.",
+      "Erkennt 4- bis 8-stellige Bestätigungscodes und bietet Ein-Klick-Kopieren im oberen Banner, im Lesebereich und in Mail-Benachrichtigungen.",
+      "Aktualisiert geöffnet alle 15 Sekunden und geschlossen alle 60 Sekunden; lange Klartext-Mails lassen sich seitenweise lesen und kopieren.",
+      "Speichert die Sitzung automatisch im System-Schlüsselbund, hält Inhalte nur im Arbeitsspeicher und unterstützt Englisch sowie Chinesisch."
+    ],
+    "requirements": "Empfangs-Wegwerfpostfach ohne Konto oder API-Schlüssel; benötigt Verbindung zu tempmail.best sowie Metrix.Bar 0.3.0 oder neuer."
+  },
+  "pt": {
+    "summary": "Crie um e-mail temporário de 10 min ou 1 hora, receba alertas e copie códigos de verificação com um clique.",
+    "overview": "Crie uma caixa de entrada TempMail.Best somente para recebimento na barra de menus e no painel dividido do Metrix.Bar. A barra de menus exibe a contagem de não lidos, as notificações destacam códigos de verificação detectados e as mensagens abrem em texto simples sem imagens externas ou scripts.",
+    "highlights": [
+      "Cria caixas somente de recebimento por 10 minutos ou 1 hora com cópia rápida do endereço, barra de tempo restante e pausa automática ao expirar.",
+      "Detecta códigos de verificação de 4 a 8 dígitos com botão de cópia rápida no topo, na leitura e nas notificações de novos e-mails.",
+      "Atualiza a cada 15 s com o painel aberto e a cada 60 s fechado, com leitura em texto simples paginada e cópia do corpo inteiro.",
+      "Salva a sessão automaticamente no chaveiro do sistema, mantém os e-mails apenas em memória e traz interface em inglês e chinês simplificado."
+    ],
+    "requirements": "Caixa temporária somente para recebimento, sem conta nem chave de API; requer acesso a tempmail.best e Metrix.Bar 0.3.0 ou superior."
+  }
+}

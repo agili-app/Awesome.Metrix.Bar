@@ -11,6 +11,7 @@ import { parseBar } from "./parse-bar.ts";
 import { writeAtomic } from "./files.ts";
 import { buildPreviews } from "./build-previews.ts";
 import { buildStars } from "./build-stars.ts";
+import { loadDashboardDescriptions } from "./descriptions.ts";
 
 const root = resolve(import.meta.dirname, "..");
 
@@ -20,6 +21,9 @@ export async function buildRegistry(
   previewsDir = generated === join(root, ".generated")
     ? join(root, "public/previews")
     : join(generated, "previews"),
+  descriptionsDir = generated === join(root, ".generated")
+    ? join(root, "registry/descriptions")
+    : undefined,
 ): Promise<Manifest> {
   const config = validateSources(input);
   const [builder, schema] = await Promise.all([
@@ -72,9 +76,10 @@ export async function buildRegistry(
       .map(({ id, addedAt }) => [id, new Date(Date.parse(addedAt)).toISOString()] as const)
       .sort(([a], [b]) => a.localeCompare(b)),
   );
-  const [dashboardPreviews, projectStars] = await Promise.all([
+  const [dashboardPreviews, projectStars, dashboardDescriptions] = await Promise.all([
     buildPreviews(config.dashboards, previewsDir),
     buildStars(config.dashboards.map(({ repository }) => repository)),
+    descriptionsDir ? loadDashboardDescriptions(config.dashboards, descriptionsDir) : {},
   ]);
   const registry: Registry = {
     $schema: config.tools.schema.url,
@@ -92,6 +97,7 @@ export async function buildRegistry(
     assets: Object.fromEntries(Object.entries(resources).sort(([a], [b]) => a.localeCompare(b))),
     dashboardRepositories,
     dashboardPreviews,
+    dashboardDescriptions,
     dashboardPublishedAt,
     projectStars,
   };

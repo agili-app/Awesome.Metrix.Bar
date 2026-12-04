@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Monitor concurrent Antigravity CLI accounts, Gemini and Claude/GPT quotas, and pace markers across the menu bar, panel, and desktop widget.",
+    "overview": "Connects over loopback HTTP and WebSocket to your local agy-acc daemon to track multiple concurrent Antigravity CLI accounts without a remote proxy. Check per-account Gemini and Claude/GPT weekly and 5-hour quotas, refill pace markers, reset timers, and tier badges across the panel, three menu bar modes, and small, medium, or large desktop widgets. Copy slot launcher commands in one click or manage optional Rex terminal panes.",
+    "highlights": [
+      "Monitors Slot #1 (`agy`) and isolated `~/.agy-N` accounts (`agy2`, `agy3`, etc.) in real time over local loopback HTTP and WebSocket.",
+      "Shows Gemini and Claude & GPT Weekly and 5-hour remaining bars, expected refill pace ticks, reset countdowns, and tier badges across panel and desktop widgets.",
+      "Copies any account's launcher command with a single click or `CmdOrCtrl+1..9` shortcuts, with Multi-slot, Tightest remaining, or Slot #1 menu bar modes.",
+      "Includes an optional Rex terminal switcher to see active vs. idle panes, move idle panes across account slots, and restart idle or busy panes."
+    ],
+    "requirements": "Requires the local `agy-acc` helper daemon running on loopback (default http://127.0.0.1:18991 via `agy-acc service install`) and at least one signed-in Antigravity CLI account."
+  },
+  "zh-Hans": {
+    "summary": "在菜单栏、面板与桌面小组件中同时监控多个 Antigravity CLI 账号的 Gemini 与 Claude/GPT 额度，支持一键复制启动命令。",
+    "overview": "通过本地回环 HTTP 与 WebSocket 直连 `agy-acc` 守护进程，在无远程代理的前提下实时监控多个并发运行的 Antigravity CLI 账号。可在面板、三种菜单栏显示模式以及小、中、大号桌面小组件中查看各账号的 Gemini 与 Claude & GPT 每周和 5 小时剩余额度、消耗速率刻度与重置倒计时，并快速复制槽位启动命令或管理可选的 Rex 终端窗格。",
+    "highlights": [
+      "通过本地回环 HTTP 与 WebSocket 实时监控 1 号槽（`agy`）及隔离的 `~/.agy-N` 并发账号（`agy2`、`agy3` 等），凭据不离开本机。",
+      "在面板及小、中、大号桌面小组件中展示 Gemini 与 Claude & GPT 的每周和 5 小时剩余条、消耗速率基准线、重置倒计时与订阅等级标签。",
+      "点击账号命令胶囊或按 `CmdOrCtrl+1..9` 即可复制启动命令，菜单栏支持多槽位并排、仅最低剩余或仅 1 号槽三种显示模式。",
+      "内置可选的 Rex 终端面板管理，可查看运行中与空闲窗格、切换空闲窗格所属槽位，并重启单个或全部空闲窗格。"
+    ],
+    "requirements": "需要在本机运行 `agy-acc` 后台守护进程（默认地址 http://127.0.0.1:18991，可通过 `agy-acc service install` 启动）并至少登录一个 Antigravity CLI 账号。"
+  },
+  "zh-Hant": {
+    "summary": "在選單列、面板與桌面小工具中同時監控多個 Antigravity CLI 帳號的 Gemini 與 Claude/GPT 額度，支援一鍵複製啟動指令。",
+    "overview": "透過本機迴路 HTTP 與 WebSocket 直連 `agy-acc` 背景守護行程，無須遠端代理即可即時監控多個並行運作的 Antigravity CLI 帳號。在面板、三種選單列模式與小、中、大號桌面小工具中檢視各帳號的 Gemini 與 Claude & GPT 每週及 5 小時剩餘額度、消耗速率標記與重置倒數，並快速複製槽位指令或管理選用的 Rex 終端窗格。",
+    "highlights": [
+      "透過本機迴路 HTTP 與 WebSocket 即時監控 1 號槽（`agy`）及獨立 `~/.agy-N` 並行帳號（`agy2`、`agy3` 等），憑證不離開本機。",
+      "在面板與小、中、大號桌面小工具中顯示 Gemini 與 Claude & GPT 的每週及 5 小時剩餘條、消耗速率基準刻度、重置倒數與方案等級標籤。",
+      "點擊帳號指令膠囊或按 `CmdOrCtrl+1..9` 即可複製啟動指令，選單列提供多槽位並排、最低剩餘或僅 1 號槽三種顯示模式。",
+      "提供選用的 Rex 終端窗格管理，可檢視忙碌與閒置窗格、切換閒置窗格對應槽位，並重啟單一或全部閒置窗格。"
+    ],
+    "requirements": "需要於本機執行 `agy-acc` 守護行程（預設位址 http://127.0.0.1:18991，可透過 `agy-acc service install` 啟動）並至少登入一個 Antigravity CLI 帳號。"
+  },
+  "ja": {
+    "summary": "複数の Antigravity CLI アカウント残量と消費ペースをメニューバー、パネル、デスクトップウィジェットで監視できます。",
+    "overview": "ローカルの `agy-acc` デーモンにループバック HTTP と WebSocket で直接接続し、複数並行稼働する Antigravity CLI アカウントをプロキシなしで監視します。パネル、3 種類のメニューバー表示、小・中・大のデスクトップウィジェットで Gemini と Claude & GPT の週次／5 時間残量、ペース目盛り、リセットまでの残り時間を確認でき、起動コマンドのコピーや任意の Rex ターミナル切替にも対応します。",
+    "highlights": [
+      "スロット #1（`agy`）と分離環境 `~/.agy-N` の並行スロット（`agy2`、`agy3` など）をローカル HTTP／WebSocket でリアルタイム監視します。",
+      "パネルと小・中・大のデスクトップウィジェットに Gemini と Claude & GPT の週次・5 時間残量バー、消費ペース目盛り、リセット時刻、プランバッジを表示します。",
+      "アカウントごとのコマンドピルをクリック、または `CmdOrCtrl+1..9` で起動コマンドをコピーでき、メニューバーは複数スロット／最小残量／#1 専用を切り替えられます。",
+      "任意の Rex ターミナル欄で稼働中・待機中ペインを確認し、待機中ペインのスロット切替や個別・一括再起動を行えます。"
+    ],
+    "requirements": "ローカルで稼働する `agy-acc` デーモン（既定: http://127.0.0.1:18991、`agy-acc service install` で起動）と、ログイン済みの Antigravity CLI アカウントが 1 つ以上必要です。"
+  },
+  "ko": {
+    "summary": "여러 Antigravity CLI 계정의 Gemini·Claude/GPT 할당량을 메뉴 막대, 패널, 데스크톱 위젯에서 모니터링합니다.",
+    "overview": "원격 프록시 없이 로컬 루프백 HTTP 및 WebSocket으로 `agy-acc` 데몬에 직접 연결해 동시에 실행 중인 여러 Antigravity CLI 계정을 모니터링합니다. 패널, 3가지 메뉴 막대 모드, 소·중·대형 데스크톱 위젯에서 계정별 Gemini 및 Claude & GPT 주간·5시간 잔여량과 속도 눈금, 초기화 타이머를 확인하고 실행 명령 복사 및 선택형 Rex 터미널 관리까지 수행할 수 있습니다.",
+    "highlights": [
+      "슬롯 #1(`agy`)과 격리된 `~/.agy-N` 동시 계정(`agy2`, `agy3` 등)을 로컬 루프백 HTTP 및 WebSocket으로 실시간 모니터링합니다.",
+      "패널과 소·중·대형 데스크톱 위젯에 Gemini 및 Claude & GPT의 주간·5시간 잔여 막대, 보충 속도 기준선, 초기화 카운트다운, 등급 배지를 표시합니다.",
+      "계정 명령 알약 클릭 또는 `CmdOrCtrl+1..9` 단축키로 실행 명령을 복사하며, 메뉴 막대는 다중 슬롯·최소 잔량·슬롯 #1 전용 모드를 지원합니다.",
+      "선택형 Rex 터미널 섹션에서 작업 중/유휴 창을 확인하고 유휴 창의 계정 슬롯 전환 및 개별·일괄 재시작을 실행할 수 있습니다."
+    ],
+    "requirements": "로컬 루프백에서 실행 중인 `agy-acc` 데몬(기본 http://127.0.0.1:18991, `agy-acc service install`로 시작)과 로그인된 Antigravity CLI 계정 1개 이상이 필요합니다."
+  },
+  "fr": {
+    "summary": "Surveillez plusieurs comptes Antigravity CLI et leurs quotas Gemini et Claude/GPT dans la barre des menus, le panneau et le widget de bureau.",
+    "overview": "Se connecte localement en HTTP et WebSocket au démon `agy-acc` sans proxy distant pour suivre plusieurs comptes Antigravity CLI simultanés. Consultez les quotas hebdomadaires et 5 heures Gemini et Claude & GPT, les repères de rythme et les comptes à rebours dans le panneau, trois modes de barre des menus et les widgets de bureau (petit, moyen, grand), avec copie rapide des commandes et gestion optionnelle des volets Rex.",
+    "highlights": [
+      "Suit en temps réel l'emplacement #1 (`agy`) et les comptes isolés `~/.agy-N` (`agy2`, `agy3`, etc.) en loopback local sans exposer vos identifiants.",
+      "Affiche les barres restantes Gemini et Claude & GPT (hebdomadaire et 5 h), les repères de cadence, les délais de réinitialisation et les badges d'offre dans le panneau et les widgets de bureau.",
+      "Copie la commande de lancement de chaque compte en un clic ou via `CmdOrCtrl+1..9`, avec trois modes de barre des menus (multi-emplacements, plus bas ou #1).",
+      "Propose en option un gestionnaire de volets Rex pour repérer les terminaux actifs ou inactifs, basculer un volet inactif d'emplacement et relancer un ou tous les volets inactifs."
+    ],
+    "requirements": "Nécessite le démon local `agy-acc` actif en loopback (http://127.0.0.1:18991 par défaut via `agy-acc service install`) et au moins un compte Antigravity CLI connecté."
+  },
+  "es": {
+    "summary": "Supervisa varias cuentas simultáneas de Antigravity CLI y sus cuotas de Gemini y Claude/GPT desde la barra de menús, el panel y el widget de escritorio.",
+    "overview": "Se conecta por HTTP y WebSocket locales al demonio `agy-acc` sin proxy remoto para vigilar varias cuentas simultáneas de Antigravity CLI. Consulta cuotas semanales y de 5 horas de Gemini y Claude & GPT, marcadores de ritmo, contadores de reinicio e insignias de nivel en el panel, tres modos de barra de menús y widgets de escritorio (pequeño, mediano y grande), además de lanzadores rápidos y paneles opcionales de Rex.",
+    "highlights": [
+      "Supervisa en tiempo real la ranura #1 (`agy`) y cuentas aisladas en `~/.agy-N` (`agy2`, `agy3`, etc.) sobre loopback local HTTP y WebSocket.",
+      "Muestra barras restantes semanales y de 5 horas para Gemini y Claude & GPT, marcas de ritmo esperado, cuentas atrás de reinicio e insignias de plan en panel y widgets de escritorio.",
+      "Copia el comando de lanzamiento de cualquier cuenta con un clic o `CmdOrCtrl+1..9`, y ofrece modos de barra de menús multirranura, menor restante o solo ranura #1.",
+      "Incluye un selector opcional de terminales Rex para ver paneles activos o inactivos, cambiar de ranura los inactivos y reiniciar paneles individuales o todos los inactivos."
+    ],
+    "requirements": "Requiere el demonio local `agy-acc` activo en loopback (por defecto http://127.0.0.1:18991 mediante `agy-acc service install`) y al menos una cuenta de Antigravity CLI autenticada."
+  },
+  "de": {
+    "summary": "Überwache mehrere parallele Antigravity-CLI-Konten samt Gemini- und Claude/GPT-Kontingenten in Menüleiste, Panel und Desktop-Widget.",
+    "overview": "Verbindet sich per lokalem Loopback-HTTP und WebSocket ohne Proxy mit dem `agy-acc`-Daemon, um mehrere parallele Antigravity-CLI-Konten im Blick zu behalten. Prüfe wöchentliche und 5-Stunden-Kontingente für Gemini und Claude & GPT, Verbrauchs-Pace-Markierungen, Reset-Timer und Tarif-Badges im Panel, in drei Menüleisten-Modi und in kleinen, mittleren sowie großen Desktop-Widgets.",
+    "highlights": [
+      "Überwacht Slot #1 (`agy`) und isolierte `~/.agy-N`-Konten (`agy2`, `agy3` usw.) in Echtzeit über lokales Loopback-HTTP und WebSocket.",
+      "Zeigt Wochen- und 5-Stunden-Restbalken für Gemini sowie Claude & GPT, Pace-Markierungen, Reset-Countdowns und Tarif-Badges in Panel und Desktop-Widgets.",
+      "Kopiert Startbefehle per Klick oder `CmdOrCtrl+1..9` und bietet drei Menüleisten-Modi: Mehr-Slot, niedrigster Restwert oder nur Slot #1.",
+      "Enthält optional einen Rex-Terminal-Umschalter, um aktive und inaktive Panes anzuzeigen, inaktive Panes zwischen Slots zu wechseln und Panes neu zu starten."
+    ],
+    "requirements": "Erfordert den lokal auf Loopback laufenden `agy-acc`-Daemon (Standard http://127.0.0.1:18991 via `agy-acc service install`) sowie mindestens ein angemeldetes Antigravity-CLI-Konto."
+  },
+  "pt": {
+    "summary": "Monitore várias contas simultâneas do Antigravity CLI e cotas Gemini e Claude/GPT na barra de menus, no painel e no widget de área de trabalho.",
+    "overview": "Conecta-se localmente via HTTP e WebSocket ao daemon `agy-acc`, sem proxy remoto, para acompanhar várias contas simultâneas do Antigravity CLI. Veja cotas semanais e de 5 horas de Gemini e Claude & GPT, marcadores de ritmo, contagens regressivas e selos de plano no painel, em três modos da barra de menus e nos widgets de área de trabalho (pequeno, médio e grande), além de atalhos de comando e painéis opcionais do Rex.",
+    "highlights": [
+      "Monitora em tempo real o slot #1 (`agy`) e contas isoladas em `~/.agy-N` (`agy2`, `agy3` etc.) via loopback local HTTP e WebSocket.",
+      "Exibe barras restantes semanais e de 5 horas de Gemini e Claude & GPT, marcas de ritmo de recarga, contagens de reinício e selos de plano no painel e nos widgets de área de trabalho.",
+      "Copia o comando de inicialização de qualquer conta com um clique ou `CmdOrCtrl+1..9`, com modos de barra de menus multi-slot, menor saldo ou apenas slot #1.",
+      "Inclui alternador opcional de terminais Rex para visualizar painéis ativos ou ociosos, trocar o slot de painéis ociosos e reiniciar painéis individualmente ou em lote."
+    ],
+    "requirements": "Requer o daemon local `agy-acc` ativo em loopback (padrão http://127.0.0.1:18991 via `agy-acc service install`) e ao menos uma conta Antigravity CLI autenticada."
+  }
+}
