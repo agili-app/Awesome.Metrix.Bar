@@ -1042,6 +1042,53 @@
           "sha256": "7ebf25f040f3fc39750a9f97044ded9982c8edb2f74d00e26c71f9a8977f765c"
         }
       ]
+    },
+    {
+      "id": "vibe-usage",
+      "repository": "0tt0/vibe-usage-bar",
+      "path": "vibe-usage.bar",
+      "author": "0tt0",
+      "license": "MIT",
+      "addedAt": "2026-12-04T12:55:39Z",
+      "previews": [
+        {
+          "url": "https://raw.githubusercontent.com/0tt0/vibe-usage-bar/d0bf81ef01fc7e95016dab9e3c56d1f71b70671d/screenshot-en.webp",
+          "alt": "Vibe Usage panel",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/0tt0/vibe-usage-bar/d0bf81ef01fc7e95016dab9e3c56d1f71b70671d/screenshot.webp",
+              "alt": "Vibe Usage 面板"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/0tt0/vibe-usage-bar/d0bf81ef01fc7e95016dab9e3c56d1f71b70671d/screenshot-en-details.webp",
+          "alt": "Vibe Usage expanded panel details",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/0tt0/vibe-usage-bar/d0bf81ef01fc7e95016dab9e3c56d1f71b70671d/screenshot-details.webp",
+              "alt": "Vibe Usage 展开详情面板"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/0tt0/vibe-usage-bar/d0bf81ef01fc7e95016dab9e3c56d1f71b70671d/screenshot-en-filter.webp",
+          "alt": "Vibe Usage panel filter menu",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/0tt0/vibe-usage-bar/d0bf81ef01fc7e95016dab9e3c56d1f71b70671d/screenshot-filter.webp",
+              "alt": "Vibe Usage 面板筛选菜单"
+            }
+          }
+        }
+      ],
+      "releases": [
+        {
+          "commit": "d0bf81ef01fc7e95016dab9e3c56d1f71b70671d",
+          "version": "0.2.0",
+          "sha256": "ff920aa0fff6459f25689c9b98669ef02ffbaeda0fea6e32685c81c6a3014813"
+        }
+      ]
     }
   ]
 }
