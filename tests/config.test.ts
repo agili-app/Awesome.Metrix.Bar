@@ -177,10 +177,10 @@ describe("source configuration", () => {
     ).toThrow();
   });
 
-  it("requires explicit ISO addedAt timestamps on listed dashboards and validates their format", () => {
-    for (const item of validSources.dashboards) {
-      expect(item.addedAt, `Missing addedAt on ${item.id}`).toBeDefined();
-    }
+  it("requires valid ISO addedAt timestamps with timezone offsets", () => {
+    expect(() =>
+      validateSources({ ...sources, dashboards: [{ ...source(), addedAt: undefined }] }),
+    ).toThrow();
     for (const addedAt of ["2026-11-30T09:36:33Z", "2026-11-30T17:36:33+08:00"]) {
       expect(() => validateSources(withReleases({ ...source(), addedAt }))).not.toThrow();
     }

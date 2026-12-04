@@ -69,9 +69,7 @@ export async function buildRegistry(
   );
   const dashboardPublishedAt = Object.fromEntries(
     config.dashboards
-      .flatMap(({ id, addedAt }) =>
-        addedAt ? ([[id, new Date(Date.parse(addedAt)).toISOString()]] as const) : [],
-      )
+      .map(({ id, addedAt }) => [id, new Date(Date.parse(addedAt)).toISOString()] as const)
       .sort(([a], [b]) => a.localeCompare(b)),
   );
   const [dashboardPreviews, projectStars] = await Promise.all([

@@ -49,6 +49,7 @@ describe("registry generation", () => {
       path: "sample.bar",
       author: "author",
       license: "Apache-2.0",
+      addedAt: "2026-11-30T00:00:00Z",
       releases: [],
     };
     const release = { commit: "a".repeat(40), version: "1.2.3", sha256: sha256(raw) };
@@ -174,6 +175,7 @@ describe("registry generation", () => {
           path: `${id}.bar`,
           author: "author",
           license: "MIT",
+          addedAt: "2026-11-30T00:00:00Z",
           releases: [{ commit: "a".repeat(40), version: "1.0.0", sha256: hash }],
         });
       }

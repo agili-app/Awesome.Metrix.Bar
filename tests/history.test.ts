@@ -111,21 +111,11 @@ describe("published dashboard history", () => {
     expect(() => verifyHistory(baseline(), validateSources(current))).toThrow(/Published registry/);
   });
 
-  it("preserves published addedAt timestamps while allowing initial backfill", () => {
-    const previous = baseline();
-    delete previous.dashboards[0]!.addedAt;
-    expect(() => verifyHistory(previous, baseline())).not.toThrow();
-
+  it("preserves published addedAt timestamps", () => {
     const changed = baseline();
     changed.dashboards[0]!.addedAt = "2026-12-01T00:00:00Z";
     expect(() => verifyHistory(baseline(), validateSources(changed))).toThrow(
-      "Published dashboard addedAt changed or removed",
-    );
-
-    const removed = baseline();
-    delete removed.dashboards[0]!.addedAt;
-    expect(() => verifyHistory(baseline(), validateSources(removed))).toThrow(
-      "Published dashboard addedAt changed or removed",
+      "Published dashboard addedAt changed",
     );
 
     const sameInstant = baseline();
