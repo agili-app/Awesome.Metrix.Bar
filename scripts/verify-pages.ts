@@ -179,13 +179,40 @@ export async function verifyPages(
     ...locales.map((locale) => homeOgImagePath(locale)),
     ...manifest.registry.dashboards.map(({ id }) => dashboardOgImagePath(id)),
   ];
+  const ogByteLengths = new Map<string, number>();
   await runConcurrently(ogImages, 6, async (path) => {
     const bytes = await verifyMediaAsset(new URL(path, origin), OG_CONTENT_TYPE, edgeCache);
     const image = detectPreviewImage(bytes);
     assert.equal(image.contentType, OG_CONTENT_TYPE, `${path}: invalid OG image format`);
     assert.equal(image.width, OG_WIDTH, `${path}: unexpected OG image width`);
     assert.equal(image.height, OG_HEIGHT, `${path}: unexpected OG image height`);
+    ogByteLengths.set(path, bytes.byteLength);
   });
+  for (const [index, dashboard] of expectedRss.entries()) {
+    const ogPath = dashboardOgImagePath(dashboard.id);
+    const ogURL = siteURL(manifest, ogPath);
+    const ogLength = ogByteLengths.get(ogPath);
+    assert(ogLength && ogLength > 0, `${dashboard.id}: missing verified OG image size`);
+    assert.deepEqual(
+      parsedRss.items?.[index]?.enclosures,
+      [{ url: ogURL, length: ogLength, type: OG_CONTENT_TYPE }],
+      `${dashboard.id}: RSS enclosure must match dashboard OG image and byte length`,
+    );
+    assert.deepEqual(
+      parsedRss.items?.[index]?.media?.contents,
+      [
+        {
+          url: ogURL,
+          fileSize: ogLength,
+          type: OG_CONTENT_TYPE,
+          medium: "image",
+          width: OG_WIDTH,
+          height: OG_HEIGHT,
+        },
+      ],
+      `${dashboard.id}: RSS media:content must match dashboard OG image`,
+    );
+  }
   await runConcurrently(
     [
       "/dashboards/unknown-dashboard",

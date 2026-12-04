@@ -2,6 +2,13 @@ import { generateRssFeed, type RssFeed } from "feedsmith";
 import { dashboardLinks, dashboardPreviews } from "./catalog.ts";
 import { dashboardPath } from "./i18n.ts";
 import {
+  dashboardOgImagePath,
+  OG_CONTENT_TYPE,
+  OG_HEIGHT,
+  OG_WIDTH,
+  type OgImageSizes,
+} from "./og.ts";
+import {
   RSS_PATH,
   siteURL,
   type Dashboard,
@@ -98,7 +105,7 @@ function renderItemHtml(
   return blocks.join("\n");
 }
 
-export function buildRssFeed(manifest: Manifest): string {
+export function buildRssFeed(manifest: Manifest, ogSizes: OgImageSizes = {}): string {
   const nameCounts = new Map<string, number>();
   for (const { name } of manifest.registry.dashboards) {
     nameCounts.set(name, (nameCounts.get(name) ?? 0) + 1);
@@ -119,6 +126,11 @@ export function buildRssFeed(manifest: Manifest): string {
       latestTimestamp = timestamp;
     }
     const preview = dashboardPreviews(dashboard, manifest)[0];
+    const ogPath = dashboardOgImagePath(dashboard.id);
+    const ogURL = siteURL(manifest, ogPath);
+    const ogSize = Object.hasOwn(ogSizes, ogPath) ? ogSizes[ogPath] : undefined;
+    const ogLength =
+      typeof ogSize === "number" && Number.isInteger(ogSize) && ogSize > 0 ? ogSize : undefined;
     return {
       title,
       link: url,
@@ -127,21 +139,29 @@ export function buildRssFeed(manifest: Manifest): string {
       ...(timestamp !== undefined ? { pubDate: new Date(timestamp) } : {}),
       ...(dashboard.author ? { dc: { creators: [dashboard.author] } } : {}),
       ...(dashboard.category ? { categories: [{ name: dashboard.category }] } : {}),
-      ...(preview
+      ...(ogLength !== undefined
         ? {
-            media: {
-              contents: [
-                {
-                  url: siteURL(manifest, preview.path),
-                  type: preview.contentType,
-                  medium: "image",
-                  width: preview.width,
-                  height: preview.height,
-                },
-              ],
-            },
+            enclosures: [
+              {
+                url: ogURL,
+                length: ogLength,
+                type: OG_CONTENT_TYPE,
+              },
+            ],
           }
         : {}),
+      media: {
+        contents: [
+          {
+            url: ogURL,
+            ...(ogLength !== undefined ? { fileSize: ogLength } : {}),
+            type: OG_CONTENT_TYPE,
+            medium: "image",
+            width: OG_WIDTH,
+            height: OG_HEIGHT,
+          },
+        ],
+      },
       content: { encoded: renderItemHtml(dashboard, manifest, url, description, preview) },
     };
   });

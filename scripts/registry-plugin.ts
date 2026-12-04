@@ -10,6 +10,7 @@ const sourcesPath = join(root, "registry/sources.json");
 const authorsPath = join(root, "src/authors.ts");
 const manifestPath = join(root, ".generated/manifest.json");
 const searchIndexPath = join(root, ".generated/search.json");
+const ogManifestPath = join(root, ".generated/og.json");
 
 async function generateOgImages(manifest: Manifest): Promise<void> {
   // Paraglide rewrites its runtime during startup, so keep it out of Vite's config dependencies.
@@ -26,7 +27,7 @@ export async function generateRegistryArtifacts(): Promise<void> {
 
 function invalidateManifest(server: ViteDevServer): void {
   for (const environment of Object.values(server.environments)) {
-    for (const id of [manifestPath, searchIndexPath]) {
+    for (const id of [manifestPath, searchIndexPath, ogManifestPath]) {
       const mod = environment.moduleGraph.getModuleById(id);
       if (mod) environment.moduleGraph.invalidateModule(mod);
     }

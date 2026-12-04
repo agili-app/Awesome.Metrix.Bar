@@ -2,17 +2,26 @@ import { load } from "cheerio";
 import { parseRssFeed } from "feedsmith";
 import { describe, expect, it } from "vite-plus/test";
 import generated from "../.generated/manifest.json";
+import generatedOg from "../.generated/og.json";
 import { dashboardPreviews } from "../src/catalog.ts";
 import { dashboardPath } from "../src/i18n.ts";
+import {
+  dashboardOgImagePath,
+  OG_CONTENT_TYPE,
+  OG_HEIGHT,
+  OG_WIDTH,
+  type OgImageSizes,
+} from "../src/og.ts";
 import { RSS_PATH, siteURL, type Manifest } from "../src/registry.ts";
 import { buildRssFeed, RSS_DESCRIPTION, rssDashboards } from "../src/rss.ts";
 
 const manifest: Manifest = generated;
+const ogSizes: OgImageSizes = generatedOg;
 
 describe("RSS feed generation", () => {
   it("builds a valid, deterministic RSS 2.0 feed for new dashboards", () => {
-    const xml = buildRssFeed(manifest);
-    expect(xml).toBe(buildRssFeed(manifest));
+    const xml = buildRssFeed(manifest, ogSizes);
+    expect(xml).toBe(buildRssFeed(manifest, ogSizes));
     expect(xml.startsWith("<?xml ")).toBe(true);
 
     const feed = parseRssFeed(xml);
@@ -53,19 +62,32 @@ describe("RSS feed generation", () => {
       if (dashboard.category) {
         expect(item.categories).toEqual([{ name: dashboard.category }]);
       }
+      const ogPath = dashboardOgImagePath(dashboard.id);
+      const ogURL = siteURL(manifest, ogPath);
+      const ogSize = ogSizes[ogPath];
+      expect(ogSize, `Missing OG image size for ${dashboard.id}`).toBeGreaterThan(0);
+      expect(item.enclosures).toEqual([
+        {
+          url: ogURL,
+          length: ogSize,
+          type: OG_CONTENT_TYPE,
+        },
+      ]);
+      expect(item.media?.contents).toEqual([
+        {
+          url: ogURL,
+          fileSize: ogSize,
+          type: OG_CONTENT_TYPE,
+          medium: "image",
+          width: OG_WIDTH,
+          height: OG_HEIGHT,
+        },
+      ]);
       const preview = dashboardPreviews(dashboard, manifest)[0];
       if (preview) {
-        expect(item.media?.contents).toEqual([
-          {
-            url: siteURL(manifest, preview.path),
-            type: preview.contentType,
-            medium: "image",
-            width: preview.width,
-            height: preview.height,
-          },
-        ]);
+        expect(item.content?.encoded).toContain(siteURL(manifest, preview.path));
       } else {
-        expect(item.media).toBeUndefined();
+        expect(item.content?.encoded).not.toContain("<img ");
       }
       expect(item.content?.encoded).toContain(siteURL(manifest, dashboardPath(dashboard.id)));
     }
@@ -107,6 +129,16 @@ describe("RSS feed generation", () => {
     expect(undated.items?.map((item) => item.link)).toEqual(
       custom.registry.dashboards.map(({ id }) => siteURL(custom, dashboardPath(id))),
     );
+    expect(undated.items?.every((item) => item.enclosures === undefined)).toBe(true);
+    expect(undated.items?.[0]?.media?.contents).toEqual([
+      {
+        url: siteURL(custom, dashboardOgImagePath("tied-high-stars")),
+        type: OG_CONTENT_TYPE,
+        medium: "image",
+        width: OG_WIDTH,
+        height: OG_HEIGHT,
+      },
+    ]);
   });
 
   it("escapes untrusted metadata and rejects unsafe homepage schemes in HTML content", () => {

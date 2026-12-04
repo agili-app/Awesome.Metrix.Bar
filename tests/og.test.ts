@@ -22,6 +22,7 @@ async function temporary() {
   directories.push(root);
   return {
     outputDir: join(root, "public/og"),
+    manifestPath: join(root, ".generated/og.json"),
     cacheDir: join(root, ".cache/og"),
     fontCacheDir: join(root, ".cache/fonts"),
     publicDir: join(root, "public"),
@@ -157,8 +158,10 @@ describe("OG image generation", () => {
     const first = await buildOgImages(manifest, { ...dirs, fonts: [] });
     expect(first).toEqual(expectedPaths);
 
+    const expectedSizes: Record<string, number> = {};
     for (const ogPath of expectedPaths) {
       const bytes = await readFile(join(dirs.publicDir, ogPath.slice(1)));
+      expectedSizes[ogPath] = bytes.byteLength;
       expect(detectPreviewImage(bytes)).toEqual({
         contentType: OG_CONTENT_TYPE,
         extension: "png",
@@ -166,11 +169,13 @@ describe("OG image generation", () => {
         height: OG_HEIGHT,
       });
     }
+    expect(JSON.parse(await readFile(dirs.manifestPath, "utf8"))).toEqual(expectedSizes);
 
     // Identical inputs hit .cache/og without touching network fonts.
     const fetchSpy = vi.fn<typeof fetch>();
     await buildOgImages(manifest, { ...dirs, fetchUpstream: fetchSpy });
     expect(fetchSpy).not.toHaveBeenCalled();
+    expect(JSON.parse(await readFile(dirs.manifestPath, "utf8"))).toEqual(expectedSizes);
 
     // Removing dashboards and adding stale files prunes all stale outputs cleanly.
     await writeFile(join(dirs.outputDir, "stale.png"), "stale");
@@ -181,6 +186,19 @@ describe("OG image generation", () => {
 
     expect(await readdir(dirs.outputDir)).not.toContain("stale.png");
     expect(await readdir(join(dirs.outputDir, "dashboards"))).toEqual(["with-preview.png"]);
+    const reducedSizes = JSON.parse(await readFile(dirs.manifestPath, "utf8")) as Record<
+      string,
+      number
+    >;
+    expect(Object.keys(reducedSizes).sort()).toEqual(
+      [
+        ...locales.map((locale) => homeOgImagePath(locale)),
+        dashboardOgImagePath("with-preview"),
+      ].sort(),
+    );
+    expect(reducedSizes[dashboardOgImagePath("with-preview")]).toBe(
+      expectedSizes[dashboardOgImagePath("with-preview")],
+    );
   });
 
   it("caches font stylesheets with fallback on refresh error and keeps immutable font files", async () => {

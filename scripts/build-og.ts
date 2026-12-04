@@ -20,12 +20,15 @@ import {
 import { sha256 } from "./registry.ts";
 
 const root = resolve(import.meta.dirname, "..");
+const defaultOutputDir = join(root, "public/og");
+const defaultManifestPath = join(root, ".generated/og.json");
 const ogModuleFiles = ["og/fonts.ts", "og/primitives.ts", "og/templates.ts"].map((file) =>
   resolve(import.meta.dirname, file),
 );
 
 export interface BuildOgOptions {
   outputDir?: string;
+  manifestPath?: string;
   cacheDir?: string;
   fontCacheDir?: string;
   publicDir?: string;
@@ -106,7 +109,8 @@ async function pruneStaleOutputs(outputDir: string, expected: Set<string>): Prom
 export async function buildOgImages(
   manifest: Manifest,
   {
-    outputDir = join(root, "public/og"),
+    outputDir = defaultOutputDir,
+    manifestPath = outputDir === defaultOutputDir ? defaultManifestPath : undefined,
     cacheDir = join(root, ".cache/og"),
     fontCacheDir = join(root, ".cache/fonts"),
     publicDir = join(root, "public"),
@@ -184,11 +188,13 @@ export async function buildOgImages(
 
   const tasks = [...homeTasks, ...dashboardTasks];
   const uncached: OgRenderTask[] = [];
+  const sizes = new Map<string, number>();
 
   await Promise.all(
     tasks.map(async (task) => {
       const cached = await readNonEmptyFile(join(cacheDir, `${task.cacheKey}.png`));
       if (cached) {
+        sizes.set(`/og/${task.relativePath}`, cached.byteLength);
         await writeAtomic(join(outputDir, task.relativePath), cached);
       } else {
         uncached.push(task);
@@ -207,6 +213,7 @@ export async function buildOgImages(
         emoji: "from-font",
         ...(task.lang ? { lang: task.lang } : {}),
       });
+      sizes.set(`/og/${task.relativePath}`, png.byteLength);
       await Promise.all([
         writeAtomic(join(cacheDir, `${task.cacheKey}.png`), png),
         writeAtomic(join(outputDir, task.relativePath), png),
@@ -215,6 +222,12 @@ export async function buildOgImages(
   }
 
   await pruneStaleOutputs(outputDir, new Set(tasks.map((task) => task.relativePath)));
+  if (manifestPath) {
+    const orderedSizes = Object.fromEntries(
+      [...sizes.entries()].sort(([a], [b]) => a.localeCompare(b)),
+    );
+    await writeAtomic(manifestPath, `${JSON.stringify(orderedSizes, null, 2)}\n`);
+  }
   return tasks.map((task) => `/og/${task.relativePath}`);
 }
 
