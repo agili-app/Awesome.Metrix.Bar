@@ -3,6 +3,7 @@
 ## Project scope
 
 - English is the default language for the site and the primary language for project communication, comments, and documentation. Keep `README.md` and `README.zh-CN.md` concise and in sync, with a short dashboard list linking to the catalog for setup details. Preserve upstream metadata and setup notes in their original language.
+- Commit to this repository as `Agili <git@agili.app>` (configure local `git config user.name "Agili"` and `git config user.email "git@agili.app"` on fresh clones; GitHub workflows already set the corresponding Git identity env vars).
 - This is a community registry for [Metrix.Bar](https://metrix.bar/), built with [Void](https://void.cloud/), [Vite+](https://viteplus.dev/), and Cloudflare Workers. The public index stays at `https://awesome.metrix.bar/dashboards/index.json`.
 - Bind the custom domain manually in Cloudflare. Do not declare `routes`; keep `workers_dev: false` and `preview_urls: false` in `void.config.ts`.
 - Serve the registry, `.bar` files, and remote icons through this service. Dashboard scripts retain their original runtime API/CDN connections. Usage, inclusion, and deployment instructions live in the two READMEs.
