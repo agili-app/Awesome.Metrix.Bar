@@ -1005,6 +1005,43 @@
           "sha256": "db5b3dcf6ccf2990acad2ba69c842208758a5fdef755bac1041565aa739cd879"
         }
       ]
+    },
+    {
+      "id": "net",
+      "repository": "0tt0/net-bar",
+      "path": "net.bar",
+      "author": "0tt0",
+      "license": "Apache-2.0",
+      "addedAt": "2026-12-04T04:17:41Z",
+      "previews": [
+        {
+          "url": "https://raw.githubusercontent.com/0tt0/net-bar/1d220e350436c1f82f3303582999074816ecd40a/screens/panel-en-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/0tt0/net-bar/1d220e350436c1f82f3303582999074816ecd40a/screens/panel-zh-dark.webp",
+          "alt": "Network Radar panel",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/0tt0/net-bar/1d220e350436c1f82f3303582999074816ecd40a/screens/panel-zh-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/0tt0/net-bar/1d220e350436c1f82f3303582999074816ecd40a/screens/panel-zh-dark.webp",
+              "alt": "网络诊断雷达面板"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/0tt0/net-bar/1d220e350436c1f82f3303582999074816ecd40a/screens/notch-expanded.webp",
+          "alt": "Network Radar notch"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/0tt0/net-bar/1d220e350436c1f82f3303582999074816ecd40a/screens/widget-large.webp",
+          "alt": "Network Radar large widget"
+        }
+      ],
+      "releases": [
+        {
+          "commit": "1d220e350436c1f82f3303582999074816ecd40a",
+          "version": "0.2.0",
+          "sha256": "7ebf25f040f3fc39750a9f97044ded9982c8edb2f74d00e26c71f9a8977f765c"
+        }
+      ]
     }
   ]
 }
