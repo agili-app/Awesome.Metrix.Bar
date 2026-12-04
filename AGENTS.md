@@ -6,7 +6,7 @@
 - Commit to this repository as `Agili <git@agili.app>` (configure local `git config user.name "Agili"` and `git config user.email "git@agili.app"` on fresh clones; GitHub workflows already set the corresponding Git identity env vars).
 - This is a community registry for [Metrix.Bar](https://metrix.bar/), built with [Void](https://void.cloud/), [Vite+](https://viteplus.dev/), and Cloudflare Workers. The public index stays at `https://awesome.metrix.bar/dashboards/index.json`.
 - Bind the custom domain manually in Cloudflare. Do not declare `routes`; keep `workers_dev: false` and `preview_urls: false` in `void.config.ts`.
-- Serve the registry, `.bar` files, and remote icons through this service. Dashboard scripts retain their original runtime API/CDN connections. Usage, inclusion, and deployment instructions live in the two READMEs.
+- Serve the registry, `.bar` files, and remote icons through this service. Dashboard scripts retain their original runtime API/CDN connections. User-facing usage and submission instructions live in the two READMEs; development, registry maintenance, and deployment instructions live in this file.
 
 ## Commands and configuration
 
@@ -30,7 +30,7 @@
 - Run full verification with `vp run verify`. With a local server running, use `vp run verify:http -- http://localhost:2937 --dev`. Use `--dev` only for Vite development servers; production verification checks that the local fingerprinted client entry and all its static and dynamic imports match the Vite manifest and load cleanly, while rejecting cross-origin or inline executable script tags. CI reuses the verified build for the prebuilt deployment dry run and production HTTP checks, then starts `vp dev` for development checks.
 - Preview deployment with `vp run deploy:dry-run`; deploy with `vp run deploy`; verify a deployment with `vp run verify:http -- https://awesome.metrix.bar --edge-cache`.
 - Void emits Cloudflare Build Output into `.cloudflare/output/v0/`. Deployment scripts use `cf deploy --prebuilt --mode production`, including dry runs. Do not use Wrangler for this output: its dry run can pass while a real deployment aborts. Sign in with `vp exec cf auth login`; cf uses its own credentials.
-- `.cache/`, `.generated/`, `styled-system/`, `src/paraglide/`, `public/avatars/`, `public/previews/`, `public/og/`, `.void/`, `.void-wrangler.jsonc`, `.cloudflare/`, `dist/`, and `.wrangler/` are generated and ignored. Do not edit or commit them; commit `pnpm-lock.yaml`. Official tools refresh on each build; cached dashboard and icon downloads are hash-checked on every use, while optional preview images use a one-day local cache in `.cache/previews/`.
+- `.cache/`, `.generated/`, `styled-system/`, `src/paraglide/`, `public/avatars/`, `public/previews/`, `public/og/`, `.void/`, `.void-wrangler.jsonc`, `.cloudflare/`, `dist/`, and `.wrangler/` are generated and ignored. Do not edit or commit them; commit `pnpm-lock.yaml`. Official tools refresh on each build; cached dashboard and icon downloads are hash-checked on every use, while optional preview images use a one-day local cache in `.cache/previews/`. Project GitHub stars (`scripts/build-stars.ts`) refresh during builds with a 24-hour local cache in `.cache/projects/` (set `GH_TOKEN` for authenticated GitHub requests; CI uses its built-in token; failed requests keep cached counts, and unavailable counts display `—` and sort last).
 
 ## Dashboard inclusion
 

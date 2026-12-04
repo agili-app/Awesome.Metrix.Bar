@@ -2,87 +2,92 @@
 
 [简体中文](README.zh-CN.md) · English
 
-A community registry of dashboards for [Metrix.Bar](https://metrix.bar/) on macOS, Windows, and Linux (experimental). Browse them all at [awesome.metrix.bar](https://awesome.metrix.bar/).
+Community dashboards for [Metrix.Bar](https://metrix.bar/) on macOS, Windows, and Linux (experimental). Put server health, AI usage, market quotes, site analytics, and everyday utilities right in your menu bar, notch, or desktop widgets.
 
-Use the language picker to browse in English, Simplified or Traditional Chinese, Japanese, Korean, French, Spanish, German, or Portuguese. Dashboard descriptions and setup notes keep their original language.
+## Get started
 
-## Install a dashboard
+1. **Install Metrix.Bar** from [metrix.bar](https://metrix.bar/) if you don't have it yet.
+2. **Add this registry** by clicking **Add registry** on [awesome.metrix.bar](https://awesome.metrix.bar/), or pasting this URL into Metrix.Bar under **Settings → Registries**:
 
-Choose **Add registry** on the site, or paste this URL into Metrix.Bar's **Settings → Registries**:
+   ```text
+   https://awesome.metrix.bar/dashboards/index.json
+   ```
 
-```text
-https://awesome.metrix.bar/dashboards/index.json
-```
+3. **Browse and install** directly inside Metrix.Bar, or open any dashboard page on the site to review its previews and setup notes, then click **Install in Metrix.Bar** (or download the `.bar` file to import manually).
 
-Then open a dashboard's page, follow its setup notes, and choose **Install**. You confirm the requested permissions and each update in Metrix.Bar.
+You review and confirm every permission request and future update in Metrix.Bar.
 
 ## Dashboards
 
-| Dashboard                                                                  | Use it for                        |
-| -------------------------------------------------------------------------- | --------------------------------- |
-| [`komari`](https://awesome.metrix.bar/dashboards/komari)                   | Server monitoring                 |
-| [`tokens`](https://awesome.metrix.bar/dashboards/tokens)                   | AI coding usage                   |
-| [`tungshing`](https://awesome.metrix.bar/dashboards/tungshing)             | Chinese lunar almanac             |
-| [`pulse`](https://awesome.metrix.bar/dashboards/pulse)                     | Stocks and cryptocurrency         |
-| [`codex-resets`](https://awesome.metrix.bar/dashboards/codex-resets)       | Codex quota resets                |
-| [`calendar`](https://awesome.metrix.bar/dashboards/calendar)               | Monthly calendar                  |
-| [`local-ports`](https://awesome.metrix.bar/dashboards/local-ports)         | Local ports and processes (macOS) |
-| [`stock-board`](https://awesome.metrix.bar/dashboards/stock-board)         | Stock quotes and charts           |
-| [`stevefans`](https://awesome.metrix.bar/dashboards/stevefans)             | X followers                       |
-| [`magpie`](https://awesome.metrix.bar/dashboards/magpie)                   | Agent models and allowances       |
-| [`nezha`](https://awesome.metrix.bar/dashboards/nezha)                     | Nezha V2 monitoring               |
-| [`antigravity`](https://awesome.metrix.bar/dashboards/antigravity)         | Antigravity CLI accounts          |
-| [`trmnl-bar`](https://awesome.metrix.bar/dashboards/trmnl-bar)             | TRMNL screens and devices         |
-| [`agy-resets`](https://awesome.metrix.bar/dashboards/agy-resets)           | Antigravity quota resets          |
-| [`beszel`](https://awesome.metrix.bar/dashboards/beszel)                   | Beszel server monitoring          |
-| [`tempmail`](https://awesome.metrix.bar/dashboards/tempmail)               | Temporary email inbox             |
-| [`precious-metals`](https://awesome.metrix.bar/dashboards/precious-metals) | Precious metals quotes            |
-| [`qbittorrent`](https://awesome.metrix.bar/dashboards/qbittorrent)         | qBittorrent transfers and queue   |
-| [`subscriptions`](https://awesome.metrix.bar/dashboards/subscriptions)     | Subscription renewal reminders    |
-| [`umami`](https://awesome.metrix.bar/dashboards/umami)                     | Umami web analytics               |
-| [`plausible`](https://awesome.metrix.bar/dashboards/plausible)             | Plausible web analytics           |
-| [`posthog`](https://awesome.metrix.bar/dashboards/posthog)                 | PostHog product analytics         |
-| [`rybbit`](https://awesome.metrix.bar/dashboards/rybbit)                   | Rybbit web analytics              |
-| [`sink`](https://awesome.metrix.bar/dashboards/sink)                       | Sink short links and analytics    |
-| [`dub`](https://awesome.metrix.bar/dashboards/dub)                         | Dub short links and analytics     |
-| [`aiusage`](https://awesome.metrix.bar/dashboards/aiusage)                 | AI quotas and custom relay usage  |
-| [`see`](https://awesome.metrix.bar/dashboards/see)                         | S.EE short links and shares       |
-| [`net`](https://awesome.metrix.bar/dashboards/net)                         | Network diagnostics and services  |
-| [`vibe-usage`](https://awesome.metrix.bar/dashboards/vibe-usage)           | AI spend and token usage          |
+Visit [awesome.metrix.bar](https://awesome.metrix.bar/) to search by keyword, filter by category, view light and dark previews, and read full setup notes. Subscribe to the [RSS feed](https://awesome.metrix.bar/rss.xml) for newly listed dashboards.
 
-Each dashboard page lists its previews (when available), author, version, license, and setup notes. Catalog order uses each repository’s GitHub stars divided by its number of listed dashboards. Badges show total stars and link to the repository. Subscribe to newly listed dashboards with the [RSS feed](https://awesome.metrix.bar/rss.xml).
+### AI & Developer Tools
 
-## Use with agents
+| Dashboard                                                          | What it helps you do                                             |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| [AI Usage](https://awesome.metrix.bar/dashboards/aiusage)          | Track Claude, Codex, Gemini, Grok, and custom AI relay usage     |
+| [Tokens](https://awesome.metrix.bar/dashboards/tokens)             | Monitor AI coding token usage and daily spend on Tokens          |
+| [Vibe Usage](https://awesome.metrix.bar/dashboards/vibe-usage)     | Track AI spend and token usage                                   |
+| [Codex Resets](https://awesome.metrix.bar/dashboards/codex-resets) | Track Codex quota reset announcements and alerts                 |
+| [AGY Resets](https://awesome.metrix.bar/dashboards/agy-resets)     | Track Antigravity quota reset announcements and alerts           |
+| [Antigravity](https://awesome.metrix.bar/dashboards/antigravity)   | Monitor multiple Antigravity CLI accounts and quota reset timers |
+| [Magpie](https://awesome.metrix.bar/dashboards/magpie)             | Switch agent models and watch allowances via Magpie              |
+| [Local Ports](https://awesome.metrix.bar/dashboards/local-ports)   | Search local listening ports and processes (macOS)               |
 
-Agents can browse the catalog through [llms.txt](https://awesome.metrix.bar/llms.txt), [complete setup notes](https://awesome.metrix.bar/llms-full.txt), an [Agent Skill](https://awesome.metrix.bar/.well-known/agent-skills/index.json), and the [API catalog](https://awesome.metrix.bar/.well-known/api-catalog). Send `Accept: text/markdown` to a catalog or dashboard page for Markdown in its selected language.
+### Servers & Network
 
-In browsers supporting WebMCP, UI SDK exposes `snapshot`, `query`, and `act` for **Add registry**, **Install**, and **Download**. Installation opens Metrix.Bar, where you confirm permissions and updates.
+| Dashboard                                                  | What it helps you do                                             |
+| ---------------------------------------------------------- | ---------------------------------------------------------------- |
+| [Komari](https://awesome.metrix.bar/dashboards/komari)     | Monitor multi-server status, bandwidth, and load with Komari     |
+| [Beszel](https://awesome.metrix.bar/dashboards/beszel)     | Monitor self-hosted Beszel servers, containers, and alerts       |
+| [Nezha](https://awesome.metrix.bar/dashboards/nezha)       | Monitor Nezha V2 servers, service probes, traffic, and alerts    |
+| [Network Radar](https://awesome.metrix.bar/dashboards/net) | Check exit IP, proxy latency, DNS, and streaming/AI availability |
 
-## Contribute
+### Analytics & Short Links
 
-Open an issue with the dashboard's upstream URL, or send a pull request that updates [registry/sources.json](registry/sources.json). Keep upstream authors, licenses, original bytes, and release history intact; the requirements are in [AGENTS.md](AGENTS.md). Keep both READMEs in sync.
+| Dashboard                                                    | What it helps you do                                    |
+| ------------------------------------------------------------ | ------------------------------------------------------- |
+| [Umami](https://awesome.metrix.bar/dashboards/umami)         | Monitor website traffic with Umami Analytics            |
+| [Plausible](https://awesome.metrix.bar/dashboards/plausible) | Monitor website traffic with Plausible Analytics        |
+| [PostHog](https://awesome.metrix.bar/dashboards/posthog)     | Track product analytics and events with PostHog         |
+| [Rybbit](https://awesome.metrix.bar/dashboards/rybbit)       | Monitor website traffic with Rybbit Analytics           |
+| [Sink](https://awesome.metrix.bar/dashboards/sink)           | Track Sink short link visits and analytics              |
+| [Dub](https://awesome.metrix.bar/dashboards/dub)             | Track Dub link clicks, leads, and sales                 |
+| [S.EE](https://awesome.metrix.bar/dashboards/see)            | Track S.EE usage and share short links, text, and files |
 
-## Development
+### Finance & Markets
 
-Use [Vite+](https://viteplus.dev/guide/) with Node.js 24 (24.22.0+) and pnpm 12.
+| Dashboard                                                                | What it helps you do                                              |
+| ------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| [Pulse](https://awesome.metrix.bar/dashboards/pulse)                     | Watch stocks and crypto with intraday charts                      |
+| [Stock Board](https://awesome.metrix.bar/dashboards/stock-board)         | Watch US, HK, and A-share quotes with intraday and daily K charts |
+| [Precious Metals](https://awesome.metrix.bar/dashboards/precious-metals) | Track international and Shanghai gold, silver, and FX quotes      |
 
-```sh
-vp install --frozen-lockfile
-vp run verify
-vp run dev
-```
+### Productivity & Utilities
 
-The development server runs at `http://localhost:2937/`. Translate UI text in `messages/<locale>.json`; Paraglide compiles messages during development and builds. Run `vp run messages:build` before standalone checks after editing translations.
+| Dashboard                                                            | What it helps you do                                            |
+| -------------------------------------------------------------------- | --------------------------------------------------------------- |
+| [TRMNL](https://awesome.metrix.bar/dashboards/trmnl-bar)             | Connect to a TRMNL server or mirror an existing device          |
+| [Subscriptions](https://awesome.metrix.bar/dashboards/subscriptions) | Track local subscription renewals with advance reminders        |
+| [Calendar](https://awesome.metrix.bar/dashboards/calendar)           | Check today's date and browse a monthly calendar                |
+| [Tungshing](https://awesome.metrix.bar/dashboards/tungshing)         | View the daily Chinese lunar almanac and auspicious hours       |
+| [TempMail.Best](https://awesome.metrix.bar/dashboards/tempmail)      | Create a temporary inbox and copy verification codes            |
+| [qBittorrent](https://awesome.metrix.bar/dashboards/qbittorrent)     | Monitor qBittorrent transfers, manage queues, and drop torrents |
+| [SteveFans](https://awesome.metrix.bar/dashboards/stevefans)         | Track X follower counts with a 14-day trend chart               |
 
-Project stars refresh during builds with a 24-hour local cache in `.cache/projects/`. Set `GH_TOKEN` for authenticated GitHub requests; CI uses its built-in token. Failed requests keep cached counts; unavailable counts show `—` and sort last. The live catalog updates on deployment.
+## Find dashboards with an AI assistant
 
-## Deployment
+You can ask an AI assistant to recommend a dashboard or check its setup requirements by sharing [llms.txt](https://awesome.metrix.bar/llms.txt) for a catalog overview or [llms-full.txt](https://awesome.metrix.bar/llms-full.txt) for complete setup notes and install links. Assistants that support Agent Skills can also discover the catalog via the [skill index](https://awesome.metrix.bar/.well-known/agent-skills/index.json).
 
-```sh
-vp run deploy:dry-run
-vp run deploy
-```
+## Submit a dashboard
+
+Built a dashboard you want to share?
+
+- **Quickest way:** [Open an issue](https://github.com/agili-app/Awesome.Metrix.Bar/issues/new) with a link to your dashboard repository.
+- **Pull request:** Update [registry/sources.json](registry/sources.json) following the inclusion guidelines in [AGENTS.md](AGENTS.md).
+
+Maintainer documentation—including local development, verification, and deployment—lives in [AGENTS.md](AGENTS.md).
 
 ## License
 
-[Apache-2.0](LICENSE). Each dashboard keeps its upstream license; `UNLICENSED` means the upstream repository declares none.
+This repository is licensed under [Apache-2.0](LICENSE). Each dashboard keeps its upstream license; `UNLICENSED` means the upstream repository does not declare one.

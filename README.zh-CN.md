@@ -2,87 +2,92 @@
 
 简体中文 · [English](README.md)
 
-适用于 macOS、Windows 和 Linux（实验性支持）的 [Metrix.Bar](https://metrix.bar/) 社区看板注册表，全部看板见 [awesome.metrix.bar](https://awesome.metrix.bar/)。
+适用于 macOS、Windows 和 Linux（实验性支持）的 [Metrix.Bar](https://metrix.bar/) 社区看板合集。将服务器状态、AI 用量、金融行情、网站统计与日常工具直接放到你的菜单栏、刘海屏或桌面小组件中。
 
-使用语言选择器可切换英文、简体中文、繁体中文、日语、韩语、法语、西班牙语、德语和葡萄牙语。看板介绍和配置说明保留上游原文。
+## 快速开始
 
-## 安装看板
+1. **安装 Metrix.Bar**：如尚未安装，可先前往 [metrix.bar](https://metrix.bar/) 获取。
+2. **添加此注册表**：在 [awesome.metrix.bar/zh-Hans](https://awesome.metrix.bar/zh-Hans) 点击 **添加注册表**，或在 Metrix.Bar 中打开 **设置 → 注册表** 并粘贴以下地址：
 
-在网站上点击 **Add registry**，或在 Metrix.Bar 的 **Settings → Registries** 中粘贴：
+   ```text
+   https://awesome.metrix.bar/dashboards/index.json
+   ```
 
-```text
-https://awesome.metrix.bar/dashboards/index.json
-```
+3. **浏览并安装看板**：直接在 Metrix.Bar 内浏览安装，或在网站打开任意看板页面查看预览与配置要求，点击 **在 Metrix.Bar 中安装**（也可下载 `.bar` 文件手动导入）。
 
-然后打开看板页面，按说明完成配置，点击 **Install**。所需权限和每次更新都由你在 Metrix.Bar 中确认。
+所需权限与后续版本更新均由你在 Metrix.Bar 中亲自确认。
 
-## 看板
+## 收录看板
 
-| 看板                                                                       | 用途                    |
-| -------------------------------------------------------------------------- | ----------------------- |
-| [`komari`](https://awesome.metrix.bar/dashboards/komari)                   | 服务器监控              |
-| [`tokens`](https://awesome.metrix.bar/dashboards/tokens)                   | AI 编程用量             |
-| [`tungshing`](https://awesome.metrix.bar/dashboards/tungshing)             | 农历黄历                |
-| [`pulse`](https://awesome.metrix.bar/dashboards/pulse)                     | 股票与加密货币          |
-| [`codex-resets`](https://awesome.metrix.bar/dashboards/codex-resets)       | Codex 额度重置          |
-| [`calendar`](https://awesome.metrix.bar/dashboards/calendar)               | 月历                    |
-| [`local-ports`](https://awesome.metrix.bar/dashboards/local-ports)         | 本机端口与进程（macOS） |
-| [`stock-board`](https://awesome.metrix.bar/dashboards/stock-board)         | 股票报价与走势          |
-| [`stevefans`](https://awesome.metrix.bar/dashboards/stevefans)             | X 粉丝数                |
-| [`magpie`](https://awesome.metrix.bar/dashboards/magpie)                   | Agent 模型与额度        |
-| [`nezha`](https://awesome.metrix.bar/dashboards/nezha)                     | 哪吒 V2 监控            |
-| [`antigravity`](https://awesome.metrix.bar/dashboards/antigravity)         | Antigravity CLI 账号    |
-| [`trmnl-bar`](https://awesome.metrix.bar/dashboards/trmnl-bar)             | TRMNL 屏幕与镜像设备    |
-| [`agy-resets`](https://awesome.metrix.bar/dashboards/agy-resets)           | Antigravity 额度重置    |
-| [`beszel`](https://awesome.metrix.bar/dashboards/beszel)                   | Beszel 服务器监控       |
-| [`tempmail`](https://awesome.metrix.bar/dashboards/tempmail)               | 临时邮箱与验证码        |
-| [`precious-metals`](https://awesome.metrix.bar/dashboards/precious-metals) | 贵金属行情              |
-| [`qbittorrent`](https://awesome.metrix.bar/dashboards/qbittorrent)         | qBittorrent 传输与队列  |
-| [`subscriptions`](https://awesome.metrix.bar/dashboards/subscriptions)     | 订阅与续费提醒          |
-| [`umami`](https://awesome.metrix.bar/dashboards/umami)                     | Umami 网站统计          |
-| [`plausible`](https://awesome.metrix.bar/dashboards/plausible)             | Plausible 网站统计      |
-| [`posthog`](https://awesome.metrix.bar/dashboards/posthog)                 | PostHog 产品分析        |
-| [`rybbit`](https://awesome.metrix.bar/dashboards/rybbit)                   | Rybbit 网站统计         |
-| [`sink`](https://awesome.metrix.bar/dashboards/sink)                       | Sink 短链与统计         |
-| [`dub`](https://awesome.metrix.bar/dashboards/dub)                         | Dub 短链与统计          |
-| [`aiusage`](https://awesome.metrix.bar/dashboards/aiusage)                 | AI 订阅配额与中转站用量 |
-| [`see`](https://awesome.metrix.bar/dashboards/see)                         | S.EE 短链与分享         |
-| [`net`](https://awesome.metrix.bar/dashboards/net)                         | 网络诊断与服务可用性    |
-| [`vibe-usage`](https://awesome.metrix.bar/dashboards/vibe-usage)           | AI 花费与用量           |
+前往 [awesome.metrix.bar/zh-Hans](https://awesome.metrix.bar/zh-Hans) 可按关键词搜索、按分类筛选、查看浅色/深色预览图与完整配置步骤，也可通过 [RSS](https://awesome.metrix.bar/rss.xml) 订阅新上架看板。
 
-每个看板页面还列出界面预览（如有）、作者、版本、许可证和配置说明。目录按仓库 Star 数除以本站收录的看板数降序排列。徽章显示 Star 总数，并链接到仓库。可通过 [RSS](https://awesome.metrix.bar/rss.xml) 订阅新上架看板。
+### AI 与开发工具
 
-## 通过 Agent 使用
+| 看板                                                                       | 用途                                                |
+| -------------------------------------------------------------------------- | --------------------------------------------------- |
+| [AI Usage](https://awesome.metrix.bar/zh-Hans/dashboards/aiusage)          | 查看 Claude、Codex、Gemini、Grok 与自定义中转站用量 |
+| [Tokens](https://awesome.metrix.bar/zh-Hans/dashboards/tokens)             | 监控 Tokens 平台上的 AI 编程用量与每日花费          |
+| [Vibe Usage](https://awesome.metrix.bar/zh-Hans/dashboards/vibe-usage)     | 追踪 AI 花费与 Token 用量                           |
+| [Codex Resets](https://awesome.metrix.bar/zh-Hans/dashboards/codex-resets) | 追踪 Codex 额度重置公告与提醒                       |
+| [AGY Resets](https://awesome.metrix.bar/zh-Hans/dashboards/agy-resets)     | 追踪 Antigravity 额度重置公告与提醒                 |
+| [Antigravity](https://awesome.metrix.bar/zh-Hans/dashboards/antigravity)   | 监控多个 Antigravity CLI 账号的配额与重置倒计时     |
+| [Magpie](https://awesome.metrix.bar/zh-Hans/dashboards/magpie)             | 通过 Magpie 切换 Agent 模型并查看额度               |
+| [本机端口](https://awesome.metrix.bar/zh-Hans/dashboards/local-ports)      | 搜索本机监听端口与对应进程（macOS）                 |
 
-Agent 可以通过 [llms.txt](https://awesome.metrix.bar/llms.txt)、[完整配置说明](https://awesome.metrix.bar/llms-full.txt)、[Agent Skill](https://awesome.metrix.bar/.well-known/agent-skills/index.json) 和 [API 目录](https://awesome.metrix.bar/.well-known/api-catalog) 浏览看板。向目录或看板页面发送 `Accept: text/markdown`，即可获得对应语言的 Markdown 内容。
+### 服务器与网络
 
-在支持 WebMCP 的浏览器中，UI SDK 提供 `snapshot`、`query` 和 `act`，用于 **Add registry**、**Install** 和 **Download**。安装链接会打开 Metrix.Bar，所需权限和更新仍由你在应用中确认。
+| 看板                                                              | 用途                                                |
+| ----------------------------------------------------------------- | --------------------------------------------------- |
+| [Komari](https://awesome.metrix.bar/zh-Hans/dashboards/komari)    | 用 Komari 监控多台服务器状态、带宽与负载            |
+| [Beszel](https://awesome.metrix.bar/zh-Hans/dashboards/beszel)    | 监控自托管 Beszel 服务器、容器与告警                |
+| [Nezha](https://awesome.metrix.bar/zh-Hans/dashboards/nezha)      | 监控哪吒 V2 服务器、服务探测、流量与告警            |
+| [网络诊断雷达](https://awesome.metrix.bar/zh-Hans/dashboards/net) | 检测出口 IP、代理延迟、DNS 及流媒体与 AI 服务可用性 |
 
-## 贡献
+### 网站统计与短链
 
-可以在 Issue 中提供看板的上游地址，或提交修改 [registry/sources.json](registry/sources.json) 的 Pull Request。请保留上游作者、许可证、原始字节和发布历史，具体要求见 [AGENTS.md](AGENTS.md)。修改文档时同步更新两份 README。
+| 看板                                                                 | 用途                                     |
+| -------------------------------------------------------------------- | ---------------------------------------- |
+| [Umami](https://awesome.metrix.bar/zh-Hans/dashboards/umami)         | 用 Umami 查看网站流量与统计              |
+| [Plausible](https://awesome.metrix.bar/zh-Hans/dashboards/plausible) | 用 Plausible 查看网站访问数据            |
+| [PostHog](https://awesome.metrix.bar/zh-Hans/dashboards/posthog)     | 用 PostHog 追踪产品分析与事件            |
+| [Rybbit](https://awesome.metrix.bar/zh-Hans/dashboards/rybbit)       | 用 Rybbit 查看网站访问统计               |
+| [Sink](https://awesome.metrix.bar/zh-Hans/dashboards/sink)           | 查看 Sink 短链访问量与统计数据           |
+| [Dub](https://awesome.metrix.bar/zh-Hans/dashboards/dub)             | 追踪 Dub 短链点击、线索与转化            |
+| [S.EE](https://awesome.metrix.bar/zh-Hans/dashboards/see)            | 查看 S.EE 用量并快捷分享短链、文本和文件 |
 
-## 开发
+### 金融与行情
 
-使用 [Vite+](https://viteplus.dev/guide/)、Node.js 24（24.22.0+）和 pnpm 12。
+| 看板                                                                    | 用途                                     |
+| ----------------------------------------------------------------------- | ---------------------------------------- |
+| [Pulse](https://awesome.metrix.bar/zh-Hans/dashboards/pulse)            | 查看股票与加密货币自选及分时走势         |
+| [行情看板](https://awesome.metrix.bar/zh-Hans/dashboards/stock-board)   | 查看美股、港股与 A 股自选行情及分时/日 K |
+| [贵金属](https://awesome.metrix.bar/zh-Hans/dashboards/precious-metals) | 查看国际与上海金银铂钯行情及汇率         |
 
-```sh
-vp install --frozen-lockfile
-vp run verify
-vp run dev
-```
+### 效率与实用工具
 
-开发服务器地址为 `http://localhost:2937/`。界面翻译位于 `messages/<locale>.json`，Paraglide 会在开发和构建时编译消息。修改翻译后，单独运行检查前可先执行 `vp run messages:build`。
+| 看板                                                                     | 用途                                              |
+| ------------------------------------------------------------------------ | ------------------------------------------------- |
+| [TRMNL](https://awesome.metrix.bar/zh-Hans/dashboards/trmnl-bar)         | 连接 TRMNL 服务端或镜像已有设备屏幕               |
+| [订阅提醒](https://awesome.metrix.bar/zh-Hans/dashboards/subscriptions)  | 本机记录订阅与续费日期，到期前自动提醒            |
+| [日历](https://awesome.metrix.bar/zh-Hans/dashboards/calendar)           | 在菜单栏查看今日日期并浏览月历                    |
+| [黄历](https://awesome.metrix.bar/zh-Hans/dashboards/tungshing)          | 查看每日农历、宜忌与时辰吉凶                      |
+| [TempMail.Best](https://awesome.metrix.bar/zh-Hans/dashboards/tempmail)  | 生成临时邮箱、查收邮件并一键复制验证码            |
+| [qBittorrent](https://awesome.metrix.bar/zh-Hans/dashboards/qbittorrent) | 监控 qBittorrent 下载上传、管理队列并拖拽添加种子 |
+| [SteveFans](https://awesome.metrix.bar/zh-Hans/dashboards/stevefans)     | 查看 X 粉丝数变化与 14 天趋势图                   |
 
-项目 Star 在构建时刷新，本地缓存位于 `.cache/projects/`，有效期为 24 小时。设置 `GH_TOKEN` 可使用 GitHub 认证请求，CI 使用内置令牌。请求失败时沿用缓存；无可用数据时显示 `—` 并排在最后。线上目录随部署更新。
+## 用 AI 助手挑选看板
 
-## 部署
+如果你想让 AI 助手按需求推荐看板或核对前置配置，可以直接把 [llms.txt](https://awesome.metrix.bar/llms.txt)（目录概览）或 [llms-full.txt](https://awesome.metrix.bar/llms-full.txt)（完整配置说明与安装链接）发给它。支持 Agent Skill 的助手也可以通过 [技能索引](https://awesome.metrix.bar/.well-known/agent-skills/index.json) 自动发现本目录。
 
-```sh
-vp run deploy:dry-run
-vp run deploy
-```
+## 提交看板
+
+做了好用的看板想分享给大家？
+
+- **最简单的方式**：[提交 Issue](https://github.com/agili-app/Awesome.Metrix.Bar/issues/new) 并附上你的看板仓库地址。
+- **提交 Pull Request**：按照 [AGENTS.md](AGENTS.md) 中的收录要求直接更新 [registry/sources.json](registry/sources.json)。
+
+本地开发、校验与部署等维护文档见 [AGENTS.md](AGENTS.md)。
 
 ## 许可证
 
-[Apache-2.0](LICENSE)。各看板保留其上游许可证；`UNLICENSED` 表示上游仓库未声明许可证。
+本仓库采用 [Apache-2.0](LICENSE) 许可证。各看板沿用其上游仓库许可证；`UNLICENSED` 表示上游仓库未声明许可证。
