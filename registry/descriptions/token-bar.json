@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Watch Claude, Codex, Gemini, Grok and custom AI relay limits on a dot-matrix LED display in the menu bar, panel, notch and widgets.",
+    "overview": "TokenBar recreates a dot-matrix LED device and shows the 5-hour and 7-day limit windows of Claude Code, Codex, Gemini, Grok and any relays you add. Each source gets its own page in the panel, a row in the expanded notch and a card in the large widget, with reset countdowns beside the percentages. The menu bar shows LED bars or a breathing ring, and appearance settings cover colours, dots, brightness, menu bar style and alerts.",
+    "highlights": [
+      "Fills 5H and 7D windows like an LED gauge with the used percentage on top and a reset countdown next to it; windows that already reset drop back to 0%.",
+      "Adds sub2api, new-api / one-api, OpenRouter or generic relays in Settings, requesting network access for each host and revoking it when the relay is removed.",
+      "Alerts at 80% and 95% and when a window resets, each once per cycle; the menu bar can show LED bars, a 12-dot ring that breathes past 85%, or both.",
+      "Swipes or scrolls between sources, hides sources with their keys, toggles 5H, 7D or both, and offers round or square dots with 12 brightness steps."
+    ],
+    "requirements": "Needs Metrix.Bar 0.4.0 or newer plus at least one signed-in CLI login (Claude Code, Codex, Gemini or Grok) or a custom relay API key; credentials stay in the local credential store."
+  },
+  "zh-Hans": {
+    "summary": "在点阵 LED 屏上查看 Claude、Codex、Gemini、Grok 与中转站的 5 小时和 7 天限额及重置倒计时。",
+    "overview": "TokenBar 复刻了点阵 LED 设备的外观，集中展示 Claude Code、Codex、Gemini、Grok 以及自建中转站的 5 小时与 7 天限额。每个来源在面板中占一页，在展开的刘海屏中占一行，在大号小组件中占一张卡片，百分比旁边显示重置倒计时。菜单栏可选 LED 条或呼吸圆环，外观设置涵盖配色、点样式、亮度、菜单栏样式与提醒。",
+    "highlights": [
+      "用 LED 刻度填充 5H 与 7D 窗口，上方显示已用百分比，旁边显示重置倒计时；已重置的窗口自动回落为 0%。",
+      "可在设置中添加 sub2api、new-api / one-api、OpenRouter 或通用中转站，按域名申请网络权限，删除中转站时收回权限。",
+      "支持 80%、95% 与窗口重置提醒，每个周期各触发一次；菜单栏可显示 LED 条、超过 85% 呼吸的 12 点圆环或两者并用。",
+      "支持滑动或滚动切换来源、点按来源键隐藏、切换 5H/7D/两者，以及圆形或方形点与 12 级亮度。"
+    ],
+    "requirements": "需要 Metrix.Bar 0.4.0 及以上版本，并至少有一个已登录的本地 CLI（Claude Code、Codex、Gemini 或 Grok）或自定义中转站 API Key，凭据保存在系统凭据库中。"
+  },
+  "zh-Hant": {
+    "summary": "在點陣 LED 螢幕上查看 Claude、Codex、Gemini、Grok 與中繼站的 5 小時和 7 天額度及重置倒數。",
+    "overview": "TokenBar 重現點陣 LED 裝置的外觀，集中顯示 Claude Code、Codex、Gemini、Grok 以及自建中繼站的 5 小時與 7 天額度。每個來源在面板中佔一頁，在展開的瀏海螢幕中佔一列，在大號小工具中佔一張卡片，百分比旁顯示重置倒數。選單列可選 LED 條或呼吸圓環，外觀設定涵蓋配色、點樣式、亮度、選單列樣式與提醒。",
+    "highlights": [
+      "以 LED 刻度填充 5H 與 7D 視窗，上方顯示已用百分比，旁邊顯示重置倒數；已重置的視窗自動回到 0%。",
+      "可在設定中新增 sub2api、new-api / one-api、OpenRouter 或通用中繼站，依網域申請網路權限，移除中繼站時一併收回。",
+      "支援 80%、95% 與視窗重置提醒，每個週期各觸發一次；選單列可顯示 LED 條、超過 85% 呼吸的 12 點圓環或兩者並用。",
+      "支援滑動或捲動切換來源、點按來源鍵隱藏、切換 5H/7D/兩者，以及圓形或方形點與 12 級亮度。"
+    ],
+    "requirements": "需要 Metrix.Bar 0.4.0 以上版本，並至少有一個已登入的本機 CLI（Claude Code、Codex、Gemini 或 Grok）或自訂中繼站 API 金鑰，憑證保存在系統憑證庫中。"
+  },
+  "ja": {
+    "summary": "Claude・Codex・Gemini・Grok・独自リレーの上限をドットマトリクス LED 表示でメニューバー・パネル・ノッチ・ウィジェットから確認できます。",
+    "overview": "TokenBar はドットマトリクス LED 端末の見た目を再現し、Claude Code、Codex、Gemini、Grok と追加した中継サービスの 5 時間・7 日間の上限を表示します。各ソースはパネルのページ、展開したノッチの行、ラージウィジェットのカードとして並び、割合の横にリセットまでの残り時間が出ます。メニューバーは LED バーと呼吸するリングを切り替えられ、配色・ドット・明るさ・メニューバー表示・通知を設定できます。",
+    "highlights": [
+      "5H と 7D を LED ゲージとして塗りつぶし、使用率とリセットまでの残り時間を並べて表示し、リセット済みの枠は自動的に 0% に戻ります。",
+      "設定から sub2api、new-api / one-api、OpenRouter、汎用リレーを追加でき、ホスト単位で通信許可を求め、削除時に許可を解除します。",
+      "80%・95%・枠のリセット時に通知し、いずれも周期ごとに 1 回だけ送信します。メニューバーは LED バー、85% 超で呼吸する 12 ドットリング、または両方を表示できます。",
+      "スワイプやスクロールでソースを切り替え、ソースキーで非表示、5H・7D・両方の切り替え、丸／四角ドットと 12 段階の明るさを選べます。"
+    ],
+    "requirements": "Metrix.Bar 0.4.0 以降と、ログイン済みのローカル CLI（Claude Code・Codex・Gemini・Grok）のいずれか、またはカスタムリレーの API キーが必要です。認証情報は端末内の資格情報ストアに保存されます。"
+  },
+  "ko": {
+    "summary": "Claude·Codex·Gemini·Grok과 커스텀 AI 릴레이 한도를 도트 매트릭스 LED 화면으로 메뉴 막대·패널·노치·위젯에서 확인합니다.",
+    "overview": "TokenBar는 도트 매트릭스 LED 기기의 모습을 재현하며 Claude Code, Codex, Gemini, Grok과 직접 추가한 릴레이의 5시간·7일 한도를 보여 줍니다. 각 소스는 패널의 페이지, 펼친 노치의 행, 라지 위젯의 카드로 표시되고 퍼센트 옆에 재설정까지 남은 시간이 나옵니다. 메뉴 막대는 LED 바와 숨쉬는 링 중에서 고를 수 있고, 색상·점 모양·밝기·메뉴 막대 스타일·알림을 설정할 수 있습니다.",
+    "highlights": [
+      "5H와 7D 창을 LED 게이지처럼 채우고 사용률과 재설정 카운트다운을 나란히 표시하며, 이미 재설정된 창은 자동으로 0%가 됩니다.",
+      "설정에서 sub2api, new-api / one-api, OpenRouter 또는 범용 릴레이를 추가하고, 호스트별 네트워크 권한을 요청하며 릴레이를 지우면 권한도 회수합니다.",
+      "80%와 95%, 창 재설정 시 알림을 보내며 각각 주기당 한 번만 알립니다. 메뉴 막대는 LED 바, 85%를 넘으면 숨쉬는 12점 링, 또는 둘 다 표시할 수 있습니다.",
+      "스와이프나 스크롤로 소스를 전환하고 소스 키로 숨기며 5H·7D·둘 다를 전환하고, 둥근점·사각점과 12단계 밝기를 선택할 수 있습니다."
+    ],
+    "requirements": "Metrix.Bar 0.4.0 이상과 로그인된 로컬 CLI(Claude Code, Codex, Gemini, Grok) 중 하나 이상 또는 커스텀 릴레이 API 키가 필요하며, 자격 증명은 기기 자격 증명 저장소에 보관됩니다."
+  },
+  "fr": {
+    "summary": "Suivez les quotas Claude, Codex, Gemini, Grok et relais AI sur un affichage matriciel LED dans la barre des menus, le panneau, l'encoche et les widgets.",
+    "overview": "TokenBar reprend l'apparence d'un appareil à matrice de LED et affiche les fenêtres de 5 heures et 7 jours de Claude Code, Codex, Gemini, Grok et des relais que vous ajoutez. Chaque source occupe une page du panneau, une ligne dans l'encoche déployée et une carte du grand widget, avec un compte à rebours de réinitialisation à côté du pourcentage. La barre des menus affiche des barres LED ou un anneau qui respire, et les réglages couvrent couleurs, points, luminosité, style de barre et alertes.",
+    "highlights": [
+      "Remplit les fenêtres 5H et 7D comme une jauge LED, avec le pourcentage utilisé au-dessus et le temps avant réinitialisation à côté ; une fenêtre déjà réinitialisée repasse à 0 %.",
+      "Ajoute des relais sub2api, new-api / one-api, OpenRouter ou génériques depuis les réglages, avec autorisation réseau par hôte, révoquée à la suppression du relais.",
+      "Alerte à 80 % et 95 % et à la réinitialisation d'une fenêtre, une seule fois par cycle ; la barre des menus propose des barres LED, un anneau 12 points qui respire au-delà de 85 %, ou les deux.",
+      "Permet de balayer d'une source à l'autre, de masquer une source via sa touche, de choisir 5H, 7D ou les deux, et des points ronds ou carrés sur 12 niveaux de luminosité."
+    ],
+    "requirements": "Nécessite Metrix.Bar 0.4.0 ou ultérieur et au moins une CLI connectée (Claude Code, Codex, Gemini ou Grok) ou une clé API de relais personnalisé ; les identifiants restent dans le coffre local."
+  },
+  "es": {
+    "summary": "Consulta los límites de Claude, Codex, Gemini, Grok y relays de IA en una pantalla matricial LED desde la barra de menús, el panel, el notch y los widgets.",
+    "overview": "TokenBar reproduce el aspecto de un dispositivo de matriz LED y muestra las ventanas de 5 horas y 7 días de Claude Code, Codex, Gemini, Grok y los relays que añadas. Cada fuente ocupa una página del panel, una fila del notch desplegado y una tarjeta del widget grande, con la cuenta atrás de reinicio junto al porcentaje. La barra de menús muestra barras LED o un anillo que respira, y los ajustes cubren colores, puntos, brillo, estilo de la barra y alertas.",
+    "highlights": [
+      "Rellena las ventanas 5H y 7D como un medidor LED, con el porcentaje usado encima y el tiempo hasta el reinicio al lado; una ventana ya reiniciada vuelve a 0 %.",
+      "Añade relays sub2api, new-api / one-api, OpenRouter o genéricos desde los ajustes, pidiendo permiso de red por host y retirándolo al eliminar el relay.",
+      "Avisa al 80 % y al 95 % y al reiniciarse una ventana, una sola vez por ciclo; la barra de menús puede mostrar barras LED, un anillo de 12 puntos que respira por encima del 85 % o ambos.",
+      "Permite deslizar entre fuentes, ocultar una fuente con su tecla, alternar 5H, 7D o ambos, y elegir puntos redondos o cuadrados con 12 niveles de brillo."
+    ],
+    "requirements": "Requiere Metrix.Bar 0.4.0 o superior y al menos una CLI con sesión iniciada (Claude Code, Codex, Gemini o Grok) o una clave API de relay personalizado; las credenciales se guardan en el almacén local."
+  },
+  "de": {
+    "summary": "Behalte Limits von Claude, Codex, Gemini, Grok und eigenen AI-Relays auf einer LED-Punktmatrix in Menüleiste, Panel, Notch und Widgets im Blick.",
+    "overview": "TokenBar bildet ein LED-Punktmatrix-Gerät nach und zeigt die 5-Stunden- und 7-Tage-Fenster von Claude Code, Codex, Gemini, Grok sowie selbst hinzugefügten Relays. Jede Quelle erhält eine Seite im Panel, eine Zeile in der ausgeklappten Notch und eine Karte im großen Widget, jeweils mit Reset-Countdown neben dem Prozentwert. Die Menüleiste zeigt LED-Balken oder einen atmenden Ring, und die Darstellung umfasst Farben, Punkte, Helligkeit, Menüleistenstil und Hinweise.",
+    "highlights": [
+      "Füllt 5H- und 7D-Fenster wie eine LED-Anzeige, zeigt den genutzten Prozentwert darüber und den Countdown bis zum Reset daneben; bereits zurückgesetzte Fenster fallen auf 0 %.",
+      "Fügt sub2api-, new-api / one-api-, OpenRouter- oder generische Relays in den Einstellungen hinzu, fragt Netzzugriff je Host ab und entzieht ihn beim Entfernen wieder.",
+      "Meldet bei 80 % und 95 % sowie beim Reset eines Fensters, jeweils einmal pro Zyklus; die Menüleiste zeigt LED-Balken, einen ab 85 % atmenden 12-Punkt-Ring oder beides.",
+      "Erlaubt Wischen zwischen Quellen, Ausblenden per Quellentaste, Umschalten zwischen 5H, 7D und beidem sowie runde oder eckige Punkte mit 12 Helligkeitsstufen."
+    ],
+    "requirements": "Erfordert Metrix.Bar 0.4.0 oder neuer und mindestens ein angemeldetes lokales CLI (Claude Code, Codex, Gemini oder Grok) oder einen API-Schlüssel für ein eigenes Relay; Zugangsdaten bleiben im lokalen Schlüsselbund."
+  },
+  "pt": {
+    "summary": "Acompanhe limites de Claude, Codex, Gemini, Grok e relays de IA em um display matricial de LED na barra de menus, no painel, no notch e nos widgets.",
+    "overview": "O TokenBar recria o visual de um aparelho de matriz de LED e mostra as janelas de 5 horas e 7 dias do Claude Code, Codex, Gemini, Grok e dos relays que você adicionar. Cada fonte ocupa uma página do painel, uma linha no notch expandido e um cartão no widget grande, com a contagem regressiva de renovação ao lado da porcentagem. A barra de menus exibe barras de LED ou um anel que respira, e os ajustes cobrem cores, pontos, brilho, estilo da barra e alertas.",
+    "highlights": [
+      "Preenche as janelas 5H e 7D como um medidor de LED, com a porcentagem usada em cima e o tempo até a renovação ao lado; janelas já renovadas voltam a 0%.",
+      "Adiciona relays sub2api, new-api / one-api, OpenRouter ou genéricos nos ajustes, pedindo permissão de rede por host e revogando-a ao remover o relay.",
+      "Avisa em 80% e 95% e quando uma janela é renovada, uma vez por ciclo; a barra de menus pode mostrar barras de LED, um anel de 12 pontos que respira acima de 85% ou ambos.",
+      "Permite deslizar entre fontes, ocultar uma fonte pela sua tecla, alternar entre 5H, 7D e ambos, e escolher pontos redondos ou quadrados com 12 níveis de brilho."
+    ],
+    "requirements": "Requer Metrix.Bar 0.4.0 ou superior e ao menos uma CLI conectada (Claude Code, Codex, Gemini ou Grok) ou uma chave de API de relay personalizado; as credenciais ficam no cofre local."
+  }
+}

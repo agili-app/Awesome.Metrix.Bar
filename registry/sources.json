@@ -1129,6 +1129,39 @@
           "sha256": "ef267f1e9d17372675c137ddd8c6f060d89c126ace0ceb7850eb16e5ee788971"
         }
       ]
+    },
+    {
+      "id": "token-bar",
+      "repository": "0tt0/token-bar",
+      "path": "token-bar.bar",
+      "author": "0tt0",
+      "license": "Apache-2.0",
+      "addedAt": "2026-12-05T08:50:21Z",
+      "previews": [
+        {
+          "url": "https://raw.githubusercontent.com/0tt0/token-bar/1dcd9b5c55d1a9a615d50d2b4364fc6a05df47d2/docs/widget-large.webp",
+          "alt": "TokenBar large widget with dot-matrix cards for Claude, Codex, Gemini and Grok"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/0tt0/token-bar/1dcd9b5c55d1a9a615d50d2b4364fc6a05df47d2/docs/panel.webp",
+          "alt": "TokenBar panel showing Claude 5-hour usage and time left on the dot-matrix display"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/0tt0/token-bar/1dcd9b5c55d1a9a615d50d2b4364fc6a05df47d2/docs/notch.webp",
+          "alt": "TokenBar expanded notch with one dot-matrix row per source and reset timers"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/0tt0/token-bar/1dcd9b5c55d1a9a615d50d2b4364fc6a05df47d2/docs/tray.webp",
+          "alt": "TokenBar menu bar with LED bars and usage percentages for each source"
+        }
+      ],
+      "releases": [
+        {
+          "commit": "1dcd9b5c55d1a9a615d50d2b4364fc6a05df47d2",
+          "version": "0.1.0",
+          "sha256": "1d2886d3eb3d7b7c5bb6984c7fd8a9b84230196f9879e562d3c19a3ef6ae79f0"
+        }
+      ]
     }
   ]
 }

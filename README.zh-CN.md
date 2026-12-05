@@ -28,6 +28,7 @@
 | [AI Usage](https://awesome.metrix.bar/zh-Hans/dashboards/aiusage)          | 查看 Claude、Codex、Gemini、Grok 与自定义中转站用量 |
 | [Tokens](https://awesome.metrix.bar/zh-Hans/dashboards/tokens)             | 监控 Tokens 平台上的 AI 编程用量与每日花费          |
 | [Vibe Usage](https://awesome.metrix.bar/zh-Hans/dashboards/vibe-usage)     | 追踪 AI 花费与 Token 用量                           |
+| [TokenBar](https://awesome.metrix.bar/zh-Hans/dashboards/token-bar)        | 用点阵屏查看 AI 订阅与中转站限额                    |
 | [Codex Resets](https://awesome.metrix.bar/zh-Hans/dashboards/codex-resets) | 追踪 Codex 额度重置公告与提醒                       |
 | [AGY Resets](https://awesome.metrix.bar/zh-Hans/dashboards/agy-resets)     | 追踪 Antigravity 额度重置公告与提醒                 |
 | [Antigravity](https://awesome.metrix.bar/zh-Hans/dashboards/antigravity)   | 监控多个 Antigravity CLI 账号的配额与重置倒计时     |
