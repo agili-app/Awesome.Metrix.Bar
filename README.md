@@ -28,6 +28,7 @@ Visit [awesome.metrix.bar](https://awesome.metrix.bar/) to search by keyword, fi
 | [AI Usage](https://awesome.metrix.bar/dashboards/aiusage)          | Track Claude, Codex, Gemini, Grok, and custom AI relay usage     |
 | [Tokens](https://awesome.metrix.bar/dashboards/tokens)             | Monitor AI coding token usage and daily spend on Tokens          |
 | [Vibe Usage](https://awesome.metrix.bar/dashboards/vibe-usage)     | Track AI spend and token usage                                   |
+| [TokenBar](https://awesome.metrix.bar/dashboards/token-bar)        | Show AI subscription and relay limits on a dot-matrix display    |
 | [Codex Resets](https://awesome.metrix.bar/dashboards/codex-resets) | Track Codex quota reset announcements and alerts                 |
 | [AGY Resets](https://awesome.metrix.bar/dashboards/agy-resets)     | Track Antigravity quota reset announcements and alerts           |
 | [Antigravity](https://awesome.metrix.bar/dashboards/antigravity)   | Monitor multiple Antigravity CLI accounts and quota reset timers |
