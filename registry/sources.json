@@ -61,8 +61,23 @@
       "addedAt": "2026-11-09T13:50:41Z",
       "previews": [
         {
-          "url": "https://raw.githubusercontent.com/fatwang2/Pulse/ed336062bd521ebfeab7c6031bff5e3e6efbc3f4/metrix/preview.png",
-          "alt": "Pulse stocks and crypto dashboard"
+          "url": "https://raw.githubusercontent.com/fatwang2/Pulse/7a06ba69424feb90f4c31805a8c9808950777217/metrix/previews/notch-expanded.png",
+          "alt": "Pulse watchlist in the expanded notch"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/fatwang2/Pulse/7a06ba69424feb90f4c31805a8c9808950777217/metrix/previews/panel-light.png",
+          "darkUrl": "https://raw.githubusercontent.com/fatwang2/Pulse/7a06ba69424feb90f4c31805a8c9808950777217/metrix/previews/panel-dark.png",
+          "alt": "Pulse watchlist panel with intraday lines"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/fatwang2/Pulse/7a06ba69424feb90f4c31805a8c9808950777217/metrix/previews/widget-large-light.png",
+          "darkUrl": "https://raw.githubusercontent.com/fatwang2/Pulse/7a06ba69424feb90f4c31805a8c9808950777217/metrix/previews/widget-large-dark.png",
+          "alt": "Pulse large desktop widget"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/fatwang2/Pulse/7a06ba69424feb90f4c31805a8c9808950777217/metrix/previews/tray-light.png",
+          "darkUrl": "https://raw.githubusercontent.com/fatwang2/Pulse/7a06ba69424feb90f4c31805a8c9808950777217/metrix/previews/tray-dark.png",
+          "alt": "Pulse menu bar quote with intraday line"
         }
       ],
       "release": {

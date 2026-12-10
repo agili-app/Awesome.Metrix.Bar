@@ -1,101 +1,101 @@
 {
   "en": {
-    "summary": "Track stocks, indices, and crypto pairs with intraday charts from your menu bar and panel.",
-    "overview": "Keep an eye on up to 30 stocks, global indices, precious metal futures, and Binance Spot crypto pairs directly from your menu bar and panel. View live or exchange-delayed quotes from Yahoo Finance and Binance with mini sparklines, and click any row for an intraday chart and key session stats. Manage your watchlist locally with offline multi-language search and right-click reordering.",
+    "summary": "Track stocks, indices, and crypto pairs with intraday lines in your menu bar, notch, desktop widgets, and panel.",
+    "overview": "Keep up to 30 stocks, global indices, precious metal futures, and Binance Spot crypto pairs in one watchlist. The menu bar shows the first ticker with a small intraday line on macOS, desktop widgets show the lead quote or the whole list, and the notch shows the first ticker's change and expands to the top of the watchlist. The panel adds an intraday chart and session stats for each ticker, plus offline multi-language search.",
     "highlights": [
-      "Tracks US, Hong Kong, A-share, Japan, Korea, and Taiwan stocks, major indices, and Binance Spot pairs with 1-minute refreshes.",
-      "Displays mini intraday sparklines in the panel and opens a detail view with open, high, low, previous close, range, and volume.",
-      "Searches tickers or company names in English, Chinese, Japanese, and Korean locally without sending your queries to a server.",
-      "Lets you pin the first ticker or show only the icon in the menu bar, reorder rows via context menu, and switch up/down color schemes."
+      "Tracks US, Hong Kong, A-share, Japan, Korea, and Taiwan stocks, major indices, and Binance Spot pairs from Yahoo Finance and Binance with 1-minute refreshes.",
+      "Small, medium, and large desktop widgets show the lead ticker's price, change, and intraday line, or the watchlist with per-row change.",
+      "The notch shows the first ticker and its change, and expands to the top six tickers with intraday lines; the menu bar can add an intraday line beside the quote.",
+      "Searches tickers or company names in English, Chinese, Japanese, and Korean locally without sending your queries to a server; pauses automatic refreshes on battery power."
     ],
-    "requirements": "Requires internet access to Yahoo Finance, Binance public Spot data, and the pulseticker.app symbol catalog; no account or API key needed."
+    "requirements": "Requires internet access to Yahoo Finance, Binance public Spot data, and the pulseticker.app symbol catalog; no account or API key; the notch needs Metrix.Bar Plus."
   },
   "zh-Hans": {
-    "summary": "在菜单栏与面板中追踪股票、指数和加密货币行情，附带分时走势图。",
-    "overview": "在菜单栏和面板中追踪最多 30 个自选标的，覆盖美股、港股、A 股、日韩台股、全球指数与 Binance 现货加密货币交易对。列表展示迷你分时走势线与实时或交易所延迟报价，点击可查看完整分时图及开盘、最高、最低、昨收、振幅和成交量。支持在面板内本地离线搜索中英日韩名称添加自选，并通过右键菜单排序管理。",
+    "summary": "在菜单栏、刘海屏、桌面小组件和面板中查看股票、指数和加密货币行情及分时走势。",
+    "overview": "一个自选列表最多 30 个标的，覆盖美股、港股、A 股、日韩台股、全球指数、贵金属期货与 Binance 现货交易对。macOS 菜单栏显示第一个标的和迷你分时线，桌面小组件显示首个标的或整份自选，刘海屏显示首个标的涨跌幅，展开后列出前几个标的。面板提供每个标的的分时图与盘面数据，并支持离线多语言搜索。",
     "highlights": [
       "整合 Yahoo Finance 股票指数行情与 Binance 现货加密货币数据，每分钟自动刷新。",
-      "面板列表附带迷你分时线（自动折叠午间休市），点击进入详情查看日内走势与盘面指标。",
-      "内置本地符号目录搜索，支持按代码或中、英、日、韩公司名查找标的，输入内容不上传。",
-      "支持菜单栏仅显示图标或首个标的报价，右键可置顶、调序或移除，并可切换绿涨红跌与红涨绿跌配色。"
+      "小、中、大三种桌面小组件，显示首个标的的价格、涨跌和分时线，或带涨跌幅的自选列表。",
+      "刘海屏显示首个标的及涨跌幅，展开后列出前六个标的和分时线；菜单栏可在报价旁显示迷你分时线。",
+      "本地搜索代码或中、英、日、韩公司名，输入内容不上传；使用电池时暂停自动刷新。"
     ],
-    "requirements": "需要联网访问 Yahoo Finance、Binance 公开接口及 pulseticker.app 符号目录，无需账号或 API 密钥。"
+    "requirements": "需要联网访问 Yahoo Finance、Binance 公开接口及 pulseticker.app 符号目录，无需账号或 API 密钥；刘海屏需要 Metrix.Bar Plus。"
   },
   "zh-Hant": {
-    "summary": "在選單列與面板中追蹤股票、指數與加密貨幣行情，並檢視分時走勢圖。",
-    "overview": "在選單列與面板中掌握最多 30 檔自選標的，涵蓋美股、港股、A 股、日韓台股、主要指數與 Binance 現貨加密貨幣交易對。清單提供迷你分時走勢線與 Yahoo Finance、Binance 報價，點擊可查看日內走勢圖以及開盤、最高、最低、昨收、振幅與成交量。可於面板內離線搜尋多語名稱並以右鍵調整排序。",
+    "summary": "在選單列、瀏海螢幕、桌面小工具和面板中查看股票、指數與加密貨幣行情及分時走勢。",
+    "overview": "一份自選清單最多 30 個標的，涵蓋美股、港股、A 股、日韓台股、全球指數、貴金屬期貨與 Binance 現貨交易對。macOS 選單列顯示第一個標的與迷你分時線，桌面小工具顯示首個標的或整份自選，瀏海螢幕顯示首個標的漲跌幅，展開後列出前幾個標的。面板提供每個標的的分時圖與盤面數據，並支援離線多語言搜尋。",
     "highlights": [
-      "結合 Yahoo Finance 股市指數與 Binance 公開現貨加密貨幣行情，每分鐘自動更新。",
-      "面板清單內建迷你分時走勢（自動折疊午休時段），點擊展開詳情檢視走勢與關鍵盤面數據。",
-      "以本機符號目錄支援英、中、日、韓代碼與公司名搜尋，輸入的查詢不會傳送至遠端。",
-      "可自訂選單列顯示首檔報價或僅顯示圖示、右鍵置頂與排序，並切換綠漲紅跌或紅漲綠跌配色。"
+      "整合 Yahoo Finance 股票指數行情與 Binance 現貨加密貨幣資料，每分鐘自動更新。",
+      "小、中、大三種桌面小工具，顯示首個標的的價格、漲跌與分時線，或附漲跌幅的自選清單。",
+      "瀏海螢幕顯示首個標的及漲跌幅，展開後列出前六個標的與分時線；選單列可在報價旁顯示迷你分時線。",
+      "本機搜尋代碼或中、英、日、韓公司名稱，輸入內容不會上傳；使用電池時暫停自動更新。"
     ],
-    "requirements": "需連線存取 Yahoo Finance、Binance 公開資料與 pulseticker.app 符號目錄，無需帳號或 API 金鑰。"
+    "requirements": "需要連網存取 Yahoo Finance、Binance 公開介面及 pulseticker.app 符號目錄，無需帳號或 API 金鑰；瀏海螢幕需要 Metrix.Bar Plus。"
   },
   "ja": {
-    "summary": "株式・指数・暗号資産の値動きと日中チャートをメニューバーとパネルで確認できます。",
-    "overview": "米国・香港・中国A株・日本・韓国・台湾の株式や主要指数、Binance現物の暗号資産ペアを最大30件までメニューバーとパネルで監視できます。Yahoo FinanceとBinanceの公開データをもとにミニチャート付き一覧を表示し、銘柄をクリックすると日中チャートや始値・高値・安値・前日終値・出来高を確認できます。パネル内のローカル検索と右クリック操作でウォッチリストを管理できます。",
+    "summary": "株式・指数・暗号資産の相場と日中チャートを、メニューバー、ノッチ、ウィジェット、パネルで確認できます。",
+    "overview": "米国・香港・中国 A 株・日本・韓国・台湾の株式、世界の主要指数、貴金属先物、Binance 現物ペアを最大 30 銘柄までウォッチリストで管理します。macOS のメニューバーには先頭銘柄とミニ日中ラインを表示し、デスクトップウィジェットは先頭銘柄またはリスト全体を、ノッチは先頭銘柄の騰落率を表示して展開すると上位銘柄を一覧します。パネルでは銘柄ごとの日中チャートと主要指標を確認でき、多言語のオフライン検索にも対応します。",
     "highlights": [
-      "Yahoo Financeの株価・指数とBinanceの公開現物データを1分ごとに自動更新。",
-      "パネル一覧に日中ミニチャート（昼休みを折りたたんで表示）を備え、詳細画面で四本値・値幅・出来高を確認可能。",
-      "英語・中国語・日本語・韓国語のティッカーや企業名をローカルカタログで検索でき、入力内容は外部送信されません。",
-      "メニューバーの先頭銘柄表示／アイコンのみ切替、右クリックでの並べ替え、騰落カラー配色変更に対応。"
+      "Yahoo Finance の株式・指数と Binance 現物の暗号資産データを 1 分ごとに更新します。",
+      "小・中・大のデスクトップウィジェットで、先頭銘柄の価格・騰落・日中ライン、または騰落率付きのウォッチリストを表示します。",
+      "ノッチに先頭銘柄と騰落率を表示し、展開すると上位 6 銘柄を日中ライン付きで一覧します。メニューバーにも日中ラインを表示できます。",
+      "ティッカーや英語・中国語・日本語・韓国語の社名をローカルで検索し、入力内容は送信しません。バッテリー駆動中は自動更新を停止します。"
     ],
-    "requirements": "Yahoo Finance、Binance公開API、pulseticker.appの銘柄カタログへのインターネット接続が必要です。アカウントやAPIキーは不要です。"
+    "requirements": "Yahoo Finance、Binance の公開データ、pulseticker.app の銘柄カタログへの接続が必要です。アカウントや API キーは不要で、ノッチには Metrix.Bar Plus が必要です。"
   },
   "ko": {
-    "summary": "메뉴 막대와 패널에서 주식·지수·암호화폐 시세와 장중 차트를 추적합니다.",
-    "overview": "미국·홍콩·중국 A주·일본·한국·대만 주식과 주요 지수, Binance 현물 암호화폐 페어 최대 30개를 메뉴 막대와 패널에서 확인할 수 있습니다. Yahoo Finance와 Binance 공개 시세로 미니 차트 목록을 보여주며, 종목을 클릭하면 장중 차트와 시가·고가·저가·전일 종가·거래량을 볼 수 있습니다. 패널 내 로컬 검색과 우클릭 메뉴로 관심 종목을 간편하게 관리합니다.",
+    "summary": "메뉴 막대, 노치, 데스크톱 위젯, 패널에서 주식·지수·암호화폐 시세와 장중 차트를 확인하세요.",
+    "overview": "미국·홍콩·중국 A주·일본·한국·대만 주식, 주요 지수, 귀금속 선물, Binance 현물 페어를 최대 30개까지 관심 목록으로 관리합니다. macOS 메뉴 막대에는 첫 번째 종목과 작은 장중 라인을, 데스크톱 위젯에는 첫 종목 또는 전체 목록을, 노치에는 첫 종목의 등락률을 표시하고 펼치면 상위 종목을 보여 줍니다. 패널에서는 종목별 장중 차트와 주요 지표를 보고, 여러 언어로 오프라인 검색할 수 있습니다.",
     "highlights": [
-      "Yahoo Finance 주식·지수 시세와 Binance 공개 현물 데이터를 1분마다 자동으로 새로고침합니다.",
-      "패널 목록의 미니 장중 차트(점심 휴장 구간 축약)와 상세 화면의 시가·고가·저가·전일 종가·변동폭·거래량을 제공합니다.",
-      "영어·중국어·일본어·한국어 종목명과 티커를 로컬 카탈로그에서 검색하며 입력 내용은 외부로 전송되지 않습니다.",
-      "메뉴 막대 첫 종목 시세 또는 아이콘 전용 표시, 우클릭 순서 변경, 상승/하락 색상 테마 전환을 지원합니다."
+      "Yahoo Finance 주식·지수와 Binance 현물 암호화폐 데이터를 1분마다 새로 고칩니다.",
+      "소형·중형·대형 데스크톱 위젯이 첫 종목의 가격·등락·장중 라인 또는 등락률이 있는 관심 목록을 보여 줍니다.",
+      "노치에 첫 종목과 등락률을 표시하고, 펼치면 상위 6개 종목을 장중 라인과 함께 보여 줍니다. 메뉴 막대에도 장중 라인을 표시할 수 있습니다.",
+      "티커나 영어·중국어·일본어·한국어 회사명을 로컬에서 검색하며 입력 내용은 전송하지 않습니다. 배터리 사용 중에는 자동 새로 고침을 멈춥니다."
     ],
-    "requirements": "Yahoo Finance, Binance 공개 시세 및 pulseticker.app 종목 카탈로그에 접속할 인터넷 연결이 필요하며 계정이나 API 키는 필요하지 않습니다."
+    "requirements": "Yahoo Finance, Binance 공개 데이터, pulseticker.app 종목 카탈로그에 인터넷으로 연결해야 하며 계정이나 API 키는 필요 없습니다. 노치에는 Metrix.Bar Plus가 필요합니다."
   },
   "fr": {
-    "summary": "Suivez actions, indices et cryptomonnaies avec graphiques intrajournaliers depuis la barre des menus et le panneau.",
-    "overview": "Suivez jusqu'à 30 actions, indices mondiaux, contrats à terme sur métaux et paires Binance Spot directement dans la barre des menus et le panneau. Consultez les cours Yahoo Finance et Binance avec courbes miniatures, puis cliquez sur une ligne pour ouvrir le graphique du jour et les indicateurs de séance. Gérez votre liste localement avec recherche multilingue hors ligne et tri par clic droit.",
+    "summary": "Suivez actions, indices et paires crypto avec leur courbe du jour dans la barre des menus, l'encoche, les widgets et le panneau.",
+    "overview": "Gardez jusqu'à 30 actions, indices mondiaux, contrats à terme sur métaux précieux et paires Binance Spot dans une seule liste. Sur macOS, la barre des menus affiche le premier titre avec une petite courbe du jour ; les widgets montrent le premier titre ou toute la liste ; l'encoche affiche sa variation et s'ouvre sur le haut de la liste. Le panneau ajoute un graphique intrajournalier et les chiffres de séance, avec une recherche hors ligne multilingue.",
     "highlights": [
-      "Couvre les actions US, HK, Chine A, Japon, Corée et Taïwan, les grands indices et les paires Binance Spot, actualisés chaque minute.",
-      "Affiche une courbe intrajournalière miniature dans le panneau et une vue détaillée avec ouverture, haut, bas, clôture précédente, amplitude et volume.",
-      "Recherche les symboles ou noms d'entreprise en anglais, chinois, japonais et coréen localement, sans envoyer vos saisies sur un serveur.",
-      "Permet d'afficher le premier cours ou l'icône seule dans la barre des menus, de réorganiser par clic droit et de choisir les couleurs hausse/baisse."
+      "Couvre les actions américaines, hongkongaises, chinoises A, japonaises, coréennes et taïwanaises, les grands indices et les paires Binance Spot, actualisés chaque minute.",
+      "Des widgets petit, moyen et grand affichent le prix, la variation et la courbe du premier titre, ou la liste avec la variation de chaque ligne.",
+      "L'encoche affiche le premier titre et sa variation, et s'ouvre sur les six premiers avec leur courbe ; la barre des menus peut ajouter une courbe à côté du cours.",
+      "Recherche locale par symbole ou nom de société en anglais, chinois, japonais et coréen, sans envoyer vos saisies ; actualisation automatique suspendue sur batterie."
     ],
-    "requirements": "Nécessite un accès Internet vers Yahoo Finance, les données publiques Binance Spot et le catalogue pulseticker.app ; aucun compte ni clé API requis."
+    "requirements": "Nécessite un accès Internet à Yahoo Finance, aux données publiques Binance Spot et au catalogue de symboles pulseticker.app ; ni compte ni clé API ; l'encoche requiert Metrix.Bar Plus."
   },
   "es": {
-    "summary": "Sigue acciones, índices y criptomonedas con gráficos intradía desde la barra de menús y el panel.",
-    "overview": "Supervisa hasta 30 acciones, índices globales, futuros de metales y pares de Binance Spot directamente en la barra de menús y el panel. Consulta cotizaciones de Yahoo Finance y Binance con minigráficos intradía y haz clic en cualquier fila para ver el gráfico detallado y los datos clave de la sesión. Administra tu lista localmente con búsqueda sin conexión y ordenación por clic derecho.",
+    "summary": "Sigue acciones, índices y pares de criptomonedas con su línea intradía en la barra de menús, el notch, los widgets y el panel.",
+    "overview": "Mantén hasta 30 acciones, índices mundiales, futuros de metales preciosos y pares Binance Spot en una sola lista. En macOS, la barra de menús muestra el primer valor con una pequeña línea intradía; los widgets muestran el primer valor o toda la lista; el notch muestra su variación y se expande con los primeros de la lista. El panel añade un gráfico intradía y los datos de la sesión de cada valor, con búsqueda multilingüe sin conexión.",
     "highlights": [
-      "Cubre acciones de EE. UU., Hong Kong, China A, Japón, Corea y Taiwán, índices principales y pares de Binance Spot con actualización cada minuto.",
-      "Muestra minigráficos intradía en el panel y una vista detallada con apertura, máximo, mínimo, cierre previo, rango y volumen.",
-      "Busca tickers o empresas en inglés, chino, japonés y coreano de forma local sin enviar lo que escribes a ningún servidor.",
-      "Permite mostrar la primera cotización o solo el icono en la barra de menús, reordenar con clic derecho y elegir el esquema de colores."
+      "Cubre acciones de EE. UU., Hong Kong, China A, Japón, Corea y Taiwán, los principales índices y pares Binance Spot, con actualización cada minuto.",
+      "Widgets pequeño, mediano y grande muestran el precio, la variación y la línea intradía del primer valor, o la lista con la variación de cada fila.",
+      "El notch muestra el primer valor y su variación, y al expandirse lista los seis primeros con su línea; la barra de menús puede añadir una línea junto a la cotización.",
+      "Busca símbolos o nombres de empresas en inglés, chino, japonés y coreano en local, sin enviar lo que escribes; pausa la actualización automática con batería."
     ],
-    "requirements": "Requiere acceso a Internet para Yahoo Finance, los datos públicos de Binance Spot y el catálogo de pulseticker.app; sin cuenta ni clave API."
+    "requirements": "Requiere acceso a Internet a Yahoo Finance, los datos públicos de Binance Spot y el catálogo de símbolos de pulseticker.app; sin cuenta ni clave API; el notch requiere Metrix.Bar Plus."
   },
   "de": {
-    "summary": "Verfolge Aktien, Indizes und Krypto-Paare mit Intraday-Charts in der Menüleiste und im Panel.",
-    "overview": "Behalte bis zu 30 Aktien, globale Indizes, Metall-Futures und Binance-Spot-Paare direkt in der Menüleiste und im Panel im Blick. Kurse von Yahoo Finance und Binance erscheinen mit Mini-Verlaufslinien; ein Klick öffnet den Tageschart samt Kennzahlen wie Eröffnung, Hoch, Tief, Vortagesschluss und Volumen. Verwalte deine Watchlist lokal mit Offline-Suche und Kontextmenü.",
+    "summary": "Verfolge Aktien, Indizes und Krypto-Paare mit Intraday-Linie in Menüleiste, Notch, Widgets und Panel.",
+    "overview": "Behalte bis zu 30 Aktien, globale Indizes, Edelmetall-Futures und Binance-Spot-Paare in einer Watchlist im Blick. Unter macOS zeigt die Menüleiste den ersten Wert mit kleiner Intraday-Linie, Widgets zeigen den ersten Wert oder die ganze Liste, und die Notch zeigt dessen Veränderung und klappt zu den obersten Werten auf. Das Panel ergänzt Intraday-Chart und Sitzungsdaten je Wert sowie eine mehrsprachige Offline-Suche.",
     "highlights": [
-      "Unterstützt US-, HK-, A-Share-, Japan-, Korea- und Taiwan-Aktien, große Indizes sowie Binance-Spot-Paare mit minütlicher Aktualisierung.",
-      "Zeigt kompakte Intraday-Sparklines im Panel und eine Detailansicht mit Eröffnung, Hoch, Tief, Vortagesschluss, Spanne und Volumen.",
-      "Durchsucht Ticker oder Firmennamen auf Englisch, Chinesisch, Japanisch und Koreanisch lokal, ohne Eingaben an Server zu senden.",
-      "Bietet Menüleisten-Anzeige für den ersten Kurs oder nur das Symbol, Sortierung per Rechtsklick und wählbare Farben für Plus und Minus."
+      "Deckt Aktien aus den USA, Hongkong, China (A-Aktien), Japan, Korea und Taiwan, wichtige Indizes und Binance-Spot-Paare ab, minütlich aktualisiert.",
+      "Kleine, mittlere und große Widgets zeigen Kurs, Veränderung und Intraday-Linie des ersten Werts oder die Watchlist mit Veränderung je Zeile.",
+      "Die Notch zeigt den ersten Wert und seine Veränderung und klappt zu den sechs obersten Werten mit Linie auf; die Menüleiste kann eine Linie neben dem Kurs zeigen.",
+      "Sucht Ticker oder Firmennamen auf Englisch, Chinesisch, Japanisch und Koreanisch lokal, ohne Eingaben zu senden; pausiert automatische Aktualisierung im Akkubetrieb."
     ],
-    "requirements": "Benötigt Internetzugriff auf Yahoo Finance, öffentliche Binance-Spot-Daten und den Symbolkatalog von pulseticker.app; kein Konto oder API-Schlüssel nötig."
+    "requirements": "Benötigt Internetzugang zu Yahoo Finance, den öffentlichen Binance-Spot-Daten und dem Symbolkatalog von pulseticker.app; kein Konto oder API-Schlüssel; die Notch erfordert Metrix.Bar Plus."
   },
   "pt": {
-    "summary": "Acompanhe ações, índices e criptomoedas com gráficos intradiários na barra de menus e no painel.",
-    "overview": "Monitore até 30 ações, índices globais, futuros de metais e pares da Binance Spot diretamente na barra de menus e no painel. Veja cotações do Yahoo Finance e da Binance com minigráficos intradiários e clique em qualquer ativo para abrir o gráfico do dia e os dados da sessão. Gerencie sua lista localmente com busca multilíngue offline e ordenação pelo menu de contexto.",
+    "summary": "Acompanhe ações, índices e pares de cripto com a linha intradiária na barra de menus, no notch, em widgets e no painel.",
+    "overview": "Mantenha até 30 ações, índices globais, futuros de metais preciosos e pares Binance Spot em uma só lista. No macOS, a barra de menus mostra o primeiro ativo com uma pequena linha intradiária; os widgets mostram o primeiro ativo ou a lista inteira; o notch mostra a variação dele e se expande com os primeiros da lista. O painel adiciona um gráfico intradiário e os dados da sessão de cada ativo, com busca multilíngue offline.",
     "highlights": [
-      "Acompanha ações dos EUA, Hong Kong, China A, Japão, Coreia e Taiwan, grandes índices e pares Binance Spot, atualizados a cada minuto.",
-      "Exibe minigráficos intradiários no painel e tela de detalhes com abertura, máxima, mínima, fechamento anterior, amplitude e volume.",
-      "Pesquisa códigos ou empresas em inglês, chinês, japonês e coreano localmente, sem enviar o que você digita a nenhum servidor.",
-      "Permite exibir o primeiro ativo ou apenas o ícone na barra de menus, reordenar com clique direito e alternar o esquema de cores de alta e baixa."
+      "Cobre ações dos EUA, Hong Kong, China A, Japão, Coreia e Taiwan, os principais índices e pares Binance Spot, atualizados a cada minuto.",
+      "Widgets pequeno, médio e grande mostram preço, variação e linha intradiária do primeiro ativo, ou a lista com a variação de cada linha.",
+      "O notch mostra o primeiro ativo e sua variação e, expandido, lista os seis primeiros com a linha; a barra de menus pode exibir uma linha ao lado da cotação.",
+      "Busca tickers ou nomes de empresas em inglês, chinês, japonês e coreano localmente, sem enviar o que você digita; pausa a atualização automática na bateria."
     ],
-    "requirements": "Requer acesso à Internet para Yahoo Finance, dados públicos da Binance Spot e catálogo de símbolos da pulseticker.app; sem conta ou chave de API."
+    "requirements": "Requer acesso à Internet ao Yahoo Finance, aos dados públicos da Binance Spot e ao catálogo de símbolos do pulseticker.app; sem conta ou chave de API; o notch requer Metrix.Bar Plus."
   }
 }
