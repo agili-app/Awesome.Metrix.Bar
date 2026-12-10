@@ -81,9 +81,9 @@
         }
       ],
       "release": {
-        "commit": "ed336062bd521ebfeab7c6031bff5e3e6efbc3f4",
-        "version": "1.0.0",
-        "sha256": "f94afe95fc3906e10d303469f15d7f38904eff9af9b3ce8b0762f7d2ad0634f1"
+        "commit": "53d0584d0a5e12e0530cdf2ab7e56e186fff3a04",
+        "version": "1.1.1",
+        "sha256": "b3af3ff1b03c9a3cf6dd2c59aefdc2a0bff1cd6bffcd297179d923889d510ec3"
       }
     },
     {
