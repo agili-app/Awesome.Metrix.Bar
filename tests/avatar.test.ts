@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
@@ -107,5 +107,19 @@ describe("author avatars", () => {
       ).rejects.toThrow(/avatar/i);
     }
     await expect(readFile(join(output, "baranwang.webp"))).rejects.toThrow();
+  });
+
+  it("prunes stale avatars from both cache and output directories", async () => {
+    const { cache, output } = await temporary();
+    await mkdir(cache, { recursive: true });
+    await mkdir(output, { recursive: true });
+    await writeFile(join(cache, "removed-author.webp"), "stale");
+    await writeFile(join(output, "removed-author.webp"), "stale");
+    const upstream = vi
+      .fn<typeof fetch>()
+      .mockImplementation(async () => new Response(new Uint8Array([1, 2, 3])));
+    await buildAvatars(cache, output, upstream);
+    expect(await readdir(cache)).not.toContain("removed-author.webp");
+    expect(await readdir(output)).not.toContain("removed-author.webp");
   });
 });

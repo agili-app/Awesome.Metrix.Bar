@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
@@ -113,5 +113,20 @@ describe("project stars", () => {
     expect(await buildStars(["owner/repo"], await temporary(), upstream, now)).toEqual({
       "owner/repo": null,
     });
+  });
+
+  it("prunes stale repository cache files and empty owner directories", async () => {
+    const cache = await temporary();
+    await mkdir(join(cache, "removed-owner"), { recursive: true });
+    await writeFile(
+      join(cache, "removed-owner/old.json"),
+      JSON.stringify({ stars: 5, fetchedAt: now }),
+    );
+    const upstream = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(Response.json({ stargazers_count: 10 }));
+    expect(await buildStars(["active/repo"], cache, upstream, now)).toEqual({ "active/repo": 10 });
+    expect(await readdir(cache)).toEqual(["active"]);
+    expect(await readdir(join(cache, "active"))).toEqual(["repo.json"]);
   });
 });

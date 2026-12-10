@@ -7,6 +7,7 @@ import {
 } from "takumi-js/helpers";
 import type { Locale } from "../../src/i18n.ts";
 import { cachedBinaryFile } from "../binary-cache.ts";
+import { pruneDirectory } from "../files.ts";
 import { sha256 } from "../registry.ts";
 
 export const OG_FONT_FAMILIES = [
@@ -38,12 +39,15 @@ function createCachedFontFetch(
   cacheDir: string,
   fetchUpstream: typeof fetch,
   now: number,
+  usedFiles: Set<string>,
 ): FetchLike {
   return async (url, init) => {
     const { hostname } = new URL(url);
     const immutable = hostname === "fonts.gstatic.com";
+    const filename = `${sha256(url)}.${immutable ? "woff2" : "css"}`;
+    usedFiles.add(filename);
     const bytes = (await cachedBinaryFile({
-      path: join(cacheDir, `${sha256(url)}.${immutable ? "woff2" : "css"}`),
+      path: join(cacheDir, filename),
       now,
       ttlMs: immutable ? Infinity : undefined,
       label: `font asset ${hostname}`,
@@ -56,6 +60,15 @@ function createCachedFontFetch(
         return body;
       },
     }))!;
+    if (!immutable) {
+      // googleFonts loads woff2 subsets lazily via subset.data(), so keep all URLs referenced in CSS.
+      const css = new TextDecoder().decode(bytes);
+      for (const match of css.matchAll(
+        /url\((['"]?)(https:\/\/fonts\.gstatic\.com\/[^)'"\s]+)\1\)/g,
+      )) {
+        if (match[2]) usedFiles.add(`${sha256(match[2])}.woff2`);
+      }
+    }
     return new Response(new Uint8Array(bytes), {
       status: 200,
       headers: { "Content-Type": immutable ? "font/woff2" : "text/css; charset=utf-8" },
@@ -63,16 +76,19 @@ function createCachedFontFetch(
   };
 }
 
-export function loadOgFonts(
+export async function loadOgFonts(
   cacheDir: string,
   fetchUpstream: typeof fetch = fetch,
   now = Date.now(),
 ): Promise<FontSubset[]> {
-  return googleFonts({
+  const usedFiles = new Set<string>();
+  const fonts = await googleFonts({
     families: OG_FONT_FAMILIES,
     // Keep stylesheet caching solely in our disk cache so TTL refreshes are deterministic.
     cache: new Map(),
-    fetch: createCachedFontFetch(cacheDir, fetchUpstream, now),
+    fetch: createCachedFontFetch(cacheDir, fetchUpstream, now, usedFiles),
     timeout: 30_000,
   });
+  await pruneDirectory(cacheDir, usedFiles);
+  return fonts;
 }

@@ -56,7 +56,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-it("appends actual releases while preserving history and sharing a repository snapshot", async () => {
+it("replaces each release with the latest snapshot while sharing a repository HEAD lookup", async () => {
   const { config, files, fetch } = fixture();
   const original = structuredClone(config);
   const result = await updateDashboards(config);
@@ -67,10 +67,7 @@ it("appends actual releases while preserving history and sharing a repository sn
     const previous = original.dashboards.find(({ id }) => id === source.id)!;
     expect(source).toEqual({
       ...previous,
-      releases: [
-        ...previous.releases,
-        { commit, version: "9.0.0", sha256: sha256(files.get(source.id)!) },
-      ],
+      release: { commit, version: "9.0.0", sha256: sha256(files.get(source.id)!) },
     });
   }
   expect(
@@ -78,16 +75,14 @@ it("appends actual releases while preserving history and sharing a repository sn
   ).toHaveLength(1);
 });
 
-it("tracks the current source path while retaining historical path overrides", async () => {
+it("fetches from the dashboard's current source path", async () => {
   const { config, fetch } = fixture(["komari"]);
   const source = config.dashboards[0]!;
   source.path = "dashboards/renamed.bar";
-  source.releases[0]!.path = "legacy.bar";
   const result = await updateDashboards(config);
   expect(result.failed).toBe(false);
   expect(result.changed).toBe(true);
-  expect(result.config.dashboards[0]!.releases[0]!.path).toBe("legacy.bar");
-  expect(result.config.dashboards[0]!.releases.at(-1)).not.toHaveProperty("path");
+  expect(result.config.dashboards[0]!.release.version).toBe("9.0.0");
   expect(fetch).toHaveBeenCalledWith(sourceURL(source, { commit }), expect.anything());
 });
 
@@ -96,29 +91,25 @@ it.each(["9.0.0+build.4", "9.0.0-beta.1+build.4"])("publishes SemVer %s", async 
   files.set("komari", bar("komari", version));
   const result = await updateDashboards(config);
   expect(result.failed).toBe(false);
-  expect(result.config.dashboards[0]!.releases.at(-1)!.version).toBe(version);
+  expect(result.config.dashboards[0]!.release.version).toBe(version);
 });
 
-it("skips identical bytes without appending a release", async () => {
+it("skips identical bytes without changing the pinned release", async () => {
   const { config, files } = fixture();
   const source = config.dashboards[0]!;
-  const previous = source.releases.at(-1)!;
-  files.set(source.id, bar(source.id, previous.version));
-  previous.sha256 = sha256(files.get(source.id)!);
+  files.set(source.id, bar(source.id, source.release.version));
+  source.release.sha256 = sha256(files.get(source.id)!);
   const result = await updateDashboards(config);
   expect(result.failed).toBe(false);
   expect(result.config.dashboards[0]).toEqual(source);
-  expect(result.config.dashboards[1]!.releases).toHaveLength(
-    config.dashboards[1]!.releases.length + 1,
-  );
+  expect(result.config.dashboards[1]!.release.version).toBe("9.0.0");
 });
 
 it("keeps the configuration unchanged when every file is identical", async () => {
   const { config, files } = fixture();
   for (const source of config.dashboards) {
-    const previous = source.releases.at(-1)!;
-    files.set(source.id, bar(source.id, previous.version));
-    previous.sha256 = sha256(files.get(source.id)!);
+    files.set(source.id, bar(source.id, source.release.version));
+    source.release.sha256 = sha256(files.get(source.id)!);
   }
   const result = await updateDashboards(config);
   expect(result).toEqual({ config, changed: false, failed: false });
@@ -154,9 +145,7 @@ it.each([{ shared: ["komari", "tokens"] }, { shared: ["tokens", "tungshing", "ko
     expect(result.config.dashboards.slice(0, shared.length)).toEqual(
       config.dashboards.slice(0, shared.length),
     );
-    expect(result.config.dashboards.at(-1)!.releases).toHaveLength(
-      config.dashboards.at(-1)!.releases.length + 1,
-    );
+    expect(result.config.dashboards.at(-1)!.release.version).toBe("9.0.0");
     expect(
       fetch.mock.calls.filter(([url]) => url instanceof URL && url.hostname === "api.github.com"),
     ).toHaveLength(2);
@@ -166,15 +155,13 @@ it.each([{ shared: ["komari", "tokens"] }, { shared: ["tokens", "tungshing", "ko
 it("keeps published bytes when upstream changes them without bumping the version", async () => {
   const { config, files } = fixture();
   const source = config.dashboards[0]!;
-  const version = source.releases.at(-1)!.version;
+  const version = source.release.version;
   files.set(source.id, bar(source.id, version));
   const result = await updateDashboards(config);
   expect(result.failed).toBe(false);
   expect(result.changed).toBe(true);
   expect(result.config.dashboards[0]).toEqual(source);
-  expect(result.config.dashboards[1]!.releases).toHaveLength(
-    config.dashboards[1]!.releases.length + 1,
-  );
+  expect(result.config.dashboards[1]!.release.version).toBe("9.0.0");
   expect(console.warn).toHaveBeenCalledWith(
     expect.stringContaining(`skipped updated bytes at version ${version}`),
   );
@@ -194,9 +181,7 @@ it.each([
   const result = await updateDashboards(config);
   expect(result.failed).toBe(true);
   expect(result.config.dashboards[0]).toEqual(config.dashboards[0]);
-  expect(result.config.dashboards[1]!.releases).toHaveLength(
-    config.dashboards[1]!.releases.length + 1,
-  );
+  expect(result.config.dashboards[1]!.release.version).toBe("9.0.0");
 });
 
 it("pins and caches a remote icon from one successful request", async () => {
@@ -204,7 +189,7 @@ it("pins and caches a remote icon from one successful request", async () => {
   files.set("komari", bar("komari", "9.0.0", `icon="${icon}"`));
   const result = await updateDashboards(config);
   expect(result.failed).toBe(false);
-  const pin = result.config.dashboards[0]!.releases.at(-1)!.icon!;
+  const pin = result.config.dashboards[0]!.release.icon!;
   expect(pin).toEqual({
     url: icon,
     sha256: sha256(iconBytes),
@@ -226,9 +211,7 @@ it("skips a missing upstream .bar file (404) without failing the run", async () 
   expect(result.failed).toBe(false);
   expect(result.changed).toBe(true);
   expect(result.config.dashboards[0]).toEqual(config.dashboards[0]);
-  expect(result.config.dashboards[1]!.releases).toHaveLength(
-    config.dashboards[1]!.releases.length + 1,
-  );
+  expect(result.config.dashboards[1]!.release.version).toBe("9.0.0");
 });
 
 it("skips a missing upstream repository (404) without failing the run", async () => {
@@ -241,9 +224,7 @@ it("skips a missing upstream repository (404) without failing the run", async ()
   expect(result.failed).toBe(false);
   expect(result.changed).toBe(true);
   expect(result.config.dashboards.slice(0, 2)).toEqual(config.dashboards.slice(0, 2));
-  expect(result.config.dashboards[2]!.releases).toHaveLength(
-    config.dashboards[2]!.releases.length + 1,
-  );
+  expect(result.config.dashboards[2]!.release.version).toBe("9.0.0");
 });
 
 it("still fails when a new release references a missing remote icon (404)", async () => {

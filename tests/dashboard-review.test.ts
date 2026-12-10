@@ -56,11 +56,11 @@ function twoDashboardFixture() {
     dashboards: [
       {
         ...base.dashboards[0]!,
-        releases: [{ commit: prevCommitA, version: "1.0.0", sha256: sha256(prevBarA) }],
+        release: { commit: prevCommitA, version: "1.0.0", sha256: sha256(prevBarA) },
       },
       {
         ...base.dashboards[1]!,
-        releases: [{ commit: prevCommitB, version: "1.0.0", sha256: sha256(prevBarB) }],
+        release: { commit: prevCommitB, version: "1.0.0", sha256: sha256(prevBarB) },
       },
     ],
   });
@@ -70,47 +70,29 @@ function twoDashboardFixture() {
     dashboards: [
       {
         ...baseSources.dashboards[0]!,
-        releases: [
-          ...baseSources.dashboards[0]!.releases,
-          { commit: nextCommitA, version: "1.1.0", sha256: sha256(nextBarA) },
-        ],
+        release: { commit: nextCommitA, version: "1.1.0", sha256: sha256(nextBarA) },
       },
       {
         ...baseSources.dashboards[1]!,
-        releases: [
-          ...baseSources.dashboards[1]!.releases,
-          {
-            commit: nextCommitB,
-            version: "1.1.0",
-            sha256: sha256(nextBarB),
-            icon: {
-              url: "https://example.com/tokens.svg",
-              sha256: sha256(nextSvgIcon),
-              contentType: "image/svg+xml",
-            },
+        release: {
+          commit: nextCommitB,
+          version: "1.1.0",
+          sha256: sha256(nextBarB),
+          icon: {
+            url: "https://example.com/tokens.svg",
+            sha256: sha256(nextSvgIcon),
+            contentType: "image/svg+xml",
           },
-        ],
+        },
       },
     ],
   });
 
   const bodies = new Map<string, { body: string; contentType?: string }>([
-    [
-      sourceURL(baseSources.dashboards[0]!, baseSources.dashboards[0]!.releases[0]!),
-      { body: prevBarA },
-    ],
-    [
-      sourceURL(nextSources.dashboards[0]!, nextSources.dashboards[0]!.releases[1]!),
-      { body: nextBarA },
-    ],
-    [
-      sourceURL(baseSources.dashboards[1]!, baseSources.dashboards[1]!.releases[0]!),
-      { body: prevBarB },
-    ],
-    [
-      sourceURL(nextSources.dashboards[1]!, nextSources.dashboards[1]!.releases[1]!),
-      { body: nextBarB },
-    ],
+    [sourceURL(baseSources.dashboards[0]!, baseSources.dashboards[0]!.release), { body: prevBarA }],
+    [sourceURL(nextSources.dashboards[0]!, nextSources.dashboards[0]!.release), { body: nextBarA }],
+    [sourceURL(baseSources.dashboards[1]!, baseSources.dashboards[1]!.release), { body: prevBarB }],
+    [sourceURL(nextSources.dashboards[1]!, nextSources.dashboards[1]!.release), { body: nextBarB }],
     ["https://example.com/tokens.svg", { body: nextSvgIcon, contentType: "image/svg+xml" }],
   ]);
 
@@ -252,9 +234,9 @@ describe("dashboard security review pipeline", () => {
     const applied = applyApprovedUpdates(baseSources, bundle, evaluation);
     expect(applied.changed).toBe(true);
     expect(applied.appliedIds).toEqual(["komari"]);
-    expect(applied.config.dashboards[0]!.releases).toHaveLength(2);
-    expect(applied.config.dashboards[0]!.releases[1]!.sha256).toBe(shaA);
-    expect(applied.config.dashboards[1]!.releases).toHaveLength(1);
+    expect(applied.config.dashboards[0]!.release.version).toBe("1.1.0");
+    expect(applied.config.dashboards[0]!.release.sha256).toBe(shaA);
+    expect(applied.config.dashboards[1]!.release).toEqual(baseSources.dashboards[1]!.release);
   });
 
   it("blocks inconsistent approval when risk or findings are high or critical", async () => {
@@ -392,11 +374,11 @@ describe("dashboard security review pipeline", () => {
     });
 
     const drifted = structuredClone(baseSources);
-    drifted.dashboards[0]!.releases.push({
+    drifted.dashboards[0]!.release = {
       commit: "9".repeat(40),
       version: "1.0.5",
       sha256: "9".repeat(64),
-    });
+    };
 
     expect(() => applyApprovedUpdates(drifted, bundle, evaluation)).toThrow(/Base sources drifted/);
   });

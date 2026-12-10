@@ -3,7 +3,7 @@ import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { z } from "zod";
 import { parseBar } from "./parse-bar.ts";
-import { validateSources } from "./config.ts";
+import { assertReleaseTransition, validateSources } from "./config.ts";
 import type { Release } from "./config.ts";
 import { cacheDir, download, DownloadError } from "./download.ts";
 import { writeAtomic } from "./files.ts";
@@ -38,7 +38,7 @@ export async function updateDashboards(input: unknown) {
   let failed = false;
   for (const source of config.dashboards) {
     try {
-      const previous = source.releases.at(-1)!;
+      const previous = source.release;
       if (!heads.has(source.repository)) heads.set(source.repository, head(source.repository));
       let commit: string;
       let bytes: Buffer;
@@ -83,8 +83,9 @@ export async function updateDashboards(input: unknown) {
       }
       validateSources({
         ...config,
-        dashboards: [{ ...source, releases: [...source.releases, release] }],
+        dashboards: [{ ...source, release }],
       });
+      assertReleaseTransition(previous, release);
       validateRegistry(
         {
           $schema: config.tools.schema.url,
@@ -95,7 +96,7 @@ export async function updateDashboards(input: unknown) {
         },
         parsedSchema,
       );
-      source.releases.push(release);
+      source.release = release;
       changed = true;
       console.log(`${source.id}: ${previous.version} -> ${release.version}`);
     } catch (error) {

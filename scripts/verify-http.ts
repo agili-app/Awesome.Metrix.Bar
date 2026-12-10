@@ -35,10 +35,7 @@ validateRegistry(registry, schema);
 assert.deepEqual(registry, expected.registry, "Unexpected or stale registry");
 assert.equal(registry.id, config.registry.id, "Unexpected registry ID");
 const configuredLatest = new Map(
-  config.dashboards.map(({ id, releases }) => {
-    const latest = releases.at(-1)!;
-    return [id, [latest.version, latest.sha256] as const];
-  }),
+  config.dashboards.map(({ id, release }) => [id, [release.version, release.sha256] as const]),
 );
 assert.equal(
   registry.dashboards.length,

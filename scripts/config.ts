@@ -57,8 +57,6 @@ const release = z.strictObject({
     { message: "Invalid SemVer", abort: true },
   ),
   sha256: digest,
-  repository: repository.optional(),
-  path: barPath.optional(),
   icon: pin.extend({ contentType: z.string().startsWith("image/") }).optional(),
 });
 const source = z.strictObject({
@@ -116,25 +114,7 @@ const source = z.strictObject({
       }
     })
     .optional(),
-  releases: z
-    .array(release)
-    .min(1)
-    .superRefine((releases, ctx) => {
-      for (const [index, current] of releases.entries()) {
-        const previous = releases[index - 1];
-        if (!previous) continue;
-        const order = compare(current.version, previous.version);
-        if (order < 0) {
-          ctx.addIssue({ code: "custom", path: [index, "version"], message: "Version rollback" });
-        } else if (order === 0 && current.sha256 !== previous.sha256) {
-          ctx.addIssue({
-            code: "custom",
-            path: [index, "sha256"],
-            message: "Same version has different bytes",
-          });
-        }
-      }
-    }),
+  release,
 });
 const sources = z.strictObject({
   registry: z.strictObject({
@@ -168,4 +148,14 @@ export type Source = z.infer<typeof source>;
 
 export function validateSources(config: unknown) {
   return sources.parse(config);
+}
+
+export function assertReleaseTransition(previous: Release, next: Release): void {
+  const order = compare(next.version, previous.version);
+  if (order < 0) {
+    throw new Error(`Version rollback: ${previous.version} -> ${next.version}`);
+  }
+  if (order === 0 && next.sha256 !== previous.sha256) {
+    throw new Error(`Same version has different bytes: ${next.version}`);
+  }
 }

@@ -25,18 +25,22 @@ export function sha256(bytes: Uint8Array | string): string {
   return createHash("sha256").update(bytes).digest("hex");
 }
 
-function sourcePath(source: Source, release: Pick<Release, "path">): string {
-  return (release.path ?? source.path).split("/").map(encodeURIComponent).join("/");
+function sourcePath(path: string): string {
+  return path.split("/").map(encodeURIComponent).join("/");
 }
 
 export function sourceURL(
-  source: Source,
-  release: Pick<Release, "commit" | "repository" | "path">,
+  source: Pick<Source, "repository" | "path">,
+  release: Pick<Release, "commit">,
 ): string {
-  return `https://raw.githubusercontent.com/${release.repository ?? source.repository}/${release.commit}/${sourcePath(source, release)}`;
+  return `https://raw.githubusercontent.com/${source.repository}/${release.commit}/${sourcePath(source.path)}`;
 }
 
-export function completeEntry(entry: Dashboard, source: Source, release: Release): Dashboard {
+export function completeEntry(
+  entry: Dashboard,
+  source: Source,
+  release: Release = source.release,
+): Dashboard {
   if (entry.protocol_version !== "0") throw new Error("Unsupported dashboard protocol");
   if (
     entry.id !== source.id ||
@@ -45,14 +49,14 @@ export function completeEntry(entry: Dashboard, source: Source, release: Release
   ) {
     throw new Error(`File metadata does not match pinned release: ${source.id} ${release.version}`);
   }
-  const filename = encodeURIComponent(basename(release.path ?? source.path));
+  const filename = encodeURIComponent(basename(source.path));
   return {
     ...entry,
     file: `files/${entry.sha256}/${filename}`,
     license: entry.license ?? source.license,
     homepage: entry.homepage ?? `https://github.com/${source.repository}`,
     author: source.author,
-    source: `https://github.com/${release.repository ?? source.repository}/blob/${release.commit}/${sourcePath(source, release)}`,
+    source: `https://github.com/${source.repository}/blob/${release.commit}/${sourcePath(source.path)}`,
   };
 }
 

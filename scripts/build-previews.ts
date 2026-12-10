@@ -1,9 +1,8 @@
-import { readdir, rm } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import type { DashboardPreview, Manifest, PreviewAsset, PreviewVariant } from "../src/registry.ts";
 import { cachedBinaryFile } from "./binary-cache.ts";
 import type { Source } from "./config.ts";
-import { writeAtomic } from "./files.ts";
+import { pruneDirectory, writeAtomic } from "./files.ts";
 import { runConcurrently } from "./http.ts";
 import { detectPreviewImage } from "./image.ts";
 
@@ -139,11 +138,12 @@ export async function buildPreviews(
   await Promise.all(
     [...files.entries()].map(([filename, bytes]) => writeAtomic(join(output, filename), bytes)),
   );
-  const existing = await readdir(output).catch(() => []);
-  await Promise.all(
-    existing
-      .filter((filename) => !files.has(filename))
-      .map((filename) => rm(join(output, filename), { force: true })),
-  );
+  await Promise.all([
+    pruneDirectory(output, new Set(files.keys())),
+    pruneDirectory(
+      cacheDir,
+      new Set(tasks.map(({ url }) => `${Buffer.from(url).toString("base64url")}.img`)),
+    ),
+  ]);
   return previewsByDashboard;
 }

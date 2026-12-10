@@ -1,6 +1,6 @@
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { describe, expect, it, vi } from "vite-plus/test";
 import sources from "../registry/sources.json";
 import generated from "../.generated/manifest.json";
@@ -43,6 +43,7 @@ describe("registry generation", () => {
       '<bar protocol-version="0" id="sample" title="Sample" version="1.2.3">\r\n<docs>Line one\nLine two</docs>\n<script><![CDATA[throw new Error("must not execute");]]></script>\n</bar>\r\n',
     );
     const parsed = await parseBar(builder.path, raw, "sample.bar", "sample");
+    const release = { commit: "a".repeat(40), version: "1.2.3", sha256: sha256(raw) };
     const item: Source = {
       id: "sample",
       repository: "author/sample",
@@ -50,9 +51,8 @@ describe("registry generation", () => {
       author: "author",
       license: "Apache-2.0",
       addedAt: "2026-11-30T00:00:00Z",
-      releases: [],
+      release,
     };
-    const release = { commit: "a".repeat(40), version: "1.2.3", sha256: sha256(raw) };
     const entry = completeEntry(parsed, item, release);
     expect(entry.version).toBe("1.2.3");
     expect(entry.docs).toBe("Line one\nLine two");
@@ -66,23 +66,19 @@ describe("registry generation", () => {
     expect(completeEntry({ ...parsed, license: "MIT" }, item, release).license).toBe("MIT");
   });
 
-  it("retains historical routes and publishes atomically during concurrent builds", async () => {
-    const output = await mkdtemp(join(tmpdir(), "metrix-registry-history-"));
+  it("publishes only the latest release, prunes stale download caches, and writes atomically during concurrent builds", async () => {
+    const output = await mkdtemp(join(tmpdir(), "metrix-registry-latest-"));
+    const downloadsDir = join(output, "downloads");
     const icon = {
       url: "https://example.com/icon.svg",
       sha256: sha256("<svg/>"),
       contentType: "image/svg+xml",
     };
-    await writeFile(`.cache/downloads/${icon.sha256}.icon`, "<svg/>");
-    const releases = [];
-    for (const [index, version] of ["1.0.0", "1.1.0"].entries()) {
-      const raw = Buffer.from(
-        `<bar protocol-version="0" id="sample-history" title="History" version="${version}" icon="${icon.url}"><script>export default {};</script></bar>`,
-      );
-      const hash = sha256(raw);
-      await writeFile(`.cache/downloads/${hash}.bar`, raw);
-      releases.push({ commit: (index ? "b" : "a").repeat(40), version, sha256: hash, icon });
-    }
+    const raw = Buffer.from(
+      `<bar protocol-version="0" id="sample-history" title="History" version="1.1.0" icon="${icon.url}"><script>export default {};</script></bar>`,
+    );
+    const hash = sha256(raw);
+    const release = { commit: "b".repeat(40), version: "1.1.0", sha256: hash, icon };
     const item: Source = {
       id: "sample-history",
       repository: "author/history",
@@ -90,12 +86,39 @@ describe("registry generation", () => {
       author: "author",
       license: "MIT",
       addedAt: "2026-11-30T17:36:33+08:00",
-      releases,
+      release,
     };
     try {
+      await Promise.all([
+        writeFile(join(output, "stale.tmp"), "placeholder").then(() =>
+          rm(join(output, "stale.tmp")),
+        ),
+        download(sources.tools.builder, "mjs", downloadsDir),
+        download(sources.tools.schema, "json", downloadsDir),
+      ]);
+      await Promise.all([
+        writeFile(join(downloadsDir, `${icon.sha256}.icon`), "<svg/>"),
+        writeFile(join(downloadsDir, `${hash}.bar`), raw),
+        writeFile(join(downloadsDir, "stale-old.bar"), "stale"),
+        writeFile(join(downloadsDir, "stale-old.icon"), "stale"),
+      ]);
       const [result] = await Promise.all([
-        buildRegistry({ ...sources, dashboards: [item] }, output),
-        buildRegistry({ ...sources, dashboards: [item] }, output),
+        buildRegistry(
+          { ...sources, dashboards: [item] },
+          output,
+          join(output, "previews"),
+          undefined,
+          downloadsDir,
+          false,
+        ),
+        buildRegistry(
+          { ...sources, dashboards: [item] },
+          output,
+          join(output, "previews"),
+          undefined,
+          downloadsDir,
+          false,
+        ),
       ]);
       expect(JSON.parse(await readFile(join(output, "manifest.json"), "utf8"))).toEqual(result);
       expect(result.registry.dashboards).toHaveLength(1);
@@ -104,27 +127,47 @@ describe("registry generation", () => {
       expect(result.projectStars).toEqual({ "author/history": 120 });
       expect(result.registry).not.toHaveProperty("projectStars");
       expect(result.registry.dashboards[0]!.version).toBe("1.1.0");
-      expect(Object.keys(result.assets)).toHaveLength(3);
+      expect(Object.keys(result.assets)).toHaveLength(2);
       expect(result.registry.dashboards[0]!.icon).toBe(
         `${sources.registry.origin}/dashboards/icons/${icon.sha256}`,
       );
       expect(result.assets[`/dashboards/icons/${icon.sha256}`]).toEqual(icon);
+      const barPath = `/dashboards/files/${release.sha256}/history.bar`;
+      expect(result.assets[barPath]!.url).toContain(release.commit);
+      expect(result.assets[barPath]!.sha256).toBe(release.sha256);
+
       const published = await readFile(join(output, "manifest.json"), "utf8");
       await expect(
         buildRegistry(
           {
             ...sources,
-            dashboards: [{ ...item, releases: [{ ...releases[0], icon: undefined }] }],
+            dashboards: [{ ...item, release: { ...release, icon: undefined } }],
           },
           output,
+          join(output, "previews"),
+          undefined,
+          downloadsDir,
+          false,
         ),
       ).rejects.toThrow("Remote icon needs a pinned release.icon");
       expect(await readFile(join(output, "manifest.json"), "utf8")).toBe(published);
-      for (const release of releases) {
-        const path = `/dashboards/files/${release.sha256}/history.bar`;
-        expect(result.assets[path]!.url).toContain(release.commit);
-        expect(result.assets[path]!.sha256).toBe(release.sha256);
-      }
+
+      await buildRegistry(
+        { ...sources, dashboards: [item] },
+        output,
+        join(output, "previews"),
+        undefined,
+        downloadsDir,
+        true,
+      );
+      expect((await readdir(downloadsDir)).toSorted()).toEqual(
+        [
+          basename(builder.path),
+          basename(schemaFile.path),
+          `${hash}.bar`,
+          `${icon.sha256}.icon`,
+        ].toSorted(),
+      );
     } finally {
       await rm(output, { recursive: true, force: true });
     }
@@ -138,7 +181,7 @@ describe("registry generation", () => {
     );
     for (const item of sources.dashboards) {
       const entry = manifest.registry.dashboards.find(({ id }) => id === item.id)!;
-      const release = item.releases.at(-1)!;
+      const { release } = item;
       expect(entry.version).toBe(release.version);
       expect(entry.sha256).toBe(release.sha256);
       const url = new URL(entry.file, `${sources.registry.origin}/dashboards/index.json`);
@@ -156,7 +199,12 @@ describe("registry generation", () => {
     expect(manifest.indexETag).toBe(`"${sha256(index)}"`);
 
     const output = await mkdtemp(join(tmpdir(), "metrix-registry-order-"));
+    const downloadsDir = join(output, "downloads");
     try {
+      await Promise.all([
+        download(sources.tools.builder, "mjs", downloadsDir),
+        download(sources.tools.schema, "json", downloadsDir),
+      ]);
       const configured: Source[] = [];
       for (const [id, repository] of [
         ["unknown-item", "author/unknown"],
@@ -168,7 +216,7 @@ describe("registry generation", () => {
           `<bar protocol-version="0" id="${id}" title="${id}" version="1.0.0"><script>export default {};</script></bar>`,
         );
         const hash = sha256(raw);
-        await writeFile(`.cache/downloads/${hash}.bar`, raw);
+        await writeFile(join(downloadsDir, `${hash}.bar`), raw);
         configured.push({
           id,
           repository,
@@ -176,10 +224,17 @@ describe("registry generation", () => {
           author: "author",
           license: "MIT",
           addedAt: "2026-11-30T00:00:00Z",
-          releases: [{ commit: "a".repeat(40), version: "1.0.0", sha256: hash }],
+          release: { commit: "a".repeat(40), version: "1.0.0", sha256: hash },
         });
       }
-      const built = await buildRegistry({ ...sources, dashboards: configured }, output);
+      const built = await buildRegistry(
+        { ...sources, dashboards: configured },
+        output,
+        join(output, "previews"),
+        undefined,
+        downloadsDir,
+        false,
+      );
       expect(built.registry.dashboards.map(({ id }) => id)).toEqual([
         "popular-item",
         "shared-a",

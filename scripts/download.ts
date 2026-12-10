@@ -21,8 +21,8 @@ export class DownloadError extends Error {
 export async function download(
   { url, sha256: expected }: Pick<Pin, "url"> & Partial<Pin>,
   extension: string,
+  directory = join(cacheDir, "downloads"),
 ): Promise<{ bytes: Buffer; path: string }> {
-  const directory = join(cacheDir, "downloads");
   const cachedPath =
     expected === undefined ? undefined : join(directory, `${expected}.${extension}`);
   const cached = cachedPath !== undefined && existsSync(cachedPath);

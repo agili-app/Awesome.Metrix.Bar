@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
-import { readdir, readFile, rm } from "node:fs/promises";
-import { dirname, join, resolve } from "node:path";
+import { readFile } from "node:fs/promises";
+import { join, resolve } from "node:path";
 import { render, type RenderOptions } from "takumi-js";
 import type { Node } from "takumi-js/helpers";
 import { avatarPath } from "../src/authors.ts";
@@ -9,7 +9,7 @@ import { locales } from "../src/i18n.ts";
 import { dashboardOgImagePath, homeOgImagePath, OG_HEIGHT, OG_WIDTH } from "../src/og.ts";
 import * as m from "../src/paraglide/messages.js";
 import type { Dashboard, Manifest } from "../src/registry.ts";
-import { writeAtomic } from "./files.ts";
+import { pruneDirectory, writeAtomic } from "./files.ts";
 import { runConcurrently } from "./http.ts";
 import { loadOgFonts } from "./og/fonts.ts";
 import {
@@ -74,34 +74,6 @@ async function renderSignature(): Promise<string> {
       width: OG_WIDTH,
       height: OG_HEIGHT,
       modules: sources.map((bytes) => sha256(bytes)),
-    }),
-  );
-}
-
-async function pruneStaleOutputs(outputDir: string, expected: Set<string>): Promise<void> {
-  const entries = await readdir(outputDir, { recursive: true, withFileTypes: true }).catch(
-    () => [],
-  );
-  const staleFiles = entries
-    .filter((entry) => entry.isFile())
-    .map((entry) =>
-      join(entry.parentPath, entry.name)
-        .slice(outputDir.length + 1)
-        .replaceAll("\\", "/"),
-    )
-    .filter((relativePath) => !expected.has(relativePath));
-
-  await Promise.all(
-    staleFiles.map((relativePath) => rm(join(outputDir, relativePath), { force: true })),
-  );
-
-  const touchedDirs = new Set(
-    staleFiles.filter((file) => file.includes("/")).map((file) => dirname(file)),
-  );
-  await Promise.all(
-    [...touchedDirs].map(async (dir) => {
-      const remaining = await readdir(join(outputDir, dir)).catch(() => []);
-      if (!remaining.length) await rm(join(outputDir, dir), { recursive: true, force: true });
     }),
   );
 }
@@ -223,7 +195,10 @@ export async function buildOgImages(
     });
   }
 
-  await pruneStaleOutputs(outputDir, new Set(tasks.map((task) => task.relativePath)));
+  await Promise.all([
+    pruneDirectory(outputDir, new Set(tasks.map((task) => task.relativePath))),
+    pruneDirectory(cacheDir, new Set(tasks.map((task) => `${task.cacheKey}.png`))),
+  ]);
   if (manifestPath) {
     const orderedSizes = Object.fromEntries(
       [...sizes.entries()].sort(([a], [b]) => a.localeCompare(b)),

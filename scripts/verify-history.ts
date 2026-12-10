@@ -2,13 +2,44 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import process from "node:process";
 import { isDeepStrictEqual } from "node:util";
+import { compare } from "semver";
 import sources from "../registry/sources.json" with { type: "json" };
-import { validateSources } from "./config.ts";
-import type { Release, Source } from "./config.ts";
-import { sourceURL } from "./registry.ts";
+import { assertReleaseTransition, validateSources } from "./config.ts";
 
-function releasePin(source: Source, release: Release) {
-  return { sha256: release.sha256, url: sourceURL(source, release), icon: release.icon };
+/** Normalize historical git revisions that stored `releases[]` before switching to single `release`. */
+export function parseBaselineSources(input: unknown): ReturnType<typeof validateSources> {
+  if (typeof input === "object" && input !== null && "dashboards" in input) {
+    const raw = input as { dashboards?: unknown };
+    if (Array.isArray(raw.dashboards)) {
+      const normalized = {
+        ...input,
+        dashboards: raw.dashboards.map((entry: unknown) => {
+          if (
+            typeof entry === "object" &&
+            entry !== null &&
+            "releases" in entry &&
+            !("release" in entry)
+          ) {
+            const { releases, ...rest } = entry as Record<string, unknown>;
+            if (Array.isArray(releases) && releases.length > 0) {
+              const latest = releases.at(-1);
+              if (typeof latest === "object" && latest !== null) {
+                const {
+                  repository: _r,
+                  path: _p,
+                  ...cleanRelease
+                } = latest as Record<string, unknown>;
+                return { ...rest, release: cleanRelease };
+              }
+            }
+          }
+          return entry;
+        }),
+      };
+      return validateSources(normalized);
+    }
+  }
+  return validateSources(input);
 }
 
 export function verifyHistory(
@@ -29,14 +60,11 @@ export function verifyHistory(
       Date.parse(source.addedAt),
       `Published dashboard addedAt changed: ${source.id}`,
     );
-    for (const release of source.releases) {
+    assertReleaseTransition(source.release, next.release);
+    if (compare(next.release.version, source.release.version) === 0) {
       assert(
-        next.releases.some(
-          (candidate) =>
-            candidate.version === release.version &&
-            isDeepStrictEqual(releasePin(source, release), releasePin(next, candidate)),
-        ),
-        `Published release changed or removed: ${source.id}@${release.version}`,
+        isDeepStrictEqual(next.release.icon, source.release.icon),
+        `Published release icon changed without a version bump: ${source.id}@${next.release.version}`,
       );
     }
   }
@@ -52,7 +80,7 @@ if (import.meta.main) {
     const previous: unknown = JSON.parse(
       execFileSync("git", ["show", `${revision}:registry/sources.json`], { encoding: "utf8" }),
     );
-    verifyHistory(validateSources(previous), validateSources(sources));
+    verifyHistory(parseBaselineSources(previous), validateSources(sources));
     console.log(`Verified published dashboard history against ${revision}.`);
   }
 }

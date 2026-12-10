@@ -1,7 +1,7 @@
 import { join, resolve } from "node:path";
 import { authors } from "../src/authors.ts";
 import { cachedBinaryFile } from "./binary-cache.ts";
-import { writeAtomic } from "./files.ts";
+import { pruneDirectory, writeAtomic } from "./files.ts";
 import { runConcurrently } from "./http.ts";
 
 const root = resolve(import.meta.dirname, "..");
@@ -34,6 +34,8 @@ export async function buildAvatars(
     });
     await writeAtomic(join(output, author.file), bytes!);
   });
+  const expected = new Set(authors.map(({ file }) => file));
+  await Promise.all([pruneDirectory(cache, expected), pruneDirectory(output, expected)]);
 }
 
 if (import.meta.main) {

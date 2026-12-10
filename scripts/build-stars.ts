@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { z } from "zod";
 import type { Manifest } from "../src/registry.ts";
-import { writeAtomic } from "./files.ts";
+import { pruneDirectory, writeAtomic } from "./files.ts";
 
 const root = resolve(import.meta.dirname, "..");
 const maxAge = 86_400_000;
@@ -16,8 +16,9 @@ export async function buildStars(
   fetchUpstream: typeof fetch = fetch,
   now = Date.now(),
 ): Promise<Manifest["projectStars"]> {
+  const uniqueRepositories = [...new Set(repositories)];
   const entries = await Promise.all(
-    [...new Set(repositories)].map(async (repository) => {
+    uniqueRepositories.map(async (repository) => {
       const path = join(cache, `${repository}.json`);
       const cached = await readFile(path, "utf8")
         .then((text) => snapshot.parse(JSON.parse(text)))
@@ -48,6 +49,9 @@ export async function buildStars(
       });
       return [repository, stars] as const;
     }),
+  );
+  await pruneDirectory(cache, new Set(uniqueRepositories.map((repo) => `${repo}.json`))).catch(
+    () => {},
   );
   return Object.fromEntries(entries);
 }

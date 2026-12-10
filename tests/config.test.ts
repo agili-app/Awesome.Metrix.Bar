@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import sources from "../registry/sources.json";
-import { validateSources } from "../scripts/config.ts";
+import { assertReleaseTransition, validateSources } from "../scripts/config.ts";
 import type { Source } from "../scripts/config.ts";
 
 const validSources = validateSources(sources);
@@ -9,67 +9,82 @@ function source(): Source {
   return structuredClone(validSources.dashboards[0]!);
 }
 
-function withReleases(item: Source) {
+function withSource(item: Source) {
   return { ...sources, dashboards: [item] };
 }
 
 describe("source configuration", () => {
-  it("accepts a version increase while retaining older releases", () => {
+  it("accepts a single pinned latest release and valid version transitions", () => {
     const item = source();
-    item.releases.push({ commit: "b".repeat(40), version: "2.0.0", sha256: "b".repeat(64) });
-    expect(validateSources(withReleases(item)).dashboards[0]!.releases).toHaveLength(2);
+    const next = { commit: "b".repeat(40), version: "2.0.0", sha256: "b".repeat(64) };
+    expect(() => assertReleaseTransition(item.release, next)).not.toThrow();
+    expect(validateSources(withSource({ ...item, release: next })).dashboards[0]!.release).toEqual(
+      next,
+    );
   });
 
   it("rejects changed bytes at the same version", () => {
     const item = source();
-    item.releases.push({ ...item.releases[0]!, commit: "b".repeat(40), sha256: "b".repeat(64) });
-    expect(() => validateSources(withReleases(item))).toThrow("Same version has different bytes");
+    const next = { ...item.release, commit: "b".repeat(40), sha256: "b".repeat(64) };
+    expect(() => assertReleaseTransition(item.release, next)).toThrow(
+      "Same version has different bytes",
+    );
   });
 
   it("allows an unchanged file at a newer commit", () => {
     const item = source();
-    item.releases.push({ ...item.releases[0]!, commit: "b".repeat(40) });
-    expect(() => validateSources(withReleases(item))).not.toThrow();
+    const next = { ...item.release, commit: "b".repeat(40) };
+    expect(() => assertReleaseTransition(item.release, next)).not.toThrow();
   });
 
   it.each(["2.0.0+build.4", "2.0.0-beta.1+build.4"])("accepts strict SemVer %s", (version) => {
     const item = source();
-    item.releases.push({ commit: "b".repeat(40), version, sha256: "b".repeat(64) });
-    expect(() => validateSources(withReleases(item))).not.toThrow();
+    item.release = { commit: "b".repeat(40), version, sha256: "b".repeat(64) };
+    expect(() => validateSources(withSource(item))).not.toThrow();
   });
 
   it("requires a precedence increase when build metadata and bytes change", () => {
-    const item = source();
-    item.releases[0]!.version = "2.0.0+first";
-    item.releases.push({ commit: "b".repeat(40), version: "2.0.0+second", sha256: "b".repeat(64) });
-    expect(() => validateSources(withReleases(item))).toThrow("Same version has different bytes");
+    const previous = { commit: "a".repeat(40), version: "2.0.0+first", sha256: "a".repeat(64) };
+    const next = { commit: "b".repeat(40), version: "2.0.0+second", sha256: "b".repeat(64) };
+    expect(() => assertReleaseTransition(previous, next)).toThrow(
+      "Same version has different bytes",
+    );
   });
 
   it.each(["v1.0.0", "1.0", "1.0.0 ", " 1.0.0", "01.0.0", "1.0.0+"])(
-    "rejects non-strict SemVer %s in release history",
+    "rejects non-strict SemVer %s",
     (version) => {
       const item = source();
-      item.releases.push({ ...item.releases[0]!, version });
-      expect(() => validateSources(withReleases(item))).toThrow("Invalid SemVer");
+      item.release = { ...item.release, version };
+      expect(() => validateSources(withSource(item))).toThrow("Invalid SemVer");
     },
   );
 
   it("rejects a rollback, duplicate IDs, and unpinned refs", () => {
     const item = source();
-    item.releases.push({ ...item.releases[0]!, version: "0.1.0" });
-    expect(() => validateSources(withReleases(item))).toThrow("Version rollback");
+    expect(() =>
+      assertReleaseTransition(item.release, { ...item.release, version: "0.1.0" }),
+    ).toThrow("Version rollback");
     expect(() => validateSources({ ...sources, dashboards: [source(), source()] })).toThrow(
       "duplicate source id",
     );
     const unpinned = source();
-    unpinned.releases[0]!.commit = "main";
-    expect(() => validateSources(withReleases(unpinned))).toThrow("full commit");
+    unpinned.release.commit = "main";
+    expect(() => validateSources(withSource(unpinned))).toThrow("full commit");
   });
 
   it.each([
     { ...sources, tools: undefined },
-    { ...sources, dashboards: [{ ...source(), releases: [] }] },
-    { ...sources, dashboards: [{ ...source(), release: [] }] },
+    { ...sources, dashboards: [{ ...source(), release: undefined }] },
+    { ...sources, dashboards: [{ ...source(), releases: [source().release] }] },
+    {
+      ...sources,
+      dashboards: [{ ...source(), release: { ...source().release, path: "legacy.bar" } }],
+    },
+    {
+      ...sources,
+      dashboards: [{ ...source(), release: { ...source().release, repository: "a/b" } }],
+    },
     { ...sources, registry: { ...sources.registry, origin: "http://example.com" } },
     { ...sources, registry: { ...sources.registry, origin: "https://example.com/path" } },
     {
@@ -95,7 +110,7 @@ describe("source configuration", () => {
       alt: `Preview ${index}`,
     });
     expect(
-      validateSources(withReleases({ ...source(), previews: [] })).dashboards[0]!.previews,
+      validateSources(withSource({ ...source(), previews: [] })).dashboards[0]!.previews,
     ).toEqual([]);
     expect(
       validateSources({
@@ -105,7 +120,7 @@ describe("source configuration", () => {
     ).toEqual([{ url: "https://example.com/plain.png" }, makePreview(2)]);
     expect(() =>
       validateSources(
-        withReleases({
+        withSource({
           ...source(),
           previews: [
             {
@@ -131,7 +146,7 @@ describe("source configuration", () => {
     ).not.toThrow();
     expect(() =>
       validateSources(
-        withReleases({
+        withSource({
           ...source(),
           previews: Array.from({ length: 7 }, (_, index) => makePreview(index + 1)),
         }),
@@ -139,7 +154,7 @@ describe("source configuration", () => {
     ).toThrow();
     expect(() =>
       validateSources(
-        withReleases({
+        withSource({
           ...source(),
           previews: [makePreview(1), { url: makePreview(1).url, alt: "Duplicate" }],
         }),
@@ -147,7 +162,7 @@ describe("source configuration", () => {
     ).toThrow("Duplicate preview URL");
     expect(() =>
       validateSources(
-        withReleases({
+        withSource({
           ...source(),
           previews: [{ url: makePreview(1).url, darkUrl: makePreview(1).url }],
         }),
@@ -182,10 +197,10 @@ describe("source configuration", () => {
       validateSources({ ...sources, dashboards: [{ ...source(), addedAt: undefined }] }),
     ).toThrow();
     for (const addedAt of ["2026-11-30T09:36:33Z", "2026-11-30T17:36:33+08:00"]) {
-      expect(() => validateSources(withReleases({ ...source(), addedAt }))).not.toThrow();
+      expect(() => validateSources(withSource({ ...source(), addedAt }))).not.toThrow();
     }
     for (const addedAt of ["2026-11-30", "2026-11-30T09:36:33", "2026-02-30T00:00:00Z"]) {
-      expect(() => validateSources(withReleases({ ...source(), addedAt }))).toThrow();
+      expect(() => validateSources(withSource({ ...source(), addedAt }))).toThrow();
     }
   });
 });

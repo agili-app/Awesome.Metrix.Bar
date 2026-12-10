@@ -177,15 +177,18 @@ describe("OG image generation", () => {
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(JSON.parse(await readFile(dirs.manifestPath, "utf8"))).toEqual(expectedSizes);
 
-    // Removing dashboards and adding stale files prunes all stale outputs cleanly.
+    // Removing dashboards and adding stale files prunes all stale outputs and cache entries cleanly.
     await writeFile(join(dirs.outputDir, "stale.png"), "stale");
     await writeFile(join(dirs.outputDir, "dashboards/removed.png"), "stale");
+    await writeFile(join(dirs.cacheDir, "stale-cache.png"), "stale");
     const reduced = structuredClone(manifest);
     reduced.registry.dashboards = reduced.registry.dashboards.slice(0, 1);
     await buildOgImages(reduced, { ...dirs, fonts: [] });
 
     expect(await readdir(dirs.outputDir)).not.toContain("stale.png");
     expect(await readdir(join(dirs.outputDir, "dashboards"))).toEqual(["with-preview.png"]);
+    expect(await readdir(dirs.cacheDir)).toHaveLength(locales.length + 1);
+    expect(await readdir(dirs.cacheDir)).not.toContain("stale-cache.png");
     const reducedSizes = JSON.parse(await readFile(dirs.manifestPath, "utf8")) as Record<
       string,
       number
@@ -218,11 +221,13 @@ describe("OG image generation", () => {
     expect(first).toHaveLength(1);
     expect(new Uint8Array(await first[0]!.data())).toEqual(fontBytes);
     expect(upstream).toHaveBeenCalledTimes(2);
+    await writeFile(join(fontCacheDir, "obsolete.woff2"), "stale");
 
-    // Within TTL, neither the CSS stylesheet nor the immutable woff2 hits upstream again.
+    // Within TTL, neither the CSS stylesheet nor the immutable woff2 hits upstream again, and stale fonts are pruned.
     const cached = await loadOgFonts(fontCacheDir, upstream);
     expect(new Uint8Array(await cached[0]!.data())).toEqual(fontBytes);
     expect(upstream).toHaveBeenCalledTimes(2);
+    expect(await readdir(fontCacheDir)).not.toContain("obsolete.woff2");
 
     // After TTL expires, CSS refresh errors fall back to cache and immutable woff2 stays cached.
     upstream.mockRejectedValue(new Error("offline"));

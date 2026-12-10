@@ -1,14 +1,14 @@
 import { readFile } from "node:fs/promises";
-import { join, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
 import { rankDashboards } from "../src/catalog.ts";
 import { INDEX_PATH } from "../src/registry.ts";
-import type { Asset, Dashboard, Manifest, Registry } from "../src/registry.ts";
+import type { Asset, Manifest, Registry } from "../src/registry.ts";
 import { buildSearchDocuments } from "../src/search.ts";
 import { completeEntry, sha256, sourceURL, validateRegistry } from "./registry.ts";
 import { validateSources } from "./config.ts";
-import { download } from "./download.ts";
+import { cacheDir, download } from "./download.ts";
 import { parseBar } from "./parse-bar.ts";
-import { writeAtomic } from "./files.ts";
+import { pruneDirectory, writeAtomic } from "./files.ts";
 import { buildPreviews } from "./build-previews.ts";
 import { buildStars } from "./build-stars.ts";
 import { loadDashboardDescriptions } from "./descriptions.ts";
@@ -24,48 +24,50 @@ export async function buildRegistry(
   descriptionsDir = generated === join(root, ".generated")
     ? join(root, "registry/descriptions")
     : undefined,
+  downloadsDir = join(cacheDir, "downloads"),
+  pruneDownloads = generated === join(root, ".generated"),
 ): Promise<Manifest> {
   const config = validateSources(input);
   const [builder, schema] = await Promise.all([
-    download(config.tools.builder, "mjs"),
-    download(config.tools.schema, "json"),
+    download(config.tools.builder, "mjs", downloadsDir),
+    download(config.tools.schema, "json", downloadsDir),
   ]);
   const parsedSchema = JSON.parse(schema.bytes.toString()) as object;
   const resources: Record<string, Asset> = {};
+  const activeDownloads = new Set<string>([basename(builder.path), basename(schema.path)]);
   const dashboards = await Promise.all(
     config.dashboards.map(async (source) => {
-      let latest: Dashboard | undefined;
-      // Parse historical releases too: their immutable URLs must survive future deployments.
-      for (const release of source.releases) {
-        const { bytes } = await download(
-          { url: sourceURL(source, release), sha256: release.sha256 },
-          "bar",
-        );
-        const entry = completeEntry(
-          await parseBar(builder.path, bytes, release.path ?? source.path, source.id),
-          source,
-          release,
-        );
-        resources[`/dashboards/${entry.file}`] = {
-          url: sourceURL(source, release),
-          sha256: entry.sha256,
-          contentType: "application/octet-stream",
-        };
-        if (entry.icon && /^(?:https?:|\/\/)/i.test(entry.icon)) {
-          const icon = release.icon;
-          if (!icon || icon.url !== entry.icon) {
-            throw new Error(
-              `Remote icon needs a pinned release.icon (url, sha256, contentType): ${source.id}`,
-            );
-          }
-          await download(icon, "icon");
-          const path = `/dashboards/icons/${icon.sha256}`;
-          resources[path] = icon;
-          entry.icon = new URL(path, config.registry.origin).href;
+      const { release } = source;
+      const { bytes } = await download(
+        { url: sourceURL(source, release), sha256: release.sha256 },
+        "bar",
+        downloadsDir,
+      );
+      activeDownloads.add(`${release.sha256}.bar`);
+      const entry = completeEntry(
+        await parseBar(builder.path, bytes, source.path, source.id),
+        source,
+        release,
+      );
+      resources[`/dashboards/${entry.file}`] = {
+        url: sourceURL(source, release),
+        sha256: entry.sha256,
+        contentType: "application/octet-stream",
+      };
+      if (entry.icon && /^(?:https?:|\/\/)/i.test(entry.icon)) {
+        const icon = release.icon;
+        if (!icon || icon.url !== entry.icon) {
+          throw new Error(
+            `Remote icon needs a pinned release.icon (url, sha256, contentType): ${source.id}`,
+          );
         }
-        latest = entry;
+        await download(icon, "icon", downloadsDir);
+        activeDownloads.add(`${icon.sha256}.icon`);
+        const path = `/dashboards/icons/${icon.sha256}`;
+        resources[path] = icon;
+        entry.icon = new URL(path, config.registry.origin).href;
       }
-      return latest!;
+      return entry;
     }),
   );
   const dashboardRepositories = Object.fromEntries(
@@ -76,9 +78,19 @@ export async function buildRegistry(
       .map(({ id, addedAt }) => [id, new Date(Date.parse(addedAt)).toISOString()] as const)
       .sort(([a], [b]) => a.localeCompare(b)),
   );
+  const isDefaultBuild = generated === join(root, ".generated");
+  const previewsCacheDir = isDefaultBuild
+    ? join(cacheDir, "previews")
+    : join(generated, "previews-cache");
+  const starsCacheDir = isDefaultBuild
+    ? join(cacheDir, "projects")
+    : join(generated, "projects-cache");
   const [dashboardPreviews, projectStars, dashboardDescriptions] = await Promise.all([
-    buildPreviews(config.dashboards, previewsDir),
-    buildStars(config.dashboards.map(({ repository }) => repository)),
+    buildPreviews(config.dashboards, previewsDir, previewsCacheDir),
+    buildStars(
+      config.dashboards.map(({ repository }) => repository),
+      starsCacheDir,
+    ),
     descriptionsDir ? loadDashboardDescriptions(config.dashboards, descriptionsDir) : {},
   ]);
   const registry: Registry = {
@@ -107,6 +119,7 @@ export async function buildRegistry(
       join(generated, "search.json"),
       `${JSON.stringify(buildSearchDocuments(manifest))}\n`,
     ),
+    pruneDownloads ? pruneDirectory(downloadsDir, activeDownloads) : Promise.resolve(),
   ]);
   return manifest;
 }

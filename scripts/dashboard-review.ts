@@ -121,17 +121,8 @@ export interface ExtractedCandidate {
   compareUrl: string;
 }
 
-function encodePath(path: string): string {
-  return path.split("/").map(encodeURIComponent).join("/");
-}
-
 function compareURL(source: Source, previous: Release, next: Release): string {
-  const prevRepo = previous.repository ?? source.repository;
-  const nextRepo = next.repository ?? source.repository;
-  if (prevRepo === nextRepo) {
-    return `https://github.com/${nextRepo}/compare/${previous.commit}...${next.commit}`;
-  }
-  return `https://github.com/${nextRepo}/blob/${next.commit}/${encodePath(next.path ?? source.path)}`;
+  return `https://github.com/${source.repository}/compare/${previous.commit}...${next.commit}`;
 }
 
 export function extractCandidates(
@@ -150,18 +141,12 @@ export function extractCandidates(
     if (!prior) {
       throw new Error(`Unexpected new dashboard during automated update: ${dashboard.id}`);
     }
-    if (dashboard.releases.length === prior.releases.length) continue;
-    const added = dashboard.releases.slice(prior.releases.length);
-    if (added.length !== 1) {
-      throw new Error(`Expected exactly 1 new release for ${dashboard.id}, found ${added.length}`);
-    }
-    const previousRelease = prior.releases.at(-1)!;
-    const nextRelease = added[0]!;
+    if (isDeepStrictEqual(prior.release, dashboard.release)) continue;
     candidates.push({
       source: dashboard,
-      previous: previousRelease,
-      next: nextRelease,
-      compareUrl: compareURL(dashboard, previousRelease, nextRelease),
+      previous: prior.release,
+      next: dashboard.release,
+      compareUrl: compareURL(dashboard, prior.release, dashboard.release),
     });
   }
 
@@ -493,13 +478,12 @@ export function applyApprovedUpdates(
     if (!dashboard) {
       throw new Error(`Approved dashboard missing from base sources: ${candidate.id}`);
     }
-    const currentLatest = dashboard.releases.at(-1);
-    if (!isDeepStrictEqual(currentLatest, approved.previous)) {
+    if (!isDeepStrictEqual(dashboard.release, approved.previous)) {
       throw new Error(
-        `Base sources drifted for ${candidate.id}: expected latest ${approved.previous.version} (${approved.previous.sha256}), found ${currentLatest?.version ?? "none"} (${currentLatest?.sha256 ?? "none"})`,
+        `Base sources drifted for ${candidate.id}: expected latest ${approved.previous.version} (${approved.previous.sha256}), found ${dashboard.release.version} (${dashboard.release.sha256})`,
       );
     }
-    dashboard.releases.push(structuredClone(approved.next));
+    dashboard.release = structuredClone(approved.next);
     appliedIds.push(candidate.id);
   }
 

@@ -218,11 +218,13 @@ describe("optional preview publishing", () => {
     );
     expect(fallback.demo).toHaveLength(1);
 
-    // Removing previews cleans stale output files.
+    // Removing previews cleans stale output and cache files.
     await writeFile(join(output, "stale.png"), "old");
+    await writeFile(join(cache, "stale.img"), "old");
     const empty = await buildPreviews([{ id: "demo" }], output, cache, upstream);
     expect(empty).toEqual({});
     expect(await readdir(output)).toEqual([]);
+    expect(await readdir(cache)).toEqual([]);
   });
 
   it("publishes dark and localized preview variants and skips missing optional variants cleanly", async () => {
