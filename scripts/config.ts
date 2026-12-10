@@ -158,6 +158,9 @@ const sources = z.strictObject({
   }),
 });
 
+export const idSchema = id;
+export const digestSchema = digest;
+export const releaseSchema = release;
 export type Pin = z.infer<typeof pin>;
 export type Preview = z.infer<typeof preview>;
 export type Release = z.infer<typeof release>;
