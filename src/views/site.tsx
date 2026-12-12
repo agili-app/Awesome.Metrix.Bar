@@ -13,7 +13,7 @@ import "./site.css";
 
 export const pageContainer = container({
   width: "full",
-  maxWidth: "1200px",
+  maxWidth: "1320px",
   px: { base: "5", md: "8" },
 });
 
@@ -21,14 +21,11 @@ export function Site({
   manifest,
   locale,
   path = "/",
-  tone,
   children,
 }: {
   manifest: Manifest;
   locale: Locale;
   path?: string;
-  /** `main` paints the header with the hero band so a full-bleed hero can continue it. */
-  tone?: "main";
   children: ReactNode;
 }) {
   const homePath = localePath("/", locale);
@@ -73,12 +70,12 @@ export function Site({
       >
         {m.skip_content({}, { locale })}
       </a>
-      <header className={tone === "main" ? css({ bg: "bg.main" }) : undefined}>
+      <header className={css({ borderBottomWidth: "thin", borderColor: "border.ink" })}>
         <nav
           className={cx(
             pageContainer,
-            flex({ align: "center", justify: "space-between", gap: "4", wrap: "wrap" }),
-            css({ py: { base: "5", md: "6" } }),
+            flex({ align: "center", justify: "space-between", gap: "2", wrap: "wrap" }),
+            css({ position: "relative", py: { base: "3", md: "4" } }),
           )}
           aria-label={m.main_navigation({}, { locale })}
         >
@@ -87,9 +84,9 @@ export function Site({
               display: "inline-flex",
               alignItems: "center",
               gap: "2.5",
-              fontWeight: "bold",
-              fontSize: "lg",
-              letterSpacing: "tight",
+              fontWeight: "extrabold",
+              fontSize: { base: "lg", sm: "xl" },
+              letterSpacing: "-0.045em",
             })}
             href={homePath}
             data-prefetch
@@ -97,12 +94,9 @@ export function Site({
             <span
               aria-hidden="true"
               className={css({
-                width: "3.5",
-                height: "3.5",
+                width: "5",
+                height: "5",
                 bg: "accent",
-                borderWidth: "thick",
-                borderColor: "border.ink",
-                rounded: "sm",
                 flexShrink: "0",
               })}
             />
@@ -114,9 +108,9 @@ export function Site({
               flexWrap: "wrap",
               width: { base: "full", sm: "auto" },
               alignItems: "center",
-              gap: { base: "4", md: "6" },
+              gap: { base: "2.5", md: "5" },
               listStyle: "none",
-              fontSize: "sm",
+              fontSize: { base: "xs", sm: "sm" },
               fontWeight: "medium",
               "& > li > a": {
                 display: "inline-flex",
@@ -124,10 +118,10 @@ export function Site({
                 gap: "1",
                 minHeight: "8",
                 whiteSpace: "nowrap",
-                color: "fg.muted",
+                color: "fg",
                 transitionProperty: "color",
                 transitionDuration: "fast",
-                _hover: { color: "fg" },
+                _hover: { color: "accent" },
               },
             })}
           >
@@ -141,10 +135,16 @@ export function Site({
                 Metrix.Bar <ExternalArrow />
               </a>
             </li>
-            <li>
+            <li
+              className={css({
+                position: { base: "absolute", sm: "static" },
+                top: "3",
+                right: "14",
+              })}
+            >
               <CommandSearchTrigger data={searchData} />
             </li>
-            <li>
+            <li className={css({ ml: { base: "auto", sm: "0" } })}>
               <a
                 href="https://github.com/agili-app/Awesome.Metrix.Bar"
                 aria-label={githubLabel}
@@ -167,7 +167,13 @@ export function Site({
                 <TelegramIcon />
               </a>
             </li>
-            <li className={css({ marginLeft: "auto" })}>
+            <li
+              className={css({
+                position: { base: "absolute", sm: "static" },
+                top: "3",
+                right: "5",
+              })}
+            >
               <LanguagePicker locale={locale} path={path} />
             </li>
           </ul>

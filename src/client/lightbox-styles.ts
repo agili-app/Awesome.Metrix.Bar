@@ -16,7 +16,7 @@ export const contentStyle = css({
   w: "min(64rem, calc(100vw - 1.5rem))",
   h: "fit-content",
   maxH: "calc(100dvh - 1.5rem)",
-  layerStyle: "offShadow",
+  layerStyle: "card",
   p: "0",
   gap: "0",
   color: "fg",
@@ -110,7 +110,7 @@ export const stageImageStyle = css({
   w: "auto",
   h: "auto",
   objectFit: "contain",
-  rounded: "lg",
+  rounded: "control",
 });
 
 export const footerStyle = css({
@@ -147,7 +147,7 @@ export const thumbButtonStyle = css({
   bg: "bg.muted",
   borderWidth: "2px",
   borderColor: "border",
-  rounded: "md",
+  rounded: "control",
   cursor: "pointer",
   overflow: "hidden",
   transitionProperty: "background-color, border-color",

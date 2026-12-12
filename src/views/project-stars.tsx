@@ -26,14 +26,8 @@ export function ProjectStars({
           flexShrink: "0",
           minHeight: "6",
           color: "fg",
-          rounded: "sm",
-          _hover: { "& rect": { fill: "token(colors.bg.muted)" } },
-          "& rect": { fill: "token(colors.bg.surface)", stroke: "token(colors.border)" },
-          "& path": {
-            fill: "token(colors.accent)",
-            stroke: "token(colors.accent.emphasis)",
-            strokeWidth: "1px",
-          },
+          _hover: { color: "accent" },
+          "& path": { fill: "currentColor" },
           "& text": {
             fill: "currentColor",
             fontFamily: "mono",
@@ -53,7 +47,6 @@ export function ProjectStars({
         aria-hidden="true"
         focusable="false"
       >
-        <rect x={0.5} y={0.5} width={width - 1} height={23} rx={4} />
         <path d="m14 4 2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7Z" />
         <text x={(28 + width) / 2} y={16} textAnchor="middle">
           {value}

@@ -1,6 +1,6 @@
 import { css, cx } from "../../styled-system/css";
 import { hstack } from "../../styled-system/patterns";
-import { badge, button, card, textLink } from "../../styled-system/recipes";
+import { button, card, textLink } from "../../styled-system/recipes";
 import { dashboardLinks, dashboardSummary } from "../catalog.ts";
 import { normalizeCategory } from "../catalog-controls.ts";
 import { dashboardPath, type Locale } from "../i18n.ts";
@@ -37,9 +37,12 @@ export function DashboardCard({
       data-stars={stars === null ? "" : String(stars)}
       data-default-order={defaultOrder}
     >
+      <DashboardPreviewCover dashboard={dashboard} manifest={manifest} locale={locale} />
       <div className={classes.header}>
         <div className={hstack({ gap: "3", minWidth: "0" })}>
-          <DashboardIcon dashboard={dashboard} manifest={manifest} />
+          {!!manifest.dashboardPreviews[dashboard.id]?.length && (
+            <DashboardIcon dashboard={dashboard} manifest={manifest} />
+          )}
           <div className={css({ minWidth: "0" })}>
             <h3 className={classes.title}>
               <a href={detailHref} data-prefetch>
@@ -54,24 +57,15 @@ export function DashboardCard({
                 </>
               )}
               v{dashboard.version}
+              {dashboard.category && <> · {dashboard.category}</>}
             </p>
           </div>
         </div>
-        {repository && (
-          <ProjectStars
-            repository={repository}
-            stars={manifest.projectStars[repository] ?? null}
-            locale={locale}
-          />
-        )}
+        {repository && <ProjectStars repository={repository} stars={stars} locale={locale} />}
       </div>
       <p className={classes.body}>
         {dashboardSummary(dashboard, manifest, locale) ?? m.fallback_description({}, { locale })}
       </p>
-      <DashboardPreviewCover dashboard={dashboard} manifest={manifest} locale={locale} />
-      {dashboard.category && (
-        <small className={cx(badge(), css({ alignSelf: "start" }))}>{dashboard.category}</small>
-      )}
       <footer className={classes.footer}>
         <a
           className={textLink()}

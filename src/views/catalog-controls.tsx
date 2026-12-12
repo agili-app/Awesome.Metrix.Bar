@@ -24,10 +24,7 @@ import {
 } from "../catalog-controls.ts";
 import { CloseIcon, SearchIcon } from "./icons.tsx";
 
-const rootStyle = css({
-  display: "grid",
-  gap: "4",
-});
+const rootStyle = css({ display: "contents" });
 
 const topRowStyle = css({
   display: "flex",
@@ -39,7 +36,7 @@ const topRowStyle = css({
 
 const searchFieldStyle = css({
   position: "relative",
-  flex: "1 1 18rem",
+  flex: "1 1 14rem",
   minWidth: "0",
 });
 
@@ -67,9 +64,9 @@ const searchInputStyle = css({
   paddingInlineStart: "9",
   paddingInlineEnd: "9",
   py: "2",
-  rounded: "md",
+  rounded: "control",
   borderWidth: "thin",
-  borderColor: "border",
+  borderColor: "border.control",
   bg: "bg.surface",
   color: "fg",
   fontSize: "sm",
@@ -87,7 +84,7 @@ const clearButtonStyle = css({
   height: "7",
   p: "0",
   borderWidth: "0",
-  rounded: "sm",
+  rounded: "control",
   bg: "transparent",
   color: "fg.muted",
   cursor: "pointer",
@@ -96,47 +93,45 @@ const clearButtonStyle = css({
 
 const categoryGroupStyle = css({
   display: "flex",
-  flexWrap: "wrap",
+  flexWrap: { base: "nowrap", md: "wrap" },
+  overflowX: { base: "auto", md: "visible" },
   alignItems: "center",
-  gap: "2",
+  columnGap: { base: "4", md: "5" },
+  rowGap: "1",
+  gridColumn: "1 / -1",
   paddingInlineStart: "0",
   minWidth: "0",
 });
 
 const categoryToggleStyle = css({
   marginInlineStart: "0",
+  flexShrink: "0",
+  _focusVisible: { outlineOffset: "-2px" },
   height: "auto",
   minHeight: "9",
-  px: "3",
-  py: "1.5",
-  gap: "2",
-  rounded: "md",
-  borderWidth: "thin",
-  bg: "bg.surface",
-  color: "fg",
-  fontFamily: "mono",
-  fontSize: "xs",
-  fontWeight: "medium",
+  p: "0",
+  gap: "1.5",
+  rounded: "control",
+  borderWidth: "0",
+  bg: "transparent",
+  color: "fg.muted",
+  fontSize: "sm",
+  fontWeight: "semibold",
   lineHeight: "1.4",
-  _hover: { bg: "bg.muted" },
-  "&[data-empty]:not([data-pressed])": { opacity: "0.55" },
+  _hover: { color: "fg", bg: "transparent" },
+  "&[data-empty]:not([data-pressed])": { color: "fg.subtle" },
   "&[data-pressed], &[data-pressed]:hover": {
-    bg: "accent",
-    color: "fg.onAccent",
-    borderColor: "border.ink",
-    fontWeight: "semibold",
+    bg: "transparent",
+    color: "fg",
+    boxShadow: "inset 0 -3px token(colors.accent)",
   },
 });
 
-const countIdleStyle = css({
+const countStyle = css({
   fontVariantNumeric: "tabular-nums",
-  color: "fg.muted",
-});
-
-const countPressedStyle = css({
-  fontVariantNumeric: "tabular-nums",
-  color: "fg.onAccent",
-  opacity: "0.8",
+  fontSize: "xs",
+  color: "fg.subtle",
+  fontWeight: "normal",
 });
 
 const sortFieldStyle = css({
@@ -160,7 +155,7 @@ const sortTriggerStyle = css({
   minHeight: "10",
   px: "3",
   py: "2",
-  rounded: "md",
+  rounded: "control",
   bg: "bg.surface",
   color: "fg",
   fontSize: "xs",
@@ -168,9 +163,11 @@ const sortTriggerStyle = css({
   flex: { base: "1", sm: "0 0 auto" },
   width: { base: "full", sm: "auto" },
   minWidth: { sm: "56" },
+  borderColor: "border.control",
 });
 
 const emptyStateStyle = css({
+  gridColumn: "1 / -1",
   layerStyle: "card",
   p: { base: "8", md: "10" },
   mt: "2",
@@ -279,7 +276,6 @@ export function CatalogControls({
         className={categoryGroupStyle}
       >
         {data.categories.map((option) => {
-          const isPressed = option.value === category;
           const count = categoryCounts ? (categoryCounts.get(option.value) ?? 0) : option.count;
           return (
             <Toggle
@@ -289,7 +285,7 @@ export function CatalogControls({
               className={categoryToggleStyle}
             >
               <span>{option.label}</span>
-              <span aria-hidden="true" className={isPressed ? countPressedStyle : countIdleStyle}>
+              <span aria-hidden="true" className={countStyle}>
                 {count}
               </span>
             </Toggle>

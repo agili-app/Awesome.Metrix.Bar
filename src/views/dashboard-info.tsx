@@ -17,7 +17,7 @@ export function DashboardInfo({
 }) {
   return (
     <aside
-      className={css({ layerStyle: "card", p: "6", minWidth: "0" })}
+      className={css({ layerStyle: "placard", pt: "4", minWidth: "0" })}
       aria-labelledby="dashboard-details"
     >
       <h2 id="dashboard-details" className={css({ textStyle: "heading", mb: "5" })}>

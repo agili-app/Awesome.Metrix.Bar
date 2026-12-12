@@ -1,9 +1,11 @@
 import { defineTokens } from "@pandacss/dev";
 
-// Primitive additions on top of @pandacss/preset-panda, taken from the panda-css.com theme.
 export const tokens = defineTokens({
   colors: {
-    ink: { value: "#111" },
+    ink: { value: "#0a0a0a" },
+    paper: { value: "#f2f2ef" },
+    vermilion: { value: "#cb3025" },
+    coral: { value: "#ff7062" },
     blackAlpha: {
       50: { value: "rgba(0, 0, 0, 0.04)" },
       100: { value: "rgba(0, 0, 0, 0.06)" },
@@ -34,6 +36,6 @@ export const tokens = defineTokens({
     thick: { value: "3px" },
   },
   radii: {
-    control: { value: "13px" },
+    control: { value: "0px" },
   },
 });

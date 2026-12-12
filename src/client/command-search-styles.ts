@@ -18,7 +18,7 @@ export const contentStyle = css({
   my: "0",
   w: "min(40rem, calc(100vw - 1.5rem))",
   maxH: "min(36rem, calc(100dvh - 2rem))",
-  layerStyle: "offShadow",
+  layerStyle: "card",
   p: "0",
   gap: "0",
   color: "fg",
@@ -88,7 +88,7 @@ export const clearButtonStyle = css({
   height: "7",
   p: "0",
   borderWidth: "0",
-  rounded: "sm",
+  rounded: "control",
   bg: "transparent",
   color: "fg.muted",
   cursor: "pointer",
@@ -132,14 +132,16 @@ export const itemStyle = css({
   alignItems: "center",
   gap: "3",
   px: "3",
-  py: "2.5",
-  rounded: "md",
+  py: "2",
+  rounded: "control",
   color: "fg",
   textDecoration: "none",
   cursor: "pointer",
   minWidth: "0",
   "&[data-highlighted]": {
     bg: "accent.subtle",
+    outline: "1px solid token(colors.accent)",
+    outlineOffset: "-1px",
     "& [data-command-enter]": { opacity: "1" },
   },
 });
@@ -153,7 +155,7 @@ export const itemIconStyle = css({
   p: "1",
   borderWidth: "thin",
   borderColor: "border",
-  rounded: "md",
+  rounded: "control",
 });
 
 export const itemFallbackIconStyle = css({
@@ -167,7 +169,7 @@ export const itemFallbackIconStyle = css({
   color: "fg.muted",
   borderWidth: "thin",
   borderColor: "border",
-  rounded: "md",
+  rounded: "control",
   fontFamily: "mono",
   fontSize: "xs",
   fontWeight: "semibold",
@@ -222,8 +224,8 @@ export const catalogActionStyle = css({
   justifyContent: "space-between",
   gap: "3",
   px: "3",
-  py: "2.5",
-  rounded: "md",
+  py: "2",
+  rounded: "control",
   color: "fg",
   fontSize: "sm",
   fontWeight: "medium",
@@ -231,5 +233,7 @@ export const catalogActionStyle = css({
   cursor: "pointer",
   "&[data-highlighted]": {
     bg: "accent.subtle",
+    outline: "1px solid token(colors.accent)",
+    outlineOffset: "-1px",
   },
 });

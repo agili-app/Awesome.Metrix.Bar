@@ -2,11 +2,11 @@ import { container, image, text, type Declarations, type Node } from "takumi-js/
 
 // Light palette resolved from theme/tokens.ts and theme/semantic-tokens.ts (DESIGN.md).
 export const COLORS = {
-  bgMain: "#fde047",
-  accent: "#facc15",
-  accentWash: "#fef9c3",
-  ink: "#111111",
-  headline: "#000000",
+  bgMain: "#ffffff",
+  accent: "#cb3025",
+  accentWash: "#f2f2ef",
+  ink: "#0a0a0a",
+  headline: "#0a0a0a",
   surface: "#ffffff",
   bgSubtle: "#fafafa",
   bgMuted: "#f5f5f5",
@@ -17,7 +17,7 @@ export const COLORS = {
 } as const;
 
 export const STAR_ICON = new TextEncoder().encode(
-  '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"><path fill="#facc15" stroke="#ca8a04" stroke-width="1.5" stroke-linejoin="round" d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9Z"/></svg>',
+  '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"><path fill="#cb3025" stroke="#cb3025" stroke-width="1.5" stroke-linejoin="round" d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9Z"/></svg>',
 );
 
 const PREVIEW_SCRIM = [
@@ -53,8 +53,7 @@ export function badge(
       alignSelf: "flex-start",
       padding: compact ? "5px 12px" : "7px 15px",
       backgroundColor: COLORS.accentWash,
-      border: `2px solid ${COLORS.ink}`,
-      borderRadius: 8,
+      borderLeft: `5px solid ${COLORS.accent}`,
       flexShrink: 0,
     },
   );
@@ -65,7 +64,6 @@ export function chip(children: Node[], style?: Declarations): Node {
     padding: "6px 12px",
     backgroundColor: COLORS.surface,
     border: `1px solid ${COLORS.border}`,
-    borderRadius: 8,
     ...style,
   });
 }
@@ -118,8 +116,6 @@ export function ogCardFrame({
           width: 20,
           height: 20,
           backgroundColor: COLORS.accent,
-          border: `3px solid ${COLORS.ink}`,
-          borderRadius: 5,
           flexShrink: 0,
         },
       }),
@@ -174,9 +170,8 @@ export function ogCardFrame({
           width: "100%",
           height: "100%",
           backgroundColor: COLORS.surface,
-          border: `3px solid ${COLORS.ink}`,
-          borderRadius: 16,
-          boxShadow: `10px 10px 0px ${COLORS.ink}`,
+          borderTop: `10px solid ${COLORS.accent}`,
+          borderBottom: `3px solid ${COLORS.ink}`,
           overflow: "hidden",
         },
         children: [...background, foreground],

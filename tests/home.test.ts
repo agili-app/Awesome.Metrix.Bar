@@ -200,7 +200,12 @@ describe("catalog and dashboard pages", () => {
       sha256: "a".repeat(64),
       contentType: "image/svg+xml",
     };
-    expect(renderCard(dashboard, custom)).toContain('src="/dashboards/icons/pinned"');
+    delete custom.dashboardPreviews[dashboard.id];
+    const card = load(renderCard(dashboard, custom));
+    const cover = card('img[src="/dashboards/icons/pinned"]');
+    expect(cover).toHaveLength(1);
+    expect(cover.closest("a").attr("href")).toBe(dashboardPath(dashboard.id));
+    expect(card("[data-preview-trigger]")).toHaveLength(0);
   });
 
   it("renders theme-aware and localized previews on detail pages and first preview cover on catalog cards", () => {

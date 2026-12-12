@@ -1,7 +1,7 @@
 import { css, cx } from "../../styled-system/css";
 import { badge } from "../../styled-system/recipes";
-import { dashboardPreviews } from "../catalog.ts";
-import type { Locale } from "../i18n.ts";
+import { dashboardIcon, dashboardPreviews } from "../catalog.ts";
+import { dashboardPath, type Locale } from "../i18n.ts";
 import * as m from "../paraglide/messages.js";
 import type { PreviewLightboxLabels, PreviewSlide } from "../preview-lightbox.ts";
 import type { Dashboard, Manifest } from "../registry.ts";
@@ -46,7 +46,6 @@ const containImage = css({
   w: "auto",
   h: "auto",
   objectFit: "contain",
-  rounded: "md",
 });
 
 function PreviewPicture({
@@ -111,6 +110,17 @@ export function previewLabelsAttribute(locale: Locale): string {
   return JSON.stringify(labels);
 }
 
+const coverStyle = css({
+  position: "relative",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  h: "clamp(15rem, 20vw, 18rem)",
+  p: "4",
+  bg: "bg.muted",
+  overflow: "hidden",
+});
+
 export function DashboardPreviewCover({
   dashboard,
   manifest,
@@ -122,7 +132,34 @@ export function DashboardPreviewCover({
 }) {
   const slides = previewSlides(dashboard, manifest, locale);
   const first = slides[0];
-  if (!first) return null;
+  if (!first) {
+    const icon = dashboardIcon(dashboard.icon, manifest);
+    return (
+      <a
+        href={dashboardPath(dashboard.id, locale)}
+        data-prefetch
+        aria-label={m.view_details({ name: dashboard.name }, { locale })}
+        className={cx(coverStyle, css({ _hover: { bg: "bg.muted.hover" } }))}
+      >
+        {icon ? (
+          <img
+            className={css({
+              width: "24",
+              height: "24",
+              objectFit: "contain",
+              p: "3",
+              bg: "white",
+            })}
+            src={icon}
+            alt=""
+            loading="lazy"
+          />
+        ) : (
+          <span className={css({ textStyle: "display" })}>{dashboard.name.slice(0, 2)}</span>
+        )}
+      </a>
+    );
+  }
   return (
     <a
       href={first.src}
@@ -134,18 +171,8 @@ export function DashboardPreviewCover({
       aria-label={m.open_preview({ label: first.alt }, { locale })}
       className={cx(
         "dashboard-preview-cover",
+        coverStyle,
         css({
-          position: "relative",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          h: "48",
-          p: "3",
-          bg: "bg.muted",
-          borderWidth: "thin",
-          borderColor: "border",
-          rounded: "lg",
-          overflow: "hidden",
           cursor: "zoom-in",
           transitionProperty: "background-color",
           transitionDuration: "fast",
@@ -221,9 +248,6 @@ export function DashboardPreviews({
                 h: "full",
                 p: "3",
                 bg: "bg.muted",
-                borderWidth: "thin",
-                borderColor: "border",
-                rounded: "lg",
                 cursor: "zoom-in",
                 transitionProperty: "background-color",
                 transitionDuration: "fast",

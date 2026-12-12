@@ -17,9 +17,6 @@ const colors: Token[] = [
   "colors.bg.muted.hover",
   "colors.bg.surface",
   "colors.bg.inverted",
-  "colors.bg.main",
-  "colors.bg.emphasized",
-  "colors.bg.emphasized.hover",
   "colors.bg.overlay",
   "colors.fg",
   "colors.fg.muted",
@@ -36,6 +33,7 @@ const colors: Token[] = [
   "colors.border",
   "colors.border.muted",
   "colors.border.ink",
+  "colors.border.control",
   "colors.danger",
   "colors.focusRing",
 ];

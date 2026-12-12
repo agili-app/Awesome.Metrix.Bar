@@ -1,7 +1,7 @@
 import { Field, FieldLabel } from "@ui-sdk/react/field";
 import { Input } from "@ui-sdk/react/input";
 import { css, cx } from "../../styled-system/css";
-import { flex, grid } from "../../styled-system/patterns";
+import { flex } from "../../styled-system/patterns";
 import { button } from "../../styled-system/recipes";
 import { catalogCategories, sortedDashboards } from "../catalog.ts";
 import { ALL_CATEGORY, type CatalogControlsData } from "../catalog-controls.ts";
@@ -59,134 +59,178 @@ export function Home({ manifest, locale = baseLocale }: { manifest: Manifest; lo
   const dashboards = sortedDashboards(manifest);
   const controlsData = buildControlsData(manifest, locale);
   return (
-    <Site manifest={manifest} locale={locale} tone="main">
-      <section className={css({ bg: "bg.main" })} aria-labelledby="intro">
-        <div
-          className={cx(
-            pageContainer,
-            css({
-              display: "grid",
-              gridTemplateColumns: {
-                base: "minmax(0, 1fr)",
-                lg: "minmax(0, 1.2fr) minmax(0, 1fr)",
-              },
-              alignItems: "center",
-              gap: { base: "10", lg: "16" },
-              pt: { base: "8", md: "14" },
-              pb: { base: "16", md: "24" },
-            }),
-          )}
+    <Site manifest={manifest} locale={locale}>
+      <div className={pageContainer}>
+        <section
+          className={css({
+            display: "grid",
+            gridTemplateColumns: { base: "minmax(0, 1fr)", lg: "minmax(0, 1.32fr) minmax(0, 1fr)" },
+            alignItems: "center",
+            gap: "10",
+            py: { base: "6", md: "10" },
+          })}
+          aria-labelledby="intro"
         >
-          <header className={grid({ gap: "6", minWidth: "0" })}>
-            <p className={css({ textStyle: "eyebrow", color: "fg.muted" })}>
-              {m.hero_eyebrow({}, { locale })}
-            </p>
+          <header className={css({ minWidth: "0" })}>
             <h1 id="intro" className={css({ textStyle: "display", color: "fg.headline" })}>
               {m.hero_heading({}, { locale })}
             </h1>
-            <p className={css({ textStyle: "lead", maxWidth: "42rem" })}>
+            <p
+              className={css({ textStyle: "lead", mt: "4", maxWidth: "36rem", color: "fg.muted" })}
+            >
               {m.hero_description({}, { locale })}
             </p>
+            <div className={flex({ gap: "3", wrap: "wrap", mt: "5", align: "start" })}>
+              <ActionLink
+                className={cx(
+                  button(),
+                  css({
+                    minHeight: "11",
+                    width: { base: "full", sm: "auto" },
+                    px: "5",
+                    fontSize: "sm",
+                    _before: {
+                      content: '""',
+                      width: "3",
+                      height: "3",
+                      backgroundImage:
+                        "linear-gradient(currentColor 0 0), linear-gradient(currentColor 0 0)",
+                      backgroundSize: "100% 2px, 2px 100%",
+                      backgroundPosition: "center",
+                      backgroundRepeat: "no-repeat",
+                    },
+                  }),
+                )}
+                href={registryLink(manifest.registryURL)}
+              >
+                {m.add_registry({}, { locale })}
+              </ActionLink>
+              <Field
+                name="registry-url"
+                className={css({ flex: "1 1 20rem", minWidth: "0", gap: "1.5" })}
+              >
+                <div className={flex({ align: "stretch", minWidth: "0" })}>
+                  <Input
+                    readOnly
+                    value={manifest.registryURL}
+                    spellCheck={false}
+                    data-select-on-click=""
+                    className={css({
+                      flex: "1",
+                      width: "full",
+                      minWidth: "0",
+                      minHeight: "11",
+                      px: "3",
+                      bg: "bg.subtle",
+                      fontFamily: "mono",
+                      fontSize: "xs",
+                      borderColor: "border.control",
+                      borderRightWidth: "0",
+                      textOverflow: "ellipsis",
+                    })}
+                  />
+                  <CopyButton
+                    value={manifest.registryURL}
+                    label={m.copy({}, { locale })}
+                    copiedLabel={m.copied({}, { locale })}
+                    ariaLabel={m.copy_registry_url({}, { locale })}
+                  />
+                </div>
+                <FieldLabel
+                  className={css({ fontSize: "xs", fontWeight: "normal", color: "fg.muted" })}
+                >
+                  {m.registry_url_label({}, { locale })}
+                </FieldLabel>
+              </Field>
+            </div>
           </header>
-          <article
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 480 256"
             className={css({
-              layerStyle: "offShadow",
-              p: { base: "5", md: "7" },
-              display: "grid",
-              gap: "4",
-              minWidth: "0",
+              display: { base: "none", lg: "block" },
+              width: "full",
+              color: "fg",
+              bg: "bg.muted",
+              fill: "currentColor",
             })}
           >
-            <h2 className={css({ textStyle: "heading" })}>{m.registry_heading({}, { locale })}</h2>
-            <p className={css({ color: "fg.muted", fontSize: "sm" })}>
-              {m.registry_description({}, { locale })}
-            </p>
-            <ActionLink className={button()} href={registryLink(manifest.registryURL)}>
-              {m.add_registry({}, { locale })}
-            </ActionLink>
-            <Field name="registry-url" className={grid({ gap: "2", mt: "2", minWidth: "0" })}>
-              <FieldLabel className={css({ textStyle: "eyebrow", color: "fg.muted" })}>
-                {m.registry_url_label({}, { locale })}
-              </FieldLabel>
-              <div
-                className={css({ display: "flex", alignItems: "stretch", gap: "2", minWidth: "0" })}
-              >
-                <Input
-                  readOnly
-                  value={manifest.registryURL}
-                  spellCheck={false}
-                  data-select-on-click=""
-                  className={css({
-                    flex: "1",
-                    width: "full",
-                    minWidth: "0",
-                    minHeight: "11",
-                    px: "3",
-                    py: "2.5",
-                    bg: "bg.subtle",
-                    fontFamily: "mono",
-                    fontSize: "xs",
-                  })}
-                />
-                <CopyButton
-                  value={manifest.registryURL}
-                  label={m.copy({}, { locale })}
-                  copiedLabel={m.copied({}, { locale })}
-                  ariaLabel={m.copy_registry_url({}, { locale })}
-                />
-              </div>
-            </Field>
-          </article>
-        </div>
-      </section>
-      <section
-        className={cx(pageContainer, css({ pt: { base: "14", md: "20" } }))}
-        aria-labelledby="dashboards"
-        data-catalog-section=""
-        data-preview-labels={previewLabelsAttribute(locale)}
-      >
-        <header
-          className={flex({
-            justify: "space-between",
-            align: "end",
-            wrap: "wrap",
-            gap: "4",
-            mb: "6",
-          })}
-        >
-          <h2 id="dashboards" className={css({ textStyle: "heading" })}>
-            {m.catalog_heading({}, { locale })}
-          </h2>
-          <small
-            className={css({ textStyle: "eyebrow", color: "fg.subtle" })}
-            data-catalog-count=""
-            aria-live="polite"
-          >
-            {m.dashboard_count({ count: dashboards.length }, { locale })}
-          </small>
-        </header>
-        <div data-catalog-controls={JSON.stringify(controlsData)} className={css({ mb: "8" })}>
-          <CatalogControls data={controlsData} />
-        </div>
-        <div
-          data-catalog-grid=""
-          className={css({
-            display: "grid",
-            gridTemplateColumns: { base: "minmax(0, 1fr)", md: "repeat(2, minmax(0, 1fr))" },
-            gap: "6",
-          })}
-        >
-          {dashboards.map((dashboard, index) => (
-            <DashboardCard
-              key={dashboard.id}
-              dashboard={dashboard}
-              manifest={manifest}
-              locale={locale}
-              defaultOrder={index}
+            <rect width="256" height="256" className={css({ fill: "accent" })} />
+            <circle cx="128" cy="128" r="108" />
+            <path d="M128 0H256V128H128Z" className={css({ fill: "accent" })} />
+            <circle cx="128" cy="128" r="54" className={css({ fill: "accent" })} />
+            <path d="M140 8Q185 8 216 40Q248 71 248 116H140Z" className={css({ fill: "bg" })} />
+            <path d="M276 128V96H296V128Z M308 128V70H328V128Z M340 128V82H360V128Z M372 128V50H392V128Z M404 128V60H424V128Z M436 128V22H456V128Z" />
+            <rect x="256" y="128" width="224" height="128" />
+            <path
+              d="M256 218L272 218L314 176L348 210L406 152L448 194L488 154"
+              fill="none"
+              strokeWidth="8"
+              className={css({ stroke: "bg" })}
             />
-          ))}
-        </div>
-      </section>
+            <circle cx="406" cy="152" r="12" className={css({ fill: "accent" })} />
+          </svg>
+        </section>
+        <section
+          className={css({ layerStyle: "placard", pt: "5" })}
+          aria-labelledby="dashboards"
+          data-catalog-section=""
+          data-preview-labels={previewLabelsAttribute(locale)}
+        >
+          <div
+            className={css({
+              display: "grid",
+              alignItems: "center",
+              gridTemplateColumns: { base: "minmax(0, 1fr)", lg: "1fr minmax(0, 1.45fr)" },
+              columnGap: "6",
+              rowGap: "4",
+              mb: "5",
+            })}
+          >
+            <header className={flex({ align: "baseline", wrap: "wrap", gap: "3" })}>
+              <h2 id="dashboards" className={css({ textStyle: "heading" })}>
+                {m.catalog_heading({}, { locale })}
+              </h2>
+              <small
+                className={css({ fontSize: "sm", color: "fg.muted" })}
+                data-catalog-count=""
+                aria-live="polite"
+              >
+                {m.dashboard_count({ count: dashboards.length }, { locale })}
+              </small>
+            </header>
+            <div
+              data-catalog-controls={JSON.stringify(controlsData)}
+              className={css({ display: "contents" })}
+            >
+              <CatalogControls data={controlsData} />
+            </div>
+          </div>
+          <div
+            data-catalog-grid=""
+            className={css({
+              display: "grid",
+              gridTemplateColumns: {
+                base: "minmax(0, 1fr)",
+                md: "repeat(2, minmax(0, 1fr))",
+                lg: "repeat(3, minmax(0, 1fr))",
+              },
+              columnGap: "6",
+              rowGap: "10",
+            })}
+          >
+            {dashboards.map((dashboard, index) => (
+              <DashboardCard
+                key={dashboard.id}
+                dashboard={dashboard}
+                manifest={manifest}
+                locale={locale}
+                defaultOrder={index}
+              />
+            ))}
+          </div>
+        </section>
+      </div>
     </Site>
   );
 }

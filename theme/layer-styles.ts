@@ -1,14 +1,10 @@
 import { defineLayerStyles } from "@pandacss/dev";
 
 export const layerStyles = defineLayerStyles({
-  // The funky surface: reserved for primary panels, never for repeated list items.
-  offShadow: {
+  placard: {
     value: {
-      backgroundColor: "bg.surface",
-      borderWidth: "thick",
+      borderTopWidth: "thick",
       borderColor: "border.ink",
-      borderRadius: "control",
-      boxShadow: "offset",
     },
   },
   card: {
@@ -16,7 +12,7 @@ export const layerStyles = defineLayerStyles({
       backgroundColor: "bg.surface",
       borderWidth: "thin",
       borderColor: "border",
-      borderRadius: "lg",
+      borderRadius: "control",
     },
   },
 });

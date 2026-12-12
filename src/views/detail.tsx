@@ -68,8 +68,7 @@ export function DashboardDetail({
       <div className={pageContainer}>
         <nav
           className={css({
-            py: "4",
-            mb: { base: "5", md: "8" },
+            py: { base: "5", md: "8" },
             color: "fg.muted",
             fontSize: "sm",
           })}
@@ -100,7 +99,7 @@ export function DashboardDetail({
           className={css({
             display: "grid",
             gridTemplateColumns: { base: "minmax(0, 1fr)", lg: "minmax(0, 1.75fr) minmax(0, 1fr)" },
-            gap: { base: "8", lg: "10" },
+            gap: { base: "8", lg: "12" },
             alignItems: "start",
           })}
         >
@@ -109,14 +108,14 @@ export function DashboardDetail({
               display: "flex",
               alignItems: "start",
               gap: "4",
-              py: "2",
+              flexDirection: { base: "column", md: "row" },
               minWidth: "0",
             })}
           >
             <DashboardIcon dashboard={dashboard} manifest={manifest} loading="eager" />
             <div className={grid({ gap: "4", minWidth: "0" })}>
               {dashboard.category && (
-                <p className={css({ textStyle: "eyebrow", color: "fg.muted" })}>
+                <p className={css({ textStyle: "eyebrow", color: "accent" })}>
                   {dashboard.category}
                 </p>
               )}
@@ -138,7 +137,13 @@ export function DashboardDetail({
             </div>
           </header>
           <article
-            className={css({ layerStyle: "offShadow", p: "6", display: "grid", gap: "4" })}
+            className={css({
+              layerStyle: "placard",
+              pt: "4",
+              minWidth: "0",
+              display: "grid",
+              gap: "4",
+            })}
             aria-labelledby="install"
           >
             <h2 id="install" className={css({ textStyle: "heading" })}>
@@ -210,7 +215,7 @@ export function DashboardDetail({
                     alignItems: "center",
                     p: "3.5",
                     bg: "bg.subtle",
-                    rounded: "md",
+                    rounded: "control",
                     borderWidth: "thin",
                     borderColor: "border",
                     fontFamily: "mono",

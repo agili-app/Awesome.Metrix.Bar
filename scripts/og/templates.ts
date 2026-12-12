@@ -162,7 +162,6 @@ export function buildDashboardOgCard({
         {
           gap: 10,
           padding: avatarBytes ? "5px 12px 5px 6px" : "6px 12px",
-          borderRadius: 999,
         },
       ),
     );
@@ -235,7 +234,6 @@ export function buildDashboardOgCard({
                       padding: 10,
                       backgroundColor: COLORS.surface,
                       border: `2px solid ${COLORS.border}`,
-                      borderRadius: 14,
                       flexShrink: 0,
                     },
                   ),

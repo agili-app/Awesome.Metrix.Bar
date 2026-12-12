@@ -26,7 +26,7 @@ export function DashboardIcon({
           p: "1.5",
           borderWidth: "thin",
           borderColor: "border",
-          rounded: "lg",
+          rounded: "control",
         }),
       )}
       src={icon}

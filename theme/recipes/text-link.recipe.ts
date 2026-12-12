@@ -7,12 +7,12 @@ export const textLinkRecipe = defineRecipe({
     color: "fg",
     fontWeight: "medium",
     textDecorationLine: "underline",
-    textDecorationColor: "accent.emphasis",
+    textDecorationColor: "border.control",
     textDecorationThickness: "1px",
     textUnderlineOffset: "3px",
     transitionProperty: "background-color, text-decoration-color",
     transitionDuration: "fast",
-    _hover: { bg: "accent.wash", textDecorationColor: "fg" },
+    _hover: { color: "accent", textDecorationColor: "accent" },
   },
   variants: {
     tone: {

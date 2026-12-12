@@ -9,7 +9,7 @@ export const badgeRecipe = defineRecipe({
     flexShrink: "0",
     px: "2",
     py: "0.5",
-    rounded: "sm",
+    rounded: "control",
     fontFamily: "mono",
     fontSize: "xs",
     fontWeight: "medium",

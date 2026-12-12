@@ -4,29 +4,30 @@ import { defineTextStyles } from "@pandacss/dev";
 export const textStyles = defineTextStyles({
   eyebrow: {
     value: {
-      fontFamily: "mono",
+      fontFamily: "sans",
       fontSize: "xs",
-      fontWeight: "medium",
-      lineHeight: "1",
+      fontWeight: "bold",
+      lineHeight: "1.35",
       letterSpacing: "0.08em",
       textTransform: "uppercase",
     },
   },
   display: {
     value: {
-      fontSize: { base: "2.5rem", md: "3.25rem", lg: "4rem" },
-      fontWeight: "bold",
-      lineHeight: "1.05",
-      letterSpacing: { base: "-0.03em", _cjk: "normal" },
+      fontSize: "clamp(2.4rem, 4.55vw, 4rem)",
+      fontWeight: "extrabold",
+      lineHeight: "1.04",
+      letterSpacing: "-0.045em",
+      _cjk: { letterSpacing: "normal", lineHeight: "1.16", wordBreak: "keep-all" },
       textWrap: "balance",
     },
   },
   lead: {
     value: {
-      fontSize: { base: "lg", md: "xl" },
-      fontWeight: "medium",
+      fontSize: { base: "md", md: "lg" },
+      fontWeight: "normal",
       lineHeight: "1.5",
-      letterSpacing: { base: "tight", _cjk: "normal" },
+      textWrap: "balance",
     },
   },
   heading: {
@@ -34,15 +35,15 @@ export const textStyles = defineTextStyles({
       fontSize: { base: "1.625rem", lg: "1.875rem" },
       fontWeight: "bold",
       lineHeight: "1.2",
-      letterSpacing: { base: "tight", _cjk: "normal" },
+      letterSpacing: { base: "-0.035em", _cjk: "normal" },
     },
   },
   title: {
     value: {
-      fontSize: "lg",
-      fontWeight: "semibold",
+      fontSize: "xl",
+      fontWeight: "bold",
       lineHeight: "1.3",
-      letterSpacing: { base: "tight", _cjk: "normal" },
+      letterSpacing: { base: "-0.035em", _cjk: "normal" },
     },
   },
 });

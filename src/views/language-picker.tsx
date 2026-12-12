@@ -25,7 +25,7 @@ export const languageTriggerStyle = css({
   px: "1",
   py: "0",
   borderWidth: "0",
-  rounded: "sm",
+  rounded: "control",
   bg: "transparent",
   color: "fg.muted",
   cursor: "pointer",
