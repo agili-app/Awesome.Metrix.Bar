@@ -37,12 +37,14 @@ Visit [awesome.metrix.bar](https://awesome.metrix.bar/) to search by keyword, fi
 
 ### Servers & Network
 
-| Dashboard                                                  | What it helps you do                                             |
-| ---------------------------------------------------------- | ---------------------------------------------------------------- |
-| [Komari](https://awesome.metrix.bar/dashboards/komari)     | Monitor multi-server status, bandwidth, and load with Komari     |
-| [Beszel](https://awesome.metrix.bar/dashboards/beszel)     | Monitor self-hosted Beszel servers, containers, and alerts       |
-| [Nezha](https://awesome.metrix.bar/dashboards/nezha)       | Monitor Nezha V2 servers, service probes, traffic, and alerts    |
-| [Network Radar](https://awesome.metrix.bar/dashboards/net) | Check exit IP, proxy latency, DNS, and streaming/AI availability |
+| Dashboard                                                    | What it helps you do                                             |
+| ------------------------------------------------------------ | ---------------------------------------------------------------- |
+| [Komari](https://awesome.metrix.bar/dashboards/komari)       | Monitor multi-server status, bandwidth, and load with Komari     |
+| [Beszel](https://awesome.metrix.bar/dashboards/beszel)       | Monitor self-hosted Beszel servers, containers, and alerts       |
+| [Nezha](https://awesome.metrix.bar/dashboards/nezha)         | Monitor Nezha V2 servers, service probes, traffic, and alerts    |
+| [Network Radar](https://awesome.metrix.bar/dashboards/net)   | Check exit IP, proxy latency, DNS, and streaming/AI availability |
+| [Domain.Pizza](https://awesome.metrix.bar/dashboards/domain) | Track domain expiry dates and check WHOIS, DNS and prices        |
+| [Speedtest](https://awesome.metrix.bar/dashboards/speedtest) | Test download and upload speeds, latency and jitter              |
 
 ### Analytics & Short Links
 

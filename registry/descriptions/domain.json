@@ -1,0 +1,92 @@
+{
+  "en": {
+    "summary": "Track domain expiry dates, check WHOIS and regional DNS records, and compare prices with Domain.Pizza.",
+    "overview": "The panel sorts watched domains by expiry and highlights overdue domains and those due within 30 days. The desktop widget shows which domains expire next.",
+    "highlights": [
+      "Filter watches and recent lookups or paste a URL to check its hostname.",
+      "Compare nine DNS record types across regions.",
+      "Check the credit cost before requesting a fresh result."
+    ],
+    "requirements": "Requires a Domain.Pizza API key with read access and enough credits for paid lookups."
+  },
+  "zh-Hans": {
+    "summary": "通过 Domain.Pizza 跟踪域名到期日，查询 WHOIS、各地 DNS 解析结果和域名报价。",
+    "overview": "面板按到期日排列关注的域名，突出显示已到期和 30 天内到期的域名。桌面小组件显示接下来到期的域名和剩余天数。",
+    "highlights": [
+      "筛选关注列表与最近查询，或粘贴网址提取主机名。",
+      "对比不同地区的 DNS 解析结果，支持九种记录类型。",
+      "查询前可查看所需积分，切换标签不会重复扣费。"
+    ],
+    "requirements": "需要具有只读权限的 Domain.Pizza API 密钥，付费查询还需足够的积分。"
+  },
+  "zh-Hant": {
+    "summary": "透過 Domain.Pizza 追蹤網域到期日，查詢 WHOIS、各地 DNS 解析結果和網域報價。",
+    "overview": "面板依到期日排列追蹤中的網域，標示已到期和 30 天內到期的網域。桌面小工具顯示即將到期的網域和剩餘天數。",
+    "highlights": [
+      "篩選追蹤清單與最近查詢，或貼上網址擷取主機名稱。",
+      "比較不同地區的 DNS 解析結果，支援九種記錄類型。",
+      "查詢前可查看所需點數，切換分頁不會重複扣點。"
+    ],
+    "requirements": "需要具有唯讀權限的 Domain.Pizza API 金鑰，付費查詢另需足夠的點數。"
+  },
+  "ja": {
+    "summary": "Domain.Pizza でドメインの有効期限を追跡し、WHOIS、地域別の DNS レコード、料金を確認できます。",
+    "overview": "パネルには登録したドメインが有効期限順に並び、期限切れと残り 30 日以内のものが強調されます。デスクトップウィジェットには期限が近いドメインと残り日数が表示されます。",
+    "highlights": [
+      "ウォッチリストや検索履歴を絞り込むか、URL を貼り付けてホスト名を抽出できます。",
+      "9 種類の DNS レコードを地域別に比較できます。",
+      "再検索の前に必要なクレジット数を確認できます。"
+    ],
+    "requirements": "読み取り権限のある Domain.Pizza の API キーが必要で、有料の検索には十分なクレジットが必要です。"
+  },
+  "ko": {
+    "summary": "Domain.Pizza에서 도메인 만료일을 추적하고 WHOIS, 지역별 DNS 레코드와 가격을 확인하세요.",
+    "overview": "패널은 관심 도메인을 만료일순으로 정렬하고 이미 만료됐거나 30일 이내에 만료되는 도메인을 강조합니다. 데스크톱 위젯에서 만료가 임박한 도메인과 남은 일수를 확인할 수 있습니다.",
+    "highlights": [
+      "관심 목록과 최근 검색을 필터링하거나 URL을 붙여 넣어 호스트 이름을 추출하세요.",
+      "9가지 DNS 레코드를 지역별로 비교하세요.",
+      "다시 조회하기 전에 필요한 크레딧을 확인하세요."
+    ],
+    "requirements": "읽기 권한이 있는 Domain.Pizza API 키가 필요하며 유료 조회에는 충분한 크레딧이 필요합니다."
+  },
+  "fr": {
+    "summary": "Suivez les échéances de vos domaines et consultez les données WHOIS, les réponses DNS par région et les tarifs avec Domain.Pizza.",
+    "overview": "Le panneau classe les domaines suivis par date d’expiration et signale ceux qui ont expiré ou qui expirent dans les 30 jours. Le widget de bureau affiche les prochaines échéances.",
+    "highlights": [
+      "Filtrez les domaines suivis et les recherches récentes ou collez une URL pour en extraire le nom d’hôte.",
+      "Comparez neuf types d’enregistrements DNS entre régions.",
+      "Vérifiez le coût en crédits avant de relancer une recherche."
+    ],
+    "requirements": "Une clé API Domain.Pizza avec accès en lecture est requise, ainsi que des crédits suffisants pour les recherches payantes."
+  },
+  "es": {
+    "summary": "Sigue los vencimientos de tus dominios y consulta WHOIS, registros DNS por región y precios con Domain.Pizza.",
+    "overview": "El panel ordena los dominios por fecha de vencimiento y destaca los que ya han caducado o caducan en los próximos 30 días. El widget de escritorio muestra los próximos vencimientos.",
+    "highlights": [
+      "Filtra la lista de seguimiento y las búsquedas recientes o pega una URL para extraer el nombre de host.",
+      "Compara nueve tipos de registros DNS entre regiones.",
+      "Consulta el coste en créditos antes de repetir una búsqueda."
+    ],
+    "requirements": "Necesitas una clave de API de Domain.Pizza con acceso de lectura y créditos suficientes para las consultas de pago."
+  },
+  "de": {
+    "summary": "Verfolge mit Domain.Pizza die Ablaufdaten deiner Domains und prüfe WHOIS-Daten, regionale DNS-Einträge und Preise.",
+    "overview": "Das Panel sortiert beobachtete Domains nach Ablaufdatum und hebt Domains hervor, die bereits abgelaufen sind oder in den nächsten 30 Tagen ablaufen. Das Desktop-Widget zeigt, welche Domains als Nächstes ablaufen.",
+    "highlights": [
+      "Filtere beobachtete Domains und letzte Abfragen oder füge eine URL ein, um den Hostnamen zu übernehmen.",
+      "Vergleiche neun DNS-Eintragstypen nach Region.",
+      "Prüfe vor einer erneuten Abfrage die Kosten in Credits."
+    ],
+    "requirements": "Du brauchst einen Domain.Pizza-API-Schlüssel mit Lesezugriff und genügend Credits für kostenpflichtige Abfragen."
+  },
+  "pt": {
+    "summary": "Acompanhe o vencimento dos domínios e consulte dados WHOIS, registros DNS por região e preços com o Domain.Pizza.",
+    "overview": "O painel ordena os domínios monitorados por vencimento e destaca os vencidos e os que vencem nos próximos 30 dias. O widget da área de trabalho mostra os próximos vencimentos.",
+    "highlights": [
+      "Filtre os domínios monitorados e as consultas recentes ou cole uma URL para extrair o nome do host.",
+      "Compare nove tipos de registros DNS entre regiões.",
+      "Confira o custo em créditos antes de repetir uma consulta."
+    ],
+    "requirements": "É necessário ter uma chave de API do Domain.Pizza com acesso de leitura e créditos suficientes para as consultas pagas."
+  }
+}

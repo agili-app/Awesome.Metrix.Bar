@@ -37,12 +37,14 @@
 
 ### 服务器与网络
 
-| 看板                                                              | 用途                                                |
-| ----------------------------------------------------------------- | --------------------------------------------------- |
-| [Komari](https://awesome.metrix.bar/zh-Hans/dashboards/komari)    | 用 Komari 监控多台服务器状态、带宽与负载            |
-| [Beszel](https://awesome.metrix.bar/zh-Hans/dashboards/beszel)    | 监控自托管 Beszel 服务器、容器与告警                |
-| [Nezha](https://awesome.metrix.bar/zh-Hans/dashboards/nezha)      | 监控哪吒 V2 服务器、服务探测、流量与告警            |
-| [网络诊断雷达](https://awesome.metrix.bar/zh-Hans/dashboards/net) | 检测出口 IP、代理延迟、DNS 及流媒体与 AI 服务可用性 |
+| 看板                                                                 | 用途                                                |
+| -------------------------------------------------------------------- | --------------------------------------------------- |
+| [Komari](https://awesome.metrix.bar/zh-Hans/dashboards/komari)       | 用 Komari 监控多台服务器状态、带宽与负载            |
+| [Beszel](https://awesome.metrix.bar/zh-Hans/dashboards/beszel)       | 监控自托管 Beszel 服务器、容器与告警                |
+| [Nezha](https://awesome.metrix.bar/zh-Hans/dashboards/nezha)         | 监控哪吒 V2 服务器、服务探测、流量与告警            |
+| [网络诊断雷达](https://awesome.metrix.bar/zh-Hans/dashboards/net)    | 检测出口 IP、代理延迟、DNS 及流媒体与 AI 服务可用性 |
+| [Domain.Pizza](https://awesome.metrix.bar/zh-Hans/dashboards/domain) | 跟踪域名到期日，查询 WHOIS、各地 DNS 记录和报价     |
+| [Speedtest](https://awesome.metrix.bar/zh-Hans/dashboards/speedtest) | 测试到 Cloudflare 的上下行速率、延迟和抖动          |
 
 ### 网站统计与短链
 

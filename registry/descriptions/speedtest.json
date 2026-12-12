@@ -1,0 +1,92 @@
+{
+  "en": {
+    "summary": "Test download and upload speeds, latency and jitter between your device and Cloudflare.",
+    "overview": "Start a test from the menu bar and follow the live chart in the panel. The desktop widget keeps the last completed result visible even if you cancel the next test.",
+    "highlights": [
+      "Measure downloads and uploads for 10 seconds each.",
+      "Switch between the two charts without running another test.",
+      "Copy the result or clear up to 20 locally saved tests."
+    ],
+    "requirements": "No account is needed, but tests require internet access and can use substantial data on fast connections."
+  },
+  "zh-Hans": {
+    "summary": "测试设备到 Cloudflare 的上下行速率、延迟和抖动。",
+    "overview": "从菜单栏手动开始测速，在面板中查看实时曲线。即使中途取消，桌面小组件也会保留上一次完整结果。",
+    "highlights": [
+      "下行和上行各测 10 秒。",
+      "切换上下行曲线，无需重新测速。",
+      "复制结果，或清空本机保存的最近 20 次记录。"
+    ],
+    "requirements": "无需账号，测速需要联网，网速越快消耗的流量越多。"
+  },
+  "zh-Hant": {
+    "summary": "測試裝置到 Cloudflare 的下載和上傳速度、延遲與抖動。",
+    "overview": "從選單列手動開始測速，在面板中查看即時曲線。即使中途取消，桌面小工具也會保留上一次完整結果。",
+    "highlights": [
+      "下載和上傳各測試 10 秒。",
+      "切換下載和上傳曲線，無需重新測速。",
+      "複製結果，或清除本機儲存的最近 20 次記錄。"
+    ],
+    "requirements": "無需帳號，測速需要網路連線，網速越快消耗的流量越多。"
+  },
+  "ja": {
+    "summary": "端末と Cloudflare 間のダウンロード速度、アップロード速度、遅延、ジッターを測定できます。",
+    "overview": "メニューバーから測定を開始し、パネルでリアルタイムのグラフを確認できます。途中でキャンセルしても、デスクトップウィジェットには前回の測定結果が残ります。",
+    "highlights": [
+      "ダウンロードとアップロードを各 10 秒間測定します。",
+      "再測定せずに 2 つのグラフを切り替えられます。",
+      "結果のコピーや端末に保存した最大 20 件の履歴の消去ができます。"
+    ],
+    "requirements": "アカウントは不要ですが、インターネット接続が必要で、回線速度が速いほど通信量が増えます。"
+  },
+  "ko": {
+    "summary": "기기와 Cloudflare 간의 다운로드 및 업로드 속도, 지연 시간과 지터를 측정하세요.",
+    "overview": "메뉴 막대에서 테스트를 시작하고 패널에서 실시간 그래프를 확인하세요. 테스트를 취소해도 데스크톱 위젯에는 마지막으로 완료한 결과가 남습니다.",
+    "highlights": [
+      "다운로드와 업로드를 각각 10초간 측정합니다.",
+      "다시 측정하지 않고 두 그래프를 전환하세요.",
+      "결과를 복사하거나 기기에 저장된 최근 기록을 최대 20개까지 지울 수 있습니다."
+    ],
+    "requirements": "계정은 필요 없지만 인터넷 연결이 필요하며 속도가 빠를수록 데이터 사용량이 늘어납니다."
+  },
+  "fr": {
+    "summary": "Mesurez les débits descendant et montant, la latence et la gigue entre votre appareil et Cloudflare.",
+    "overview": "Lancez un test depuis la barre de menus et suivez la courbe en direct dans le panneau. Si vous annulez le test, le widget de bureau conserve le dernier résultat complet.",
+    "highlights": [
+      "Mesurez chaque sens de transfert pendant 10 secondes.",
+      "Passez d’une courbe à l’autre sans relancer le test.",
+      "Copiez le résultat ou effacez les 20 derniers tests enregistrés sur cet appareil."
+    ],
+    "requirements": "Aucun compte n’est requis, mais le test nécessite une connexion Internet et peut consommer beaucoup de données à haut débit."
+  },
+  "es": {
+    "summary": "Mide las velocidades de descarga y subida, la latencia y la fluctuación entre tu dispositivo y Cloudflare.",
+    "overview": "Inicia una prueba desde la barra de menús y sigue el gráfico en directo en el panel. Si cancelas la prueba, el widget de escritorio conserva el último resultado completo.",
+    "highlights": [
+      "Mide la descarga y la subida durante 10 segundos cada una.",
+      "Alterna entre los dos gráficos sin repetir la prueba.",
+      "Copia el resultado o borra las últimas 20 pruebas guardadas en el dispositivo."
+    ],
+    "requirements": "No necesitas una cuenta, pero la prueba requiere conexión a Internet y puede consumir muchos datos a alta velocidad."
+  },
+  "de": {
+    "summary": "Miss Download- und Uploadgeschwindigkeit, Latenz und Jitter zwischen deinem Gerät und Cloudflare.",
+    "overview": "Starte den Test in der Menüleiste und verfolge die Messung live im Panel. Brichst du den Test ab, zeigt das Desktop-Widget weiterhin das letzte vollständige Ergebnis.",
+    "highlights": [
+      "Miss Download und Upload jeweils 10 Sekunden lang.",
+      "Wechsle ohne erneute Messung zwischen beiden Diagrammen.",
+      "Kopiere das Ergebnis oder lösche bis zu 20 lokal gespeicherte Messungen."
+    ],
+    "requirements": "Du brauchst kein Konto, aber eine Internetverbindung, und bei hohen Geschwindigkeiten kann der Test viel Datenvolumen verbrauchen."
+  },
+  "pt": {
+    "summary": "Meça as velocidades de download e upload, a latência e o jitter entre seu dispositivo e a Cloudflare.",
+    "overview": "Inicie um teste na barra de menus e acompanhe o gráfico em tempo real no painel. Se cancelar o teste, o widget da área de trabalho mantém o último resultado completo.",
+    "highlights": [
+      "Meça o download e o upload por 10 segundos cada.",
+      "Alterne entre os gráficos sem repetir o teste.",
+      "Copie o resultado ou apague os últimos 20 testes salvos no dispositivo."
+    ],
+    "requirements": "Não é preciso criar uma conta, mas o teste exige acesso à internet e pode consumir muitos dados em conexões rápidas."
+  }
+}

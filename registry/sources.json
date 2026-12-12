@@ -1140,6 +1140,84 @@
         "version": "0.3.0",
         "sha256": "f7b987806c7ae1ab977ca2e91672d93123dbacb320737fc8cc34d2b3380e4778"
       }
+    },
+    {
+      "id": "domain",
+      "repository": "miantiao-me/domain.bar",
+      "path": "dist/domain.bar",
+      "author": "miantiao-me",
+      "license": "Apache-2.0",
+      "addedAt": "2026-12-12T13:52:38Z",
+      "previews": [
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/domain.bar/d89eb68464c659094f55409c178c5eebb16949fe/docs/en-panel-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/domain.bar/d89eb68464c659094f55409c178c5eebb16949fe/docs/en-panel-dark.webp",
+          "alt": "Watched domains sorted by expiry",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/domain.bar/d89eb68464c659094f55409c178c5eebb16949fe/docs/zh-CN-panel-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/domain.bar/d89eb68464c659094f55409c178c5eebb16949fe/docs/zh-CN-panel-dark.webp",
+              "alt": "按到期日排列的域名关注列表"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/domain.bar/d89eb68464c659094f55409c178c5eebb16949fe/docs/en-widget-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/domain.bar/d89eb68464c659094f55409c178c5eebb16949fe/docs/en-widget-dark.webp",
+          "alt": "Upcoming domain expirations in the desktop widget",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/domain.bar/d89eb68464c659094f55409c178c5eebb16949fe/docs/zh-CN-widget-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/domain.bar/d89eb68464c659094f55409c178c5eebb16949fe/docs/zh-CN-widget-dark.webp",
+              "alt": "桌面小组件中的域名到期日与剩余天数"
+            }
+          }
+        }
+      ],
+      "release": {
+        "commit": "d89eb68464c659094f55409c178c5eebb16949fe",
+        "version": "0.2.0",
+        "sha256": "24a308dbe093582a8e9c84932c614eee7190e406f527c9d28a53752e632974c2"
+      }
+    },
+    {
+      "id": "speedtest",
+      "repository": "miantiao-me/speedtest.bar",
+      "path": "dist/speedtest.bar",
+      "author": "miantiao-me",
+      "license": "Apache-2.0",
+      "addedAt": "2026-12-12T13:52:38Z",
+      "previews": [
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/speedtest.bar/eb54f6f451eb289f21d7e27f3e4725011e6f5c53/docs/en-panel-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/speedtest.bar/eb54f6f451eb289f21d7e27f3e4725011e6f5c53/docs/en-panel-dark.webp",
+          "alt": "Download speed chart with upload speed, latency and jitter",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/speedtest.bar/eb54f6f451eb289f21d7e27f3e4725011e6f5c53/docs/zh-CN-panel-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/speedtest.bar/eb54f6f451eb289f21d7e27f3e4725011e6f5c53/docs/zh-CN-panel-dark.webp",
+              "alt": "下行速率曲线、上行速率、延迟和抖动"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/speedtest.bar/eb54f6f451eb289f21d7e27f3e4725011e6f5c53/docs/en-widget-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/speedtest.bar/eb54f6f451eb289f21d7e27f3e4725011e6f5c53/docs/en-widget-dark.webp",
+          "alt": "Desktop widget showing recent speed test results",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/speedtest.bar/eb54f6f451eb289f21d7e27f3e4725011e6f5c53/docs/zh-CN-widget-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/speedtest.bar/eb54f6f451eb289f21d7e27f3e4725011e6f5c53/docs/zh-CN-widget-dark.webp",
+              "alt": "桌面小组件中的近期测速结果"
+            }
+          }
+        }
+      ],
+      "release": {
+        "commit": "eb54f6f451eb289f21d7e27f3e4725011e6f5c53",
+        "version": "0.2.0",
+        "sha256": "f3e1f48d5877041411ee726ffc57ccac093d9fe4f3dbb0926ea29b7bf36e56a4"
+      }
     }
   ]
 }
