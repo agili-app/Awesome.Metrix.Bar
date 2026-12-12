@@ -72,11 +72,31 @@ export function Home({ manifest, locale = baseLocale }: { manifest: Manifest; lo
           aria-labelledby="intro"
         >
           <header className={css({ minWidth: "0" })}>
-            <h1 id="intro" className={css({ textStyle: "display", color: "fg.headline" })}>
+            <h1
+              id="intro"
+              className={css({
+                textStyle: "display",
+                color: "fg.headline",
+                _cjk: { fontSize: "clamp(2rem, 4.25vw, 3.75rem)" },
+                "&:lang(ja)": {
+                  fontSize: { base: "clamp(2rem, 10vw, 3rem)", sm: "clamp(2rem, 3.6vw, 3rem)" },
+                  maxWidth: { base: "9em", sm: "none" },
+                  wordBreak: { base: "normal", sm: "auto-phrase" },
+                  lineBreak: "strict",
+                },
+              })}
+            >
               {m.hero_heading({}, { locale })}
             </h1>
             <p
-              className={css({ textStyle: "lead", mt: "4", maxWidth: "36rem", color: "fg.muted" })}
+              className={css({
+                textStyle: "lead",
+                mt: "4",
+                maxWidth: "36rem",
+                color: "fg.muted",
+                "&:lang(zh)": { wordBreak: "keep-all" },
+                "&:lang(ja)": { wordBreak: "auto-phrase" },
+              })}
             >
               {m.hero_description({}, { locale })}
             </p>
@@ -137,7 +157,12 @@ export function Home({ manifest, locale = baseLocale }: { manifest: Manifest; lo
                   />
                 </div>
                 <FieldLabel
-                  className={css({ fontSize: "xs", fontWeight: "normal", color: "fg.muted" })}
+                  className={css({
+                    fontSize: "xs",
+                    fontWeight: "normal",
+                    color: "fg.muted",
+                    textWrap: "balance",
+                  })}
                 >
                   {m.registry_url_label({}, { locale })}
                 </FieldLabel>
@@ -181,18 +206,20 @@ export function Home({ manifest, locale = baseLocale }: { manifest: Manifest; lo
             className={css({
               display: "grid",
               alignItems: "center",
-              gridTemplateColumns: { base: "minmax(0, 1fr)", lg: "1fr minmax(0, 1.45fr)" },
+              gridTemplateColumns: { base: "minmax(0, 1fr)", lg: "auto minmax(0, 1fr)" },
               columnGap: "6",
               rowGap: "4",
               mb: "5",
             })}
           >
-            <header className={flex({ align: "baseline", wrap: "wrap", gap: "3" })}>
+            <header
+              className={flex({ align: "baseline", wrap: "wrap", columnGap: "3", rowGap: "1" })}
+            >
               <h2 id="dashboards" className={css({ textStyle: "heading" })}>
                 {m.catalog_heading({}, { locale })}
               </h2>
               <small
-                className={css({ fontSize: "sm", color: "fg.muted" })}
+                className={css({ fontSize: "sm", color: "fg.muted", whiteSpace: "nowrap" })}
                 data-catalog-count=""
                 aria-live="polite"
               >

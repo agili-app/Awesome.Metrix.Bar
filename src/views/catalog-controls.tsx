@@ -28,7 +28,7 @@ const rootStyle = css({ display: "contents" });
 
 const topRowStyle = css({
   display: "flex",
-  flexWrap: "wrap",
+  flexWrap: { base: "wrap", sm: "nowrap" },
   alignItems: "center",
   justifyContent: "space-between",
   gap: "3",
@@ -71,6 +71,7 @@ const searchInputStyle = css({
   color: "fg",
   fontSize: "sm",
   "&::-webkit-search-cancel-button": { display: "none" },
+  textOverflow: "ellipsis",
   "&::placeholder": { color: "fg.subtle" },
 });
 
@@ -92,19 +93,20 @@ const clearButtonStyle = css({
 });
 
 const categoryGroupStyle = css({
-  display: "flex",
-  flexWrap: { base: "nowrap", md: "wrap" },
+  display: { base: "flex", md: "block" },
   overflowX: { base: "auto", md: "visible" },
-  alignItems: "center",
-  columnGap: { base: "4", md: "5" },
-  rowGap: "1",
+  textWrap: "balance",
   gridColumn: "1 / -1",
   paddingInlineStart: "0",
   minWidth: "0",
 });
 
 const categoryToggleStyle = css({
+  display: "inline-flex",
+  verticalAlign: "middle",
+  whiteSpace: "nowrap",
   marginInlineStart: "0",
+  "&:not(:last-child)": { marginInlineEnd: "4" },
   flexShrink: "0",
   _focusVisible: { outlineOffset: "-2px" },
   height: "auto",
@@ -162,7 +164,8 @@ const sortTriggerStyle = css({
   fontWeight: "medium",
   flex: { base: "1", sm: "0 0 auto" },
   width: { base: "full", sm: "auto" },
-  minWidth: { sm: "56" },
+  minWidth: { base: "0", sm: "56" },
+  textWrap: "balance",
   borderColor: "border.control",
 });
 

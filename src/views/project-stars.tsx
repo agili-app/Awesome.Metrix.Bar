@@ -16,7 +16,7 @@ export function ProjectStars({
     stars === null
       ? m.stars_unavailable({ repository }, { locale })
       : m.stars_count({ repository, value, count: stars }, { locale });
-  const width = 28 + Math.max(28, value.length * 7 + 12);
+  const width = 22 + value.length * 7;
   return (
     <a
       className={cx(
@@ -47,8 +47,8 @@ export function ProjectStars({
         aria-hidden="true"
         focusable="false"
       >
-        <path d="m14 4 2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7Z" />
-        <text x={(28 + width) / 2} y={16} textAnchor="middle">
+        <path d="m10 4 2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7Z" />
+        <text x={width} y={16} textAnchor="end">
           {value}
         </text>
       </svg>

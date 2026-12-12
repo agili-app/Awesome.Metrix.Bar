@@ -25,11 +25,11 @@ const triggerStyle = css({
 });
 
 const labelStyle = css({
-  display: { base: "none", sm: "inline" },
+  display: { base: "none", lg: "inline" },
 });
 
 const kbdStyle = css({
-  display: { base: "none", sm: "inline-flex" },
+  display: { base: "none", lg: "inline-flex" },
   alignItems: "center",
   px: "1.5",
   py: "0.5",

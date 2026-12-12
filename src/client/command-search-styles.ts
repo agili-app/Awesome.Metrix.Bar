@@ -185,7 +185,9 @@ export const itemBodyStyle = css({
 export const itemHeaderStyle = css({
   display: "flex",
   alignItems: "center",
-  gap: "2",
+  flexWrap: "wrap",
+  columnGap: "2",
+  rowGap: "1",
   minWidth: "0",
 });
 
@@ -193,9 +195,7 @@ export const itemTitleStyle = css({
   fontWeight: "semibold",
   fontSize: "sm",
   color: "fg",
-  overflow: "hidden",
-  textOverflow: "ellipsis",
-  whiteSpace: "nowrap",
+  whiteSpace: "normal",
 });
 
 export const itemBadgeStyle = badge();

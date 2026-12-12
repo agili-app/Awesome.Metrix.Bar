@@ -15,7 +15,10 @@ export const globalCss = defineGlobalStyles({
     fontFamily: "sans",
     lineHeight: "1.65",
     overflowWrap: "anywhere",
+    "&:lang(ko)": { wordBreak: "keep-all" },
   },
+  "p, li": { textWrap: "pretty" },
+  "h2:lang(ja)": { wordBreak: "auto-phrase" },
   ":where(a, button, input, textarea, select, summary, [data-slot], [tabindex]:not([tabindex='-1'])):focus-visible":
     {
       outline: "2px solid token(colors.focusRing)",

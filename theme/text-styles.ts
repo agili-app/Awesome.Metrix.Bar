@@ -14,7 +14,7 @@ export const textStyles = defineTextStyles({
   },
   display: {
     value: {
-      fontSize: "clamp(2.4rem, 4.55vw, 4rem)",
+      fontSize: "clamp(2rem, 4.55vw, 4rem)",
       fontWeight: "extrabold",
       lineHeight: "1.04",
       letterSpacing: "-0.045em",
@@ -35,6 +35,7 @@ export const textStyles = defineTextStyles({
       fontSize: { base: "1.625rem", lg: "1.875rem" },
       fontWeight: "bold",
       lineHeight: "1.2",
+      textWrap: "balance",
       letterSpacing: { base: "-0.035em", _cjk: "normal" },
     },
   },
@@ -43,6 +44,7 @@ export const textStyles = defineTextStyles({
       fontSize: "xl",
       fontWeight: "bold",
       lineHeight: "1.3",
+      textWrap: "balance",
       letterSpacing: { base: "-0.035em", _cjk: "normal" },
     },
   },

@@ -77,10 +77,11 @@ export function DashboardDetail({
           <ol
             className={css({
               display: "flex",
-              flexWrap: "wrap",
-              gap: "3",
+              gap: "2",
               listStyle: "none",
-              "& li + li::before": { content: '"/"', mr: "3", color: "fg.subtle" },
+              "& li:first-child": { flexShrink: "0" },
+              "& li + li": { display: "flex", minWidth: "0" },
+              "& li + li::before": { content: '"/"', mr: "2", color: "fg.subtle" },
             })}
           >
             <li>

@@ -38,6 +38,7 @@ export const headerStyle = css({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
+  flexWrap: "wrap",
   gap: "3",
   px: { base: "4", sm: "5" },
   py: "3",
@@ -55,9 +56,7 @@ export const titleGroupStyle = css({
 
 export const titleStyle = css({
   textStyle: "title",
-  overflow: "hidden",
-  textOverflow: "ellipsis",
-  whiteSpace: "nowrap",
+  minWidth: "0",
 });
 
 export const counterStyle = badge();
@@ -66,7 +65,7 @@ export const actionsStyle = css({
   display: "flex",
   alignItems: "center",
   gap: "2",
-  flexShrink: "0",
+  marginInlineStart: "auto",
 });
 
 export const actionButtonStyle = button({ visual: "outline", size: "sm" });

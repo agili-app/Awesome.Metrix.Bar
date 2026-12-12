@@ -85,7 +85,7 @@ export function Site({
               alignItems: "center",
               gap: "2.5",
               fontWeight: "extrabold",
-              fontSize: { base: "lg", sm: "xl" },
+              fontSize: { base: "lg", md: "xl" },
               letterSpacing: "-0.045em",
             })}
             href={homePath}
@@ -108,7 +108,7 @@ export function Site({
               flexWrap: "wrap",
               width: { base: "full", sm: "auto" },
               alignItems: "center",
-              gap: { base: "2.5", md: "5" },
+              gap: { base: "2.5", lg: "5" },
               listStyle: "none",
               fontSize: { base: "xs", sm: "sm" },
               fontWeight: "medium",
@@ -199,15 +199,13 @@ export function Site({
         )}
       >
         <p>{m.footer_description({}, { locale })}</p>
-        <p>
+        <p className={flex({ wrap: "wrap", columnGap: "4", rowGap: "1" })}>
           <a className={textLink({ tone: "muted" })} href={INDEX_PATH}>
             {m.registry_json({}, { locale })}
-          </a>{" "}
-          ·{" "}
+          </a>
           <a className={textLink({ tone: "muted" })} href={RSS_PATH}>
             {m.rss_feed({}, { locale })}
-          </a>{" "}
-          ·{" "}
+          </a>
           <a className={textLink({ tone: "muted" })} href="https://metrix.bar/docs/registries.md">
             {m.registry_guide({}, { locale })}
           </a>

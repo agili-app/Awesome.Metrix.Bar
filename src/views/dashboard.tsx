@@ -1,5 +1,4 @@
 import { css, cx } from "../../styled-system/css";
-import { hstack } from "../../styled-system/patterns";
 import { button, card, textLink } from "../../styled-system/recipes";
 import { dashboardLinks, dashboardSummary } from "../catalog.ts";
 import { normalizeCategory } from "../catalog-controls.ts";
@@ -39,29 +38,31 @@ export function DashboardCard({
     >
       <DashboardPreviewCover dashboard={dashboard} manifest={manifest} locale={locale} />
       <div className={classes.header}>
-        <div className={hstack({ gap: "3", minWidth: "0" })}>
-          {!!manifest.dashboardPreviews[dashboard.id]?.length && (
-            <DashboardIcon dashboard={dashboard} manifest={manifest} />
-          )}
-          <div className={css({ minWidth: "0" })}>
+        {!!manifest.dashboardPreviews[dashboard.id]?.length && (
+          <DashboardIcon dashboard={dashboard} manifest={manifest} />
+        )}
+        <div className={css({ flex: "1", minWidth: "0" })}>
+          <div
+            className={css({
+              display: "flex",
+              alignItems: "start",
+              justifyContent: "space-between",
+              gap: "1",
+            })}
+          >
             <h3 className={classes.title}>
               <a href={detailHref} data-prefetch>
                 {dashboard.name}
               </a>
             </h3>
-            <p className={classes.meta}>
-              {dashboard.author && (
-                <>
-                  <Author name={dashboard.author} />
-                  {" · "}
-                </>
-              )}
-              v{dashboard.version}
-              {dashboard.category && <> · {dashboard.category}</>}
-            </p>
+            {repository && <ProjectStars repository={repository} stars={stars} locale={locale} />}
           </div>
+          <p className={classes.meta}>
+            {dashboard.author && <Author name={dashboard.author} />}
+            <span>v{dashboard.version}</span>
+            {dashboard.category && <span>{dashboard.category}</span>}
+          </p>
         </div>
-        {repository && <ProjectStars repository={repository} stars={stars} locale={locale} />}
       </div>
       <p className={classes.body}>
         {dashboardSummary(dashboard, manifest, locale) ?? m.fallback_description({}, { locale })}
