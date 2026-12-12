@@ -221,9 +221,9 @@
         }
       ],
       "release": {
-        "commit": "02f31db6e11f7707087899abbcb83b819667dd74",
-        "version": "1.3.0",
-        "sha256": "a15b016af44e7bdc3c80179fcbaae4a8e8cb51237c4d4f3ea65a1134e55090ec"
+        "commit": "47a3a3e68a197883879ad6452b9e7960321331a6",
+        "version": "1.4.2",
+        "sha256": "b0463eab4a83838cfe06b2a350a4b476ea0bc147c5bc0aba88e1db77d285dad2"
       }
     },
     {
@@ -249,9 +249,9 @@
         }
       ],
       "release": {
-        "commit": "5b6ba2273e0319a59cb653c97961ae80d1d084ee",
-        "version": "2.2.2",
-        "sha256": "6e68c959e33491c9021bdf642ca721f32645f5113ed5829ab2b1e24e36a9cd21"
+        "commit": "7718872ad5e5e05344f94d35f45b603716ba4245",
+        "version": "2.3.0",
+        "sha256": "c5a90d895d2dc7634f083c32298c3e7c6baae3d9b4d8c39a6990883e4870190e"
       }
     },
     {
@@ -287,9 +287,9 @@
         }
       ],
       "release": {
-        "commit": "fc4bbc8d01437465e2378ae65b7650bae1598910",
-        "version": "0.2.1",
-        "sha256": "439a09d52a5f05681769e2c6718e5a5da8649523ccc59151d9ec21422a1b08c2"
+        "commit": "5eed651977bf76b356b068d1086a77c3d4aba40e",
+        "version": "0.4.0",
+        "sha256": "ea2dcef25da33c69ebd44dcb95648c97eda684d831667f58d2139bddc2117ffb"
       }
     },
     {
@@ -366,9 +366,9 @@
         }
       ],
       "release": {
-        "commit": "c3ac1102262bc3c074ca6f19fcb99f47075577fc",
-        "version": "0.2.0",
-        "sha256": "ac3c703f605f00169f32f6b25f6d97032a7d553df28101971945f26248d902da"
+        "commit": "3088d2a4662a5e8726d80b36747a898ede5845b9",
+        "version": "0.4.0",
+        "sha256": "bc99cc9b2a98d37206071b0a08738ec2f76fa896ef9e37a14f084ee9f6b8a5d1"
       }
     },
     {
@@ -405,9 +405,9 @@
         }
       ],
       "release": {
-        "commit": "5afdf0728ca8545e24d68174253a12ce0deb34bd",
-        "version": "0.1.0",
-        "sha256": "0be15f1e67f6e900f948838b0266ae70dfd4bbd9d99afc12f1f9ac445e0cc629"
+        "commit": "abcb43619ecbba875c622f425a360ceb6016cc82",
+        "version": "0.3.0",
+        "sha256": "427a891672ed7eed4eabe42b154df43088bda4858a7371dbb0d9024bce739cd3"
       }
     },
     {
@@ -527,9 +527,9 @@
         }
       ],
       "release": {
-        "commit": "93ad060b007db0f8399949ce76aec9572ea2af18",
-        "version": "1.3.0",
-        "sha256": "4b60d9e65b3074e703789fed4ddaea7927fe38f35349d0e789cac9719725b6fd"
+        "commit": "e911c8336dddc04cfaed2286a75328653b3efadb",
+        "version": "1.5.0",
+        "sha256": "847b2233200ce0b2e1ee0b246b37e7d080da86f56913e7c7ae160e2359fb2b15"
       }
     },
     {
@@ -576,9 +576,9 @@
         }
       ],
       "release": {
-        "commit": "24b78ff29e68fbfe8e2cd1ec6e44bb83cad4d9f1",
-        "version": "1.3.0",
-        "sha256": "f2c6ea2d8b4f0419528246c07cf8ab481e1cd317f3e96cf7993710509f87a4b6"
+        "commit": "52fbbbd2c3e7eee4dc65865392f21988d233bf60",
+        "version": "1.5.0",
+        "sha256": "48538905c1b44e8981a013a7a99026a0e55fa719ea79f1a92141f5cd399bef79"
       }
     },
     {
@@ -625,9 +625,9 @@
         }
       ],
       "release": {
-        "commit": "7c695cb460f1607826ccd2cab202b1a28da5ad19",
-        "version": "1.3.0",
-        "sha256": "d72578947b0eaccaae521d7d9b0789b062e8bd2f91baab84a66233421dc04cf1"
+        "commit": "c2cb94e6a537f456a3a64c90ab6574b53e138129",
+        "version": "1.5.0",
+        "sha256": "f0bfc7ad8f55f8285061cc1e83257e82ad0855eba1c644ed32a72f26efe91a64"
       }
     },
     {
@@ -674,9 +674,9 @@
         }
       ],
       "release": {
-        "commit": "86e6e5dadf013bf8183eadccad8c8db62b8aaecd",
-        "version": "1.3.0",
-        "sha256": "669473500ed59eb04c01bad092b00c18b5658212f5ffd2bb3c4af80b69102fe5"
+        "commit": "2bc3bfa84f2e55d578301691e3d4b84add6e18fc",
+        "version": "1.5.0",
+        "sha256": "a6cef33d02f1f353325432a5a92a5bac559ee5aa1cb070f028f4480aca39ab7f"
       }
     },
     {
@@ -713,9 +713,9 @@
         }
       ],
       "release": {
-        "commit": "a9a53e29d951de2cd3fa53bcb5e66793136031cd",
-        "version": "1.2.0",
-        "sha256": "0de56427e20879edd14808680fdea27ca048e283bcdfaf3abe83f4e786d790fb"
+        "commit": "b39ae69a0fc5184239f3398889e3014f06f11d04",
+        "version": "1.4.0",
+        "sha256": "d29383f2b2c7658b840eca8e57c6538c7d2008c05bfa6c9a1e631ddfb69cef39"
       }
     },
     {
@@ -752,9 +752,9 @@
         }
       ],
       "release": {
-        "commit": "ca9b7e24230df35efa104d7ee376490ac778a39b",
-        "version": "1.2.0",
-        "sha256": "07abd36948d98252360770442bba361133ce6b4344559c27e05ba250d9ffd21e"
+        "commit": "935a2a8142aaf2e6ef447e758dc9d5b7e090ad55",
+        "version": "1.4.0",
+        "sha256": "0afd06f69b754890774a39cdab421bf82b4f4bb6f4732856397ee987607db28b"
       }
     },
     {
@@ -806,9 +806,9 @@
         }
       ],
       "release": {
-        "commit": "495be8a34f6cbb63940d427080cb76a45bd9b4c0",
-        "version": "0.3.0",
-        "sha256": "fe9fdb25635a8b7186b66b443e98fbec9b8df12a75a77d4901c098f054aa37da"
+        "commit": "8b9551d857c30e8dde448f538b2afdddf6b0a649",
+        "version": "0.4.0",
+        "sha256": "5575e5bd309d2fc7977077d100a90ab98bdd8b2895adda85a4b4e51960cf1974"
       }
     },
     {
@@ -855,9 +855,9 @@
         }
       ],
       "release": {
-        "commit": "0f1cfc670fbe2dbb475e0beea6bb86b92f964ad8",
-        "version": "0.2.0",
-        "sha256": "db5b3dcf6ccf2990acad2ba69c842208758a5fdef755bac1041565aa739cd879"
+        "commit": "9f4112c73acc581ac2b08bf688d7ab0624ae87b0",
+        "version": "0.4.0",
+        "sha256": "032c68cfb97f2c2562b7009f732bf0c67ce474c105d623fafaa49038899399b0"
       }
     },
     {
@@ -1038,9 +1038,9 @@
         }
       ],
       "release": {
-        "commit": "c83b8eefeda1ce0bb0c362b26f9e3c56244b4cd0",
-        "version": "0.4.0",
-        "sha256": "f1d149968f5245a24a105b3c2088835dff80f1b2238888ea507e74de9f37716d"
+        "commit": "a4aa9d992b1d5f8103f7aba42ed3a6b4fd42ce2b",
+        "version": "0.6.0",
+        "sha256": "0102884056d7b6290fcc9b7573bba1c46704b07f949b5221ae8f9620b5e16422"
       }
     },
     {
@@ -1087,9 +1087,9 @@
         }
       ],
       "release": {
-        "commit": "9fcaf84be1371fd57e98f6b1528d8e044fe92d92",
-        "version": "0.5.0",
-        "sha256": "29e2af838b311fc967240f4fe30e3a654f8d141d66ba1a5ca872f6b7283fbddb"
+        "commit": "adb3aa1dad498e853e0ecaac02f6e479c33d88d7",
+        "version": "0.8.0",
+        "sha256": "91d491eddc22caf27635aea6af6d4ebca2d0d57a5df17f4bef7850b02ae6460a"
       }
     },
     {
@@ -1136,9 +1136,9 @@
         }
       ],
       "release": {
-        "commit": "965d9d90343fe2d1a4245bf801f1d7692fb253cf",
-        "version": "0.3.0",
-        "sha256": "f7b987806c7ae1ab977ca2e91672d93123dbacb320737fc8cc34d2b3380e4778"
+        "commit": "165935dcc36c56f072b0d7d9b56dab95da3c14b4",
+        "version": "0.5.0",
+        "sha256": "80e5db510431473e5c198ca414caa64df3c19b587cd7f9b688bb9dcb8941b8d1"
       }
     },
     {
@@ -1175,9 +1175,9 @@
         }
       ],
       "release": {
-        "commit": "d89eb68464c659094f55409c178c5eebb16949fe",
-        "version": "0.2.0",
-        "sha256": "24a308dbe093582a8e9c84932c614eee7190e406f527c9d28a53752e632974c2"
+        "commit": "36d404efe3e0e30e4aa54a02d6c976b44cf1253f",
+        "version": "0.3.0",
+        "sha256": "d14953b975c21c7aae2bccec669422646f38058e29f0c9d1bab110df513e64c7"
       }
     },
     {
@@ -1214,9 +1214,9 @@
         }
       ],
       "release": {
-        "commit": "eb54f6f451eb289f21d7e27f3e4725011e6f5c53",
-        "version": "0.2.0",
-        "sha256": "f3e1f48d5877041411ee726ffc57ccac093d9fe4f3dbb0926ea29b7bf36e56a4"
+        "commit": "d602acccf24fd3b2eb2eb1f4f7d12ab94a6a77d3",
+        "version": "0.3.0",
+        "sha256": "791623c711a7adf918f24adfd56ce45167b0c9be9fe056f9e8373ad659054ed3"
       }
     }
   ]
