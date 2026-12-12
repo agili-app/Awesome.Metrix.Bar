@@ -1,0 +1,92 @@
+{
+  "en": {
+    "summary": "Track your Tesla’s charge, range and vehicle status with TeslaMate.",
+    "overview": "Switch vehicles by name in the panel and click the battery to alternate between percentage and range. The large desktop widget shows charging power and time to target.",
+    "highlights": [
+      "Check cabin temperature and tire pressure.",
+      "Get alerts when charging finishes or loses power.",
+      "Follow charging in the notch with Plus on macOS and Windows."
+    ],
+    "requirements": "Requires access to an MQTT broker with permission to subscribe to TeslaMate vehicle topics."
+  },
+  "zh-Hans": {
+    "summary": "通过 TeslaMate 查看车辆状态、电量和续航里程。",
+    "overview": "在面板中按名称切换车辆，点击电池即可切换电量百分比与续航里程。大号桌面小组件会显示充电功率和达到目标电量的预计剩余时间。",
+    "highlights": [
+      "查看车内温度和胎压。",
+      "充电完成或中途断电时接收通知。",
+      "在 macOS 和 Windows 上使用 Plus 可从刘海查看充电进度。"
+    ],
+    "requirements": "需要能连接到 MQTT 代理并有权订阅 TeslaMate 车辆主题。"
+  },
+  "zh-Hant": {
+    "summary": "透過 TeslaMate 查看車輛狀態、電量和續航里程。",
+    "overview": "在面板中依名稱切換車輛，點按電池即可切換電量百分比與續航里程。大型桌面小工具會顯示充電功率與達到目標電量的預估剩餘時間。",
+    "highlights": [
+      "查看車內溫度與胎壓。",
+      "充電完成或中途斷電時接收通知。",
+      "在 macOS 和 Windows 上使用 Plus 可從瀏海查看充電進度。"
+    ],
+    "requirements": "需要能連線至 MQTT 代理伺服器並有權訂閱 TeslaMate 車輛主題。"
+  },
+  "ja": {
+    "summary": "TeslaMate で車両の状態、バッテリー残量、航続距離を確認できます。",
+    "overview": "パネルで車名を選び、バッテリーをクリックして残量と航続距離を切り替えます。大きなデスクトップウィジェットには充電電力と目標までの残り時間が表示されます。",
+    "highlights": [
+      "車内温度とタイヤ空気圧を確認。",
+      "充電完了や給電停止を通知。",
+      "macOS と Windows の Plus ではノッチに充電状況を表示。"
+    ],
+    "requirements": "MQTT ブローカーへの接続と TeslaMate の車両トピックの購読権限が必要です。"
+  },
+  "ko": {
+    "summary": "TeslaMate로 차량 상태, 배터리 잔량과 주행 가능 거리를 확인하세요.",
+    "overview": "패널에서 이름으로 차량을 선택하고 배터리를 클릭해 잔량과 주행 가능 거리를 전환하세요. 큰 데스크톱 위젯은 충전 전력과 목표까지 남은 시간을 보여 줍니다.",
+    "highlights": [
+      "실내 온도와 타이어 공기압을 확인하세요.",
+      "충전이 끝나거나 전원 공급이 끊기면 알림을 받으세요.",
+      "macOS와 Windows에서 Plus로 노치에서 충전 진행률을 확인하세요."
+    ],
+    "requirements": "MQTT 브로커에 연결하고 TeslaMate 차량 토픽을 구독할 권한이 필요합니다."
+  },
+  "fr": {
+    "summary": "Suivez la charge, l’autonomie et l’état de votre Tesla avec TeslaMate.",
+    "overview": "Choisissez le véhicule par son nom dans le panneau et cliquez sur la batterie pour passer du pourcentage à l’autonomie. Le grand widget de bureau indique la puissance de charge et le temps restant avant le seuil choisi.",
+    "highlights": [
+      "Consultez la température intérieure et la pression des pneus.",
+      "Recevez une alerte en fin de charge ou en cas de coupure de courant.",
+      "Avec Plus sur macOS et Windows, suivez la charge dans l’encoche."
+    ],
+    "requirements": "Un accès au courtier MQTT avec le droit de s’abonner aux sujets des véhicules TeslaMate est nécessaire."
+  },
+  "es": {
+    "summary": "Consulta la carga, la autonomía y el estado de tu Tesla con TeslaMate.",
+    "overview": "Elige el vehículo por nombre en el panel y pulsa la batería para alternar entre porcentaje y autonomía. El widget grande de escritorio muestra la potencia de carga y el tiempo restante hasta el nivel deseado.",
+    "highlights": [
+      "Consulta la temperatura interior y la presión de los neumáticos.",
+      "Recibe avisos al completar la carga o si se corta la corriente.",
+      "Con Plus en macOS y Windows, sigue la carga desde la muesca."
+    ],
+    "requirements": "Necesitas acceso al bróker MQTT y permiso para suscribirte a los temas de vehículos de TeslaMate."
+  },
+  "de": {
+    "summary": "Behalte mit TeslaMate Ladestand, Reichweite und Fahrzeugstatus im Blick.",
+    "overview": "Wähle das Fahrzeug im Panel nach Namen aus und klicke auf die Batterie, um zwischen Prozent und Reichweite zu wechseln. Das große Desktop-Widget zeigt die Ladeleistung und die verbleibende Zeit bis zum Ladeziel.",
+    "highlights": [
+      "Prüfe Innenraumtemperatur und Reifendruck.",
+      "Erhalte Meldungen bei Ladeende oder Stromausfall während des Ladens.",
+      "Mit Plus unter macOS und Windows siehst du den Ladefortschritt in der Notch."
+    ],
+    "requirements": "Du brauchst Zugang zu einem MQTT-Broker und die Berechtigung, die Fahrzeugthemen von TeslaMate zu abonnieren."
+  },
+  "pt": {
+    "summary": "Acompanhe a carga, a autonomia e o estado do seu Tesla com o TeslaMate.",
+    "overview": "Escolha o veículo pelo nome no painel e clique na bateria para alternar entre porcentagem e autonomia. O widget grande da área de trabalho mostra a potência de carga e o tempo até atingir a meta.",
+    "highlights": [
+      "Confira a temperatura interna e a pressão dos pneus.",
+      "Receba avisos ao concluir a carga ou se faltar energia durante a recarga.",
+      "Com o Plus no macOS e no Windows, acompanhe a carga pelo notch."
+    ],
+    "requirements": "É necessário acesso ao broker MQTT com permissão para assinar os tópicos de veículos do TeslaMate."
+  }
+}

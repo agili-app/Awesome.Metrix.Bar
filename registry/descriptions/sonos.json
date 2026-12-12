@@ -1,0 +1,92 @@
+{
+  "en": {
+    "summary": "Control Sonos playback and volume from the menu bar.",
+    "overview": "Play a favorite in one room or group rooms to hear it throughout your home. The desktop widget shows what’s playing in the selected room.",
+    "highlights": [
+      "Jump to a track in the queue.",
+      "Set a sleep timer for 15, 30 or 60 minutes.",
+      "Control playback in the notch with Plus on macOS and Windows."
+    ],
+    "requirements": "Enter the IPv4 address of a Sonos speaker on the same local network."
+  },
+  "zh-Hans": {
+    "summary": "从菜单栏控制 Sonos 播放和音量。",
+    "overview": "在一个房间播放收藏的音乐，也可以将多个房间编组，同步播放。桌面小组件会显示所选房间正在播放的曲目。",
+    "highlights": [
+      "从队列中直接跳到指定曲目。",
+      "设置 15、30 或 60 分钟的睡眠定时器。",
+      "在 macOS 和 Windows 上使用 Plus 可从刘海控制播放。"
+    ],
+    "requirements": "需要输入同一局域网内一台 Sonos 音箱的 IPv4 地址。"
+  },
+  "zh-Hant": {
+    "summary": "從選單列控制 Sonos 播放和音量。",
+    "overview": "在一個房間播放收藏的音樂，或將多個房間編組，同步播放。桌面小工具會顯示所選房間正在播放的曲目。",
+    "highlights": [
+      "從佇列直接跳到指定曲目。",
+      "設定 15、30 或 60 分鐘的睡眠計時器。",
+      "在 macOS 和 Windows 上使用 Plus 可從瀏海控制播放。"
+    ],
+    "requirements": "請輸入同一區域網路內一台 Sonos 喇叭的 IPv4 位址。"
+  },
+  "ja": {
+    "summary": "メニューバーから Sonos の再生と音量を操作できます。",
+    "overview": "お気に入りをひとつの部屋で再生したり、複数の部屋をまとめて同じ音楽を流したりできます。デスクトップウィジェットには選択した部屋の再生曲が表示されます。",
+    "highlights": [
+      "キューから聴きたい曲に移動。",
+      "スリープタイマーは15分、30分、60分から選択。",
+      "macOS と Windows の Plus ではノッチから再生を操作。"
+    ],
+    "requirements": "同じ LAN 上の Sonos スピーカーの IPv4 アドレスを入力してください。"
+  },
+  "ko": {
+    "summary": "메뉴 막대에서 Sonos 재생과 음량을 조절하세요.",
+    "overview": "한 방에서 즐겨찾기를 재생하거나 여러 방을 묶어 같은 음악을 들을 수 있습니다. 데스크톱 위젯에는 선택한 방에서 재생 중인 곡이 표시됩니다.",
+    "highlights": [
+      "대기열에서 원하는 곡으로 바로 이동하세요.",
+      "취침 타이머를 15분, 30분 또는 60분으로 설정하세요.",
+      "macOS와 Windows에서 Plus로 노치에서 재생을 제어하세요."
+    ],
+    "requirements": "같은 로컬 네트워크에 있는 Sonos 스피커의 IPv4 주소를 입력하세요."
+  },
+  "fr": {
+    "summary": "Pilotez la lecture et le volume de Sonos depuis la barre des menus.",
+    "overview": "Écoutez un favori dans une pièce ou regroupez plusieurs pièces pour y diffuser la même musique. Le widget de bureau affiche le morceau en cours dans la pièce choisie.",
+    "highlights": [
+      "Passez directement à un titre de la file d’attente.",
+      "Réglez la minuterie de sommeil sur 15, 30 ou 60 minutes.",
+      "Avec Plus sur macOS et Windows, pilotez la lecture depuis l’encoche."
+    ],
+    "requirements": "Saisissez l’adresse IPv4 d’une enceinte Sonos du même réseau local."
+  },
+  "es": {
+    "summary": "Controla la reproducción y el volumen de Sonos desde la barra de menús.",
+    "overview": "Reproduce un favorito en una habitación o agrupa varias para escuchar la misma música. El widget de escritorio muestra qué suena en la habitación elegida.",
+    "highlights": [
+      "Salta a una pista de la cola.",
+      "Programa el apagado en 15, 30 o 60 minutos.",
+      "Con Plus en macOS y Windows, controla la reproducción desde la muesca."
+    ],
+    "requirements": "Introduce la dirección IPv4 de un altavoz Sonos de la misma red local."
+  },
+  "de": {
+    "summary": "Steuere Sonos-Wiedergabe und Lautstärke über die Menüleiste.",
+    "overview": "Spiele Favoriten in einem Raum ab oder gruppiere mehrere Räume für dieselbe Musik. Das Desktop-Widget zeigt den aktuellen Titel im gewählten Raum.",
+    "highlights": [
+      "Springe direkt zu einem Titel in der Warteschlange.",
+      "Stelle den Schlummermodus auf 15, 30 oder 60 Minuten.",
+      "Mit Plus unter macOS und Windows steuerst du die Wiedergabe über die Notch."
+    ],
+    "requirements": "Gib die IPv4-Adresse eines Sonos-Lautsprechers im selben lokalen Netzwerk ein."
+  },
+  "pt": {
+    "summary": "Controle a reprodução e o volume do Sonos pela barra de menus.",
+    "overview": "Ouça um favorito em um cômodo ou agrupe vários para tocar a mesma música. O widget da área de trabalho mostra o que está tocando no cômodo selecionado.",
+    "highlights": [
+      "Pule para uma faixa da fila.",
+      "Programe a pausa após 15, 30 ou 60 minutos.",
+      "Com o Plus no macOS e no Windows, controle a reprodução pelo notch."
+    ],
+    "requirements": "Informe o endereço IPv4 de uma caixa de som Sonos na mesma rede local."
+  }
+}

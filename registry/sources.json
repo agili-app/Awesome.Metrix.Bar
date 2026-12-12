@@ -1042,6 +1042,104 @@
         "version": "0.4.0",
         "sha256": "f1d149968f5245a24a105b3c2088835dff80f1b2238888ea507e74de9f37716d"
       }
+    },
+    {
+      "id": "sonos",
+      "repository": "miantiao-me/sonos.bar",
+      "path": "dist/sonos.bar",
+      "author": "miantiao-me",
+      "license": "Apache-2.0",
+      "addedAt": "2026-12-12T12:10:18Z",
+      "previews": [
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/sonos.bar/9fcaf84be1371fd57e98f6b1528d8e044fe92d92/docs/en-panel-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/sonos.bar/9fcaf84be1371fd57e98f6b1528d8e044fe92d92/docs/en-panel-dark.webp",
+          "alt": "Sonos favorites and playback controls",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/sonos.bar/9fcaf84be1371fd57e98f6b1528d8e044fe92d92/docs/zh-panel-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/sonos.bar/9fcaf84be1371fd57e98f6b1528d8e044fe92d92/docs/zh-panel-dark.webp",
+              "alt": "Sonos 收藏与播放控制"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/sonos.bar/9fcaf84be1371fd57e98f6b1528d8e044fe92d92/docs/en-widget-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/sonos.bar/9fcaf84be1371fd57e98f6b1528d8e044fe92d92/docs/en-widget-dark.webp",
+          "alt": "Sonos widget with the playback queue",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/sonos.bar/9fcaf84be1371fd57e98f6b1528d8e044fe92d92/docs/zh-widget-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/sonos.bar/9fcaf84be1371fd57e98f6b1528d8e044fe92d92/docs/zh-widget-dark.webp",
+              "alt": "Sonos 播放队列小组件"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/sonos.bar/9fcaf84be1371fd57e98f6b1528d8e044fe92d92/docs/en-notch.webp",
+          "alt": "Sonos playback controls in the notch",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/sonos.bar/9fcaf84be1371fd57e98f6b1528d8e044fe92d92/docs/zh-notch.webp",
+              "alt": "刘海中的 Sonos 播放控制"
+            }
+          }
+        }
+      ],
+      "release": {
+        "commit": "9fcaf84be1371fd57e98f6b1528d8e044fe92d92",
+        "version": "0.5.0",
+        "sha256": "29e2af838b311fc967240f4fe30e3a654f8d141d66ba1a5ca872f6b7283fbddb"
+      }
+    },
+    {
+      "id": "teslamate",
+      "repository": "miantiao-me/teslamate.bar",
+      "path": "dist/teslamate.bar",
+      "author": "miantiao-me",
+      "license": "Apache-2.0",
+      "addedAt": "2026-12-12T12:10:18Z",
+      "previews": [
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/teslamate.bar/965d9d90343fe2d1a4245bf801f1d7692fb253cf/docs/en-panel-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/teslamate.bar/965d9d90343fe2d1a4245bf801f1d7692fb253cf/docs/en-panel-dark.webp",
+          "alt": "TeslaMate vehicle status panel",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/teslamate.bar/965d9d90343fe2d1a4245bf801f1d7692fb253cf/docs/zh-panel-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/teslamate.bar/965d9d90343fe2d1a4245bf801f1d7692fb253cf/docs/zh-panel-dark.webp",
+              "alt": "TeslaMate 车辆状态面板"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/teslamate.bar/965d9d90343fe2d1a4245bf801f1d7692fb253cf/docs/en-widget-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/teslamate.bar/965d9d90343fe2d1a4245bf801f1d7692fb253cf/docs/en-widget-dark.webp",
+          "alt": "TeslaMate large vehicle widget",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/teslamate.bar/965d9d90343fe2d1a4245bf801f1d7692fb253cf/docs/zh-widget-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/teslamate.bar/965d9d90343fe2d1a4245bf801f1d7692fb253cf/docs/zh-widget-dark.webp",
+              "alt": "TeslaMate 大号车辆小组件"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/teslamate.bar/965d9d90343fe2d1a4245bf801f1d7692fb253cf/docs/en-notch.webp",
+          "alt": "TeslaMate status in the notch",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/teslamate.bar/965d9d90343fe2d1a4245bf801f1d7692fb253cf/docs/zh-notch.webp",
+              "alt": "刘海中的 TeslaMate 车辆状态"
+            }
+          }
+        }
+      ],
+      "release": {
+        "commit": "965d9d90343fe2d1a4245bf801f1d7692fb253cf",
+        "version": "0.3.0",
+        "sha256": "f7b987806c7ae1ab977ca2e91672d93123dbacb320737fc8cc34d2b3380e4778"
+      }
     }
   ]
 }
