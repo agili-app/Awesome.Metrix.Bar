@@ -72,6 +72,7 @@ Visit [awesome.metrix.bar](https://awesome.metrix.bar/) to search by keyword, fi
 | [Subscriptions](https://awesome.metrix.bar/dashboards/subscriptions) | Track local subscription renewals with advance reminders        |
 | [Calendar](https://awesome.metrix.bar/dashboards/calendar)           | Check today's date and browse a monthly calendar                |
 | [Tungshing](https://awesome.metrix.bar/dashboards/tungshing)         | View the daily Chinese lunar almanac and auspicious hours       |
+| [Bark](https://awesome.metrix.bar/dashboards/bark)                   | Read grouped Bark notifications and prioritize urgent alerts    |
 | [TempMail.Best](https://awesome.metrix.bar/dashboards/tempmail)      | Create a temporary inbox and copy verification codes            |
 | [qBittorrent](https://awesome.metrix.bar/dashboards/qbittorrent)     | Monitor qBittorrent transfers, manage queues, and drop torrents |
 | [SteveFans](https://awesome.metrix.bar/dashboards/stevefans)         | Track X follower counts with a 14-day trend chart               |

@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Read grouped Bark notifications from the menu bar and see urgent unread alerts first.",
+    "overview": "Send build reports, service alerts or home updates to a Metrix.Bar Inbox Webhook. The menu bar shows the unread count, and the pager opens on the most urgent unread message. Click the dial to browse the timeline alongside the full message.",
+    "highlights": [
+      "Filter messages by group and page through the results without leaving the reader.",
+      "Spot bursts on a one-hour dial with two-minute segments.",
+      "Read Markdown, open links and copy the original text.",
+      "Preview new arrivals in the notch on macOS and Windows without losing your place."
+    ],
+    "requirements": "Requires Metrix.Bar 0.4.7 or later with Plus, read access to a linked inbox and a sender that posts Bark-style JSON or form data to its Webhook."
+  },
+  "zh-Hans": {
+    "summary": "在菜单栏查看 Bark 未读数，按分组阅读推送，优先处理紧急提醒。",
+    "overview": "把构建报告、服务告警或智能家居提醒发到 Metrix.Bar 收件箱的 Webhook。打开寻呼机就能看到最紧急的未读消息。点击灯环，右侧展开时间线，左侧保留消息全文。",
+    "highlights": [
+      "按分组筛选，用左右箭头逐条翻阅。",
+      "灯环显示最近一小时的推送频率，每段代表两分钟。",
+      "阅读 Markdown 报告，打开链接或复制消息原文。",
+      "在 macOS 和 Windows 的刘海区域预览新推送，面板保留当前阅读位置。"
+    ],
+    "requirements": "需要 Metrix.Bar 0.4.7 或更高版本及 Plus 订阅，授权看板读取收件箱，并让发送端向对应的 Webhook 提交 Bark 格式的 JSON 或表单。"
+  },
+  "zh-Hant": {
+    "summary": "在選單列查看 Bark 未讀數，依群組閱讀推播，優先處理緊急提醒。",
+    "overview": "將建置報告、服務警示或智慧家庭通知傳到 Metrix.Bar 收件匣的 Webhook。開啟呼叫器即可看到最緊急的未讀訊息。點選燈環，在右側瀏覽時間軸，左側保留訊息全文。",
+    "highlights": [
+      "依群組篩選，使用左右箭頭逐則閱讀。",
+      "燈環顯示過去一小時的推播頻率，每格代表兩分鐘。",
+      "閱讀 Markdown 報告、開啟連結或複製訊息原文。",
+      "在 macOS 和 Windows 的瀏海區域預覽新推播，保留目前的閱讀位置。"
+    ],
+    "requirements": "需要 Metrix.Bar 0.4.7 或更新版本及 Plus 訂閱，授權看板讀取收件匣，並由傳送端向對應的 Webhook 提交 Bark 格式的 JSON 或表單。"
+  },
+  "ja": {
+    "summary": "メニューバーで Bark の未読数を確認し、緊急度の高い通知からグループ別に読めます。",
+    "overview": "ビルド結果やサービスのアラート、スマートホームの通知を Metrix.Bar の受信トレイの Webhook に送信します。ポケベルを開くと、最も緊急度の高い未読メッセージが表示されます。ダイヤルをクリックすると本文の横にタイムラインが開きます。",
+    "highlights": [
+      "グループで絞り込み、左右の矢印で一件ずつ移動できます。",
+      "直近1時間の通知の頻度を2分刻みのリングで確認できます。",
+      "Markdown のレポートを読み、リンクを開いたり原文をコピーしたりできます。",
+      "macOS と Windows では、読んでいるメッセージを切り替えずにノッチで新着を確認できます。"
+    ],
+    "requirements": "Metrix.Bar 0.4.7 以降と Plus の契約、受信トレイへの読み取り権限、および Webhook に Bark 形式の JSON またはフォームデータを送信できる環境が必要です。"
+  },
+  "ko": {
+    "summary": "메뉴 막대에서 Bark의 읽지 않은 알림 수를 확인하고 긴급한 알림부터 그룹별로 읽으세요.",
+    "overview": "빌드 결과, 서비스 경보, 스마트 홈 알림을 Metrix.Bar 받은 편지함의 Webhook으로 보내세요. 호출기를 열면 읽지 않은 메시지 중 가장 긴급한 메시지가 먼저 표시됩니다. 다이얼을 클릭하면 본문 옆에 타임라인이 열립니다.",
+    "highlights": [
+      "그룹별로 필터링하고 좌우 화살표로 메시지를 하나씩 읽을 수 있습니다.",
+      "지난 한 시간 동안의 알림 빈도를 2분 단위로 나눈 링에서 확인할 수 있습니다.",
+      "Markdown 보고서를 읽고 링크를 열거나 원문을 복사할 수 있습니다.",
+      "macOS와 Windows에서는 읽던 메시지를 그대로 둔 채 노치에서 새 알림을 확인할 수 있습니다."
+    ],
+    "requirements": "Metrix.Bar 0.4.7 이상과 Plus 구독, 받은 편지함 읽기 권한, Webhook으로 Bark 형식의 JSON 또는 폼 데이터를 전송할 수 있는 발신 환경이 필요합니다."
+  },
+  "fr": {
+    "summary": "Consultez vos notifications Bark par groupe depuis la barre des menus, en commençant par les alertes urgentes non lues.",
+    "overview": "Envoyez vos rapports de compilation, alertes de service ou notifications domotiques au Webhook d’une boîte de réception Metrix.Bar. La barre des menus indique le nombre de messages non lus. Cliquez sur le cadran du récepteur pour parcourir l’historique à côté du message complet.",
+    "highlights": [
+      "Filtrez par groupe et passez d’un message à l’autre avec les flèches.",
+      "Repérez les pics de notifications de la dernière heure par tranches de deux minutes.",
+      "Lisez les rapports Markdown, ouvrez les liens et copiez le texte original.",
+      "Sur macOS et Windows, consultez les nouveaux messages dans l’encoche sans perdre le fil de votre lecture."
+    ],
+    "requirements": "Nécessite Metrix.Bar 0.4.7 ou version ultérieure avec Plus, un accès en lecture à une boîte de réception et un service qui envoie des données JSON ou de formulaire au format Bark à son Webhook."
+  },
+  "es": {
+    "summary": "Lee las notificaciones de Bark por grupo desde la barra de menús y consulta primero las alertas urgentes sin leer.",
+    "overview": "Envía informes de compilación, alertas de servicios o avisos del hogar al Webhook de una bandeja de entrada de Metrix.Bar. La barra de menús muestra cuántos mensajes quedan sin leer. Haz clic en el dial del buscapersonas para ver el historial junto al mensaje completo.",
+    "highlights": [
+      "Filtra por grupo y pasa de un mensaje a otro con las flechas.",
+      "Detecta picos de actividad en la última hora en intervalos de dos minutos.",
+      "Lee informes en Markdown, abre enlaces y copia el texto original.",
+      "En macOS y Windows, consulta las novedades en la zona de la muesca sin perder el punto de lectura."
+    ],
+    "requirements": "Requiere Metrix.Bar 0.4.7 o posterior con Plus, acceso de lectura a una bandeja de entrada y un servicio que envíe JSON o datos de formulario en formato Bark a su Webhook."
+  },
+  "de": {
+    "summary": "Lies Bark-Nachrichten nach Gruppen sortiert über die Menüleiste und sieh dringende ungelesene Meldungen zuerst.",
+    "overview": "Sende Build-Berichte, Dienstwarnungen oder Smart-Home-Meldungen an den Webhook eines Metrix.Bar-Postfachs. Die Menüleiste zeigt die Anzahl ungelesener Nachrichten. Klicke auf den Leuchtring des Pagers, um den Verlauf neben dem vollständigen Text zu öffnen.",
+    "highlights": [
+      "Filtere nach Gruppe und blättere mit den Pfeiltasten durch die Nachrichten.",
+      "Erkenne Häufungen in der letzten Stunde anhand von Zwei-Minuten-Abschnitten.",
+      "Lies Markdown-Berichte, öffne Links und kopiere den Originaltext.",
+      "Unter macOS und Windows zeigt die Notch neue Meldungen, während die aktuelle Nachricht geöffnet bleibt."
+    ],
+    "requirements": "Erfordert Metrix.Bar ab Version 0.4.7 mit Plus, Lesezugriff auf ein Postfach und einen Dienst, der JSON oder Formulardaten im Bark-Format an dessen Webhook sendet."
+  },
+  "pt": {
+    "summary": "Leia notificações do Bark por grupo na barra de menus e veja primeiro os alertas urgentes não lidos.",
+    "overview": "Envie relatórios de compilação, alertas de serviços ou avisos de automação residencial ao Webhook de uma caixa de entrada do Metrix.Bar. A barra de menus mostra a quantidade de mensagens não lidas. Clique no mostrador do pager para ver o histórico ao lado do texto completo.",
+    "highlights": [
+      "Filtre por grupo e use as setas para passar de uma mensagem para outra.",
+      "Identifique picos de notificações na última hora em intervalos de dois minutos.",
+      "Leia relatórios em Markdown, abra links e copie o texto original.",
+      "No macOS e no Windows, veja novas mensagens no entalhe sem interromper a leitura."
+    ],
+    "requirements": "Requer Metrix.Bar 0.4.7 ou posterior com Plus, acesso de leitura a uma caixa de entrada e um serviço que envie JSON ou dados de formulário no formato Bark ao Webhook da caixa."
+  }
+}

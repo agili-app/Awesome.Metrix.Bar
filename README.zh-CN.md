@@ -72,6 +72,7 @@
 | [订阅提醒](https://awesome.metrix.bar/zh-Hans/dashboards/subscriptions)  | 本机记录订阅与续费日期，到期前自动提醒            |
 | [日历](https://awesome.metrix.bar/zh-Hans/dashboards/calendar)           | 在菜单栏查看今日日期并浏览月历                    |
 | [黄历](https://awesome.metrix.bar/zh-Hans/dashboards/tungshing)          | 查看每日农历、宜忌与时辰吉凶                      |
+| [Bark](https://awesome.metrix.bar/zh-Hans/dashboards/bark)               | 按分组阅读 Bark 推送，优先查看紧急未读消息        |
 | [TempMail.Best](https://awesome.metrix.bar/zh-Hans/dashboards/tempmail)  | 生成临时邮箱、查收邮件并一键复制验证码            |
 | [qBittorrent](https://awesome.metrix.bar/zh-Hans/dashboards/qbittorrent) | 监控 qBittorrent 下载上传、管理队列并拖拽添加种子 |
 | [SteveFans](https://awesome.metrix.bar/zh-Hans/dashboards/stevefans)     | 查看 X 粉丝数变化与 14 天趋势图                   |

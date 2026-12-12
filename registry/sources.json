@@ -993,6 +993,55 @@
         "version": "0.1.0",
         "sha256": "1d2886d3eb3d7b7c5bb6984c7fd8a9b84230196f9879e562d3c19a3ef6ae79f0"
       }
+    },
+    {
+      "id": "bark",
+      "repository": "miantiao-me/bark.bar",
+      "path": "dist/bark.bar",
+      "author": "miantiao-me",
+      "license": "Apache-2.0",
+      "addedAt": "2026-12-12T07:50:47Z",
+      "previews": [
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/bark.bar/c83b8eefeda1ce0bb0c362b26f9e3c56244b4cd0/docs/en-history-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/bark.bar/c83b8eefeda1ce0bb0c362b26f9e3c56244b4cd0/docs/en-history-dark.webp",
+          "alt": "Bark timeline beside a Markdown deployment report",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/bark.bar/c83b8eefeda1ce0bb0c362b26f9e3c56244b4cd0/docs/zh-CN-history-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/bark.bar/c83b8eefeda1ce0bb0c362b26f9e3c56244b4cd0/docs/zh-CN-history-dark.webp",
+              "alt": "Bark 时间线与 Markdown 部署报告并排显示"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/bark.bar/c83b8eefeda1ce0bb0c362b26f9e3c56244b4cd0/docs/en-panel-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/bark.bar/c83b8eefeda1ce0bb0c362b26f9e3c56244b4cd0/docs/en-panel-dark.webp",
+          "alt": "Bark pager with nine unread notifications and a latency alert",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/bark.bar/c83b8eefeda1ce0bb0c362b26f9e3c56244b4cd0/docs/zh-CN-panel-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/bark.bar/c83b8eefeda1ce0bb0c362b26f9e3c56244b4cd0/docs/zh-CN-panel-dark.webp",
+              "alt": "Bark 寻呼机显示九条未读消息和一条延迟告警"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/bark.bar/c83b8eefeda1ce0bb0c362b26f9e3c56244b4cd0/docs/en-notch-dark.webp",
+          "alt": "Bark notch preview with the latest alert and a copy button",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/bark.bar/c83b8eefeda1ce0bb0c362b26f9e3c56244b4cd0/docs/zh-CN-notch-dark.webp",
+              "alt": "Bark 刘海预览显示最新告警和复制按钮"
+            }
+          }
+        }
+      ],
+      "release": {
+        "commit": "c83b8eefeda1ce0bb0c362b26f9e3c56244b4cd0",
+        "version": "0.4.0",
+        "sha256": "f1d149968f5245a24a105b3c2088835dff80f1b2238888ea507e74de9f37716d"
+      }
     }
   ]
 }
