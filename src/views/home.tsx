@@ -3,6 +3,7 @@ import { Input } from "@ui-sdk/react/input";
 import { css, cx } from "../../styled-system/css";
 import { flex } from "../../styled-system/patterns";
 import { button } from "../../styled-system/recipes";
+import { token } from "../../styled-system/tokens";
 import { catalogCategories, sortedDashboards } from "../catalog.ts";
 import { ALL_CATEGORY, type CatalogControlsData } from "../catalog-controls.ts";
 import { baseLocale, type Locale } from "../i18n.ts";
@@ -11,6 +12,7 @@ import * as m from "../paraglide/messages.js";
 import type { Manifest } from "../registry.ts";
 import { ActionLink } from "./action-link.tsx";
 import { CatalogControls } from "./catalog-controls.tsx";
+import { CatalogCover } from "./catalog-cover.ts";
 import { CopyButton } from "./copy-button.tsx";
 import { DashboardCard } from "./dashboard.tsx";
 import { previewLabelsAttribute } from "./dashboard-previews.tsx";
@@ -169,32 +171,13 @@ export function Home({ manifest, locale = baseLocale }: { manifest: Manifest; lo
               </Field>
             </div>
           </header>
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 480 256"
-            className={css({
-              display: { base: "none", lg: "block" },
-              width: "full",
-              color: "fg",
-              bg: "bg.muted",
-              fill: "currentColor",
-            })}
-          >
-            <rect width="256" height="256" className={css({ fill: "accent" })} />
-            <circle cx="128" cy="128" r="108" />
-            <path d="M128 0H256V128H128Z" className={css({ fill: "accent" })} />
-            <circle cx="128" cy="128" r="54" className={css({ fill: "accent" })} />
-            <path d="M140 8Q185 8 216 40Q248 71 248 116H140Z" className={css({ fill: "bg" })} />
-            <path d="M276 128V96H296V128Z M308 128V70H328V128Z M340 128V82H360V128Z M372 128V50H392V128Z M404 128V60H424V128Z M436 128V22H456V128Z" />
-            <rect x="256" y="128" width="224" height="128" />
-            <path
-              d="M256 218L272 218L314 176L348 210L406 152L448 194L488 154"
-              fill="none"
-              strokeWidth="8"
-              className={css({ stroke: "bg" })}
-            />
-            <circle cx="406" cy="152" r="12" className={css({ fill: "accent" })} />
-          </svg>
+          <CatalogCover
+            className={css({ display: { base: "none", lg: "block" }, width: "full" })}
+            ink={token.var("colors.fg")}
+            accent={token.var("colors.accent")}
+            background={token.var("colors.bg")}
+            paper={token.var("colors.bg.muted")}
+          />
         </section>
         <section
           className={css({ layerStyle: "placard", pt: "5" })}

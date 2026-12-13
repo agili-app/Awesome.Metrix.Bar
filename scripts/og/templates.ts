@@ -1,5 +1,8 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { image, text, type Node } from "takumi-js/helpers";
 import type { Locale } from "../../src/i18n.ts";
+import { CatalogCover } from "../../src/views/catalog-cover.ts";
 import { monoFontStack, sansFontStack } from "./fonts.ts";
 import {
   badge,
@@ -12,6 +15,16 @@ import {
   STAR_ICON,
 } from "./primitives.ts";
 
+const HOME_COVER = new TextEncoder().encode(
+  renderToStaticMarkup(
+    createElement(CatalogCover, {
+      ink: COLORS.ink,
+      accent: COLORS.accent,
+      background: COLORS.bgMain,
+      paper: COLORS.accentWash,
+    }),
+  ),
+);
 const CJK_LOCALES = new Set<Locale>(["zh-Hans", "zh-Hant", "ja", "ko"]);
 const CJK_CHAR_RE = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
 
@@ -44,40 +57,48 @@ export function buildHomeOgCard({
 }: HomeOgCardProps): Node {
   const isCjk = CJK_LOCALES.has(locale);
   const mono = monoFontStack(locale);
-  const headingSize = isCjk
-    ? fitHeadingSize(heading.length, [[18, 44]], 54)
-    : fitHeadingSize(heading.length, [[44, 50]], 58);
+  const headingSize = locale === "ja" ? 40 : isCjk ? 48 : 44;
+  const wordBreak = locale === "ko" ? "keep-all" : "normal";
 
   return ogCardFrame({
     siteName,
     lang: locale,
     fontFamily: sansFontStack(locale),
     headerRight: badge(dashboardCountLabel, mono),
-    body: column(
+    body: row(
       [
-        text(eyebrow, {
-          fontFamily: mono,
-          fontSize: 18,
-          fontWeight: 700,
-          color: COLORS.fgMuted,
-          letterSpacing: isCjk ? "0.04em" : "0.09em",
-          textTransform: isCjk ? "none" : "uppercase",
-        }),
-        text(heading, {
-          fontSize: headingSize,
-          fontWeight: 800,
-          lineHeight: isCjk ? 1.2 : 1.1,
-          color: COLORS.headline,
-          letterSpacing: isCjk ? "0" : "-0.03em",
-        }),
-        text(description, {
-          fontSize: isCjk ? 24 : 25,
-          lineHeight: 1.48,
-          color: COLORS.fgMuted,
-          maxWidth: 880,
-        }),
+        column(
+          [
+            text(eyebrow, {
+              fontFamily: mono,
+              fontSize: 18,
+              fontWeight: 700,
+              color: COLORS.fgMuted,
+              letterSpacing: isCjk ? "0.04em" : "0.09em",
+              textTransform: isCjk ? "none" : "uppercase",
+            }),
+            text(heading, {
+              fontSize: headingSize,
+              textWrap: locale === "ja" ? "wrap" : "balance",
+              wordBreak,
+              fontWeight: 800,
+              lineHeight: isCjk ? 1.2 : 1.1,
+              color: COLORS.headline,
+              letterSpacing: isCjk ? "0" : "-0.03em",
+            }),
+            text(description, {
+              fontSize: 22,
+              textWrap: "balance",
+              wordBreak,
+              lineHeight: 1.48,
+              color: COLORS.fgMuted,
+            }),
+          ],
+          { gap: 14, flex: 1 },
+        ),
+        image({ src: HOME_COVER, style: { width: 420, height: 224, flexShrink: 0 } }),
       ],
-      { gap: 18, maxWidth: 960 },
+      { gap: 36 },
     ),
     footerLeft: text(host, {
       fontFamily: mono,

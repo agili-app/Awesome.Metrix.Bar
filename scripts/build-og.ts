@@ -22,9 +22,12 @@ import { sha256 } from "./registry.ts";
 const root = resolve(import.meta.dirname, "..");
 const defaultOutputDir = join(root, "public/og");
 const defaultManifestPath = join(root, ".generated/og.json");
-const ogModuleFiles = ["og/fonts.ts", "og/primitives.ts", "og/templates.ts"].map((file) =>
-  resolve(import.meta.dirname, file),
-);
+const ogModuleFiles = [
+  "og/fonts.ts",
+  "og/primitives.ts",
+  "og/templates.ts",
+  "../src/views/catalog-cover.ts",
+].map((file) => resolve(import.meta.dirname, file));
 
 export interface BuildOgOptions {
   outputDir?: string;
