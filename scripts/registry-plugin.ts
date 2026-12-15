@@ -4,7 +4,6 @@ import type { Plugin, ViteDevServer } from "vite-plus";
 import type { Manifest } from "../src/registry.ts";
 import { buildAvatars } from "./build-avatars.ts";
 import { buildRegistry } from "./build-registry.ts";
-import { buildStaticFiles, finalizeStaticCloudflareOutput } from "./build-static.ts";
 
 const root = resolve(import.meta.dirname, "..");
 const sourcesPath = join(root, "registry/sources.json");
@@ -16,6 +15,12 @@ const ogManifestPath = join(root, ".generated/og.json");
 
 function isDescriptionFile(filePath: string): boolean {
   return dirname(filePath) === descriptionsDir && filePath.endsWith(".json");
+}
+
+async function loadStaticBuilder(): Promise<typeof import("./build-static.ts")> {
+  // Paraglide rewrites its runtime during startup, so keep it out of Vite's config dependencies.
+  const builderUrl = new URL("./build-static.ts", import.meta.url);
+  return (await import(builderUrl.href)) as typeof import("./build-static.ts");
 }
 
 async function generateOgImages(manifest: Manifest): Promise<Record<string, number>> {
@@ -30,6 +35,7 @@ export async function generateRegistryArtifacts(): Promise<void> {
   const sources: unknown = JSON.parse(await readFile(sourcesPath, "utf8"));
   const [manifest] = await Promise.all([buildRegistry(sources), buildAvatars()]);
   const ogSizes = await generateOgImages(manifest);
+  const { buildStaticFiles } = await loadStaticBuilder();
   await buildStaticFiles(manifest, ogSizes);
 }
 
@@ -77,6 +83,7 @@ export function registryPlugin(): Plugin {
               manifest = JSON.parse(await readFile(manifestPath, "utf8")) as Manifest;
             }
             const ogSizes = await generateOgImages(manifest);
+            const { buildStaticFiles } = await loadStaticBuilder();
             await buildStaticFiles(manifest, ogSizes);
             invalidateManifest(server);
           })
@@ -106,6 +113,7 @@ export function staticOutputPlugin(workerSettings: {
       order: "post",
       async handler() {
         const manifest = JSON.parse(await readFile(manifestPath, "utf8")) as Manifest;
+        const { finalizeStaticCloudflareOutput } = await loadStaticBuilder();
         await finalizeStaticCloudflareOutput(root, manifest, workerSettings);
       },
     },
