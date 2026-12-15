@@ -1,4 +1,5 @@
 import type { HeadDescriptor } from "void";
+import { markdownFilePath } from "./agents/markdown.ts";
 import { dashboardSummary } from "./catalog.ts";
 import { baseLocale, dashboardPath, locales, localePath, type Locale } from "./i18n.ts";
 import {
@@ -71,6 +72,11 @@ function buildHead(
     ],
     link: [
       { rel: "canonical", href: url },
+      {
+        rel: "alternate",
+        type: "text/markdown",
+        href: siteURL(manifest, markdownFilePath(localePath(path, locale))),
+      },
       {
         rel: "alternate",
         type: "application/rss+xml",

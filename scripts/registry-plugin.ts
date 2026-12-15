@@ -4,6 +4,7 @@ import type { Plugin, ViteDevServer } from "vite-plus";
 import type { Manifest } from "../src/registry.ts";
 import { buildAvatars } from "./build-avatars.ts";
 import { buildRegistry } from "./build-registry.ts";
+import { buildStaticFiles, finalizeStaticCloudflareOutput } from "./build-static.ts";
 
 const root = resolve(import.meta.dirname, "..");
 const sourcesPath = join(root, "registry/sources.json");
@@ -17,17 +18,19 @@ function isDescriptionFile(filePath: string): boolean {
   return dirname(filePath) === descriptionsDir && filePath.endsWith(".json");
 }
 
-async function generateOgImages(manifest: Manifest): Promise<void> {
+async function generateOgImages(manifest: Manifest): Promise<Record<string, number>> {
   // Paraglide rewrites its runtime during startup, so keep it out of Vite's config dependencies.
   const builderUrl = new URL("./build-og.ts", import.meta.url);
   const { buildOgImages }: typeof import("./build-og.ts") = await import(builderUrl.href);
   await buildOgImages(manifest);
+  return JSON.parse(await readFile(ogManifestPath, "utf8")) as Record<string, number>;
 }
 
 export async function generateRegistryArtifacts(): Promise<void> {
   const sources: unknown = JSON.parse(await readFile(sourcesPath, "utf8"));
   const [manifest] = await Promise.all([buildRegistry(sources), buildAvatars()]);
-  await generateOgImages(manifest);
+  const ogSizes = await generateOgImages(manifest);
+  await buildStaticFiles(manifest, ogSizes);
 }
 
 function invalidateManifest(server: ViteDevServer): void {
@@ -73,7 +76,8 @@ export function registryPlugin(): Plugin {
               await buildAvatars();
               manifest = JSON.parse(await readFile(manifestPath, "utf8")) as Manifest;
             }
-            await generateOgImages(manifest);
+            const ogSizes = await generateOgImages(manifest);
+            await buildStaticFiles(manifest, ogSizes);
             invalidateManifest(server);
           })
           .catch((error: unknown) => {
@@ -85,6 +89,25 @@ export function registryPlugin(): Plugin {
       server.watcher.on("change", handleChange);
       server.watcher.on("add", handleChange);
       server.watcher.on("unlink", handleChange);
+    },
+  };
+}
+
+export function staticOutputPlugin(workerSettings: {
+  name: string;
+  compatibilityDate: string;
+  workersDev?: boolean;
+  previewUrls?: boolean;
+}): Plugin {
+  return {
+    name: "awesome-metrix-static-output",
+    enforce: "post",
+    buildApp: {
+      order: "post",
+      async handler() {
+        const manifest = JSON.parse(await readFile(manifestPath, "utf8")) as Manifest;
+        await finalizeStaticCloudflareOutput(root, manifest, workerSettings);
+      },
     },
   };
 }

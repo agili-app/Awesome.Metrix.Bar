@@ -90,6 +90,10 @@ export function catalogMarkdown(manifest: Manifest, locale: Locale = baseLocale)
   ].join("\n\n");
 }
 
+export function markdownFilePath(path: string): string {
+  return path === "/" ? "/index.md" : `${path}.md`;
+}
+
 export function markdownPage(manifest: Manifest, path: string): string | undefined {
   const resolved = resolveLocalePath(path);
   if (!resolved) return undefined;

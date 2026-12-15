@@ -32,7 +32,7 @@ description: Find Metrix.Bar dashboards, read setup requirements, and obtain ver
 
 1. Read [the registry](${manifest.registryURL}) for dashboard IDs, descriptions, versions, SHA-256 hashes, and relative file paths. Public resources require no authentication.
 2. Resolve each file relative to the registry URL. Download the bytes from this site and verify their SHA-256 against the registry before using them.
-3. Follow a dashboard's catalog link in [llms.txt](${siteURL(manifest, "/llms.txt")}) to read its page. Send \`Accept: text/markdown\` for Markdown, or read [all setup notes](${siteURL(manifest, "/llms-full.txt")}). Preserve upstream author and license information; UNLICENSED grants no upstream license.
+3. Follow a dashboard's catalog link in [llms.txt](${siteURL(manifest, "/llms.txt")}) to read its page, append \`.md\` to a page path (or use \`/index.md\` for the English catalog) for Markdown, or read [all setup notes](${siteURL(manifest, "/llms-full.txt")}). Preserve upstream author and license information; UNLICENSED grants no upstream license.
 4. Check setup notes for credentials, permissions, and any required local collector. The registry does not execute collectors or guarantee runtime API availability.
 5. Offer [Add registry](${registryLink(manifest.registryURL)}) or the page's registry-aware install link. Opening a link requires Metrix.Bar; the user confirms permissions and updates in the app. A downloaded .bar file is also available.
 

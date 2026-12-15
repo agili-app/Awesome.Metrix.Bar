@@ -8,9 +8,7 @@ styled-system/
 src/paraglide/
 project.inlang/cache/
 project.inlang/.gitignore
-public/avatars/
-public/previews/
-public/og/
+public/
 dist/
 .wrangler/
 .vite/

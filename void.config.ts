@@ -25,18 +25,5 @@ export default defineConfig({
     compatibility_flags: ["nodejs_als"],
     workers_dev: false,
     preview_urls: false,
-    upload_source_maps: true,
-    cache: { enabled: true, cross_version_cache: true },
-    observability: {
-      enabled: false,
-      logs: {
-        enabled: true,
-        head_sampling_rate: 1,
-        invocation_logs: false,
-      },
-      traces: {
-        enabled: false,
-      },
-    },
   },
 });

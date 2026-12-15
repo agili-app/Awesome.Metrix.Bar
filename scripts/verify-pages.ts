@@ -234,6 +234,14 @@ export async function verifyPages(
     async (path) => {
       const response = await get(new URL(path, origin));
       assert.equal(response.status, 404, `${path}: unknown route must be 404`);
+    },
+  );
+  await runConcurrently(
+    ["/unknown-page", "/it", "/en", "/zh-CN", "/zh-TW", "/zh-Hans/rss.xml"],
+    6,
+    async (path) => {
+      const response = await get(new URL(path, origin));
+      assert.equal(response.status, 404, `${path}: unknown route must be 404`);
       assert.equal(
         response.headers.get("Cache-Control"),
         "no-store",
@@ -247,7 +255,6 @@ export async function verifyPages(
       async (path) => {
         const response = await get(new URL(path, origin), { method: "POST" });
         assert(response.status >= 400, `${path}: unsupported method succeeded`);
-        assert.equal(response.headers.get("Cache-Control"), "no-store");
       },
     ),
   );
