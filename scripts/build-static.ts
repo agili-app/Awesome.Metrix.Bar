@@ -46,11 +46,16 @@ export function buildSitemapXml(manifest: Manifest): string {
 `;
 }
 
-function headerRule(path: string, lines: string[]): string {
-  return [path, ...lines.map((line) => `  ${line}`)].join("\n");
+interface HeaderRuleEntry {
+  path: string;
+  lines: string[];
 }
 
-function pageRule(path: string): string {
+function headerRule(path: string, lines: string[]): HeaderRuleEntry {
+  return { path, lines };
+}
+
+function pageRule(path: string): HeaderRuleEntry {
   return headerRule(path, [
     "! Cache-Control",
     "! X-Robots-Tag",
@@ -60,7 +65,7 @@ function pageRule(path: string): string {
   ]);
 }
 
-function agentDocumentRule(path: string, contentType: string): string {
+function agentDocumentRule(path: string, contentType: string): HeaderRuleEntry {
   return headerRule(path, [
     "! Cache-Control",
     "! X-Robots-Tag",
@@ -79,31 +84,26 @@ export function buildStaticHeaders(manifest: Manifest): string {
     .filter(([path]) => path.startsWith("/dashboards/icons/"))
     .map(([path, asset]) => headerRule(path, [`Content-Type: ${asset.contentType}`]));
 
-  const rules: string[] = [
-    // Safe default for unknown/404 paths: do not cache and do not index.
-    headerRule("/*", [
-      "X-Content-Type-Options: nosniff",
-      "Cache-Control: no-store",
-      "X-Robots-Tag: noindex",
-    ]),
+  // Cloudflare stores _headers rules in a JSON object and evaluates them in ASCII key order at
+  // the edge. Keep "/*" limited to universal headers and emit rules in ASCII key order so local
+  // Miniflare preview and production edge produce identical headers.
+  const entries: HeaderRuleEntry[] = [
+    headerRule("/*", ["X-Content-Type-Options: nosniff"]),
+    // Safe default for unknown/404 paths that never collides with "/" or "/.well-known/*".
+    headerRule("/:first", ["Cache-Control: no-store", "X-Robots-Tag: noindex"]),
+    ...prefixedLocales.map((locale) =>
+      headerRule(`/${locale}/*`, ["Cache-Control: no-store", "X-Robots-Tag: noindex"]),
+    ),
     // Prerendered HTML catalog and dashboard detail pages.
     pageRule("/"),
     ...prefixedLocales.map((locale) => pageRule(`/${locale}`)),
     pageRule("/dashboards/:id"),
     ...prefixedLocales.map((locale) => pageRule(`/${locale}/dashboards/:id`)),
     // Static media and fingerprinted assets.
-    headerRule("/avatars/*", [
-      "! Cache-Control",
-      "! X-Robots-Tag",
-      `Cache-Control: ${MEDIA_CACHE}`,
-    ]),
-    headerRule("/previews/*", [
-      "! Cache-Control",
-      "! X-Robots-Tag",
-      `Cache-Control: ${MEDIA_CACHE}`,
-    ]),
-    headerRule("/og/*", ["! Cache-Control", "! X-Robots-Tag", `Cache-Control: ${MEDIA_CACHE}`]),
-    headerRule("/assets/*", ["! Cache-Control", "! X-Robots-Tag", `Cache-Control: ${ASSET_CACHE}`]),
+    headerRule("/avatars/*", [`Cache-Control: ${MEDIA_CACHE}`]),
+    headerRule("/previews/*", [`Cache-Control: ${MEDIA_CACHE}`]),
+    headerRule("/og/*", [`Cache-Control: ${MEDIA_CACHE}`]),
+    headerRule("/assets/*", [`Cache-Control: ${ASSET_CACHE}`]),
     // Registry JSON, immutable .bar packages, and pinned remote icons.
     headerRule("/dashboards/index.json", [
       "! Cache-Control",
@@ -115,21 +115,11 @@ export function buildStaticHeaders(manifest: Manifest): string {
       "X-Robots-Tag: noindex",
     ]),
     headerRule("/dashboards/files/*", [
-      "! Cache-Control",
-      "! X-Robots-Tag",
-      "! Link",
-      "! Content-Signal",
       "Content-Type: application/octet-stream",
       `Cache-Control: ${ASSET_CACHE}`,
       "X-Robots-Tag: noindex",
     ]),
-    headerRule("/dashboards/icons/*", [
-      "! Cache-Control",
-      "! X-Robots-Tag",
-      "! Link",
-      "! Content-Signal",
-      `Cache-Control: ${ASSET_CACHE}`,
-    ]),
+    headerRule("/dashboards/icons/*", [`Cache-Control: ${ASSET_CACHE}`]),
     ...iconRules,
     // Feed and crawl metadata.
     headerRule("/robots.txt", [
@@ -150,19 +140,35 @@ export function buildStaticHeaders(manifest: Manifest): string {
       "Content-Type: application/xml; charset=utf-8",
       `Cache-Control: ${PAGE_CACHE}`,
     ]),
-    // Agent discovery documents and static Markdown mirrors.
+    // Agent discovery documents.
     agentDocumentRule("/llms.txt", "text/plain; charset=utf-8"),
     agentDocumentRule("/llms-full.txt", "text/plain; charset=utf-8"),
     agentDocumentRule("/openapi.json", "application/vnd.oai.openapi+json; charset=utf-8"),
     agentDocumentRule("/.well-known/agent-skills/index.json", "application/json; charset=utf-8"),
     agentDocumentRule(
+      "/.well-known/agent-skills/metrix-dashboards/SKILL.md",
+      "text/markdown; charset=utf-8",
+    ),
+    agentDocumentRule(
       "/.well-known/api-catalog",
       'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"; charset=utf-8',
     ),
     agentDocumentRule("/.well-known/ai-catalog.json", "application/json; charset=utf-8"),
-    agentDocumentRule("/*.md", "text/markdown; charset=utf-8"),
+    // Static Markdown mirrors (explicit rules so they sort after /:first and /dashboards/:id).
+    agentDocumentRule("/index.md", "text/markdown; charset=utf-8"),
+    ...prefixedLocales.map((locale) =>
+      agentDocumentRule(`/${locale}.md`, "text/markdown; charset=utf-8"),
+    ),
+    agentDocumentRule("/dashboards/:id.md", "text/markdown; charset=utf-8"),
+    ...prefixedLocales.map((locale) =>
+      agentDocumentRule(`/${locale}/dashboards/:id.md`, "text/markdown; charset=utf-8"),
+    ),
   ];
 
+  entries.sort((left, right) => (left.path < right.path ? -1 : left.path > right.path ? 1 : 0));
+  const rules = entries.map(({ path, lines }) =>
+    [path, ...lines.map((line) => `  ${line}`)].join("\n"),
+  );
   return `${rules.join("\n\n")}\n`;
 }
 

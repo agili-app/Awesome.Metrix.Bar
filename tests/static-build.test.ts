@@ -10,7 +10,61 @@ import {
   finalizeStaticCloudflareOutput,
 } from "../scripts/build-static.ts";
 import { sha256 } from "../scripts/registry.ts";
+import { AGENT_HEADERS } from "../src/agents/http.ts";
 import { ASSET_CACHE, MEDIA_CACHE, PAGE_CACHE, type Manifest } from "../src/registry.ts";
+
+interface ParsedHeaderRule {
+  path: string;
+  set: Record<string, string>;
+  unset: string[];
+}
+
+function parseHeadersFile(content: string): ParsedHeaderRule[] {
+  return content
+    .trim()
+    .split("\n\n")
+    .map((block) => {
+      const [path, ...lines] = block.split("\n");
+      const set: Record<string, string> = {};
+      const unset: string[] = [];
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (line.startsWith("! ")) {
+          unset.push(line.slice(2).trim());
+        } else {
+          const separator = line.indexOf(":");
+          set[line.slice(0, separator).trim()] = line.slice(separator + 1).trim();
+        }
+      }
+      return { path: path ?? "", set, unset };
+    });
+}
+
+function compileRuleRegExp(pattern: string): RegExp {
+  const escaped = pattern
+    .split("*")
+    .map((part) => part.replace(/[-/\\^$*+?.()|[\]{}]/g, "\\$&"))
+    .join("(?<splat>.*)")
+    .replaceAll(/:([A-Za-z]\w*)/g, "(?<$1>[^/]+)");
+  return new RegExp(`^${escaped}$`);
+}
+
+function evaluateEdgeHeaders(rules: ParsedHeaderRule[], pathname: string): Headers {
+  const headers = new Headers({ "Cache-Control": "public, max-age=0, must-revalidate" });
+  const setMap = new Set<string>();
+  for (const rule of rules) {
+    if (!compileRuleRegExp(rule.path).test(pathname)) continue;
+    for (const key of rule.unset) headers.delete(key);
+    for (const [key, value] of Object.entries(rule.set)) {
+      if (setMap.has(key.toLowerCase())) headers.append(key, value);
+      else {
+        headers.set(key, value);
+        setMap.add(key.toLowerCase());
+      }
+    }
+  }
+  return headers;
+}
 
 const bytes = new TextEncoder().encode('\uFEFF<bar title="中文">\r\n</bar>\r\n');
 const hash = sha256(bytes);
@@ -112,16 +166,79 @@ describe("pure static Worker build output", () => {
     }
   });
 
-  it("generates Cloudflare _headers within the 100-rule limit with exact cache and icon MIME rules", () => {
+  it("generates ASCII-ordered Cloudflare _headers within the 100-rule limit with collision-free rules", () => {
     const headers = buildStaticHeaders(sampleManifest);
-    const rules = headers.trim().split("\n\n");
+    const rules = parseHeadersFile(headers);
+    const sortedRules = [...rules].sort((left, right) =>
+      left.path < right.path ? -1 : left.path > right.path ? 1 : 0,
+    );
+    expect(rules.map(({ path }) => path)).toEqual(sortedRules.map(({ path }) => path));
     expect(rules.length).toBeLessThanOrEqual(100);
-    expect(headers).toContain(`Cache-Control: ${PAGE_CACHE}`);
-    expect(headers).toContain(`Cache-Control: ${MEDIA_CACHE}`);
-    expect(headers).toContain(`Cache-Control: ${ASSET_CACHE}`);
-    expect(headers).toContain(`${iconPath}\n  Content-Type: image/svg+xml`);
-    expect(headers).toContain("/*.md\n");
-    expect(buildStaticHeaders(generated).trim().split("\n\n").length).toBeLessThanOrEqual(100);
+    expect(parseHeadersFile(buildStaticHeaders(generated)).length).toBeLessThanOrEqual(100);
+
+    for (const activeRules of [rules, sortedRules]) {
+      for (const page of ["/", "/zh-Hans", "/dashboards/sample", "/zh-Hans/dashboards/sample"]) {
+        const result = evaluateEdgeHeaders(activeRules, page);
+        expect(result.get("Cache-Control")).toBe(PAGE_CACHE);
+        expect(result.get("X-Robots-Tag")).toBeNull();
+        expect(result.get("X-Content-Type-Options")).toBe("nosniff");
+        expect(result.get("Link")).toBe(AGENT_HEADERS.Link);
+        expect(result.get("Content-Signal")).toBe(AGENT_HEADERS["Content-Signal"]);
+      }
+
+      for (const mdPath of [
+        "/index.md",
+        "/zh-Hans.md",
+        "/dashboards/sample.md",
+        "/zh-Hans/dashboards/sample.md",
+        "/.well-known/agent-skills/metrix-dashboards/SKILL.md",
+      ]) {
+        const result = evaluateEdgeHeaders(activeRules, mdPath);
+        expect(result.get("Content-Type")).toBe("text/markdown; charset=utf-8");
+        expect(result.get("Cache-Control")).toBe(PAGE_CACHE);
+        expect(result.get("Access-Control-Allow-Origin")).toBe("*");
+        expect(result.get("X-Robots-Tag")).toBeNull();
+        expect(result.get("Link")).toBe(AGENT_HEADERS.Link);
+        expect(result.get("Content-Signal")).toBe(AGENT_HEADERS["Content-Signal"]);
+      }
+
+      const apiCatalog = evaluateEdgeHeaders(activeRules, "/.well-known/api-catalog");
+      expect(apiCatalog.get("Cache-Control")).toBe(PAGE_CACHE);
+      expect(apiCatalog.get("X-Robots-Tag")).toBeNull();
+      expect(apiCatalog.get("Link")).toBe(AGENT_HEADERS.Link);
+
+      const indexJson = evaluateEdgeHeaders(activeRules, "/dashboards/index.json");
+      expect(indexJson.get("Content-Type")).toBe("application/json; charset=utf-8");
+      expect(indexJson.get("Cache-Control")).toBe(PAGE_CACHE);
+      expect(indexJson.get("X-Robots-Tag")).toBe("noindex");
+      expect(indexJson.get("Link")).toBeNull();
+
+      const bar = evaluateEdgeHeaders(activeRules, barPath);
+      expect(bar.get("Content-Type")).toBe("application/octet-stream");
+      expect(bar.get("Cache-Control")).toBe(ASSET_CACHE);
+      expect(bar.get("X-Robots-Tag")).toBe("noindex");
+
+      const icon = evaluateEdgeHeaders(activeRules, iconPath);
+      expect(icon.get("Content-Type")).toBe("image/svg+xml");
+      expect(icon.get("Cache-Control")).toBe(ASSET_CACHE);
+
+      const avatar = evaluateEdgeHeaders(activeRules, "/avatars/sample.webp");
+      expect(avatar.get("Cache-Control")).toBe(MEDIA_CACHE);
+      expect(avatar.get("X-Robots-Tag")).toBeNull();
+
+      for (const unknown of [
+        "/unknown-page",
+        "/it",
+        "/en",
+        "/zh-CN",
+        "/zh-TW",
+        "/zh-Hans/rss.xml",
+      ]) {
+        const result = evaluateEdgeHeaders(activeRules, unknown);
+        expect(result.get("Cache-Control")).toBe("no-store");
+        expect(result.get("X-Robots-Tag")).toBe("noindex");
+      }
+    }
   });
 
   it("strips the Worker bundle and emits an assets-only worker.config.json", async () => {
