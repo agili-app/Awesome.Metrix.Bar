@@ -1300,6 +1300,106 @@
         "version": "1.0.6",
         "sha256": "4251c52170a9c6299a1ff8b25b83e9db14f7fb2c439fbe63bd519069542732a1"
       }
+    },
+    {
+      "id": "cloudflare",
+      "repository": "miantiao-me/cloudflare.bar",
+      "path": "dist/cloudflare.bar",
+      "author": "miantiao-me",
+      "license": "Apache-2.0",
+      "addedAt": "2026-12-16T11:10:03Z",
+      "previews": [
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/cloudflare.bar/23911d98b62a28b312722870ad84be32a9bff803/docs/en-panel-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/cloudflare.bar/23911d98b62a28b312722870ad84be32a9bff803/docs/en-panel-dark.webp",
+          "alt": "Cloudflare traffic, Web Analytics, and usage charges panel",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/cloudflare.bar/23911d98b62a28b312722870ad84be32a9bff803/docs/zh-CN-panel-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/cloudflare.bar/23911d98b62a28b312722870ad84be32a9bff803/docs/zh-CN-panel-dark.webp",
+              "alt": "Cloudflare 流量、网站分析与用量费用面板"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/cloudflare.bar/23911d98b62a28b312722870ad84be32a9bff803/docs/en-widget.large-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/cloudflare.bar/23911d98b62a28b312722870ad84be32a9bff803/docs/en-widget.large-dark.webp",
+          "alt": "Cloudflare large desktop widget with requests and top zones",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/cloudflare.bar/23911d98b62a28b312722870ad84be32a9bff803/docs/zh-CN-widget.large-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/cloudflare.bar/23911d98b62a28b312722870ad84be32a9bff803/docs/zh-CN-widget.large-dark.webp",
+              "alt": "Cloudflare 大号桌面小组件显示请求趋势与热门站点"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/cloudflare.bar/23911d98b62a28b312722870ad84be32a9bff803/docs/en-notch.webp",
+          "alt": "Cloudflare traffic and usage summary in the notch",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/cloudflare.bar/23911d98b62a28b312722870ad84be32a9bff803/docs/zh-CN-notch.webp",
+              "alt": "刘海中的 Cloudflare 流量与用量摘要"
+            }
+          }
+        }
+      ],
+      "release": {
+        "commit": "23911d98b62a28b312722870ad84be32a9bff803",
+        "version": "0.1.0",
+        "sha256": "071c4690ad6e9b7d47c4306d489aec20e1f126e8db29e4600c545d629230ba1e"
+      }
+    },
+    {
+      "id": "dictation",
+      "repository": "miantiao-me/voice-jot.bar",
+      "path": "dist/voice-jot.bar",
+      "author": "miantiao-me",
+      "license": "Apache-2.0",
+      "addedAt": "2026-12-16T11:10:03Z",
+      "previews": [
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/voice-jot.bar/3dac3d4bdd360c8749ff0db382755ccc25eee1da/docs/journal-en-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/voice-jot.bar/3dac3d4bdd360c8749ff0db382755ccc25eee1da/docs/journal-en-dark.webp",
+          "alt": "Voice Jot recent transcripts and hold-to-talk settings",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/voice-jot.bar/3dac3d4bdd360c8749ff0db382755ccc25eee1da/docs/journal-zh-Hans-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/voice-jot.bar/3dac3d4bdd360c8749ff0db382755ccc25eee1da/docs/journal-zh-Hans-dark.webp",
+              "alt": "声笺近期听写记录与按键说话设置"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/voice-jot.bar/3dac3d4bdd360c8749ff0db382755ccc25eee1da/docs/listening-en-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/voice-jot.bar/3dac3d4bdd360c8749ff0db382755ccc25eee1da/docs/listening-en-dark.webp",
+          "alt": "Voice Jot live dictation transcript and audio levels",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/voice-jot.bar/3dac3d4bdd360c8749ff0db382755ccc25eee1da/docs/listening-zh-Hans-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/voice-jot.bar/3dac3d4bdd360c8749ff0db382755ccc25eee1da/docs/listening-zh-Hans-dark.webp",
+              "alt": "声笺实时听写文字与音量电平"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/voice-jot.bar/3dac3d4bdd360c8749ff0db382755ccc25eee1da/docs/vocab-en-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/voice-jot.bar/3dac3d4bdd360c8749ff0db382755ccc25eee1da/docs/vocab-en-dark.webp",
+          "alt": "Voice Jot personal hotwords and industry vocabulary groups",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/voice-jot.bar/3dac3d4bdd360c8749ff0db382755ccc25eee1da/docs/vocab-zh-Hans-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/voice-jot.bar/3dac3d4bdd360c8749ff0db382755ccc25eee1da/docs/vocab-zh-Hans-dark.webp",
+              "alt": "声笺个人热词与行业词库分组"
+            }
+          }
+        }
+      ],
+      "release": {
+        "commit": "3dac3d4bdd360c8749ff0db382755ccc25eee1da",
+        "version": "0.5.1",
+        "sha256": "a6bc96d6bbe52aaf675f56920e5f85908b4d3a0962b67a75e31838a21b5f1146"
+      }
     }
   ]
 }

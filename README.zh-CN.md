@@ -51,15 +51,16 @@
 
 ### 网站统计与短链
 
-| 看板                                                                 | 用途                                     |
-| -------------------------------------------------------------------- | ---------------------------------------- |
-| [Umami](https://awesome.metrix.bar/zh-Hans/dashboards/umami)         | 用 Umami 查看网站流量与统计              |
-| [Plausible](https://awesome.metrix.bar/zh-Hans/dashboards/plausible) | 用 Plausible 查看网站访问数据            |
-| [PostHog](https://awesome.metrix.bar/zh-Hans/dashboards/posthog)     | 用 PostHog 追踪产品分析与事件            |
-| [Rybbit](https://awesome.metrix.bar/zh-Hans/dashboards/rybbit)       | 用 Rybbit 查看网站访问统计               |
-| [Sink](https://awesome.metrix.bar/zh-Hans/dashboards/sink)           | 查看 Sink 短链访问量与统计数据           |
-| [Dub](https://awesome.metrix.bar/zh-Hans/dashboards/dub)             | 追踪 Dub 短链点击、线索与转化            |
-| [S.EE](https://awesome.metrix.bar/zh-Hans/dashboards/see)            | 查看 S.EE 用量并快捷分享短链、文本和文件 |
+| 看板                                                                   | 用途                                                       |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------- |
+| [Umami](https://awesome.metrix.bar/zh-Hans/dashboards/umami)           | 用 Umami 查看网站流量与统计                                |
+| [Plausible](https://awesome.metrix.bar/zh-Hans/dashboards/plausible)   | 用 Plausible 查看网站访问数据                              |
+| [PostHog](https://awesome.metrix.bar/zh-Hans/dashboards/posthog)       | 用 PostHog 追踪产品分析与事件                              |
+| [Rybbit](https://awesome.metrix.bar/zh-Hans/dashboards/rybbit)         | 用 Rybbit 查看网站访问统计                                 |
+| [Sink](https://awesome.metrix.bar/zh-Hans/dashboards/sink)             | 查看 Sink 短链访问量与统计数据                             |
+| [Dub](https://awesome.metrix.bar/zh-Hans/dashboards/dub)               | 追踪 Dub 短链点击、线索与转化                              |
+| [S.EE](https://awesome.metrix.bar/zh-Hans/dashboards/see)              | 查看 S.EE 用量并快捷分享短链、文本和文件                   |
+| [Cloudflare](https://awesome.metrix.bar/zh-Hans/dashboards/cloudflare) | 监控 Cloudflare 流量、网站分析、Workers 用量与官方用量费用 |
 
 ### 金融与行情
 
@@ -71,20 +72,21 @@
 
 ### 效率与实用工具
 
-| 看板                                                                     | 用途                                              |
-| ------------------------------------------------------------------------ | ------------------------------------------------- |
-| [TRMNL](https://awesome.metrix.bar/zh-Hans/dashboards/trmnl-bar)         | 连接 TRMNL 服务端或镜像已有设备屏幕               |
-| [订阅提醒](https://awesome.metrix.bar/zh-Hans/dashboards/subscriptions)  | 本机记录订阅与续费日期，到期前自动提醒            |
-| [日历](https://awesome.metrix.bar/zh-Hans/dashboards/calendar)           | 在菜单栏查看今日日期并浏览月历                    |
-| [黄历](https://awesome.metrix.bar/zh-Hans/dashboards/tungshing)          | 查看每日农历、宜忌与时辰吉凶                      |
-| [Bark](https://awesome.metrix.bar/zh-Hans/dashboards/bark)               | 按分组阅读 Bark 推送，优先查看紧急未读消息        |
-| [Sonos](https://awesome.metrix.bar/zh-Hans/dashboards/sonos)             | 控制 Sonos 播放、音量和房间分组                   |
-| [TeslaMate](https://awesome.metrix.bar/zh-Hans/dashboards/teslamate)     | 通过 TeslaMate 查看车辆状态和充电进度             |
-| [TempMail.Best](https://awesome.metrix.bar/zh-Hans/dashboards/tempmail)  | 生成临时邮箱、查收邮件并一键复制验证码            |
-| [qBittorrent](https://awesome.metrix.bar/zh-Hans/dashboards/qbittorrent) | 监控 qBittorrent 下载上传、管理队列并拖拽添加种子 |
-| [SteveFans](https://awesome.metrix.bar/zh-Hans/dashboards/stevefans)     | 查看 X 粉丝数变化与 14 天趋势图                   |
-| [黑燕翻译](https://awesome.metrix.bar/zh-Hans/dashboards/hy-translate)   | 翻译划词、截图与输入的文本                        |
-| [免费游戏](https://awesome.metrix.bar/zh-Hans/dashboards/free-games)     | 追踪 Epic、Steam、GOG、itch.io 等多平台限免游戏   |
+| 看板                                                                     | 用途                                                       |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------- |
+| [TRMNL](https://awesome.metrix.bar/zh-Hans/dashboards/trmnl-bar)         | 连接 TRMNL 服务端或镜像已有设备屏幕                        |
+| [订阅提醒](https://awesome.metrix.bar/zh-Hans/dashboards/subscriptions)  | 本机记录订阅与续费日期，到期前自动提醒                     |
+| [日历](https://awesome.metrix.bar/zh-Hans/dashboards/calendar)           | 在菜单栏查看今日日期并浏览月历                             |
+| [黄历](https://awesome.metrix.bar/zh-Hans/dashboards/tungshing)          | 查看每日农历、宜忌与时辰吉凶                               |
+| [Bark](https://awesome.metrix.bar/zh-Hans/dashboards/bark)               | 按分组阅读 Bark 推送，优先查看紧急未读消息                 |
+| [Sonos](https://awesome.metrix.bar/zh-Hans/dashboards/sonos)             | 控制 Sonos 播放、音量和房间分组                            |
+| [TeslaMate](https://awesome.metrix.bar/zh-Hans/dashboards/teslamate)     | 通过 TeslaMate 查看车辆状态和充电进度                      |
+| [TempMail.Best](https://awesome.metrix.bar/zh-Hans/dashboards/tempmail)  | 生成临时邮箱、查收邮件并一键复制验证码                     |
+| [qBittorrent](https://awesome.metrix.bar/zh-Hans/dashboards/qbittorrent) | 监控 qBittorrent 下载上传、管理队列并拖拽添加种子          |
+| [SteveFans](https://awesome.metrix.bar/zh-Hans/dashboards/stevefans)     | 查看 X 粉丝数变化与 14 天趋势图                            |
+| [黑燕翻译](https://awesome.metrix.bar/zh-Hans/dashboards/hy-translate)   | 翻译划词、截图与输入的文本                                 |
+| [免费游戏](https://awesome.metrix.bar/zh-Hans/dashboards/free-games)     | 追踪 Epic、Steam、GOG、itch.io 等多平台限免游戏            |
+| [声笺](https://awesome.metrix.bar/zh-Hans/dashboards/dictation)          | 在本机离线听写中英文，支持个人热词、行业词库与可选 AI 纠错 |
 
 ## 用 AI 助手挑选看板
 

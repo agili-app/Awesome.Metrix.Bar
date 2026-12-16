@@ -51,15 +51,16 @@ Visit [awesome.metrix.bar](https://awesome.metrix.bar/) to search by keyword, fi
 
 ### Analytics & Short Links
 
-| Dashboard                                                    | What it helps you do                                    |
-| ------------------------------------------------------------ | ------------------------------------------------------- |
-| [Umami](https://awesome.metrix.bar/dashboards/umami)         | Monitor website traffic with Umami Analytics            |
-| [Plausible](https://awesome.metrix.bar/dashboards/plausible) | Monitor website traffic with Plausible Analytics        |
-| [PostHog](https://awesome.metrix.bar/dashboards/posthog)     | Track product analytics and events with PostHog         |
-| [Rybbit](https://awesome.metrix.bar/dashboards/rybbit)       | Monitor website traffic with Rybbit Analytics           |
-| [Sink](https://awesome.metrix.bar/dashboards/sink)           | Track Sink short link visits and analytics              |
-| [Dub](https://awesome.metrix.bar/dashboards/dub)             | Track Dub link clicks, leads, and sales                 |
-| [S.EE](https://awesome.metrix.bar/dashboards/see)            | Track S.EE usage and share short links, text, and files |
+| Dashboard                                                      | What it helps you do                                              |
+| -------------------------------------------------------------- | ----------------------------------------------------------------- |
+| [Umami](https://awesome.metrix.bar/dashboards/umami)           | Monitor website traffic with Umami Analytics                      |
+| [Plausible](https://awesome.metrix.bar/dashboards/plausible)   | Monitor website traffic with Plausible Analytics                  |
+| [PostHog](https://awesome.metrix.bar/dashboards/posthog)       | Track product analytics and events with PostHog                   |
+| [Rybbit](https://awesome.metrix.bar/dashboards/rybbit)         | Monitor website traffic with Rybbit Analytics                     |
+| [Sink](https://awesome.metrix.bar/dashboards/sink)             | Track Sink short link visits and analytics                        |
+| [Dub](https://awesome.metrix.bar/dashboards/dub)               | Track Dub link clicks, leads, and sales                           |
+| [S.EE](https://awesome.metrix.bar/dashboards/see)              | Track S.EE usage and share short links, text, and files           |
+| [Cloudflare](https://awesome.metrix.bar/dashboards/cloudflare) | Monitor Cloudflare traffic, Web Analytics, Workers usage and cost |
 
 ### Finance & Markets
 
@@ -85,6 +86,7 @@ Visit [awesome.metrix.bar](https://awesome.metrix.bar/) to search by keyword, fi
 | [SteveFans](https://awesome.metrix.bar/dashboards/stevefans)         | Track X follower counts with a 14-day trend chart               |
 | [Hy Translate](https://awesome.metrix.bar/dashboards/hy-translate)   | Translate selected text, screenshots, and typed text            |
 | [Free Games](https://awesome.metrix.bar/dashboards/free-games)       | Track claimable PC free games across Epic, Steam, GOG, and more |
+| [Voice Jot](https://awesome.metrix.bar/dashboards/dictation)         | Dictate in English and Chinese on device with custom hotwords   |
 
 ## Find dashboards with an AI assistant
 

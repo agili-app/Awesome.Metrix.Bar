@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Monitor Cloudflare traffic, Web Analytics, Workers and Durable Objects usage, official usage charges, and alerts across every surface.",
+    "overview": "Follow Cloudflare account and zone traffic, Web Analytics, Workers and Durable Objects usage, and official Billable Usage charges from your menu bar, panel, screen notch, and small, medium, or large desktop widgets. Compare 24-hour, 7-day, and 30-day trends, rank zones by requests or 5xx errors, and receive optional quota reminders or Cloudflare alerts via a dedicated Metrix.Bar Plus Inbox.",
+    "highlights": [
+      "Tracks account and zone requests, transfer, 4xx/5xx rates, top hostnames, and HTTP status codes across 24h, 7d, and 30d windows.",
+      "Inspects Cloudflare Web Analytics visits, page views, top pages, referrers, and weighted p75 LCP, INP, and CLS Core Web Vitals.",
+      "Displays official Cloudflare Billable Usage USD charges alongside Workers fetches, CPU time, Durable Objects calls, deployments, and 80%/100% quota reminders.",
+      "Supports the menu bar, panel, macOS and Windows notch, small/medium/large desktop widgets, and optional Metrix.Bar Plus Inbox alerts."
+    ],
+    "requirements": "Requires Metrix.Bar 0.5.0+ and a read-only Cloudflare API token (Account Settings Read + Account Analytics Read; Billing Read for usage charges) or a Cloudflare OAuth client for analytics and quotas only."
+  },
+  "zh-Hans": {
+    "summary": "在菜单栏、面板、刘海屏与桌面小组件中监控 Cloudflare 流量、网站分析、Workers 用量、官方用量费与告警。",
+    "overview": "通过菜单栏、面板、刘海屏及小/中/大号桌面小组件实时掌握 Cloudflare 账户与站点流量、Web Analytics、Workers 与 Durable Objects 计算用量以及官方 Billable Usage 美元费用。支持切换 24 小时、7 天和 30 天趋势、按请求或 5xx 错误排序站点，并可接入 Metrix.Bar Plus 收件箱接收预算与服务告警。",
+    "highlights": [
+      "查看 24 小时、7 天与 30 天账户及站点请求量、流量、4xx/5xx 比例、热门主机名与 HTTP 状态码分布。",
+      "查看 Cloudflare Web Analytics 访问次数、浏览量、热门页面、来源以及加权 p75 LCP、INP、CLS 指标。",
+      "直接读取 Cloudflare 官方 Billable Usage 用量费用，并展示 Workers 请求、CPU 时长、Durable Objects 调用、部署数与 80%/100% 额度提醒。",
+      "完整支持菜单栏、面板、macOS/Windows 刘海屏与小/中/大桌面小组件，可选绑定 Plus 收件箱接收 Cloudflare 告警。"
+    ],
+    "requirements": "需要 Metrix.Bar 0.5.0 及以上版本，以及只读 Cloudflare API 令牌（需 Account Settings Read 与 Account Analytics Read；查看用量费需加 Billing Read），或使用仅含分析与额度的 OAuth 登录。"
+  },
+  "zh-Hant": {
+    "summary": "在選單列、面板、瀏海與桌面小工具中監控 Cloudflare 流量、網站分析、Workers 用量、官方用量費與告警。",
+    "overview": "透過選單列、面板、瀏海與小／中／大號桌面小工具追蹤 Cloudflare 帳戶與站點流量、Web Analytics、Workers 與 Durable Objects 用量及官方 Billable Usage 費用。可切換 24 小時、7 天與 30 天區間，依請求或 5xx 錯誤排序站點，並可搭配 Metrix.Bar Plus 收件匣接收告警。",
+    "highlights": [
+      "檢視 24 小時、7 天與 30 天帳戶及網域請求量、傳輸量、4xx／5xx 比率、熱門主機名稱與 HTTP 狀態碼。",
+      "查看 Cloudflare Web Analytics 造訪次數、瀏覽量、熱門頁面、來源與加權 p75 LCP、INP、CLS 核心指標。",
+      "讀取 Cloudflare 官方 Billable Usage 美元費用，同步掌握 Workers 請求、CPU 時間、Durable Objects 呼叫與 80%／100% 額度提醒。",
+      "支援選單列、面板、macOS／Windows 瀏海與小／中／大桌面小工具，並可選配 Plus 收件匣接收通知。"
+    ],
+    "requirements": "需要 Metrix.Bar 0.5.0 以上版本，以及唯讀 Cloudflare API 權杖（Account Settings Read 與 Account Analytics Read；查費用另需 Billing Read），或改用僅支援分析與額度的 OAuth。"
+  },
+  "ja": {
+    "summary": "Cloudflareのトラフィック、Web Analytics、Workers・DO使用量、公式利用料金、アラートを一括監視します。",
+    "overview": "Cloudflareのアカウント・ゾーン別トラフィック、Web Analytics、WorkersとDurable Objectsの使用量、公式Billable Usage料金をメニューバー・パネル・ノッチ・大小デスクトップウィジェットで確認できます。24時間・7日・30日推移や5xxランキング、クォータ通知やPlus Inbox経由のアラートにも対応します。",
+    "highlights": [
+      "24時間・7日・30日のリクエスト数・転送量・4xx/5xx率・上位ホスト名・HTTPステータスコードをアカウント／ゾーン別に追跡。",
+      "Cloudflare Web Analyticsの訪問数・PV・上位ページ・参照元と加重p75 LCP・INP・CLSを確認可能。",
+      "公式Billable UsageのUSD利用料金に加え、Workersリクエスト・CPU時間・Durable Objects呼び出し・80%/100%クォータ通知を表示。",
+      "メニューバー、パネル、macOS/Windowsノッチ、小・中・大デスクトップウィジェット、任意のPlus Inboxアラートに対応。"
+    ],
+    "requirements": "Metrix.Bar 0.5.0以降と読み取り専用Cloudflare APIトークン（Account Settings Read・Account Analytics Read、料金表示にはBilling Read）または分析・枠確認用のOAuthが必要です。"
+  },
+  "ko": {
+    "summary": "메뉴 막대·패널·노치·위젯에서 Cloudflare 트래픽, Web Analytics, Workers/DO 사용량, 공식 요금과 알림을 확인합니다.",
+    "overview": "Cloudflare 계정 및 영역 트래픽, Web Analytics, Workers·Durable Objects 사용량과 공식 Billable Usage 요금을 메뉴 막대, 패널, 노치, 소·중·대형 데스크톱 위젯에서 살펴볼 수 있습니다. 24시간·7일·30일 추이와 5xx 순위를 비교하고 할당량 알림이나 Plus Inbox 경고도 받을 수 있습니다.",
+    "highlights": [
+      "24시간·7일·30일 기준으로 요청 수, 전송량, 4xx/5xx 비율, 상위 호스트명, HTTP 상태 코드를 추적합니다.",
+      "Cloudflare Web Analytics 방문 수, 페이지뷰, 인기 페이지, 리퍼러와 가중 p75 LCP·INP·CLS 지표를 제공합니다.",
+      "공식 Billable Usage USD 요금과 함께 Workers 요청, CPU 시간, Durable Objects 호출, 배포 수 및 80%/100% 한도 알림을 표시합니다.",
+      "메뉴 막대, 패널, macOS/Windows 노치, 소·중·대형 데스크톱 위젯과 선택적 Metrix.Bar Plus Inbox 알림을 지원합니다."
+    ],
+    "requirements": "Metrix.Bar 0.5.0 이상과 읽기 전용 Cloudflare API 토큰(Account Settings Read, Account Analytics Read 및 요금용 Billing Read) 또는 분석·할당량 전용 OAuth 클라이언트가 필요합니다."
+  },
+  "fr": {
+    "summary": "Surveillez le trafic Cloudflare, Web Analytics, Workers, Durable Objects, les coûts officiels et les alertes sur toutes les surfaces.",
+    "overview": "Suivez le trafic de vos comptes et zones Cloudflare, Web Analytics, l'utilisation Workers et Durable Objects ainsi que les frais officiels Billable Usage depuis la barre des menus, le panneau, l'encoche et les widgets de bureau. Comparez 24 h, 7 j et 30 j, classez les erreurs 5xx et recevez des rappels de quota ou alertes via Plus Inbox.",
+    "highlights": [
+      "Suit les requêtes, le transfert, les taux 4xx/5xx, les principaux hôtes et codes HTTP sur 24 h, 7 jours et 30 jours.",
+      "Consulte les visites Web Analytics, pages vues, pages populaires, référents et Core Web Vitals p75 (LCP, INP, CLS).",
+      "Affiche les frais USD officiels Cloudflare Billable Usage avec les appels Workers/Durable Objects, le temps CPU et des alertes de quota à 80 % et 100 %.",
+      "Compatible avec la barre des menus, le panneau, l'encoche macOS/Windows, les widgets petit/moyen/grand et les alertes Metrix.Bar Plus Inbox."
+    ],
+    "requirements": "Nécessite Metrix.Bar 0.5.0+ et un jeton API Cloudflare en lecture seule (Account Settings Read, Account Analytics Read ; Billing Read pour les frais) ou OAuth pour l'analytique seule."
+  },
+  "es": {
+    "summary": "Supervisa tráfico de Cloudflare, Web Analytics, uso de Workers y Durable Objects, cargos oficiales y alertas en cada superficie.",
+    "overview": "Controla el tráfico de cuentas y zonas de Cloudflare, Web Analytics, el uso de Workers y Durable Objects y los cargos oficiales de Billable Usage desde la barra de menús, el panel, el notch y los widgets de escritorio. Compara 24 h, 7 días y 30 días, ordena zonas por errores 5xx y recibe avisos de cuota o alertas en Plus Inbox.",
+    "highlights": [
+      "Sigue peticiones, transferencia, tasas 4xx/5xx, hosts principales y códigos HTTP en ventanas de 24 horas, 7 días y 30 días.",
+      "Inspecciona visitas, páginas vistas, páginas principales, referentes y métricas p75 LCP, INP y CLS de Web Analytics.",
+      "Muestra los cargos oficiales en USD de Billable Usage junto a invocaciones de Workers, tiempo de CPU, llamadas a Durable Objects y avisos al 80 %/100 %.",
+      "Compatible con barra de menús, panel, notch en macOS y Windows, widgets pequeño/mediano/grande y alertas opcionales por Metrix.Bar Plus Inbox."
+    ],
+    "requirements": "Requiere Metrix.Bar 0.5.0+ y un token API de Cloudflare de solo lectura (Account Settings Read y Account Analytics Read; Billing Read para cargos) o un cliente OAuth solo para analítica."
+  },
+  "de": {
+    "summary": "Überwache Cloudflare-Traffic, Web Analytics, Workers- und Durable-Objects-Nutzung, offizielle Kosten und Warnungen auf allen Flächen.",
+    "overview": "Behalte Cloudflare-Traffic nach Konto und Zone, Web Analytics, Workers- und Durable-Objects-Nutzung sowie offizielle Billable-Usage-Kosten über Menüleiste, Panel, Notch und Desktop-Widgets im Blick. Vergleiche 24 Stunden, 7 Tage und 30 Tage, sortiere Zonen nach 5xx-Fehlern und nutze optionale Kontingent- oder Plus-Inbox-Warnungen.",
+    "highlights": [
+      "Verfolgt Anfragen, Datentransfer, 4xx/5xx-Raten, Top-Hostnamen und HTTP-Statuscodes über 24 Stunden, 7 Tage und 30 Tage.",
+      "Zeigt Web-Analytics-Besuche, Seitenaufrufe, Top-Seiten, Referrer sowie gewichtete p75-Werte für LCP, INP und CLS.",
+      "Liest offizielle USD-Nutzungskosten aus Cloudflare Billable Usage samt Workers-Aufrufen, CPU-Zeit, Durable-Objects-Aufrufen und 80-%/100-%-Hinweisen.",
+      "Unterstützt Menüleiste, Panel, macOS-/Windows-Notch, kleine/mittlere/große Desktop-Widgets und optionale Metrix.Bar-Plus-Inbox-Alarme."
+    ],
+    "requirements": "Erfordert Metrix.Bar 0.5.0+ sowie ein schreibgeschütztes Cloudflare-API-Token (Account Settings Read & Account Analytics Read; Billing Read für Kosten) oder OAuth nur für Analysen."
+  },
+  "pt": {
+    "summary": "Monitore tráfego da Cloudflare, Web Analytics, uso de Workers e Durable Objects, cobranças oficiais e alertas em todas as superfícies.",
+    "overview": "Acompanhe o tráfego de contas e zonas da Cloudflare, Web Analytics, uso de Workers e Durable Objects e cobranças oficiais do Billable Usage na barra de menus, no painel, no notch e em widgets de área de trabalho. Compare 24 h, 7 dias e 30 dias, ordene erros 5xx e receba lembretes de cota ou alertas via Plus Inbox.",
+    "highlights": [
+      "Acompanha requisições, transferência, taxas 4xx/5xx, principais hosts e códigos HTTP em janelas de 24 h, 7 dias e 30 dias.",
+      "Inspeciona visitas, visualizações, páginas principais, referências e Core Web Vitals p75 (LCP, INP e CLS) do Web Analytics.",
+      "Exibe cobranças oficiais em USD do Cloudflare Billable Usage junto a execuções de Workers, CPU, Durable Objects e alertas de 80%/100%.",
+      "Compatível com barra de menus, painel, notch no macOS e Windows, widgets pequeno/médio/grande e alertas opcionais via Metrix.Bar Plus Inbox."
+    ],
+    "requirements": "Requer Metrix.Bar 0.5.0+ e um token de API somente leitura da Cloudflare (Account Settings Read e Account Analytics Read; Billing Read para cobranças) ou OAuth apenas para análises."
+  }
+}

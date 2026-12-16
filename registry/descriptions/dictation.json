@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Dictate in English and Chinese on device with live captions, personal hotwords, industry glossaries, and optional AI correction.",
+    "overview": "Turn speech into English and Chinese text directly on your computer from the menu bar panel or a live dictation overlay—no audio leaves your device. Hold a global shortcut to dictate into supported text fields or record from the panel, search up to 500 local transcripts, customize personal hotwords and 12 built-in industry glossaries, and optionally polish typos with an OpenAI-compatible model.",
+    "highlights": [
+      "Runs on-device bilingual English and Chinese speech recognition after a one-time ~183 MB model and engine download, keeping all audio offline.",
+      "Supports hold-to-talk shortcuts (Metrix.Bar Plus) with a live caption overlay, direct text insertion on supported apps, and one-click copy in the panel.",
+      "Includes 12 optional industry glossaries (288 bilingual terms), personal hotwords with weights and aliases, Selection Bar quick-add, and searchable local history up to 500 notes.",
+      "Offers optional, off-by-default AI typo correction and hotword extraction via any OpenAI-compatible cloud or local endpoint, sending only up to 16 relevant vocabulary hints."
+    ],
+    "requirements": "Requires Metrix.Bar 0.5.0+, Microphone permission, and a one-time ~183 MB model download; global hold-to-talk requires Metrix.Bar Plus, text insertion requires Text Insertion/Accessibility, and AI correction is optional."
+  },
+  "zh-Hans": {
+    "summary": "在菜单栏面板与实时听写浮层中进行中英文离线语音听写，支持个人热词、行业词库与可选 AI 纠错。",
+    "overview": "在菜单栏面板或实时听写浮层中完全于本机完成中英文语音转文字，音频全程不离开电脑。可按住全局快捷键在受支持输入框直接听写上屏，或在面板录音并检索最多 500 条本地历史记录，支持个人热词、12 组内置行业词库与划词加词，并可按需接入 OpenAI 兼容模型纠错或提取热词。",
+    "highlights": [
+      "首次下载约 183 MB 语音模型与引擎后即可完全离线进行中英双语本机识别，音频不上传云端。",
+      "支持按住说话全局快捷键（需 Metrix.Bar Plus）搭配实时字幕浮层上屏，亦可在面板录音并一键复制。",
+      "内置 12 组行业词库（288 个双语词条），支持带权重与别名的个人热词、划词工具栏快捷添加热词及最多 500 条可搜索本地记录。",
+      "提供默认关闭的可选 AI 纠错与热词提取，兼容云端或本地 OpenAI 接口（如 Ollama），仅附带最多 16 个相关词条提示。"
+    ],
+    "requirements": "需要 Metrix.Bar 0.5.0 及以上版本、麦克风权限以及首次约 183 MB 模型下载；全局按键说话需 Metrix.Bar Plus，直接上屏需文本输入/辅助功能权限，AI 纠错为可选项。"
+  },
+  "zh-Hant": {
+    "summary": "在選單列面板與即時聽寫浮層進行中英文離線語音聽寫，支援個人熱詞、行業詞庫與選用 AI 糾錯。",
+    "overview": "透過選單列面板或即時聽寫浮層於本機完成中英文語音辨識，音訊全程不離開電腦。可按住全域快捷鍵在支援欄位直接聽寫輸入，或於面板錄音並搜尋最多 500 筆本機紀錄，支援個人熱詞、12 組內建行業詞庫、選取文字快捷加入熱詞，以及選用的 OpenAI 相容模型糾錯。",
+    "highlights": [
+      "首次下載約 183 MB 語音模型與引擎後即可完全離線進行中英雙語辨識，音訊不上傳至雲端。",
+      "支援按住說話全域快捷鍵（需 Metrix.Bar Plus）與即時字幕浮層直接輸入，亦可於面板錄音並一鍵複製。",
+      "內建 12 組行業詞庫（288 個雙語詞條），支援權重與別名個人熱詞、選取工具列加詞及最多 500 筆本機可搜尋紀錄。",
+      "提供預設關閉的選用 AI 糾錯與熱詞擷取，支援雲端或本機 OpenAI 相容介面，最多僅附帶 16 個相關詞彙提示。"
+    ],
+    "requirements": "需要 Metrix.Bar 0.5.0 以上版本、麥克風權限與首次約 183 MB 模型下載；全域快捷鍵需 Metrix.Bar Plus，直接輸入需文字插入／輔助使用權限，AI 糾錯可按需啟用。"
+  },
+  "ja": {
+    "summary": "英語・中国語のオンデバイス音声入力をメニューバーパネルと字幕オーバーレイで行い、個人辞書や任意のAI補正に対応します。",
+    "overview": "メニューバーパネルやライブ字幕オーバーレイから、音声を端末内で英語・中国語テキストへ変換できます。初回ダウンロード後は音声が外部に出ず、長押しショートカットでの直接入力や最大500件のローカル履歴検索、個人ホットワードと12種の業界用語集、任意のOpenAI互換AI補正を利用できます。",
+    "highlights": [
+      "初回約183MBのモデルとエンジン取得後は完全オフラインで英語・中国語を端末内認識し、音声を送信しません。",
+      "長押しショートカット（Metrix.Bar Plus）によるライブ字幕オーバーレイとアプリへの直接入力、パネルからのワンクリックコピーに対応。",
+      "12の業界用語集（288語）、重み・別名付きの個人ホットワード、選択バーからの即時追加、最大500件のローカル検索履歴を搭載。",
+      "初期オフの任意AI誤認識補正・ホットワード抽出はクラウドやOllama等のOpenAI互換APIに対応し、関連語を最大16件のみ送信。"
+    ],
+    "requirements": "Metrix.Bar 0.5.0以降、マイク権限、初回約183MBのモデルダウンロードが必要です。グローバル長押しはMetrix.Bar Plus、直接入力はテキスト挿入／アクセシビリティ権限が必要で、AI補正は任意です。"
+  },
+  "ko": {
+    "summary": "메뉴 막대 패널과 실시간 자막 오버레이로 영어·중국어 온디바이스 음성 받아쓰기, 개인 단어장, 선택적 AI 교정을 제공합니다.",
+    "overview": "메뉴 막대 패널이나 실시간 받아쓰기 오버레이에서 기기 내 음성 인식으로 영어와 중국어를 텍스트로 변환합니다. 초기 다운로드 후 오디오는 외부로 전송되지 않으며, 단축키 길게 누르기 입력, 최대 500건 로컬 기록 검색, 12개 업종 용어집과 개인 핫워드, 선택적 OpenAI 호환 AI 교정을 지원합니다.",
+    "highlights": [
+      "약 183MB 모델과 엔진을 한 번 내려받으면 오디오를 외부로 보내지 않고 기기에서 오프라인으로 영어·중국어를 인식합니다.",
+      "전역 길게 누르기 단축키(Metrix.Bar Plus)와 실시간 자막 오버레이 직접 입력, 패널 녹음 및 원클릭 복사를 지원합니다.",
+      "12개 업종 용어집(288개 용어), 가중치·별칭 기반 개인 핫워드, 선택 바 빠른 추가, 최대 500건 검색 가능한 로컬 기록을 제공합니다.",
+      "기본 비활성 상태의 선택적 AI 오타 교정 및 핫워드 추출은 클라우드·로컬 OpenAI 호환 API를 지원하며 관련 용어를 최대 16개만 전송합니다."
+    ],
+    "requirements": "Metrix.Bar 0.5.0 이상, 마이크 권한, 최초 약 183MB 모델 다운로드가 필요합니다. 전역 단축키는 Metrix.Bar Plus, 직접 입력은 텍스트 삽입/손쉬운 사용 권한이 필요하며 AI 교정은 선택 사항입니다."
+  },
+  "fr": {
+    "summary": "Dictez en anglais et en chinois sur votre appareil avec sous-titres en direct, mots-clés personnels, lexiques et correction IA en option.",
+    "overview": "Transformez votre voix en texte anglais ou chinois directement sur votre ordinateur depuis le panneau de la barre des menus ou la superposition en direct, sans envoyer l'audio en ligne. Utilisez un raccourci maintenu pour insérer du texte, recherchez jusqu'à 500 transcriptions locales, gérez vos termes métiers et activez si besoin une correction IA.",
+    "highlights": [
+      "Reconnaissance vocale bilingue anglais/chinois 100 % locale après un téléchargement unique d'environ 183 Mo : aucun audio ne quitte l'appareil.",
+      "Prend en charge le raccourci maintenu (Metrix.Bar Plus) avec sous-titres en direct, insertion directe dans les champs compatibles et copie en un clic.",
+      "Inclut 12 lexiques métiers (288 termes bilingues), mots-clés personnels avec poids et alias, ajout depuis la barre de sélection et historique local de 500 entrées.",
+      "Correction IA et extraction de mots-clés désactivées par défaut, compatibles avec tout service OpenAI cloud ou local (jusqu'à 16 indices envoyés)."
+    ],
+    "requirements": "Nécessite Metrix.Bar 0.5.0+, l'accès au microphone et un téléchargement unique d'environ 183 Mo ; le raccourci global requiert Metrix.Bar Plus, l'insertion requiert les droits d'accessibilité, et l'IA reste optionnelle."
+  },
+  "es": {
+    "summary": "Dicta en inglés y chino en tu dispositivo con subtítulos en vivo, vocabulario personal, glosarios sectoriales y corrección IA opcional.",
+    "overview": "Convierte tu voz en texto en inglés y chino directamente en tu equipo desde el panel de la barra de menús o la superposición en vivo, sin enviar audio fuera del dispositivo. Mantén un atajo para dictar en campos compatibles, busca hasta 500 transcripciones locales, personaliza términos y activa opcionalmente la corrección con IA.",
+    "highlights": [
+      "Reconocimiento de voz bilingüe inglés/chino totalmente local tras una descarga única de ~183 MB; ningún audio sale de tu equipo.",
+      "Admite atajo mantenido para hablar (Metrix.Bar Plus) con subtítulos en vivo, inserción directa en apps compatibles y copia rápida en el panel.",
+      "Incluye 12 glosarios sectoriales (288 términos bilingües), palabras clave personales con pesos y alias, añadido desde la barra de selección e historial local de 500 notas.",
+      "Corrección de errores y extracción de términos con IA desactivadas por defecto, compatibles con cualquier API OpenAI en la nube o local."
+    ],
+    "requirements": "Requiere Metrix.Bar 0.5.0+, permiso de micrófono y una descarga inicial de ~183 MB; el atajo global requiere Metrix.Bar Plus, la inserción directa requiere permisos de accesibilidad y la IA es opcional."
+  },
+  "de": {
+    "summary": "Diktiere lokal auf Englisch und Chinesisch mit Live-Untertiteln, eigenem Wortschatz, Fachglossaren und optionaler KI-Korrektur.",
+    "overview": "Wandle Sprache direkt auf deinem Gerät über das Menüleisten-Panel oder das Live-Overlay in englischen und chinesischen Text um, ohne Audio hochzuladen. Halte einen Kurzbefehl zum Diktieren in unterstützte Felder gedrückt, durchsuche bis zu 500 lokale Transkripte, pflege Fachbegriffe und nutze bei Bedarf eine OpenAI-kompatible KI-Korrektur.",
+    "highlights": [
+      "Lokale zweisprachige Spracherkennung (Englisch/Chinesisch) nach einmaligem ~183-MB-Download – keine Audiodaten verlassen den Rechner.",
+      "Unterstützt Push-to-Talk-Kurzbefehle (Metrix.Bar Plus) mit Live-Overlay, direkter Texteingabe in unterstützten Apps und Ein-Klick-Kopie.",
+      "Bietet 12 Fachglossare (288 Begriffe), eigene Schlüsselwörter mit Gewichtungen und Aliasen, Schnellübernahme per Auswahlleiste und bis zu 500 lokale Einträge.",
+      "Optionale, standardmäßig deaktivierte KI-Korrektur und Begriffsextraktion über beliebige lokale oder Cloud-OpenAI-APIs mit maximal 16 relevanten Hinweisen."
+    ],
+    "requirements": "Erfordert Metrix.Bar 0.5.0+, Mikrofonfreigabe und einen einmaligen ~183-MB-Modell-Download; globale Kurzbefehle erfordern Metrix.Bar Plus, Direkteingabe benötigt Bedienungshilfen, KI-Korrektur ist optional."
+  },
+  "pt": {
+    "summary": "Dite em inglês e chinês no próprio dispositivo com legendas ao vivo, vocabulário pessoal, glossários e correção opcional por IA.",
+    "overview": "Converta voz em texto em inglês e chinês diretamente no seu computador pelo painel da barra de menus ou pela sobreposição ao vivo, sem enviar áudio para fora. Segure um atalho para ditar em campos compatíveis, pesquise até 500 transcrições locais, personalize termos e ative opcionalmente correção com modelos compatíveis com OpenAI.",
+    "highlights": [
+      "Reconhecimento de voz bilíngue (inglês/chinês) totalmente local após download único de ~183 MB, mantendo todo o áudio offline.",
+      "Suporta atalho pressionado para falar (Metrix.Bar Plus) com legendas ao vivo, inserção direta em apps compatíveis e cópia rápida no painel.",
+      "Inclui 12 glossários setoriais (288 termos bilíngues), palavras-chave pessoais com pesos e apelidos, adição pela barra de seleção e histórico local de até 500 notas.",
+      "Correção de erros e extração de termos por IA desativadas por padrão, compatíveis com APIs OpenAI na nuvem ou locais enviando no máximo 16 pistas."
+    ],
+    "requirements": "Requer Metrix.Bar 0.5.0+, permissão de microfone e download inicial de ~183 MB; o atalho global exige Metrix.Bar Plus, a inserção direta exige acessibilidade e a correção por IA é opcional."
+  }
+}

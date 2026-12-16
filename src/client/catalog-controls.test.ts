@@ -189,10 +189,22 @@ describe("catalog controls", () => {
     });
 
     try {
+      const typedManifest: Manifest = manifest;
+      const starsOf = (id: string) => {
+        const repo = typedManifest.dashboardRepositories[id];
+        return repo ? (typedManifest.projectStars[repo] ?? null) : null;
+      };
       const expectedAnalytics = sortedDashboards(manifest)
         .filter((dashboard) => dashboard.category === "analytics")
-        .map((dashboard) => dashboard.id)
-        .toSorted();
+        .toSorted((a, b) => {
+          const sa = starsOf(a.id);
+          const sb = starsOf(b.id);
+          if (sa === null && sb === null) return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+          if (sa === null) return 1;
+          if (sb === null) return -1;
+          return sa - sb || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+        })
+        .map((dashboard) => dashboard.id);
       expect(visibleCardIds()).toEqual(expectedAnalytics);
       expect(document.querySelector("[data-catalog-count]")?.textContent).toBe(
         `${expectedAnalytics.length} 个看板`,
