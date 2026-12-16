@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Monitor uptime, HTTP status codes, TTFB, and TLS versions for up to 8 websites from your menu bar and panel.",
+    "overview": "Keep an eye on up to 8 websites from your menu bar and panel. The menu bar displays how many sites are up and raises a warning whenever one goes down, while the panel lists each site's HTTP status, TTFB in milliseconds, and TLS version measured every 5 minutes from a Frankfurt node. Your site list stays in local storage, ships with removable examples, and can be checked on demand.",
+    "highlights": [
+      "Checks up to 8 websites every 5 minutes for HTTP 200–399 availability, TTFB latency, and TLS version via the asicordx.com Frankfurt probe.",
+      "Displays an online summary counter in the menu bar with an immediate warning state whenever any monitored site fails.",
+      "Add or remove sites directly in the panel using either a bare domain or full URL, with one-click manual re-checks from the panel or tray menu.",
+      "Stores your monitored site list locally and declares only a single network permission to https://asicordx.com."
+    ],
+    "requirements": "Requires internet access; availability and TTFB checks are sent through the public third-party asicordx.com API (Frankfurt node) with no account or API key."
+  },
+  "zh-Hans": {
+    "summary": "在菜单栏与面板中监控最多 8 个网站的在线状态、HTTP 状态码、TTFB 响应时间与 TLS 版本。",
+    "overview": "在菜单栏和面板中持续关注最多 8 个网站的可用性。菜单栏展示当前在线数量并在站点异常时标红提醒，面板逐项列出 HTTP 状态码、法兰克福节点测得的 TTFB 毫秒数与 TLS 版本，每 5 分钟自动检测并支持随时手动触发。站点列表仅保存在本机存储中，内置示例站点可随时删除。",
+    "highlights": [
+      "每 5 分钟经 asicordx.com 法兰克福节点检测最多 8 个站点，展示 HTTP 200–399 状态、TTFB 耗时与 TLS 版本。",
+      "菜单栏直观显示在线统计（如 4/4），任一站点异常时立即触发托盘告警提示。",
+      "在面板内直接添加或删除站点，支持输入裸域名自动补全 https://，并可从面板或右键菜单立即重测。",
+      "站点列表仅存于本机存储，全程只声明 https://asicordx.com 单一网络权限。"
+    ],
+    "requirements": "需要联网使用；监测请求会经第三方公开接口 asicordx.com（法兰克福节点）发起，无需账号或 API 密钥。"
+  },
+  "zh-Hant": {
+    "summary": "在選單列與面板中監控最多 8 個網站的連線狀態、HTTP 狀態碼、TTFB 回應時間與 TLS 版本。",
+    "overview": "在選單列和面板中掌握最多 8 個網站的可用狀態。選單列顯示線上站點數並於異常時標示警示，面板逐項呈現 HTTP 狀態碼、法蘭克福節點量測的 TTFB 毫秒數與 TLS 版本，每 5 分鐘自動檢測並支援手動即時重測。站點清單僅存於本機儲存空間，範例站點可隨時移除。",
+    "highlights": [
+      "每 5 分鐘透過 asicordx.com 法蘭克福節點檢查最多 8 個網站，顯示 HTTP 200–399 狀態、TTFB 與 TLS 版本。",
+      "選單列即時統計線上站點數，任一站點連線異常時立即顯示警示狀態。",
+      "可於面板直接新增或刪除站點，輸入純網域會自動補齊 https://，並支援面板與選單立即檢測。",
+      "站點清單僅保留於本機，僅宣告 https://asicordx.com 單一網路權限。"
+    ],
+    "requirements": "需要網際網路連線；檢測請求會透過第三方公開 API asicordx.com（法蘭克福節點）發起，無需帳號或 API 金鑰。"
+  },
+  "ja": {
+    "summary": "最大8サイトの稼働状況・HTTPステータス・TTFB・TLSバージョンをメニューバーとパネルで監視します。",
+    "overview": "最大8件のWebサイトの稼働状況をメニューバーとパネルで確認できるダッシュボードです。メニューバーに稼働サイト数を表示し異常時は警告を出し、パネルではフランクフルト拠点から5分ごとに計測したHTTPステータス・TTFB（ミリ秒）・TLSバージョンを一覧表示します。サイト一覧はローカル保存され、手動再チェックにも対応します。",
+    "highlights": [
+      "asicordx.comのフランクフルトノード経由で最大8サイトのHTTP 200〜399稼働・TTFB・TLSバージョンを5分ごとに計測。",
+      "メニューバーに稼働数を表示し、いずれかのサイトが異常になった場合は即座に警告状態を表示。",
+      "ドメインのみでもhttps://を自動補完してパネルから追加・削除でき、パネルやトレイメニューから即時チェックが可能。",
+      "監視サイト一覧はローカルストレージのみに保存され、ネットワーク権限はhttps://asicordx.comのみを宣言。"
+    ],
+    "requirements": "インターネット接続が必要です。稼働・TTFB計測はサードパーティの公開API（asicordx.com・フランクフルト拠点）経由で行われ、アカウントやAPIキーは不要です。"
+  },
+  "ko": {
+    "summary": "메뉴 막대와 패널에서 최대 8개 웹사이트의 가동 상태, HTTP 상태 코드, TTFB, TLS 버전을 모니터링합니다.",
+    "overview": "최대 8개 웹사이트의 응답 상태를 메뉴 막대와 패널에서 확인할 수 있습니다. 메뉴 막대에 정상 사이트 수를 표시하고 장애 시 경고를 띄우며, 패널에서는 프랑크푸르트 노드에서 5분마다 측정한 HTTP 상태 코드, TTFB(ms), TLS 버전을 보여줍니다. 사이트 목록은 로컬에 저장되며 수동 즉시 검사도 지원합니다.",
+    "highlights": [
+      "asicordx.com 프랑크푸르트 노드를 통해 5분마다 최대 8개 사이트의 HTTP 200~399 상태, TTFB, TLS 버전을 점검합니다.",
+      "메뉴 막대에 정상 사이트 수를 표시하고 하나라도 응답에 실패하면 즉시 경고 상태를 알립니다.",
+      "도메인만 입력해도 https://를 자동 보완해 패널에서 사이트를 추가·삭제하고 즉시 재측정할 수 있습니다.",
+      "사이트 목록은 로컬 저장소에만 보관하며 https://asicordx.com 단일 네트워크 권한만 선언합니다."
+    ],
+    "requirements": "인터넷 연결이 필요하며 상태 및 TTFB 점검은 서드파티 공개 API인 asicordx.com(프랑크푸르트 노드)을 통해 수행됩니다. 계정이나 API 키는 필요하지 않습니다."
+  },
+  "fr": {
+    "summary": "Surveillez la disponibilité, le code HTTP, le TTFB et la version TLS de 8 sites web depuis la barre des menus et le panneau.",
+    "overview": "Gardez un œil sur la disponibilité de 8 sites web au maximum depuis la barre des menus et le panneau. La barre des menus indique le nombre de sites en ligne et signale toute panne, tandis que le panneau détaille le code HTTP, le TTFB en millisecondes et la version TLS mesurés toutes les 5 minutes depuis Francfort. Votre liste reste stockée localement.",
+    "highlights": [
+      "Vérifie toutes les 5 minutes jusqu'à 8 sites (HTTP 200–399, TTFB et version TLS) via la sonde de Francfort d'asicordx.com.",
+      "Affiche le compteur de sites en ligne dans la barre des menus avec alerte immédiate dès qu'un site échoue.",
+      "Ajoutez ou supprimez des sites dans le panneau à partir d'un domaine nu ou d'une URL complète, avec vérification manuelle à la demande.",
+      "Conserve la liste localement et ne déclare qu'une seule autorisation réseau vers https://asicordx.com."
+    ],
+    "requirements": "Nécessite un accès Internet ; les vérifications passent par l'API publique tierce asicordx.com (nœud de Francfort), sans compte ni clé API."
+  },
+  "es": {
+    "summary": "Supervisa la disponibilidad, código HTTP, TTFB y versión TLS de hasta 8 sitios web desde la barra de menús y el panel.",
+    "overview": "Controla el estado de hasta 8 sitios web directamente en la barra de menús y el panel. La barra de menús muestra cuántos sitios están activos y avisa cuando alguno falla, mientras el panel detalla el estado HTTP, el TTFB en milisegundos y la versión TLS medidos cada 5 minutos desde Fráncfort. Tu lista se guarda solo en almacenamiento local.",
+    "highlights": [
+      "Comprueba hasta 8 sitios cada 5 minutos (HTTP 200–399, TTFB y versión TLS) mediante el nodo de Fráncfort de asicordx.com.",
+      "Muestra el recuento en línea en la barra de menús y activa una alerta inmediata cuando algún sitio cae.",
+      "Permite añadir o quitar sitios en el panel desde un dominio simple o URL completa y lanzar comprobaciones manuales al instante.",
+      "Guarda la lista localmente y declara únicamente permiso de red para https://asicordx.com."
+    ],
+    "requirements": "Requiere acceso a Internet; las comprobaciones se envían a través de la API pública de terceros asicordx.com (nodo de Fráncfort), sin cuenta ni clave API."
+  },
+  "de": {
+    "summary": "Überwache Erreichbarkeit, HTTP-Status, TTFB und TLS-Version für bis zu 8 Websites in Menüleiste und Panel.",
+    "overview": "Behalte bis zu 8 Websites in Menüleiste und Panel im Blick. Die Menüleiste zeigt die Anzahl erreichbarer Seiten und warnt bei Ausfällen, während das Panel HTTP-Statuscode, TTFB in Millisekunden und TLS-Version alle 5 Minuten über einen Frankfurter Knoten auflistet. Deine Liste bleibt lokal gespeichert und lässt sich jederzeit manuell prüfen.",
+    "highlights": [
+      "Prüft bis zu 8 Websites alle 5 Minuten über den Frankfurter Knoten von asicordx.com auf HTTP 200–399, TTFB und TLS-Version.",
+      "Zeigt die Online-Anzahl direkt in der Menüleiste und meldet Ausfälle sofort als Warnung.",
+      "Websites lassen sich per Domain oder vollständiger URL im Panel verwalten und bei Bedarf sofort neu testen.",
+      "Speichert die Seitenliste ausschließlich lokal und fordert nur eine einzige Netzwerkberechtigung für https://asicordx.com an."
+    ],
+    "requirements": "Benötigt Internetzugriff; die Prüfungen laufen über die öffentliche Drittanbieter-API asicordx.com (Knoten Frankfurt) ohne Konto oder API-Schlüssel."
+  },
+  "pt": {
+    "summary": "Monitore disponibilidade, código HTTP, TTFB e versão TLS de até 8 sites pela barra de menus e pelo painel.",
+    "overview": "Acompanhe a disponibilidade de até 8 sites diretamente na barra de menus e no painel. A barra de menus exibe quantos sites estão no ar e alerta em caso de falha, enquanto o painel detalha o código HTTP, o TTFB em milissegundos e a versão TLS medidos a cada 5 minutos a partir de Frankfurt. Sua lista fica salva localmente.",
+    "highlights": [
+      "Verifica até 8 sites a cada 5 minutos (HTTP 200–399, TTFB e versão TLS) pelo nó de Frankfurt da asicordx.com.",
+      "Exibe o contador online na barra de menus com aviso imediato sempre que algum site apresentar falha.",
+      "Adicione ou remova sites no painel com domínio simples ou URL completa e execute testes manuais a qualquer momento.",
+      "Mantém a lista apenas no armazenamento local e declara permissão de rede somente para https://asicordx.com."
+    ],
+    "requirements": "Requer acesso à Internet; as verificações passam pela API pública de terceiros asicordx.com (nó em Frankfurt), sem conta ou chave de API."
+  }
+}

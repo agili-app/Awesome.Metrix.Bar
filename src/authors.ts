@@ -9,6 +9,7 @@ export const authors = [
   "catoncat",
   "miantiao-me",
   "Somno-25",
+  "qazxue1051289",
 ].map((name) => ({
   name,
   file: `${name}.webp`,

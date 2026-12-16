@@ -37,14 +37,15 @@ Visit [awesome.metrix.bar](https://awesome.metrix.bar/) to search by keyword, fi
 
 ### Servers & Network
 
-| Dashboard                                                    | What it helps you do                                             |
-| ------------------------------------------------------------ | ---------------------------------------------------------------- |
-| [Komari](https://awesome.metrix.bar/dashboards/komari)       | Monitor multi-server status, bandwidth, and load with Komari     |
-| [Beszel](https://awesome.metrix.bar/dashboards/beszel)       | Monitor self-hosted Beszel servers, containers, and alerts       |
-| [Nezha](https://awesome.metrix.bar/dashboards/nezha)         | Monitor Nezha V2 servers, service probes, traffic, and alerts    |
-| [Network Radar](https://awesome.metrix.bar/dashboards/net)   | Check exit IP, proxy latency, DNS, and streaming/AI availability |
-| [Domain.Pizza](https://awesome.metrix.bar/dashboards/domain) | Track domain expiry dates and check WHOIS, DNS and prices        |
-| [Speedtest](https://awesome.metrix.bar/dashboards/speedtest) | Test download and upload speeds, latency and jitter              |
+| Dashboard                                                        | What it helps you do                                             |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------- |
+| [Komari](https://awesome.metrix.bar/dashboards/komari)           | Monitor multi-server status, bandwidth, and load with Komari     |
+| [Beszel](https://awesome.metrix.bar/dashboards/beszel)           | Monitor self-hosted Beszel servers, containers, and alerts       |
+| [Nezha](https://awesome.metrix.bar/dashboards/nezha)             | Monitor Nezha V2 servers, service probes, traffic, and alerts    |
+| [Network Radar](https://awesome.metrix.bar/dashboards/net)       | Check exit IP, proxy latency, DNS, and streaming/AI availability |
+| [Domain.Pizza](https://awesome.metrix.bar/dashboards/domain)     | Track domain expiry dates and check WHOIS, DNS and prices        |
+| [Speedtest](https://awesome.metrix.bar/dashboards/speedtest)     | Test download and upload speeds, latency and jitter              |
+| [Site Status](https://awesome.metrix.bar/dashboards/site-status) | Monitor website uptime, HTTP status, and TTFB for up to 8 sites  |
 
 ### Analytics & Short Links
 
@@ -81,6 +82,7 @@ Visit [awesome.metrix.bar](https://awesome.metrix.bar/) to search by keyword, fi
 | [qBittorrent](https://awesome.metrix.bar/dashboards/qbittorrent)     | Monitor qBittorrent transfers, manage queues, and drop torrents |
 | [SteveFans](https://awesome.metrix.bar/dashboards/stevefans)         | Track X follower counts with a 14-day trend chart               |
 | [Hy Translate](https://awesome.metrix.bar/dashboards/hy-translate)   | Translate selected text, screenshots, and typed text            |
+| [Free Games](https://awesome.metrix.bar/dashboards/free-games)       | Track claimable Epic, Steam, and GOG free games and deadlines   |
 
 ## Find dashboards with an AI assistant
 

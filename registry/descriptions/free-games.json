@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Track claimable Epic, Steam, and GOG free games with deadlines and 24-hour alerts in your menu bar and panel.",
+    "overview": "Never miss a limited-time free game to keep from your menu bar and panel. The menu bar shows how many giveaways are active and alerts you when any deal ends within 24 hours, while the panel sorts Epic, Steam, and GOG offers by deadline with original prices, local end times, and upcoming Epic previews. Clicking a game opens its store claim page without logging in.",
+    "highlights": [
+      "Combines Epic's official freeGamesPromotions feed with GamerPower giveaways for Steam, GOG, and extra Epic offers, deduplicated automatically.",
+      "Sorts active freebies by soonest deadline, highlights games expiring within 24 hours in red, and previews upcoming Epic titles.",
+      "Opens the store claim page on click as a read-only reminder with no login or automated claiming.",
+      "Refreshes every 6 hours and caches the last valid list locally so temporary source errors never clear the panel."
+    ],
+    "requirements": "Requires internet access to Epic Games Store and GamerPower public feeds; works out of the box with no account, API key, or setup."
+  },
+  "zh-Hans": {
+    "summary": "在菜单栏与面板中追踪 Epic、Steam 与 GOG 可永久领取的免费游戏，并在 24 小时内截止时提醒。",
+    "overview": "在菜单栏和面板中集中查看当前可永久保留的免费游戏。菜单栏显示可领数量并在有游戏 24 小时内截止时提醒，面板按截止时间排序列出 Epic、Steam 与 GOG 限免游戏的原价、本机时区截止时间和剩余时长，并在底部预告 Epic 即将免费阵容。点击条目直达商店领取页，仅提醒、不登录不代领。",
+    "highlights": [
+      "合并 Epic 官方 freeGamesPromotions 接口与 GamerPower 的 Steam/GOG 限免数据并自动去重。",
+      "按截止时间从近到远排序，24 小时内截止的游戏在菜单栏与面板标红提醒，并预告 Epic 即将免费游戏。",
+      "点击游戏直接打开商店领取页，纯只读提醒，不登录账号也不执行自动领取。",
+      "每 6 小时自动刷新并本地缓存上次有效列表，任一数据源临时失败时保留旧数据并提示。"
+    ],
+    "requirements": "需要联网访问 Epic Games Store 与 GamerPower 公开接口，装上即用，无需账号、API 密钥或配置。"
+  },
+  "zh-Hant": {
+    "summary": "在選單列與面板中追蹤 Epic、Steam 與 GOG 可永久領取的免費遊戲，並於 24 小時內截止時提醒。",
+    "overview": "透過選單列與面板掌握限時免費保留遊戲。選單列顯示目前可領數量並在有遊戲於 24 小時內截止時警示，面板依截止時間列出 Epic、Steam 與 GOG 免費遊戲的原價、本機截止時間與剩餘時長，並預告 Epic 即將推出的免費遊戲。點擊即可開啟商店頁面領取，不登入也不代領。",
+    "highlights": [
+      "整合 Epic 官方 freeGamesPromotions 介面與 GamerPower 的 Steam、GOG 限免情報並自動去重。",
+      "依截止時間排序，24 小時內到期的項目於選單列與面板以紅色標示，並附 Epic 未來免費預告。",
+      "點擊遊戲直接開啟商店領取頁，純提醒用途，不登入帳號、不自動領取。",
+      "每 6 小時自動更新並於本機快取上次有效清單，來源暫時異常時不清空畫面。"
+    ],
+    "requirements": "需要連線存取 Epic Games Store 與 GamerPower 公開介面，無需帳號、API 金鑰或額外設定。"
+  },
+  "ja": {
+    "summary": "Epic・Steam・GOGの無料配布ゲームと終了期限をメニューバーとパネルで追跡し、24時間以内の締切を警告します。",
+    "overview": "永久入手できる無料配布ゲームをメニューバーとパネルでまとめて確認できます。メニューバーに現在入手可能な件数を表示し、24時間以内に終了するタイトルがあると警告します。パネルではEpic・Steam・GOGの配布を締切順に並べ、定価・ローカル締切時刻・Epic次回予告を確認でき、クリックで配布ページを開けます。",
+    "highlights": [
+      "Epic公式freeGamesPromotionsフィードとGamerPower API（Steam・GOG・Epic追加配布）を自動重複排除して統合。",
+      "終了時刻が近い順に並べ、24時間以内に終了するタイトルを赤字で強調しつつEpicの次回無料タイトルも予告。",
+      "クリックでストアの配布ページを開く読み取り専用リマインダーで、ログインや自動取得は行いません。",
+      "6時間ごとに自動更新し直前の取得結果をローカルキャッシュするため、一部ソース障害時も一覧を維持。"
+    ],
+    "requirements": "Epic Games StoreおよびGamerPowerの公開フィードへのインターネット接続が必要です。アカウント、APIキー、設定は不要です。"
+  },
+  "ko": {
+    "summary": "메뉴 막대와 패널에서 Epic, Steam, GOG 무료 배포 게임과 마감 시간을 추적하고 24시간 전 알림을 표시합니다.",
+    "overview": "영구 소장할 수 있는 무료 배포 게임을 메뉴 막대와 패널에서 놓치지 않고 확인할 수 있습니다. 메뉴 막대에 현재 수령 가능한 게임 수를 띄우고 24시간 내 마감되는 항목이 있으면 경고하며, 패널에서는 Epic·Steam·GOG 무료 게임을 마감순으로 정렬해 정가, 현지 마감 시각, Epic 예정작까지 함께 보여줍니다.",
+    "highlights": [
+      "Epic 공식 freeGamesPromotions 피드와 GamerPower API의 Steam·GOG 무료 배포를 자동으로 중복 제거해 통합합니다.",
+      "마감이 임박한 순으로 정렬하고 24시간 내 종료되는 게임을 빨간색으로 강조하며 Epic 다음 무료 게임도 예고합니다.",
+      "클릭 시 스토어 수령 페이지로 바로 이동하는 읽기 전용 알림으로, 로그인이나 자동 수령을 수행하지 않습니다.",
+      "6시간마다 자동 갱신하고 마지막 목록을 로컬에 캐시해 일부 소스가 실패해도 화면이 비지 않습니다."
+    ],
+    "requirements": "Epic Games Store 및 GamerPower 공개 피드 접근을 위한 인터넷 연결만 필요하며 계정, API 키, 설정은 필요하지 않습니다."
+  },
+  "fr": {
+    "summary": "Suivez les jeux gratuits à garder sur Epic, Steam et GOG avec échéances et alertes 24 h dans la barre des menus et le panneau.",
+    "overview": "Ne manquez plus un jeu gratuit à conserver depuis la barre des menus et le panneau. La barre des menus affiche le nombre d'offres actives et alerte dès qu'une échéance approche de moins de 24 heures, tandis que le panneau classe Epic, Steam et GOG par date limite avec prix d'origine et aperçus Epic à venir. Un clic ouvre la page de réclamation.",
+    "highlights": [
+      "Réunit le flux officiel Epic freeGamesPromotions et les offres Steam/GOG via l'API GamerPower avec déduplication automatique.",
+      "Trie les jeux par date de fin, met en rouge ceux qui expirent sous 24 heures et affiche les prochains titres gratuits Epic.",
+      "Ouvre directement la page de la boutique au clic, en simple rappel sans connexion ni réclamation automatique.",
+      "S'actualise toutes les 6 heures et conserve le dernier cache local pour éviter un panneau vide en cas d'erreur source."
+    ],
+    "requirements": "Nécessite un accès Internet aux flux publics Epic Games Store et GamerPower ; prêt à l'emploi sans compte, clé API ni réglage."
+  },
+  "es": {
+    "summary": "Sigue juegos gratis para conservar en Epic, Steam y GOG con fechas límite y alertas de 24 h en la barra de menús y el panel.",
+    "overview": "No te pierdas los juegos gratuitos por tiempo limitado desde la barra de menús y el panel. La barra de menús muestra cuántas ofertas hay activas y avisa si alguna termina en menos de 24 horas, mientras el panel ordena Epic, Steam y GOG por vencimiento con precio original, hora local y próximos títulos de Epic. Al hacer clic se abre la página para reclamarlo.",
+    "highlights": [
+      "Combina el feed oficial freeGamesPromotions de Epic con las promociones de Steam y GOG en GamerPower sin duplicados.",
+      "Ordena por fecha límite más próxima, resalta en rojo los juegos que acaban en 24 horas y adelanta los próximos de Epic.",
+      "Abre la página de la tienda al hacer clic como recordatorio de solo lectura, sin iniciar sesión ni reclamar automáticamente.",
+      "Actualiza cada 6 horas y guarda caché local de la última lista válida si alguna fuente falla temporalmente."
+    ],
+    "requirements": "Requiere acceso a Internet a los feeds públicos de Epic Games Store y GamerPower; funciona sin cuenta, clave API ni configuración."
+  },
+  "de": {
+    "summary": "Verfolge dauerhaft kostenlose Spiele bei Epic, Steam und GOG samt Fristen und 24-Stunden-Warnung in Menüleiste und Panel.",
+    "overview": "Verpasse keine zeitlich begrenzten Gratis-Spiele in Menüleiste und Panel. Die Menüleiste zeigt die Zahl aktueller Angebote und warnt bei Fristen unter 24 Stunden, während das Panel Angebote von Epic, Steam und GOG nach Ablaufdatum mit Originalpreis, lokaler Endzeit und kommenden Epic-Titeln listet. Ein Klick öffnet direkt die Store-Seite.",
+    "highlights": [
+      "Kombiniert Epics offiziellen freeGamesPromotions-Feed mit Steam- und GOG-Giveaways über die GamerPower-API inklusive Duplikatfilter.",
+      "Sortiert Angebote nach nächster Frist, markiert Spiele mit weniger als 24 Stunden Restzeit rot und zeigt kommende Epic-Gratisspiele.",
+      "Öffnet per Klick die jeweilige Store-Seite als reiner Hinweis ohne Login oder automatisches Einlösen.",
+      "Aktualisiert alle 6 Stunden und behält bei Quellenfehlern die letzte zwischengespeicherte Liste lokal bei."
+    ],
+    "requirements": "Benötigt Internetzugriff auf die öffentlichen Feeds von Epic Games Store und GamerPower; ohne Konto, API-Schlüssel oder Einrichtung nutzbar."
+  },
+  "pt": {
+    "summary": "Acompanhe jogos grátis para resgatar na Epic, Steam e GOG com prazos e alertas de 24 h na barra de menus e no painel.",
+    "overview": "Não perca jogos gratuitos por tempo limitado na barra de menus e no painel. A barra de menus indica quantas ofertas estão ativas e avisa quando alguma termina em menos de 24 horas, enquanto o painel ordena Epic, Steam e GOG por prazo com preço original, horário local e prévias da Epic. Um clique abre a página da loja para resgatar.",
+    "highlights": [
+      "Une o feed oficial freeGamesPromotions da Epic às ofertas de Steam e GOG da API GamerPower com remoção automática de duplicados.",
+      "Ordena pelo prazo mais próximo, destaca em vermelho o que expira em até 24 horas e antecipa os próximos jogos grátis da Epic.",
+      "Abre a página de resgate da loja ao clicar, funcionando apenas como lembrete sem login nem resgate automático.",
+      "Atualiza a cada 6 horas e guarda em cache local a última lista válida caso alguma fonte falhe temporariamente."
+    ],
+    "requirements": "Requer acesso à Internet aos feeds públicos da Epic Games Store e da GamerPower; funciona sem conta, chave de API ou configuração."
+  }
+}

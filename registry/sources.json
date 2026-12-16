@@ -1218,6 +1218,52 @@
         "version": "0.3.0",
         "sha256": "791623c711a7adf918f24adfd56ce45167b0c9be9fe056f9e8373ad659054ed3"
       }
+    },
+    {
+      "id": "site-status",
+      "repository": "qazxue1051289/site-status-bar",
+      "path": "site-status.bar",
+      "author": "qazxue1051289",
+      "license": "MIT",
+      "addedAt": "2026-12-16T00:01:35Z",
+      "previews": [
+        {
+          "url": "https://raw.githubusercontent.com/qazxue1051289/site-status-bar/e55c09e6a8f8d73945a81101eea5a2ec340514b6/previews/preview-light.png",
+          "alt": "Site Status panel in light mode"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/qazxue1051289/site-status-bar/e55c09e6a8f8d73945a81101eea5a2ec340514b6/previews/preview-dark.png",
+          "alt": "Site Status panel in dark mode"
+        }
+      ],
+      "release": {
+        "commit": "e55c09e6a8f8d73945a81101eea5a2ec340514b6",
+        "version": "1.0.2",
+        "sha256": "bb4ae6256b9b4a963b9375af86f22ec19d445ba3095ed113869f73e4bfef990c"
+      }
+    },
+    {
+      "id": "free-games",
+      "repository": "qazxue1051289/free-games-bar",
+      "path": "free-games.bar",
+      "author": "qazxue1051289",
+      "license": "MIT",
+      "addedAt": "2026-12-16T00:01:35Z",
+      "previews": [
+        {
+          "url": "https://raw.githubusercontent.com/qazxue1051289/free-games-bar/7aeb3740645edbe3cbe3645f59a0298f0f229882/previews/preview-light.png",
+          "alt": "Free Games panel in light mode"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/qazxue1051289/free-games-bar/7aeb3740645edbe3cbe3645f59a0298f0f229882/previews/preview-dark.png",
+          "alt": "Free Games panel in dark mode"
+        }
+      ],
+      "release": {
+        "commit": "7aeb3740645edbe3cbe3645f59a0298f0f229882",
+        "version": "1.0.2",
+        "sha256": "b294aa46760a724f3bbef668bb1dc925306d8b24d2e8a55f9808f2cb19dfc113"
+      }
     }
   ]
 }
