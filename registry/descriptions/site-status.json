@@ -1,101 +1,101 @@
 {
   "en": {
-    "summary": "Monitor uptime, HTTP status codes, TTFB, and TLS versions for up to 8 websites from your menu bar and panel.",
-    "overview": "Keep an eye on up to 8 websites from your menu bar and panel. The menu bar displays how many sites are up and raises a warning whenever one goes down, while the panel lists each site's HTTP status, TTFB in milliseconds, and TLS version measured every 5 minutes from a Frankfurt node. Your site list stays in local storage, ships with removable examples, and can be checked on demand.",
+    "summary": "Check uptime and local latency for up to 8 websites or LAN addresses directly from your menu bar and panel.",
+    "overview": "Monitor up to 8 websites and LAN services directly from your own computer in the menu bar and panel—no third-party probe server involved. The menu bar tracks how many sites are up and warns on failures, while the panel shows HTTP status or reachability, local response latency, and selectable check intervals from manual to 30 minutes.",
     "highlights": [
-      "Checks up to 8 websites every 5 minutes for HTTP 200–399 availability, TTFB latency, and TLS version via the asicordx.com Frankfurt probe.",
-      "Displays an online summary counter in the menu bar with an immediate warning state whenever any monitored site fails.",
-      "Add or remove sites directly in the panel using either a bare domain or full URL, with one-click manual re-checks from the panel or tray menu.",
-      "Stores your monitored site list locally and declares only a single network permission to https://asicordx.com."
+      "Sends HTTP checks straight from your machine so latency reflects your real network and LAN/IP:port addresses work too.",
+      "Supports up to 8 sites with selectable check intervals (manual, 1, 5, 15, or 30 minutes), inline editing, double-click delete confirmation, and one-tap sample clearing.",
+      "Displays an online summary counter in the menu bar with a failure warning, while retaining the last good reading when a check fails.",
+      "Pre-declares only the 4 sample sites and requests per-site network permission from Metrix.Bar whenever you add your own URL."
     ],
-    "requirements": "Requires internet access; availability and TTFB checks are sent through the public third-party asicordx.com API (Frankfurt node) with no account or API key."
+    "requirements": "Requires internet or local network access to the sites you monitor; Metrix.Bar prompts for per-origin network permission when adding custom URLs, with no account or API key."
   },
   "zh-Hans": {
-    "summary": "在菜单栏与面板中监控最多 8 个网站的在线状态、HTTP 状态码、TTFB 响应时间与 TLS 版本。",
-    "overview": "在菜单栏和面板中持续关注最多 8 个网站的可用性。菜单栏展示当前在线数量并在站点异常时标红提醒，面板逐项列出 HTTP 状态码、法兰克福节点测得的 TTFB 毫秒数与 TLS 版本，每 5 分钟自动检测并支持随时手动触发。站点列表仅保存在本机存储中，内置示例站点可随时删除。",
+    "summary": "在菜单栏与面板中从本机直测最多 8 个网站或内网地址的在线状态与本地延迟。",
+    "overview": "直接从你的电脑向最多 8 个网站或内网服务发起 HTTP 检测，不经过任何第三方服务器。菜单栏显示在线数量并在异常时告警，面板列出 HTTP 状态码或可达性、本机直测延迟以及可选的自动检测间隔（手动、1、5、15 或 30 分钟），站点列表仅存本机。",
     "highlights": [
-      "每 5 分钟经 asicordx.com 法兰克福节点检测最多 8 个站点，展示 HTTP 200–399 状态、TTFB 耗时与 TLS 版本。",
-      "菜单栏直观显示在线统计（如 4/4），任一站点异常时立即触发托盘告警提示。",
-      "在面板内直接添加或删除站点，支持输入裸域名自动补全 https://，并可从面板或右键菜单立即重测。",
-      "站点列表仅存于本机存储，全程只声明 https://asicordx.com 单一网络权限。"
+      "由本机直接发起 HTTP 测活，延迟反映真实本地网络，并支持内网 IP 与带端口地址。",
+      "最多管理 8 个站点，支持可选检测间隔（手动/1/5/15/30 分钟）、行内编辑、二次确认删除与一键清空示例。",
+      "菜单栏直观显示在线统计与异常提醒，检测失败时写明原因并保留上次成功结果。",
+      "仅预声明 4 个示例站点域名，添加自定义站点时通过 Metrix.Bar 弹窗按站授权网络访问。"
     ],
-    "requirements": "需要联网使用；监测请求会经第三方公开接口 asicordx.com（法兰克福节点）发起，无需账号或 API 密钥。"
+    "requirements": "需要网络访问待监控的目标站点（含局域网地址）；添加自定义站点时在 Metrix.Bar 弹窗授予对应域名权限即可，无需账号或 API 密钥。"
   },
   "zh-Hant": {
-    "summary": "在選單列與面板中監控最多 8 個網站的連線狀態、HTTP 狀態碼、TTFB 回應時間與 TLS 版本。",
-    "overview": "在選單列和面板中掌握最多 8 個網站的可用狀態。選單列顯示線上站點數並於異常時標示警示，面板逐項呈現 HTTP 狀態碼、法蘭克福節點量測的 TTFB 毫秒數與 TLS 版本，每 5 分鐘自動檢測並支援手動即時重測。站點清單僅存於本機儲存空間，範例站點可隨時移除。",
+    "summary": "在選單列與面板中由本機直測最多 8 個網站或內網位址的連線狀態與本地延遲。",
+    "overview": "直接從你的電腦向最多 8 個網站或區域網路服務發起 HTTP 檢測，不經任何第三方伺服器。選單列顯示線上數量並於異常時警示，面板列出 HTTP 狀態碼或可達狀態、本機直測延遲，並提供手動至 30 分鐘的可選檢測間隔，清單僅存於本機。",
     "highlights": [
-      "每 5 分鐘透過 asicordx.com 法蘭克福節點檢查最多 8 個網站，顯示 HTTP 200–399 狀態、TTFB 與 TLS 版本。",
-      "選單列即時統計線上站點數，任一站點連線異常時立即顯示警示狀態。",
-      "可於面板直接新增或刪除站點，輸入純網域會自動補齊 https://，並支援面板與選單立即檢測。",
-      "站點清單僅保留於本機，僅宣告 https://asicordx.com 單一網路權限。"
+      "由本機直接發起 HTTP 測活，延遲反映真實本地網路，亦支援內網 IP 與自訂連接埠位址。",
+      "最多管理 8 個站點，支援可選檢測間隔（手動／1／5／15／30 分鐘）、行內編輯、雙重確認刪除與一鍵清空範例。",
+      "選單列呈現線上數與異常警示，檢測失敗時顯示原因並保留上次成功結果。",
+      "僅預先宣告 4 個範例站點網域，新增自訂站點時由 Metrix.Bar 彈窗逐站授權網路存取。"
     ],
-    "requirements": "需要網際網路連線；檢測請求會透過第三方公開 API asicordx.com（法蘭克福節點）發起，無需帳號或 API 金鑰。"
+    "requirements": "需要網路存取受監控的目標站點（含內網位址）；新增自訂站點時於 Metrix.Bar 彈窗授權該網域即可，無需帳號或 API 金鑰。"
   },
   "ja": {
-    "summary": "最大8サイトの稼働状況・HTTPステータス・TTFB・TLSバージョンをメニューバーとパネルで監視します。",
-    "overview": "最大8件のWebサイトの稼働状況をメニューバーとパネルで確認できるダッシュボードです。メニューバーに稼働サイト数を表示し異常時は警告を出し、パネルではフランクフルト拠点から5分ごとに計測したHTTPステータス・TTFB（ミリ秒）・TLSバージョンを一覧表示します。サイト一覧はローカル保存され、手動再チェックにも対応します。",
+    "summary": "最大8件のWebサイトやLANアドレスの稼働状況とローカル遅延をメニューバーとパネルから直接チェックします。",
+    "overview": "外部の中継サーバーを使わず、自分のPCから最大8件のサイトやLANサービスへ直接HTTPチェックを実行します。メニューバーに稼働数と異常警告を表示し、パネルではHTTPステータスまたは到達性、ローカル計測の遅延、手動〜30分の間隔切替を管理できます。",
     "highlights": [
-      "asicordx.comのフランクフルトノード経由で最大8サイトのHTTP 200〜399稼働・TTFB・TLSバージョンを5分ごとに計測。",
-      "メニューバーに稼働数を表示し、いずれかのサイトが異常になった場合は即座に警告状態を表示。",
-      "ドメインのみでもhttps://を自動補完してパネルから追加・削除でき、パネルやトレイメニューから即時チェックが可能。",
-      "監視サイト一覧はローカルストレージのみに保存され、ネットワーク権限はhttps://asicordx.comのみを宣言。"
+      "ローカル端末から直接HTTPチェックを行うため実ネットワークの遅延を計測でき、LAN IPやポート付きURLにも対応。",
+      "最大8サイトを登録でき、手動・1・5・15・30分の自動間隔、編集、削除確認、サンプル一括消去をサポート。",
+      "メニューバーに稼働数と障害警告を表示し、通信失敗時も理由を明示しつつ前回の正常結果を保持。",
+      "事前宣言はサンプル4サイトのみで、独自URL追加時にMetrix.Barの許可ダイアログでサイト単位の権限を取得。"
     ],
-    "requirements": "インターネット接続が必要です。稼働・TTFB計測はサードパーティの公開API（asicordx.com・フランクフルト拠点）経由で行われ、アカウントやAPIキーは不要です。"
+    "requirements": "監視対象サイト（LAN含む）へのネットワーク接続が必要です。独自サイト追加時にMetrix.Barでドメインごとのネットワーク権限を許可するだけで、アカウントやAPIキーは不要です。"
   },
   "ko": {
-    "summary": "메뉴 막대와 패널에서 최대 8개 웹사이트의 가동 상태, HTTP 상태 코드, TTFB, TLS 버전을 모니터링합니다.",
-    "overview": "최대 8개 웹사이트의 응답 상태를 메뉴 막대와 패널에서 확인할 수 있습니다. 메뉴 막대에 정상 사이트 수를 표시하고 장애 시 경고를 띄우며, 패널에서는 프랑크푸르트 노드에서 5분마다 측정한 HTTP 상태 코드, TTFB(ms), TLS 버전을 보여줍니다. 사이트 목록은 로컬에 저장되며 수동 즉시 검사도 지원합니다.",
+    "summary": "메뉴 막대와 패널에서 내 PC로 최대 8개 웹사이트와 사설망 주소의 가동 상태 및 로컬 지연 시간을 직접 점검합니다.",
+    "overview": "서드파티 중계 서버 없이 내 컴퓨터에서 최대 8개 사이트와 LAN 서비스에 직접 HTTP 요청을 보내 상태를 확인합니다. 메뉴 막대에 정상 사이트 수와 장애 경고를 표시하고, 패널에서는 HTTP 상태 또는 도달 여부, 로컬 지연 시간, 수동~30분 점검 주기를 설정할 수 있습니다.",
     "highlights": [
-      "asicordx.com 프랑크푸르트 노드를 통해 5분마다 최대 8개 사이트의 HTTP 200~399 상태, TTFB, TLS 버전을 점검합니다.",
-      "메뉴 막대에 정상 사이트 수를 표시하고 하나라도 응답에 실패하면 즉시 경고 상태를 알립니다.",
-      "도메인만 입력해도 https://를 자동 보완해 패널에서 사이트를 추가·삭제하고 즉시 재측정할 수 있습니다.",
-      "사이트 목록은 로컬 저장소에만 보관하며 https://asicordx.com 단일 네트워크 권한만 선언합니다."
+      "내 기기에서 직접 HTTP 점검을 보내 실제 로컬 네트워크 지연 시간을 측정하며 LAN IP 및 포트 주소도 지원합니다.",
+      "최대 8개 사이트를 관리하며 점검 간격(수동·1·5·15·30분), 인라인 편집, 삭제 재확인, 샘플 일괄 비우기를 제공합니다.",
+      "메뉴 막대에 온라인 요약과 오류 경고를 띄우고 실패 시에도 원인과 함께 마지막 정상 결과를 유지합니다.",
+      "샘플 4개 사이트만 사전 선언하며 사용자 사이트 추가 시 Metrix.Bar 권한 팝업으로 도메인별 접근을 승인받습니다."
     ],
-    "requirements": "인터넷 연결이 필요하며 상태 및 TTFB 점검은 서드파티 공개 API인 asicordx.com(프랑크푸르트 노드)을 통해 수행됩니다. 계정이나 API 키는 필요하지 않습니다."
+    "requirements": "모니터링할 대상 사이트(로컬망 포함)에 접근할 수 있는 네트워크가 필요하며, 사용자 URL 추가 시 Metrix.Bar 권한 팝업에서 허용하면 됩니다. 계정이나 API 키는 불필요합니다."
   },
   "fr": {
-    "summary": "Surveillez la disponibilité, le code HTTP, le TTFB et la version TLS de 8 sites web depuis la barre des menus et le panneau.",
-    "overview": "Gardez un œil sur la disponibilité de 8 sites web au maximum depuis la barre des menus et le panneau. La barre des menus indique le nombre de sites en ligne et signale toute panne, tandis que le panneau détaille le code HTTP, le TTFB en millisecondes et la version TLS mesurés toutes les 5 minutes depuis Francfort. Votre liste reste stockée localement.",
+    "summary": "Vérifiez la disponibilité et la latence locale de 8 sites web ou adresses LAN directement depuis la barre des menus et le panneau.",
+    "overview": "Surveillez jusqu'à 8 sites web ou services locaux directement depuis votre ordinateur dans la barre des menus et le panneau, sans serveur tiers. La barre des menus affiche le nombre de sites joignables et alerte en cas de panne, tandis que le panneau indique le code HTTP, la latence locale et un intervalle réglable.",
     "highlights": [
-      "Vérifie toutes les 5 minutes jusqu'à 8 sites (HTTP 200–399, TTFB et version TLS) via la sonde de Francfort d'asicordx.com.",
-      "Affiche le compteur de sites en ligne dans la barre des menus avec alerte immédiate dès qu'un site échoue.",
-      "Ajoutez ou supprimez des sites dans le panneau à partir d'un domaine nu ou d'une URL complète, avec vérification manuelle à la demande.",
-      "Conserve la liste localement et ne déclare qu'une seule autorisation réseau vers https://asicordx.com."
+      "Envoie les requêtes HTTP directement depuis votre machine afin de mesurer votre latence réelle, y compris vers des adresses LAN avec port.",
+      "Gère jusqu'à 8 sites avec intervalle au choix (manuel, 1, 5, 15 ou 30 min), édition en ligne, confirmation de suppression et nettoyage des exemples.",
+      "Affiche le compteur en ligne dans la barre des menus et conserve la dernière mesure valide en cas d'échec temporaire.",
+      "Ne pré-déclare que les 4 sites d'exemple et demande une autorisation réseau par origine dans Metrix.Bar lors de chaque ajout."
     ],
-    "requirements": "Nécessite un accès Internet ; les vérifications passent par l'API publique tierce asicordx.com (nœud de Francfort), sans compte ni clé API."
+    "requirements": "Nécessite un accès réseau aux sites surveillés (y compris en LAN) ; Metrix.Bar demande l'autorisation par origine pour vos URL, sans compte ni clé API."
   },
   "es": {
-    "summary": "Supervisa la disponibilidad, código HTTP, TTFB y versión TLS de hasta 8 sitios web desde la barra de menús y el panel.",
-    "overview": "Controla el estado de hasta 8 sitios web directamente en la barra de menús y el panel. La barra de menús muestra cuántos sitios están activos y avisa cuando alguno falla, mientras el panel detalla el estado HTTP, el TTFB en milisegundos y la versión TLS medidos cada 5 minutos desde Fráncfort. Tu lista se guarda solo en almacenamiento local.",
+    "summary": "Comprueba la disponibilidad y latencia local de hasta 8 sitios web o direcciones LAN directamente en la barra de menús y el panel.",
+    "overview": "Supervisa hasta 8 sitios web o servicios en red local directamente desde tu equipo sin servidores intermedios. La barra de menús muestra cuántos sitios responden y avisa ante fallos, mientras el panel detalla el estado HTTP o accesibilidad, la latencia real local y un intervalo ajustable.",
     "highlights": [
-      "Comprueba hasta 8 sitios cada 5 minutos (HTTP 200–399, TTFB y versión TLS) mediante el nodo de Fráncfort de asicordx.com.",
-      "Muestra el recuento en línea en la barra de menús y activa una alerta inmediata cuando algún sitio cae.",
-      "Permite añadir o quitar sitios en el panel desde un dominio simple o URL completa y lanzar comprobaciones manuales al instante.",
-      "Guarda la lista localmente y declara únicamente permiso de red para https://asicordx.com."
+      "Realiza comprobaciones HTTP directamente desde tu equipo para medir la latencia local real, compatible con IPs y puertos de red local.",
+      "Administra hasta 8 sitios con intervalo configurable (manual, 1, 5, 15 o 30 min), edición, confirmación de borrado y limpieza de ejemplos.",
+      "Muestra el estado en línea en la barra de menús y conserva la última lectura válida junto al motivo cuando una prueba falla.",
+      "Solo predeclara los 4 sitios de ejemplo y solicita permiso de red por origen en Metrix.Bar al añadir tus propias URL."
     ],
-    "requirements": "Requiere acceso a Internet; las comprobaciones se envían a través de la API pública de terceros asicordx.com (nodo de Fráncfort), sin cuenta ni clave API."
+    "requirements": "Requiere acceso de red a los sitios supervisados (incluida red local); Metrix.Bar pedirá permiso por dominio al añadir sitios propios, sin cuenta ni clave API."
   },
   "de": {
-    "summary": "Überwache Erreichbarkeit, HTTP-Status, TTFB und TLS-Version für bis zu 8 Websites in Menüleiste und Panel.",
-    "overview": "Behalte bis zu 8 Websites in Menüleiste und Panel im Blick. Die Menüleiste zeigt die Anzahl erreichbarer Seiten und warnt bei Ausfällen, während das Panel HTTP-Statuscode, TTFB in Millisekunden und TLS-Version alle 5 Minuten über einen Frankfurter Knoten auflistet. Deine Liste bleibt lokal gespeichert und lässt sich jederzeit manuell prüfen.",
+    "summary": "Prüfe Erreichbarkeit und lokale Latenz von bis zu 8 Websites oder LAN-Adressen direkt aus Menüleiste und Panel.",
+    "overview": "Überwache bis zu 8 Websites und lokale Dienste direkt von deinem eigenen Rechner ohne zwischengeschalteten Drittserver. Die Menüleiste zeigt die Zahl erreichbarer Ziele und warnt bei Ausfällen, während das Panel HTTP-Status, lokale Antwortzeit und frei wählbare Prüfintervalle bietet.",
     "highlights": [
-      "Prüft bis zu 8 Websites alle 5 Minuten über den Frankfurter Knoten von asicordx.com auf HTTP 200–399, TTFB und TLS-Version.",
-      "Zeigt die Online-Anzahl direkt in der Menüleiste und meldet Ausfälle sofort als Warnung.",
-      "Websites lassen sich per Domain oder vollständiger URL im Panel verwalten und bei Bedarf sofort neu testen.",
-      "Speichert die Seitenliste ausschließlich lokal und fordert nur eine einzige Netzwerkberechtigung für https://asicordx.com an."
+      "Sendet HTTP-Prüfungen direkt vom eigenen Gerät für echte lokale Latenzwerte und unterstützt auch LAN-IPs inklusive Port.",
+      "Verwaltet bis zu 8 Einträge mit wählbarem Intervall (manuell, 1, 5, 15 oder 30 Min.), Bearbeitung, Löschbestätigung und Beispiel-Reset.",
+      "Zeigt Online-Zähler und Fehlerwarnung in der Menüleiste und behält bei Ausfällen den letzten gültigen Messwert bei.",
+      "Deklariert vorab nur die 4 Beispielseiten und fragt beim Hinzufügen eigener URLs jeweils gezielt die Netzwerkfreigabe in Metrix.Bar an."
     ],
-    "requirements": "Benötigt Internetzugriff; die Prüfungen laufen über die öffentliche Drittanbieter-API asicordx.com (Knoten Frankfurt) ohne Konto oder API-Schlüssel."
+    "requirements": "Benötigt Netzwerkzugriff auf die überwachten Ziele (inklusive LAN); beim Hinzufügen eigener URLs erteilst du in Metrix.Bar die Freigabe pro Origin, ohne Konto oder API-Schlüssel."
   },
   "pt": {
-    "summary": "Monitore disponibilidade, código HTTP, TTFB e versão TLS de até 8 sites pela barra de menus e pelo painel.",
-    "overview": "Acompanhe a disponibilidade de até 8 sites diretamente na barra de menus e no painel. A barra de menus exibe quantos sites estão no ar e alerta em caso de falha, enquanto o painel detalha o código HTTP, o TTFB em milissegundos e a versão TLS medidos a cada 5 minutos a partir de Frankfurt. Sua lista fica salva localmente.",
+    "summary": "Verifique disponibilidade e latência local de até 8 sites ou endereços LAN diretamente pela barra de menus e pelo painel.",
+    "overview": "Monitore até 8 sites e serviços locais diretamente do seu computador na barra de menus e no painel, sem servidores intermediários. A barra de menus mostra quantos sites estão no ar e alerta em caso de falha, enquanto o painel exibe status HTTP, latência local e intervalo configurável.",
     "highlights": [
-      "Verifica até 8 sites a cada 5 minutos (HTTP 200–399, TTFB e versão TLS) pelo nó de Frankfurt da asicordx.com.",
-      "Exibe o contador online na barra de menus com aviso imediato sempre que algum site apresentar falha.",
-      "Adicione ou remova sites no painel com domínio simples ou URL completa e execute testes manuais a qualquer momento.",
-      "Mantém a lista apenas no armazenamento local e declara permissão de rede somente para https://asicordx.com."
+      "Envia verificações HTTP direto da sua máquina para medir a latência real da rede local, com suporte a IPs e portas em LAN.",
+      "Suporta até 8 sites com intervalo configurável (manual, 1, 5, 15 ou 30 min), edição, confirmação de exclusão e limpeza dos exemplos.",
+      "Exibe o contador online na barra de menus e mantém a última medição válida acompanhada do motivo caso uma checagem falhe.",
+      "Pré-declara apenas os 4 sites de exemplo e solicita permissão de rede por domínio no Metrix.Bar sempre que você adiciona uma URL."
     ],
-    "requirements": "Requer acesso à Internet; as verificações passam pela API pública de terceiros asicordx.com (nó em Frankfurt), sem conta ou chave de API."
+    "requirements": "Requer acesso de rede aos sites monitorados (incluindo LAN); o Metrix.Bar solicita permissão por origem ao adicionar URLs personalizadas, sem conta ou chave de API."
   }
 }

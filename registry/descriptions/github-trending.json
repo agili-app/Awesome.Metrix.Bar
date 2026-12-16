@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Follow GitHub Trending daily and weekly top repositories by language right from your menu bar and panel.",
+    "overview": "Keep up with trending GitHub repositories from your menu bar and panel without an API token. The menu bar highlights the current No.1 repository, while the panel lists the top 10 with language color dots, total stars, descriptions, and stars gained, plus instant daily/weekly toggling, 10 language filters, and a configurable refresh interval.",
+    "highlights": [
+      "Displays the No.1 trending repository in the menu bar and the top 10 repositories with total stars and period gains in the panel.",
+      "Fetches daily and weekly charts together for instant switching, with filters for TypeScript, Python, Rust, Go, JavaScript, Java, C++, Swift, Kotlin, and Shell.",
+      "Lets you adjust the refresh interval (manual, 1, 6, 12, or 24 hours; default 6 hours) and opens any repository on GitHub in one click.",
+      "Parses public github.com/trending pages read-only and retains the last cached list locally if a fetch fails."
+    ],
+    "requirements": "Requires internet access to public github.com/trending pages; read-only with no GitHub account, token, or configuration required."
+  },
+  "zh-Hans": {
+    "summary": "在菜单栏与面板中按今日/本周与编程语言浏览 GitHub Trending 热门仓库 Top 10。",
+    "overview": "无需 Token 即可在菜单栏和面板中追踪 GitHub 热门仓库。菜单栏显示当前榜单第一名，面板列出 Top 10 仓库的语言色点、总 Star 数、简介及周期新增 Star 数；支持今日与本周即时切换、10 种主流语言筛选以及手动/1/6/12/24 小时刷新间隔选择，点击直达 GitHub 页面。",
+    "highlights": [
+      "菜单栏展示当前榜单第一名，面板列出 Top 10 仓库排名、编程语言色点、总 Star、简介与本周期新增 Star。",
+      "同时拉取今日与本周榜单以便即时切换，支持按 TypeScript、Python、Rust、Go、JavaScript、Java、C++、Swift、Kotlin、Shell 或全部筛选。",
+      "支持手动/1/6/12/24 小时刷新间隔（默认 6 小时），点击条目直接在浏览器打开仓库页，托盘菜单可快捷切换榜单。",
+      "只读解析公开的 github.com/trending 页面，偏好与榜单缓存在本机，拉取失败时保留上次成功数据。"
+    ],
+    "requirements": "需要联网访问公开的 github.com/trending 页面，纯只读浏览，无需 GitHub 账号、Token 或配置。"
+  },
+  "zh-Hant": {
+    "summary": "在選單列與面板中依今日／本週與程式語言瀏覽 GitHub Trending 熱門專案 Top 10。",
+    "overview": "無需 Token 即可在選單列與面板掌握 GitHub 熱門專案。選單列顯示目前榜首專案，面板呈現前 10 名專案的語言色點、總 Star 數、簡介與本週期新增 Star 數；支援今日與本週即時切換、10 種常用語言篩選與手動至 24 小時更新頻率設定，點擊即可開啟 GitHub 頁面。",
+    "highlights": [
+      "選單列顯示目前榜首專案，面板列出前 10 名專案排名、語言色點、總 Star、簡介與新增 Star 數。",
+      "一次取得今日與本週榜單供即時切換，並可依 TypeScript、Python、Rust、Go、JavaScript、Java、C++、Swift、Kotlin、Shell 或全部篩選。",
+      "可自訂更新間隔（手動／1／6／12／24 小時，預設 6 小時），點擊專案直接以瀏覽器開啟 GitHub 頁面。",
+      "唯讀解析公開 github.com/trending 頁面並於本機快取，抓取失敗時保留上次清單。"
+    ],
+    "requirements": "需要連線存取公開的 github.com/trending 頁面，純唯讀使用，無需 GitHub 帳號、Token 或設定。"
+  },
+  "ja": {
+    "summary": "GitHub Trendingの日間・週間トップ10リポジトリを言語別フィルタ付きでメニューバーとパネルに表示します。",
+    "overview": "トークン不要でGitHub Trendingの注目リポジトリをメニューバーとパネルでチェックできます。メニューバーに現在の1位を表示し、パネルではトップ10の言語カラー・総スター数・概要・期間増加スター数を一覧表示。日間／週間の即時切替、10言語フィルタ、更新間隔の変更に対応します。",
+    "highlights": [
+      "メニューバーに1位のリポジトリを表示し、パネルでトップ10の順位・言語・総スター数・増加スター数を一覧表示。",
+      "日間と週間チャートを同時取得して即時に切替でき、TypeScript・Python・Rust・Go・JavaScriptなど10言語で絞り込み可能。",
+      "手動・1・6・12・24時間の更新間隔（既定6時間）を選択でき、クリックで各リポジトリをGitHubで開けます。",
+      "公開のgithub.com/trendingを読み取り専用で解析し、取得失敗時はローカルキャッシュを保持。"
+    ],
+    "requirements": "公開のgithub.com/trendingページへのインターネット接続が必要です。GitHubアカウント、トークン、設定は不要です。"
+  },
+  "ko": {
+    "summary": "메뉴 막대와 패널에서 GitHub Trending 일간·주간 상위 10개 저장소를 언어별 필터로 확인합니다.",
+    "overview": "토큰 없이 메뉴 막대와 패널에서 GitHub Trending 인기 저장소를 살펴볼 수 있습니다. 메뉴 막대에 현재 1위 저장소를 띄우고, 패널에서는 상위 10개의 언어 색상, 총 스타 수, 설명, 기간 내 증가 스타를 제공하며 일간·주간 즉시 전환, 10개 언어 필터, 갱신 주기 설정을 지원합니다.",
+    "highlights": [
+      "메뉴 막대에 1위 저장소를 표시하고 패널에서 상위 10개의 순위, 언어, 총 스타 수, 기간 증가 스타를 제공합니다.",
+      "일간과 주간 목록을 함께 가져와 즉시 전환할 수 있으며 TypeScript, Python, Rust, Go 등 10개 언어 필터를 지원합니다.",
+      "수동·1·6·12·24시간 갱신 주기(기본 6시간)를 선택할 수 있으며 클릭 시 GitHub 저장소 페이지를 바로 엽니다.",
+      "공개 github.com/trending 페이지를 읽기 전용으로 파싱하며 실패 시 로컬 캐시를 유지합니다."
+    ],
+    "requirements": "공개 github.com/trending 페이지 접근을 위한 인터넷 연결만 필요하며 GitHub 계정, 토큰, 별도 설정은 필요하지 않습니다."
+  },
+  "fr": {
+    "summary": "Suivez le top 10 quotidien et hebdomadaire de GitHub Trending par langage dans la barre des menus et le panneau.",
+    "overview": "Suivez les dépôts populaires sur GitHub depuis la barre des menus et le panneau sans jeton API. La barre des menus met en avant le numéro 1 actuel, tandis que le panneau affiche le top 10 avec langage, total d'étoiles, description et étoiles gagnées, plus bascule jour/semaine, 10 filtres de langage et intervalle réglable.",
+    "highlights": [
+      "Affiche le dépôt numéro 1 dans la barre des menus et le top 10 avec étoiles totales et gains de la période dans le panneau.",
+      "Charge les classements quotidien et hebdomadaire ensemble avec filtres pour TypeScript, Python, Rust, Go, JavaScript, Java, C++, Swift, Kotlin et Shell.",
+      "Permet de choisir l'intervalle d'actualisation (manuel, 1, 6, 12 ou 24 h ; 6 h par défaut) et d'ouvrir chaque dépôt sur GitHub en un clic.",
+      "Analyse en lecture seule la page publique github.com/trending en conservant le cache local en cas d'échec."
+    ],
+    "requirements": "Nécessite un accès Internet aux pages publiques github.com/trending ; lecture seule sans compte GitHub, jeton ni configuration."
+  },
+  "es": {
+    "summary": "Sigue el top 10 diario y semanal de GitHub Trending por lenguaje desde la barra de menús y el panel.",
+    "overview": "Consulta los repositorios en tendencia de GitHub desde la barra de menús y el panel sin token. La barra de menús destaca el repositorio número 1 y el panel enumera los 10 primeros con lenguaje, estrellas totales, descripción y estrellas ganadas, con cambio instantáneo diario/semanal, 10 lenguajes e intervalo ajustable.",
+    "highlights": [
+      "Muestra el repositorio número 1 en la barra de menús y el top 10 con estrellas totales y ganadas en el panel.",
+      "Obtiene las listas diaria y semanal juntas para cambiar al instante, con filtros para TypeScript, Python, Rust, Go, JavaScript, Java, C++, Swift, Kotlin y Shell.",
+      "Permite ajustar el intervalo de actualización (manual, 1, 6, 12 o 24 h; 6 h por defecto) y abrir cualquier repositorio en GitHub al hacer clic.",
+      "Analiza en solo lectura la página pública github.com/trending y conserva la caché local si falla una actualización."
+    ],
+    "requirements": "Requiere acceso a Internet a las páginas públicas de github.com/trending; solo lectura, sin cuenta de GitHub, token ni configuración."
+  },
+  "de": {
+    "summary": "Verfolge die täglichen und wöchentlichen GitHub-Trending-Top-10 nach Sprache direkt in Menüleiste und Panel.",
+    "overview": "Behalte angesagte GitHub-Repositories ohne API-Token in Menüleiste und Panel im Blick. Die Menüleiste zeigt die aktuelle Nummer 1, während das Panel die Top 10 mit Sprache, Gesamt-Stars, Beschreibung und Zuwachs auflistet, inklusive sofortigem Tages-/Wochenwechsel, 10 Sprachfiltern und wählbarem Intervall.",
+    "highlights": [
+      "Zeigt das führende Repository in der Menüleiste und die Top 10 samt Gesamt-Stars und Zuwachs im Panel.",
+      "Lädt Tages- und Wochen-Charts gemeinsam für sofortigen Wechsel und filtert nach TypeScript, Python, Rust, Go, JavaScript, Java, C++, Swift, Kotlin und Shell.",
+      "Bietet einstellbare Aktualisierungsintervalle (manuell, 1, 6, 12 oder 24 Std.; Standard 6 Std.) und öffnet Repositories per Klick auf GitHub.",
+      "Liest die öffentliche Seite github.com/trending rein lesend ein und behält bei Fehlern den lokalen Cache."
+    ],
+    "requirements": "Benötigt Internetzugriff auf die öffentlichen Seiten von github.com/trending; reiner Lesezugriff ohne GitHub-Konto, Token oder Einrichtung."
+  },
+  "pt": {
+    "summary": "Acompanhe o top 10 diário e semanal do GitHub Trending por linguagem na barra de menus e no painel.",
+    "overview": "Fique por dentro dos repositórios em alta no GitHub pela barra de menus e pelo painel sem precisar de token. A barra de menus exibe o 1º colocado, enquanto o painel mostra o top 10 com linguagem, total de estrelas, descrição e estrelas ganhas, com alternância diária/semanal, 10 linguagens e intervalo configurável.",
+    "highlights": [
+      "Exibe o repositório nº 1 na barra de menus e o top 10 com estrelas totais e ganhos do período no painel.",
+      "Busca os rankings diário e semanal juntos para troca imediata e filtra por TypeScript, Python, Rust, Go, JavaScript, Java, C++, Swift, Kotlin e Shell.",
+      "Permite ajustar o intervalo de atualização (manual, 1, 6, 12 ou 24 h; padrão 6 h) e abrir qualquer repositório no GitHub com um clique.",
+      "Lê a página pública github.com/trending em modo somente leitura, mantendo o cache local em caso de erro."
+    ],
+    "requirements": "Requer acesso à Internet às páginas públicas de github.com/trending; somente leitura, sem conta GitHub, token ou configuração."
+  }
+}

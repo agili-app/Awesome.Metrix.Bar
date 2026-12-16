@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Monitor SSL/TLS certificate expiry for up to 8 domains with 30-day and 7-day alerts in your menu bar and panel.",
+    "overview": "Track HTTPS certificate expiration for up to 8 domains in your menu bar and panel. The menu bar shows SSL ✓ while all certificates have over 30 days left, switches to days remaining within 30 days, and warns within 7 days. The panel sorts domains by urgency with expiry date, issuer, TLS version, and selectable check intervals from manual to weekly.",
+    "highlights": [
+      "Checks up to 8 domains for port-443 certificate expiry date, days remaining, issuer, and TLS version via the public sslcheck.nakayumc.com API.",
+      "Shows SSL ✓ in the menu bar when healthy, switches to a day countdown within 30 days, and raises a tray warning within 7 days.",
+      "Supports selectable check intervals (manual, 6h, 12h, daily, weekly), inline domain editing, delete confirmation, and last-good fallback on failures.",
+      "Extracts hostnames from pasted URLs, keeps your domain list locally, and declares only a single network permission to https://sslcheck.nakayumc.com."
+    ],
+    "requirements": "Requires internet access; monitored domains are sent to the free public third-party API at https://sslcheck.nakayumc.com (port 443 check) with no account or API key."
+  },
+  "zh-Hans": {
+    "summary": "在菜单栏与面板中监控最多 8 个域名的 SSL/TLS 证书到期日，提供 30 天预警与 7 天标红提醒。",
+    "overview": "在菜单栏和面板中跟踪最多 8 个域名的 HTTPS 证书剩余有效期。全部证书超过 30 天时菜单栏显示 SSL ✓，30 天内切换为最快到期天数，7 天内触发托盘告警。面板按紧急程度排序展示到期日、颁发者与 TLS 版本，支持手动/6 小时/12 小时/每天/每周可选检测间隔，域名列表仅存本机。",
+    "highlights": [
+      "经公开接口 sslcheck.nakayumc.com 检测最多 8 个域名的 443 端口证书，展示到期日、剩余天数、颁发者与 TLS 版本。",
+      "菜单栏常态显示 SSL ✓，进入 30 天内改为剩余天数（如 SSL 12d），7 天内触发托盘标红告警。",
+      "支持手动/6 小时/12 小时/每天/每周可选检测间隔、行内编辑、二次确认删除，以及检测失败时保留上次有效结果。",
+      "粘贴完整网址可自动提取域名，域名列表仅保存于本机存储，全程只声明 https://sslcheck.nakayumc.com 单一网络权限。"
+    ],
+    "requirements": "需要联网使用；待检测的域名会发送至第三方公开接口 sslcheck.nakayumc.com 查询 443 端口证书，无需账号或 API 密钥。"
+  },
+  "zh-Hant": {
+    "summary": "在選單列與面板中監控最多 8 個網域的 SSL/TLS 憑證到期日，提供 30 天預警與 7 天標紅提醒。",
+    "overview": "透過選單列與面板追蹤最多 8 個網域的 HTTPS 憑證有效期限。所有憑證剩餘超過 30 天時選單列顯示 SSL ✓，30 天內改顯最快到期天數，7 天內觸發警示。面板依緊急程度排序列出到期日、簽發機構與 TLS 版本，支援手動至每週的可選檢測間隔，清單僅保存在本機。",
+    "highlights": [
+      "透過公開 API sslcheck.nakayumc.com 檢查最多 8 個網域的 443 連接埠憑證，呈現到期日、剩餘天數、簽發者與 TLS 版本。",
+      "選單列於健康狀態顯示 SSL ✓，30 天內切換為天數倒數，7 天內觸發托盤警示。",
+      "支援手動／6 小時／12 小時／每天／每週可選間隔、行內編輯、雙重確認刪除，檢測失敗時保留上次結果。",
+      "貼上完整網址可自動擷取主機名稱，網域清單僅存於本機，且僅宣告 https://sslcheck.nakayumc.com 單一網路權限。"
+    ],
+    "requirements": "需要網際網路連線；待檢測網域會傳送至第三方公開 API sslcheck.nakayumc.com 查詢 443 連接埠憑證，無需帳號或 API 金鑰。"
+  },
+  "ja": {
+    "summary": "最大8ドメインのSSL/TLS証明書有効期限をメニューバーとパネルで監視し、30日前・7日前に警告します。",
+    "overview": "最大8ドメインのHTTPS証明書期限をメニューバーとパネルで追跡できます。すべて30日超ならメニューバーに「SSL ✓」、30日以内は残り日数、7日以内は警告を表示します。パネルでは有効期限・発行者・TLSバージョンを緊急度順に並べ、手動〜週次のチェック間隔を選べます。",
+    "highlights": [
+      "公開API sslcheck.nakayumc.com経由で最大8ドメインの443番証明書を確認し、期限・残日数・発行者・TLSバージョンを表示。",
+      "30日超は「SSL ✓」、30日以内は残日数、7日以内はトレイ警告へ自動切替し、緊急度順にソート表示。",
+      "手動・6時間・12時間・毎日・毎週のチェック間隔選択、ドメイン編集、削除確認、失敗時の前回結果保持に対応。",
+      "URL貼り付けからホスト名を自動抽出し、ドメイン一覧はローカル保存・ネットワーク権限はhttps://sslcheck.nakayumc.comのみ。"
+    ],
+    "requirements": "インターネット接続が必要です。監視対象ドメインは無料の公開サードパーティAPI（sslcheck.nakayumc.com）へ送信されます。アカウントやAPIキーは不要です。"
+  },
+  "ko": {
+    "summary": "메뉴 막대와 패널에서 최대 8개 도메인의 SSL/TLS 인증서 만료일을 추적하고 30일·7일 전 경고를 표시합니다.",
+    "overview": "최대 8개 도메인의 HTTPS 인증서 만료 기간을 메뉴 막대와 패널에서 확인합니다. 모든 인증서가 30일 이상 남으면 메뉴 막대에 SSL ✓를, 30일 이내에는 남은 일수, 7일 이내에는 경고를 띄웁니다. 패널은 만료일·발급기관·TLS 버전을 긴급도순으로 정렬하며 수동~매주 점검 간격을 선택할 수 있습니다.",
+    "highlights": [
+      "공개 API sslcheck.nakayumc.com을 통해 최대 8개 도메인의 443 포트 인증서 만료일, 잔여 일수, 발급기관, TLS 버전을 확인합니다.",
+      "정상 시 SSL ✓, 30일 이내 잔여 일수 카운트다운, 7일 이내 트레이 경고로 상태를 단계별로 알립니다.",
+      "수동·6시간·12시간·매일·매주 간격 선택, 인라인 편집, 삭제 확인, 오류 시 이전 정상 결과 유지를 지원합니다.",
+      "URL을 붙여넣어도 호스트명을 자동 추출하며 목록은 로컬에만 저장되고 https://sslcheck.nakayumc.com 권한만 선언합니다."
+    ],
+    "requirements": "인터넷 연결이 필요하며 점검 대상 도메인은 무료 공개 서드파티 API(sslcheck.nakayumc.com)로 전송됩니다. 계정이나 API 키는 필요하지 않습니다."
+  },
+  "fr": {
+    "summary": "Surveillez l'expiration des certificats SSL/TLS jusqu'à 8 domaines avec alertes à 30 et 7 jours dans la barre des menus et le panneau.",
+    "overview": "Suivez l'échéance des certificats HTTPS jusqu'à 8 domaines dans la barre des menus et le panneau. La barre des menus affiche SSL ✓ tant que tout dépasse 30 jours, bascule vers les jours restants sous 30 jours et alerte sous 7 jours. Le panneau trie par urgence avec expiration, émetteur, TLS et intervalle réglable.",
+    "highlights": [
+      "Vérifie jusqu'à 8 domaines via l'API publique sslcheck.nakayumc.com (date d'expiration, jours restants, émetteur et version TLS).",
+      "Affiche SSL ✓ lorsque tout est sain, passe au décompte sous 30 jours et déclenche une alerte sous 7 jours.",
+      "Propose des intervalles au choix (manuel, 6 h, 12 h, quotidien, hebdomadaire), l'édition directe, la confirmation de suppression et la conservation du dernier état valide.",
+      "Extrait le domaine d'une URL collée, stocke la liste localement et ne déclare l'accès qu'à https://sslcheck.nakayumc.com."
+    ],
+    "requirements": "Nécessite un accès Internet ; les domaines vérifiés sont transmis à l'API publique tierce gratuite sslcheck.nakayumc.com, sans compte ni clé API."
+  },
+  "es": {
+    "summary": "Controla el vencimiento de certificados SSL/TLS de hasta 8 dominios con avisos a 30 y 7 días en la barra de menús y el panel.",
+    "overview": "Supervisa la caducidad de certificados HTTPS de hasta 8 dominios en la barra de menús y el panel. La barra de menús muestra SSL ✓ si todos superan 30 días, cambia a los días restantes dentro de 30 días y alerta dentro de 7 días. El panel ordena por urgencia con fecha límite, emisor, TLS e intervalo ajustable.",
+    "highlights": [
+      "Comprueba hasta 8 dominios mediante la API pública sslcheck.nakayumc.com: expiración, días restantes, emisor y versión TLS.",
+      "Muestra SSL ✓ cuando todo está vigente, cuenta regresiva por debajo de 30 días y alerta en la barra por debajo de 7 días.",
+      "Admite intervalos configurables (manual, 6 h, 12 h, diario, semanal), edición en línea, confirmación de borrado y respaldo del último dato válido.",
+      "Extrae el host al pegar URLs completas, guarda la lista en local y solo solicita permiso para https://sslcheck.nakayumc.com."
+    ],
+    "requirements": "Requiere acceso a Internet; los dominios supervisados se envían a la API pública gratuita de terceros sslcheck.nakayumc.com, sin cuenta ni clave API."
+  },
+  "de": {
+    "summary": "Überwache SSL/TLS-Zertifikatsabläufe für bis zu 8 Domains mit 30- und 7-Tage-Warnungen in Menüleiste und Panel.",
+    "overview": "Behalte die HTTPS-Zertifikatslaufzeiten von bis zu 8 Domains in Menüleiste und Panel im Blick. Bei über 30 Tagen Restlaufzeit zeigt die Menüleiste SSL ✓, darunter die verbleibenden Tage und ab 7 Tagen eine Warnung. Das Panel sortiert nach Dringlichkeit mit Ablaufdatum, Aussteller, TLS-Version und wählbarem Intervall.",
+    "highlights": [
+      "Prüft bis zu 8 Domains über die öffentliche API sslcheck.nakayumc.com auf Ablaufdatum, Resttage, Aussteller und TLS-Protokoll.",
+      "Zeigt SSL ✓ bei unkritischen Zertifikaten, wechselt ab 30 Tagen auf Tages-Countdown und warnt ab 7 Tagen in der Menüleiste.",
+      "Unterstützt wählbare Prüfintervalle (manuell, 6 Std., 12 Std., täglich, wöchentlich), Bearbeitung, Löschbestätigung und Fallback bei Fehlern.",
+      "Extrahiert Hostnamen aus eingefügten URLs, speichert Domains rein lokal und benötigt nur Zugriff auf https://sslcheck.nakayumc.com."
+    ],
+    "requirements": "Benötigt Internetzugriff; die geprüften Domains werden an die kostenlose öffentliche Drittanbieter-API sslcheck.nakayumc.com gesendet, ohne Konto oder API-Schlüssel."
+  },
+  "pt": {
+    "summary": "Monitore a expiração de certificados SSL/TLS de até 8 domínios com alertas de 30 e 7 dias na barra de menus e no painel.",
+    "overview": "Acompanhe a validade dos certificados HTTPS de até 8 domínios na barra de menus e no painel. A barra de menus exibe SSL ✓ enquanto todos tiverem mais de 30 dias, muda para dias restantes abaixo de 30 dias e alerta abaixo de 7 dias. O painel ordena por urgência com expiração, emissor, TLS e intervalo ajustável.",
+    "highlights": [
+      "Verifica até 8 domínios via API pública sslcheck.nakayumc.com, exibindo expiração, dias restantes, emissor e versão TLS.",
+      "Exibe SSL ✓ quando saudável, contagem regressiva em até 30 dias e aviso na barra em até 7 dias.",
+      "Oferece intervalos configuráveis (manual, 6 h, 12 h, diário, semanal), edição, confirmação de exclusão e manutenção do último dado válido em falhas.",
+      "Extrai o domínio automaticamente ao colar URLs completas, salva a lista localmente e acessa apenas https://sslcheck.nakayumc.com."
+    ],
+    "requirements": "Requer acesso à Internet; os domínios monitorados são enviados à API pública gratuita de terceiros sslcheck.nakayumc.com, sem conta ou chave de API."
+  }
+}

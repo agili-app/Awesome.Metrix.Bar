@@ -1,101 +1,101 @@
 {
   "en": {
-    "summary": "Track subscription renewal countdowns, recurring totals, and local reminders offline from your menu bar and panel.",
-    "overview": "Keep track of recurring and one-off subscriptions entirely on your own machine using the menu bar and panel. The menu bar highlights your nearest due or overdue item, while the panel sorts all subscriptions by days left, totals monthly and yearly spending in CNY and USD, triggers local notifications before renewal, and exports UTF-8 CSV backups.",
+    "summary": "Track subscription renewals, trial endings, remaining value, and local reminders offline in your menu bar and panel.",
+    "overview": "Manage recurring and one-off subscriptions completely offline from your menu bar and panel. The menu bar highlights your nearest renewal or trial deadline, while the panel groups items by overdue, next 7 days, and later, calculates remaining and used value with optional start dates and linked accounts, totals spend across 11 currencies, and supports categories, search, sorting, local alerts, and CSV import/export.",
     "highlights": [
-      "Sorts subscriptions by days left with automatic monthly and yearly recurring totals separated by CNY and USD.",
-      "Sends local desktop notifications 7, 3, and 1 days before renewal plus on the due date, without relying on cloud bots.",
-      "Supports one-tap cycle renewal, double-click delete confirmation, a collapsible add form, and clearly labeled sample data that clears in one click.",
-      "Exports your list as a UTF-8 CSV with BOM via a native save dialog for clean Excel compatibility; declares zero network permissions."
+      "Supports weekly, monthly, quarterly, yearly, custom-day, and one-off cycles across 11 currencies with per-currency monthly and yearly totals.",
+      "Groups items by due window with remaining/used value, linked account and start date fields, category filters, search, sorting, auto-renew tags, and inline editing.",
+      "Sends local desktop notifications 7, 3, and 1 days before and on the due date on a selectable check interval (manual, 1, 6, or 12 hours), with distinct trial-end reminders.",
+      "Imports and exports UTF-8 CSV backups via native file dialogs (compatible with older exports) while declaring zero network permissions."
     ],
-    "requirements": "Runs completely offline with no network, account, or API key required; enable local desktop notifications in Metrix.Bar to receive renewal alerts."
+    "requirements": "Runs completely offline with no network, account, or API key required; allow local desktop notifications in Metrix.Bar to receive renewal and trial alerts."
   },
   "zh-Hans": {
-    "summary": "在菜单栏与面板中纯本机离线管理订阅到期倒计时、周期总支出与本机续费提醒。",
-    "overview": "在菜单栏和面板中完全离线管理个人订阅与续费日期。菜单栏实时显示最近到期或已逾期项目，面板按剩余天数排序展示全部订阅、按 CNY 与 USD 分别汇总月均和年均周期支出，并在到期前发送本机桌面通知。数据仅存于本机存储，支持一键导出 UTF-8 CSV。",
+    "summary": "在菜单栏与面板中纯本机离线管理订阅续费、试用期提醒、剩余价值与多币种周期支出。",
+    "overview": "在菜单栏和面板中完全离线管理个人订阅与试用期。菜单栏实时显示最近到期或即将结束的试用项目，面板按已过期、未来 7 天和后续到期分组展示每项剩余与已用价值，支持记录开始日期与关联账号、11 种币种月均与全年支出统计、分类筛选、搜索排序、可选检查间隔本地通知及 CSV 导入导出。",
     "highlights": [
-      "在面板内折叠式添加订阅（名称、到期日、可选金额、CNY/USD、每月/每年/一次性），自动按币种统计月均与年均周期支出。",
-      "在到期前 7 天、3 天、1 天及到期当天发送本机桌面通知，内置示例数据不触发通知且可一键清空。",
-      "采用紧凑文字操作布局，支持按月/年周期一键顺延续费、二次确认删除，同屏可浏览更多条目。",
-      "支持通过系统保存框单次导出带 BOM 的 UTF-8 CSV（Excel 打开中文不乱码），全程声明零网络权限。"
+      "支持每周、每月、每季、每年、自定义天数与一次性 6 种周期及 CNY、USD、EUR、HKD、JPY 等 11 种币种的月均/全年支出统计。",
+      "按到期窗口分组并计算剩余与已用价值，支持关联账号、开始日期、分类筛选、搜索排序、自动/手动续费标记与行内编辑续费。",
+      "按可选检查间隔（手动/1/6/12 小时）在到期前 7、3、1 天及当天发送本机桌面通知，试用期单独提醒取消。",
+      "支持通过系统文件框导入和导出带 BOM 的 UTF-8 CSV（兼容旧版格式），全程声明零网络权限、数据不出本机。"
     ],
-    "requirements": "纯本机离线运行，无需联网、账号或 API 密钥；如需接收续费提醒，请允许 Metrix.Bar 发送本机桌面通知。"
+    "requirements": "纯本机离线运行，无需联网、账号或 API 密钥；如需接收续费与试用期提醒，请允许 Metrix.Bar 发送本机桌面通知。"
   },
   "zh-Hant": {
-    "summary": "在選單列與面板中完全離線管理訂閱到期倒數、週期總支出與本機續費提醒。",
-    "overview": "在選單列與面板中純本機離線追蹤各項訂閱與續費日期。選單列顯示最近到期或已逾期項目，面板依剩餘天數排序並以 CNY 與 USD 分別彙總月均與年均週期支出，於到期前發送本機桌面通知。所有資料僅保存在本機，並支援匯出 UTF-8 CSV。",
+    "summary": "在選單列與面板中純本機離線管理訂閱續費、試用期提醒、剩餘價值與多幣種週期支出。",
+    "overview": "在選單列和面板中完全離線追蹤個人訂閱與試用期。選單列顯示最近到期或即將結束的試用項目，面板依已過期、未來 7 天與後續到期分組呈現剩餘與已用價值，支援開始日期、關聯帳號、11 種幣別支出統計、分類篩選、搜尋排序、可選間隔本機通知與 CSV 匯入匯出。",
     "highlights": [
-      "面板內建可收合的新增表單（名稱、到期日、選填金額、CNY/USD、每月/每年/一次性），自動分幣種計算月均與年均週期支出。",
-      "於到期前 7 天、3 天、1 天與到期當天發送本機桌面通知；隨附範例資料不會觸發通知且可一鍵清空。",
-      "精簡文字操作列讓單一畫面容納更多訂閱，支援一鍵按週期順延續費及雙擊確認刪除。",
-      "可透過系統儲存對話框單次匯出含 BOM 的 UTF-8 CSV（Excel 開啟中文不亂碼），且不宣告任何網路權限。"
+      "支援每週、每月、每季、每年、自訂天數與一次性週期，以及 CNY、USD、EUR、HKD、JPY 等 11 種幣別的月均與全年支出統計。",
+      "依到期區間分組並計算剩餘與已用價值，提供關聯帳號、開始日期、分類篩選、搜尋排序、自動／手動續費標記及行內編輯續費。",
+      "依可選檢查間隔（手動／1／6／12 小時）於到期前 7、3、1 天與到期當天發送本機通知，試用期另行提醒取消。",
+      "透過系統檔案對話框匯入與匯出含 BOM 的 UTF-8 CSV（相容舊版格式），宣告零網路權限、資料不離機。"
     ],
-    "requirements": "完全本機離線運作，無需網路、帳號或 API 金鑰；請在 Metrix.Bar 中允許本機桌面通知以準時接收續費提醒。"
+    "requirements": "完全本機離線運作，無需網路、帳號或 API 金鑰；請在 Metrix.Bar 中允許本機桌面通知以接收續費與試用提醒。"
   },
   "ja": {
-    "summary": "サブスク更新までの残り日数・定期支出・ローカル通知をメニューバーとパネルで完全オフライン管理します。",
-    "overview": "サブスクリプションの更新日と支出を完全にローカル環境だけで管理できるメニューバーとパネル用ダッシュボードです。メニューバーに直近の更新予定や期限切れ項目を表示し、パネルでは残り日数順の一覧、CNY/USD別の月間・年間合計、更新前のローカル通知、UTF-8 CSV書き出しを利用できます。",
+    "summary": "サブスク更新・試用期限・残存価値・ローカル通知をメニューバーとパネルで完全オフライン管理します。",
+    "overview": "サブスクリプションの更新日や無料トライアル終了日を完全にローカルで管理できるメニューバー＆パネル用ダッシュボードです。期限グループ表示、11通貨別の月間・年間集計、開始日・関連アカウント対応の残存価値算出、カテゴリ絞込・検索・並び替え・可変間隔ローカル通知・CSV入出力を備えます。",
     "highlights": [
-      "名称・更新日・金額・通貨（CNY/USD）・周期（毎月／毎年／買い切り）を折りたたみフォームから登録し、通貨別の月間・年間定期支出を自動集計。",
-      "更新日の7日前・3日前・1日前および当日にローカルデスクトップ通知を送信（サンプルデータには通知せず一括消去可能）。",
-      "省スペースなテキスト操作で1クリック更新（次期繰越）と2段階削除確認に対応し、一覧性を確保。",
-      "BOM付きUTF-8 CSVを保存ダイアログから単発エクスポートでき、ネットワーク権限を一切要求しません。"
+      "毎週・毎月・四半期・毎年・カスタム日数・買い切りの周期と11通貨に対応し、通貨別の月間・年間支出を自動集計。",
+      "期限グループ表示・残存／使用済み価値の算出・関連アカウントや開始日の記録・カテゴリ絞込・検索・並び替え・編集に対応。",
+      "手動・1・6・12時間のチェック間隔で7日前・3日前・1日前および当日にローカル通知を送信し、試用項目は解約案内を表示。",
+      "ネットワーク権限ゼロでローカル保存のみを行い、ネイティブダイアログからUTF-8 CSVのインポート・エクスポートに対応。"
     ],
-    "requirements": "ネットワーク・アカウント・APIキー不要で完全にローカル動作します。更新リマインダーを受け取るにはMetrix.Barのデスクトップ通知を許可してください。"
+    "requirements": "ネットワーク・アカウント・APIキー不要で完全にオフライン動作します。更新・試用リマインダーを受け取るにはMetrix.Barのデスクトップ通知を許可してください。"
   },
   "ko": {
-    "summary": "메뉴 막대와 패널에서 구독 만료 카운트다운, 정기 지출 합계, 로컬 알림을 완전 오프라인으로 관리합니다.",
-    "overview": "네트워크 없이 내 기기에서만 구독 갱신일과 비용을 관리하는 메뉴 막대와 패널 대시보드입니다. 메뉴 막대에 가장 가까운 만료 또는 연체 항목을 띄우고, 패널에서는 남은 일수순 정렬, CNY/USD 통화별 월간·연간 정기 지출 합계, 만료 전 로컬 알림, UTF-8 CSV 내보내기를 제공합니다.",
+    "summary": "메뉴 막대와 패널에서 구독 갱신, 체험 만료, 잔여 가치, 로컬 알림을 완전 오프라인으로 관리합니다.",
+    "overview": "네트워크 없이 내 기기에서만 구독 갱신일과 체험 기간을 관리하는 메뉴 막대·패널 대시보드입니다. 연체·7일 이내·이후 그룹화, 11개 통화별 지출 합계, 시작일과 연결 계정 기록 및 잔여 가치 계산, 카테고리 필터, 검색·정렬, 주기 선택형 로컬 알림, CSV 가져오기·내보내기를 지원합니다.",
     "highlights": [
-      "접이식 폼으로 구독(이름·만료일·금액·CNY/USD·월간/연간/일회성)을 추가하고 통화별 월간·연간 정기 지출을 자동 계산합니다.",
-      "갱신 7일·3일·1일 전과 당일에 로컬 데스크톱 알림을 보내며, 기본 샘플 데이터는 알림 없이 한 번에 비울 수 있습니다.",
-      "간결한 텍스트 액션으로 한 번 클릭해 다음 주기로 갱신하거나 두 번 눌러 안전하게 삭제할 수 있습니다.",
-      "네트워크 권한 없이 로컬 저장소에만 보관하며, 저장 대화상자로 BOM 포함 UTF-8 CSV 일회성 내보내기를 지원합니다."
+      "매주·매월·분기·매년·사용자 지정 일수·일회성 주기와 11개 통화를 지원해 통화별 월간·연간 정기 지출을 집계합니다.",
+      "만료 구간별 그룹화와 잔여·사용 가치 표시, 연결 계정·시작일 입력, 카테고리 필터, 검색·정렬, 자동 갱신 표시 및 편집을 제공합니다.",
+      "수동·1·6·12시간 점검 주기로 만료 7·3·1일 전과 당일에 로컬 알림을 보내며, 체험판 항목은 결제 전 취소 안내를 별도로 표시합니다.",
+      "네트워크 권한 없이 로컬에만 저장하며 시스템 파일 대화상자로 UTF-8 CSV 가져오기와 내보내기를 지원합니다."
     ],
-    "requirements": "네트워크, 계정, API 키 없이 완전 오프라인으로 동작하며 만료 알림을 받으려면 Metrix.Bar의 로컬 데스크톱 알림 권한을 허용해야 합니다."
+    "requirements": "네트워크, 계정, API 키 없이 완전 오프라인으로 동작하며 갱신 및 체험 알림을 받으려면 Metrix.Bar의 로컬 데스크톱 알림을 허용해야 합니다."
   },
   "fr": {
-    "summary": "Suivez vos échéances d'abonnement, dépenses récurrentes et rappels locaux hors ligne dans la barre des menus et le panneau.",
-    "overview": "Gérez vos abonnements et dates de renouvellement entièrement sur votre machine depuis la barre des menus et le panneau. La barre des menus met en avant la prochaine échéance ou tout retard, tandis que le panneau trie la liste par jours restants, calcule les totaux mensuels et annuels en CNY et USD, envoie des notifications locales et exporte en CSV UTF-8.",
+    "summary": "Suivez vos renouvellements, fins d'essai, valeur restante et rappels locaux hors ligne dans la barre des menus et le panneau.",
+    "overview": "Gérez vos abonnements et périodes d'essai entièrement hors ligne depuis la barre des menus et le panneau. Le panneau regroupe les échéances, calcule la valeur restante avec date de début et compte associé, totalise les dépenses dans 11 devises et offre catégories, recherche, tri, alertes locales à intervalle réglable et import/export CSV.",
     "highlights": [
-      "Ajoute des abonnements (nom, date, montant, CNY/USD, mensuel/annuel/ponctuel) via un formulaire repliable avec totaux récurrents par devise.",
-      "Envoie des notifications locales 7, 3 et 1 jours avant l'échéance ainsi que le jour même, sans notifier les exemples effaçables en un clic.",
-      "Interface compacte avec renouvellement au cycle suivant en un clic et confirmation de suppression en deux clics.",
-      "Exporte la liste en CSV UTF-8 avec BOM via la boîte d'enregistrement système et ne déclare aucune autorisation réseau."
+      "Gère les cycles hebdomadaire, mensuel, trimestriel, annuel, personnalisé ou ponctuel dans 11 devises avec totaux mensuels et annuels.",
+      "Regroupe par fenêtre d'échéance avec valeur restante/utilisée, compte associé, date de début, catégories, recherche, tri et édition directe.",
+      "Envoie des notifications locales 7, 3 et 1 jours avant et le jour même selon un intervalle au choix (manuel, 1, 6 ou 12 h), avec alertes dédiées aux essais.",
+      "Importe et exporte des sauvegardes CSV UTF-8 via les boîtes système tout en ne déclarant aucune autorisation réseau."
     ],
     "requirements": "Fonctionne entièrement hors ligne sans réseau, compte ni clé API ; autorisez les notifications locales dans Metrix.Bar pour recevoir les rappels."
   },
   "es": {
-    "summary": "Controla vencimientos de suscripciones, gastos periódicos y avisos locales sin conexión en la barra de menús y el panel.",
-    "overview": "Administra tus suscripciones y fechas de renovación completamente en tu equipo desde la barra de menús y el panel. La barra de menús muestra el vencimiento más próximo o vencido, mientras el panel ordena por días restantes, calcula totales mensuales y anuales en CNY y USD, envía notificaciones locales y exporta copias en CSV UTF-8.",
+    "summary": "Controla renovaciones, fines de prueba, valor restante y avisos locales sin conexión en la barra de menús y el panel.",
+    "overview": "Administra suscripciones y periodos de prueba totalmente sin conexión desde la barra de menús y el panel. Agrupa vencimientos, calcula valor restante y usado con fecha de inicio y cuenta vinculada, suma el gasto en 11 divisas y añade categorías, búsqueda, ordenación, avisos locales con intervalo ajustable e importación/exportación CSV.",
     "highlights": [
-      "Registra suscripciones (nombre, fecha, importe, CNY/USD y ciclo mensual, anual o único) en un formulario plegable con totales periódicos por divisa.",
-      "Envía notificaciones locales 7, 3 y 1 días antes y el mismo día del vencimiento; incluye datos de ejemplo que no notifican y se borran en un clic.",
-      "Diseño compacto con renovación al siguiente ciclo en un toque y confirmación de borrado en dos toques.",
-      "Exporta la lista como CSV UTF-8 con BOM mediante el diálogo de guardado del sistema y declara cero permisos de red."
+      "Admite ciclos semanal, mensual, trimestral, anual, personalizado o único en 11 divisas con totales mensuales y anuales por divisa.",
+      "Agrupa por urgencia con valor restante/usado, cuenta vinculada, fecha de inicio, filtro por categoría, búsqueda, ordenación y edición directa.",
+      "Envía notificaciones locales 7, 3 y 1 días antes y el día del vencimiento con intervalo configurable (manual, 1, 6 o 12 h) y avisos de fin de prueba.",
+      "Importa y exporta copias CSV UTF-8 mediante diálogos nativos sin declarar permisos de red."
     ],
-    "requirements": "Funciona totalmente sin conexión, sin red, cuenta ni clave API; permite las notificaciones locales en Metrix.Bar para recibir avisos de renovación."
+    "requirements": "Funciona totalmente sin conexión, sin red, cuenta ni clave API; permite las notificaciones locales en Metrix.Bar para recibir los avisos."
   },
   "de": {
-    "summary": "Verwalte Abo-Fristen, laufende Kosten und lokale Erinnerungen komplett offline in Menüleiste und Panel.",
-    "overview": "Behalte laufende und einmalige Abonnements vollständig lokal über Menüleiste und Panel im Blick. Die Menüleiste zeigt die nächste oder überfällige Verlängerung, während das Panel nach verbleibenden Tagen sortiert, Monats- und Jahressummen in CNY und USD berechnet, lokale Benachrichtigungen sendet und UTF-8-CSV-Exporte ermöglicht.",
+    "summary": "Verwalte Abo-Verlängerungen, Testphasen, Restwert und lokale Erinnerungen komplett offline in Menüleiste und Panel.",
+    "overview": "Behalte Abonnements und Probezeiträume vollständig offline über Menüleiste und Panel im Blick. Das Panel gruppiert nach Fälligkeit, berechnet Rest- und Nutzungswert samt Startdatum und verknüpftem Konto, summiert Kosten in 11 Währungen und bietet Kategorien, Suche, Sortierung, lokale Hinweise sowie CSV-Import und -Export.",
     "highlights": [
-      "Erfasst Abos (Name, Datum, Betrag, CNY/USD, monatlich/jährlich/einmalig) per einklappbarem Formular samt wiederkehrenden Summen je Währung.",
-      "Sendet lokale Desktop-Benachrichtigungen 7, 3 und 1 Tag vor Ablauf sowie am Fälligkeitstag; Beispiel-Einträge lassen sich mit einem Klick löschen.",
-      "Kompaktes Layout mit Ein-Klick-Verlängerung um einen Zyklus und zweistufiger Löschbestätigung für mehr Übersicht.",
-      "Exportiert die Liste über den Speichern-Dialog als UTF-8-CSV mit BOM und benötigt keinerlei Netzwerkberechtigungen."
+      "Unterstützt wöchentliche, monatliche, quartalsweise, jährliche, benutzerdefinierte und einmalige Zyklen in 11 Währungen samt Kostenübersicht.",
+      "Gruppiert nach Fälligkeit mit Restwert, verknüpftem Konto, Startdatum, Kategoriefiltern, Suche, Sortierung, Auto-Verlängerung und direkter Bearbeitung.",
+      "Sendet lokale Desktop-Hinweise 7, 3 und 1 Tag vorher sowie am Stichtag mit wählbarem Prüfintervall (manuell, 1, 6 oder 12 Std.) und Kündigungshinweisen für Testphasen.",
+      "Importiert und exportiert UTF-8-CSV-Dateien über Systemdialoge und kommt vollständig ohne Netzwerkberechtigungen aus."
     ],
-    "requirements": "Läuft vollständig offline ohne Netzwerk, Konto oder API-Schlüssel; aktiviere lokale Benachrichtigungen in Metrix.Bar für fristgerechte Hinweise."
+    "requirements": "Läuft vollständig offline ohne Netzwerk, Konto oder API-Schlüssel; aktiviere lokale Benachrichtigungen in Metrix.Bar für fristgerechte Erinnerungen."
   },
   "pt": {
-    "summary": "Acompanhe vencimentos de assinaturas, gastos recorrentes e lembretes locais offline na barra de menus e no painel.",
-    "overview": "Gerencie assinaturas e datas de renovação totalmente no seu computador pela barra de menus e pelo painel. A barra de menus destaca o vencimento mais próximo ou atrasado, enquanto o painel ordena por dias restantes, soma gastos mensais e anuais em CNY e USD, dispara notificações locais e exporta arquivos CSV UTF-8.",
+    "summary": "Acompanhe renovações, fins de teste, valor restante e lembretes locais offline na barra de menus e no painel.",
+    "overview": "Gerencie assinaturas e períodos de teste totalmente offline pela barra de menus e pelo painel. O painel agrupa vencimentos, calcula valor restante e usado com data de início e conta vinculada, totaliza gastos em 11 moedas e inclui categorias, busca, ordenação, alertas locais com intervalo configurável e importação/exportação CSV.",
     "highlights": [
-      "Permite cadastrar assinaturas (nome, data, valor, CNY/USD e ciclo mensal, anual ou único) em formulário recolhível com totais recorrentes por moeda.",
-      "Envia notificações locais 7, 3 e 1 dia antes do vencimento e no próprio dia, sem notificar os exemplos removíveis com um clique.",
-      "Layout compacto com renovação para o próximo ciclo em um clique e confirmação de exclusão em dois cliques.",
-      "Exporta a lista como CSV UTF-8 com BOM pelo diálogo de salvamento do sistema e não declara nenhuma permissão de rede."
+      "Suporta ciclos semanal, mensal, trimestral, anual, personalizado e único em 11 moedas com totais mensais e anuais por moeda.",
+      "Agrupa por prazo com valor restante/usado, conta vinculada, data de início, filtro por categoria, busca, ordenação, renovação automática e edição direta.",
+      "Envia notificações locais 7, 3 e 1 dia antes e no vencimento com intervalo ajustável (manual, 1, 6 ou 12 h) e lembretes específicos para testes.",
+      "Importa e exporta backups CSV UTF-8 via diálogos nativos sem declarar qualquer permissão de rede."
     ],
-    "requirements": "Funciona totalmente offline, sem rede, conta ou chave de API; permita notificações locais no Metrix.Bar para receber os alertas de renovação."
+    "requirements": "Funciona totalmente offline, sem rede, conta ou chave de API; permita notificações locais no Metrix.Bar para receber os alertas."
   }
 }

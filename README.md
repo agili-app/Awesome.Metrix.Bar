@@ -23,17 +23,18 @@ Visit [awesome.metrix.bar](https://awesome.metrix.bar/) to search by keyword, fi
 
 ### AI & Developer Tools
 
-| Dashboard                                                          | What it helps you do                                             |
-| ------------------------------------------------------------------ | ---------------------------------------------------------------- |
-| [AI Usage](https://awesome.metrix.bar/dashboards/aiusage)          | Track Claude, Codex, Gemini, Grok, and custom AI relay usage     |
-| [Tokens](https://awesome.metrix.bar/dashboards/tokens)             | Monitor AI coding token usage and daily spend on Tokens          |
-| [Vibe Usage](https://awesome.metrix.bar/dashboards/vibe-usage)     | Track AI spend and token usage                                   |
-| [TokenBar](https://awesome.metrix.bar/dashboards/token-bar)        | Show AI subscription and relay limits on a dot-matrix display    |
-| [Codex Resets](https://awesome.metrix.bar/dashboards/codex-resets) | Track Codex quota reset announcements and alerts                 |
-| [AGY Resets](https://awesome.metrix.bar/dashboards/agy-resets)     | Track Antigravity quota reset announcements and alerts           |
-| [Antigravity](https://awesome.metrix.bar/dashboards/antigravity)   | Monitor multiple Antigravity CLI accounts and quota reset timers |
-| [Magpie](https://awesome.metrix.bar/dashboards/magpie)             | Switch agent models and watch allowances via Magpie              |
-| [Local Ports](https://awesome.metrix.bar/dashboards/local-ports)   | Search local listening ports and processes (macOS)               |
+| Dashboard                                                                | What it helps you do                                             |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| [AI Usage](https://awesome.metrix.bar/dashboards/aiusage)                | Track Claude, Codex, Gemini, Grok, and custom AI relay usage     |
+| [Tokens](https://awesome.metrix.bar/dashboards/tokens)                   | Monitor AI coding token usage and daily spend on Tokens          |
+| [Vibe Usage](https://awesome.metrix.bar/dashboards/vibe-usage)           | Track AI spend and token usage                                   |
+| [TokenBar](https://awesome.metrix.bar/dashboards/token-bar)              | Show AI subscription and relay limits on a dot-matrix display    |
+| [Codex Resets](https://awesome.metrix.bar/dashboards/codex-resets)       | Track Codex quota reset announcements and alerts                 |
+| [AGY Resets](https://awesome.metrix.bar/dashboards/agy-resets)           | Track Antigravity quota reset announcements and alerts           |
+| [Antigravity](https://awesome.metrix.bar/dashboards/antigravity)         | Monitor multiple Antigravity CLI accounts and quota reset timers |
+| [Magpie](https://awesome.metrix.bar/dashboards/magpie)                   | Switch agent models and watch allowances via Magpie              |
+| [Local Ports](https://awesome.metrix.bar/dashboards/local-ports)         | Search local listening ports and processes (macOS)               |
+| [GitHub Trending](https://awesome.metrix.bar/dashboards/github-trending) | Browse daily and weekly GitHub Trending repositories by language |
 
 ### Servers & Network
 
@@ -45,7 +46,8 @@ Visit [awesome.metrix.bar](https://awesome.metrix.bar/) to search by keyword, fi
 | [Network Radar](https://awesome.metrix.bar/dashboards/net)       | Check exit IP, proxy latency, DNS, and streaming/AI availability |
 | [Domain.Pizza](https://awesome.metrix.bar/dashboards/domain)     | Track domain expiry dates and check WHOIS, DNS and prices        |
 | [Speedtest](https://awesome.metrix.bar/dashboards/speedtest)     | Test download and upload speeds, latency and jitter              |
-| [Site Status](https://awesome.metrix.bar/dashboards/site-status) | Monitor website uptime, HTTP status, and TTFB for up to 8 sites  |
+| [Site Status](https://awesome.metrix.bar/dashboards/site-status) | Check uptime and local latency for up to 8 websites or LAN hosts |
+| [SSL Expiry](https://awesome.metrix.bar/dashboards/ssl-expiry)   | Track SSL/TLS certificate expiry dates for up to 8 domains       |
 
 ### Analytics & Short Links
 
@@ -82,7 +84,7 @@ Visit [awesome.metrix.bar](https://awesome.metrix.bar/) to search by keyword, fi
 | [qBittorrent](https://awesome.metrix.bar/dashboards/qbittorrent)     | Monitor qBittorrent transfers, manage queues, and drop torrents |
 | [SteveFans](https://awesome.metrix.bar/dashboards/stevefans)         | Track X follower counts with a 14-day trend chart               |
 | [Hy Translate](https://awesome.metrix.bar/dashboards/hy-translate)   | Translate selected text, screenshots, and typed text            |
-| [Free Games](https://awesome.metrix.bar/dashboards/free-games)       | Track claimable Epic, Steam, and GOG free games and deadlines   |
+| [Free Games](https://awesome.metrix.bar/dashboards/free-games)       | Track claimable PC free games across Epic, Steam, GOG, and more |
 
 ## Find dashboards with an AI assistant
 

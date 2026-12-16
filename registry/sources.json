@@ -432,9 +432,9 @@
         }
       ],
       "release": {
-        "commit": "e75a0419254ce522cb1fc4000d041e3bcbe8fc35",
-        "version": "1.1.1",
-        "sha256": "6a4f0d2476b1fe9c8dad1a665dd31afeeaadb9dc9b47cf4c4b8ed3a03b56ba06"
+        "commit": "c9b0efee5c048698e48303a8684d94c33a1202a5",
+        "version": "1.1.4",
+        "sha256": "6001c653ab21be630833f472b8ddbedbe810daa5529bcf16b9fe377175e2a1dd"
       }
     },
     {
@@ -469,18 +469,18 @@
       "addedAt": "2026-11-29T10:39:46Z",
       "previews": [
         {
-          "url": "https://raw.githubusercontent.com/qazxue1051289/subscriptions-bar/b27b0db688e52784abdb0a002859e93ce4a5d080/previews/preview-1.png",
-          "alt": "Subscriptions dashboard — panel list"
+          "url": "https://raw.githubusercontent.com/qazxue1051289/subscriptions-bar/9e3b2241da64df1038cf0587f5c93f8f29e6fdc2/previews/preview-light.png",
+          "alt": "Subscriptions panel in light mode"
         },
         {
-          "url": "https://raw.githubusercontent.com/qazxue1051289/subscriptions-bar/b27b0db688e52784abdb0a002859e93ce4a5d080/previews/preview-2.png",
-          "alt": "Subscriptions dashboard — add form"
+          "url": "https://raw.githubusercontent.com/qazxue1051289/subscriptions-bar/9e3b2241da64df1038cf0587f5c93f8f29e6fdc2/previews/preview-dark.png",
+          "alt": "Subscriptions panel in dark mode"
         }
       ],
       "release": {
-        "commit": "ca64fb98420007b2f481b4bfb62f8b41e6e9778f",
-        "version": "1.2.1",
-        "sha256": "cff6fdaf0e46d2e5a1cff0a53ef144002ff217ac543d70d80e062001ad95b487"
+        "commit": "9e3b2241da64df1038cf0587f5c93f8f29e6fdc2",
+        "version": "1.5.8",
+        "sha256": "238ad3b37d434a95a32d515b741bfa721e826f202a139ee8c46c73ce6c5a6c62"
       }
     },
     {
@@ -1228,18 +1228,18 @@
       "addedAt": "2026-12-16T00:01:35Z",
       "previews": [
         {
-          "url": "https://raw.githubusercontent.com/qazxue1051289/site-status-bar/e55c09e6a8f8d73945a81101eea5a2ec340514b6/previews/preview-light.png",
+          "url": "https://raw.githubusercontent.com/qazxue1051289/site-status-bar/aa2f9f20788764a1d740711604a660b62135c23b/previews/preview-light.png",
           "alt": "Site Status panel in light mode"
         },
         {
-          "url": "https://raw.githubusercontent.com/qazxue1051289/site-status-bar/e55c09e6a8f8d73945a81101eea5a2ec340514b6/previews/preview-dark.png",
+          "url": "https://raw.githubusercontent.com/qazxue1051289/site-status-bar/aa2f9f20788764a1d740711604a660b62135c23b/previews/preview-dark.png",
           "alt": "Site Status panel in dark mode"
         }
       ],
       "release": {
-        "commit": "e55c09e6a8f8d73945a81101eea5a2ec340514b6",
-        "version": "1.0.2",
-        "sha256": "bb4ae6256b9b4a963b9375af86f22ec19d445ba3095ed113869f73e4bfef990c"
+        "commit": "aa2f9f20788764a1d740711604a660b62135c23b",
+        "version": "1.0.9",
+        "sha256": "fdb9f3243c60f962d41058f3f744db8b6a308ca440e70e4eb4750c25a06fbd39"
       }
     },
     {
@@ -1260,9 +1260,45 @@
         }
       ],
       "release": {
-        "commit": "7aeb3740645edbe3cbe3645f59a0298f0f229882",
-        "version": "1.0.2",
-        "sha256": "b294aa46760a724f3bbef668bb1dc925306d8b24d2e8a55f9808f2cb19dfc113"
+        "commit": "0a1e996af19671362cf635a7537f7ed289c187ca",
+        "version": "1.0.6",
+        "sha256": "78f41580784fbc3c087c27c3658bc8528316a84db5168f68bc8cfa89f3e140f0"
+      }
+    },
+    {
+      "id": "ssl-expiry",
+      "repository": "qazxue1051289/ssl-expiry-bar",
+      "path": "ssl-expiry.bar",
+      "author": "qazxue1051289",
+      "license": "MIT",
+      "addedAt": "2026-12-16T00:55:51Z",
+      "previews": [
+        {
+          "url": "https://raw.githubusercontent.com/qazxue1051289/ssl-expiry-bar/641e6549fbecd7375d2ae6d9c0cfc19d06d78b55/previews/preview-light.png",
+          "alt": "SSL Expiry panel in light mode"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/qazxue1051289/ssl-expiry-bar/641e6549fbecd7375d2ae6d9c0cfc19d06d78b55/previews/preview-dark.png",
+          "alt": "SSL Expiry panel in dark mode"
+        }
+      ],
+      "release": {
+        "commit": "641e6549fbecd7375d2ae6d9c0cfc19d06d78b55",
+        "version": "1.0.7",
+        "sha256": "a213760589105cf35b4d553044682ba5d9eb0ab4fcf1abb381368545a82eef80"
+      }
+    },
+    {
+      "id": "github-trending",
+      "repository": "qazxue1051289/github-trending-bar",
+      "path": "github-trending.bar",
+      "author": "qazxue1051289",
+      "license": "MIT",
+      "addedAt": "2026-12-16T00:55:51Z",
+      "release": {
+        "commit": "e770f49ab5ba7877edfa954e65a4bdec433715b0",
+        "version": "1.0.5",
+        "sha256": "103ff5d4edae0718df23d182ee37069cf9124f40724dbaf64e7155343aa7206d"
       }
     }
   ]

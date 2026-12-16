@@ -23,29 +23,31 @@
 
 ### AI 与开发工具
 
-| 看板                                                                       | 用途                                                |
-| -------------------------------------------------------------------------- | --------------------------------------------------- |
-| [AI Usage](https://awesome.metrix.bar/zh-Hans/dashboards/aiusage)          | 查看 Claude、Codex、Gemini、Grok 与自定义中转站用量 |
-| [Tokens](https://awesome.metrix.bar/zh-Hans/dashboards/tokens)             | 监控 Tokens 平台上的 AI 编程用量与每日花费          |
-| [Vibe Usage](https://awesome.metrix.bar/zh-Hans/dashboards/vibe-usage)     | 追踪 AI 花费与 Token 用量                           |
-| [TokenBar](https://awesome.metrix.bar/zh-Hans/dashboards/token-bar)        | 用点阵屏查看 AI 订阅与中转站限额                    |
-| [Codex Resets](https://awesome.metrix.bar/zh-Hans/dashboards/codex-resets) | 追踪 Codex 额度重置公告与提醒                       |
-| [AGY Resets](https://awesome.metrix.bar/zh-Hans/dashboards/agy-resets)     | 追踪 Antigravity 额度重置公告与提醒                 |
-| [Antigravity](https://awesome.metrix.bar/zh-Hans/dashboards/antigravity)   | 监控多个 Antigravity CLI 账号的配额与重置倒计时     |
-| [Magpie](https://awesome.metrix.bar/zh-Hans/dashboards/magpie)             | 通过 Magpie 切换 Agent 模型并查看额度               |
-| [本机端口](https://awesome.metrix.bar/zh-Hans/dashboards/local-ports)      | 搜索本机监听端口与对应进程（macOS）                 |
+| 看板                                                                         | 用途                                                |
+| ---------------------------------------------------------------------------- | --------------------------------------------------- |
+| [AI Usage](https://awesome.metrix.bar/zh-Hans/dashboards/aiusage)            | 查看 Claude、Codex、Gemini、Grok 与自定义中转站用量 |
+| [Tokens](https://awesome.metrix.bar/zh-Hans/dashboards/tokens)               | 监控 Tokens 平台上的 AI 编程用量与每日花费          |
+| [Vibe Usage](https://awesome.metrix.bar/zh-Hans/dashboards/vibe-usage)       | 追踪 AI 花费与 Token 用量                           |
+| [TokenBar](https://awesome.metrix.bar/zh-Hans/dashboards/token-bar)          | 用点阵屏查看 AI 订阅与中转站限额                    |
+| [Codex Resets](https://awesome.metrix.bar/zh-Hans/dashboards/codex-resets)   | 追踪 Codex 额度重置公告与提醒                       |
+| [AGY Resets](https://awesome.metrix.bar/zh-Hans/dashboards/agy-resets)       | 追踪 Antigravity 额度重置公告与提醒                 |
+| [Antigravity](https://awesome.metrix.bar/zh-Hans/dashboards/antigravity)     | 监控多个 Antigravity CLI 账号的配额与重置倒计时     |
+| [Magpie](https://awesome.metrix.bar/zh-Hans/dashboards/magpie)               | 通过 Magpie 切换 Agent 模型并查看额度               |
+| [本机端口](https://awesome.metrix.bar/zh-Hans/dashboards/local-ports)        | 搜索本机监听端口与对应进程（macOS）                 |
+| [GitHub 热门](https://awesome.metrix.bar/zh-Hans/dashboards/github-trending) | 按今日/本周与语言浏览 GitHub Trending 热门仓库      |
 
 ### 服务器与网络
 
-| 看板                                                                  | 用途                                                |
-| --------------------------------------------------------------------- | --------------------------------------------------- |
-| [Komari](https://awesome.metrix.bar/zh-Hans/dashboards/komari)        | 用 Komari 监控多台服务器状态、带宽与负载            |
-| [Beszel](https://awesome.metrix.bar/zh-Hans/dashboards/beszel)        | 监控自托管 Beszel 服务器、容器与告警                |
-| [Nezha](https://awesome.metrix.bar/zh-Hans/dashboards/nezha)          | 监控哪吒 V2 服务器、服务探测、流量与告警            |
-| [网络诊断雷达](https://awesome.metrix.bar/zh-Hans/dashboards/net)     | 检测出口 IP、代理延迟、DNS 及流媒体与 AI 服务可用性 |
-| [Domain.Pizza](https://awesome.metrix.bar/zh-Hans/dashboards/domain)  | 跟踪域名到期日，查询 WHOIS、各地 DNS 记录和报价     |
-| [Speedtest](https://awesome.metrix.bar/zh-Hans/dashboards/speedtest)  | 测试到 Cloudflare 的上下行速率、延迟和抖动          |
-| [站点状态](https://awesome.metrix.bar/zh-Hans/dashboards/site-status) | 监控最多 8 个网站的在线状态、HTTP 状态码与 TTFB     |
+| 看板                                                                     | 用途                                                |
+| ------------------------------------------------------------------------ | --------------------------------------------------- |
+| [Komari](https://awesome.metrix.bar/zh-Hans/dashboards/komari)           | 用 Komari 监控多台服务器状态、带宽与负载            |
+| [Beszel](https://awesome.metrix.bar/zh-Hans/dashboards/beszel)           | 监控自托管 Beszel 服务器、容器与告警                |
+| [Nezha](https://awesome.metrix.bar/zh-Hans/dashboards/nezha)             | 监控哪吒 V2 服务器、服务探测、流量与告警            |
+| [网络诊断雷达](https://awesome.metrix.bar/zh-Hans/dashboards/net)        | 检测出口 IP、代理延迟、DNS 及流媒体与 AI 服务可用性 |
+| [Domain.Pizza](https://awesome.metrix.bar/zh-Hans/dashboards/domain)     | 跟踪域名到期日，查询 WHOIS、各地 DNS 记录和报价     |
+| [Speedtest](https://awesome.metrix.bar/zh-Hans/dashboards/speedtest)     | 测试到 Cloudflare 的上下行速率、延迟和抖动          |
+| [站点状态](https://awesome.metrix.bar/zh-Hans/dashboards/site-status)    | 本机直测最多 8 个网站或内网地址的在线状态与延迟     |
+| [SSL 证书到期](https://awesome.metrix.bar/zh-Hans/dashboards/ssl-expiry) | 监控最多 8 个域名的 SSL/TLS 证书到期日与预警        |
 
 ### 网站统计与短链
 
@@ -82,7 +84,7 @@
 | [qBittorrent](https://awesome.metrix.bar/zh-Hans/dashboards/qbittorrent) | 监控 qBittorrent 下载上传、管理队列并拖拽添加种子 |
 | [SteveFans](https://awesome.metrix.bar/zh-Hans/dashboards/stevefans)     | 查看 X 粉丝数变化与 14 天趋势图                   |
 | [黑燕翻译](https://awesome.metrix.bar/zh-Hans/dashboards/hy-translate)   | 翻译划词、截图与输入的文本                        |
-| [免费游戏](https://awesome.metrix.bar/zh-Hans/dashboards/free-games)     | 追踪 Epic、Steam 与 GOG 限免游戏及领取截止时间    |
+| [免费游戏](https://awesome.metrix.bar/zh-Hans/dashboards/free-games)     | 追踪 Epic、Steam、GOG、itch.io 等多平台限免游戏   |
 
 ## 用 AI 助手挑选看板
 
