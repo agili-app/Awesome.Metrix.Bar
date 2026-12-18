@@ -21,29 +21,28 @@ const severitySchema = z.enum(["low", "medium", "high", "critical"]);
 const riskSchema = z.enum(["none", "low", "medium", "high", "critical"]);
 const decisionSchema = z.enum(["approve", "reject"]);
 
-const findingSchema = z.strictObject({
-  category: z.string().trim().min(1).max(80),
+const findingSchema = z.object({
+  category: z.string().trim().min(1),
   severity: severitySchema,
-  evidence: z.string().trim().min(1).max(400),
-  detail: z.string().trim().min(1).max(600),
+  evidence: z.string().trim().min(1),
+  detail: z.string().trim().min(1),
 });
 
-const dashboardVerdictSchema = z.strictObject({
+const dashboardVerdictSchema = z.object({
   id: idSchema,
   sha256: digestSchema,
   decision: decisionSchema,
   risk: riskSchema,
-  summary: z.string().trim().min(1).max(600),
-  findings: z.array(findingSchema).max(20).default([]),
+  summary: z.string().trim().min(1),
+  findings: z.array(findingSchema).default([]),
   notes: z
     .string()
     .trim()
-    .max(400)
     .nullish()
     .transform((value) => (value ? value : undefined)),
 });
 
-const reviewVerdictSchema = z.strictObject({
+const reviewVerdictSchema = z.object({
   dashboards: z.array(dashboardVerdictSchema),
 });
 

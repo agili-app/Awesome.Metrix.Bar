@@ -287,7 +287,7 @@ describe("dashboard security review pipeline", () => {
   });
 
   it("fails closed as review_error on missing artifact, failed Pi run, bad JSON, missing ID, or SHA mismatch", async () => {
-    const { baseSources, nextSources, shaA } = twoDashboardFixture();
+    const { baseSources, nextSources, shaA, shaB } = twoDashboardFixture();
     const outDir = await makeTempDir();
     const bundle: ReviewBundle = await prepareReviewBundle({
       previousSources: baseSources,
@@ -326,6 +326,43 @@ describe("dashboard security review pipeline", () => {
     expect(partial.reviewFailed).toHaveLength(2);
     expect(partial.results[0]!.reason).toContain("does not match candidate");
     expect(partial.results[1]!.reason).toContain("Missing security review verdict");
+
+    const verbose = evaluateReview(bundle, {
+      success: true,
+      response: JSON.stringify({
+        extraTopLevel: true,
+        dashboards: [
+          {
+            id: "komari",
+            sha256: shaA,
+            decision: "approve",
+            risk: "none",
+            summary: "A".repeat(800),
+            notes: "N".repeat(600),
+            extraField: "ignored",
+            findings: [
+              {
+                category: "permission-change",
+                severity: "low",
+                evidence: "E".repeat(500),
+                detail: "D".repeat(800),
+                extraFindingField: 1,
+              },
+            ],
+          },
+          {
+            id: "tokens",
+            sha256: shaB,
+            decision: "approve",
+            risk: "none",
+            summary: "Clean.",
+            findings: [],
+          },
+        ],
+      }),
+    });
+    expect(verbose.approved.map((item) => item.candidate.id)).toEqual(["komari", "tokens"]);
+    expect(verbose.reviewFailed).toHaveLength(0);
 
     const duplicate = evaluateReview(bundle, {
       success: true,
