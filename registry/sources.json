@@ -1400,6 +1400,45 @@
         "version": "0.5.2",
         "sha256": "455a19cffaf8a25d05752db072f642a4860c0ae566a820229298e8d1945098d2"
       }
+    },
+    {
+      "id": "tinykoe",
+      "repository": "miantiao-me/tinykoe.bar",
+      "path": "dist/tinykoe.bar",
+      "author": "miantiao-me",
+      "license": "Apache-2.0",
+      "addedAt": "2026-12-21T13:27:22Z",
+      "previews": [
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/tinykoe.bar/2ec7e503d081fb93400a213364b8c88588dee27f/docs/dictate-en-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/tinykoe.bar/2ec7e503d081fb93400a213364b8c88588dee27f/docs/dictate-en-dark.webp",
+          "alt": "TinyKoe home panel with shortcut strip, active engine, usage summary, and 53-week activity heatmap",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/tinykoe.bar/2ec7e503d081fb93400a213364b8c88588dee27f/docs/dictate-zh-Hans-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/tinykoe.bar/2ec7e503d081fb93400a213364b8c88588dee27f/docs/dictate-zh-Hans-dark.webp",
+              "alt": "TinyKoe 听写主界面，展示快捷键、当前引擎、四列用量指标与近 53 周听写热力图"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/miantiao-me/tinykoe.bar/2ec7e503d081fb93400a213364b8c88588dee27f/docs/provider-en-light.webp",
+          "darkUrl": "https://raw.githubusercontent.com/miantiao-me/tinykoe.bar/2ec7e503d081fb93400a213364b8c88588dee27f/docs/provider-en-dark.webp",
+          "alt": "TinyKoe provider configuration for Gemini, Doubao ASR, and OpenAI",
+          "locales": {
+            "zh-Hans": {
+              "url": "https://raw.githubusercontent.com/miantiao-me/tinykoe.bar/2ec7e503d081fb93400a213364b8c88588dee27f/docs/provider-zh-Hans-light.webp",
+              "darkUrl": "https://raw.githubusercontent.com/miantiao-me/tinykoe.bar/2ec7e503d081fb93400a213364b8c88588dee27f/docs/provider-zh-Hans-dark.webp",
+              "alt": "TinyKoe 语音引擎配置界面，支持 Gemini、豆包 ASR 与 OpenAI"
+            }
+          }
+        }
+      ],
+      "release": {
+        "commit": "2ec7e503d081fb93400a213364b8c88588dee27f",
+        "version": "0.1.1",
+        "sha256": "980c83c182bf6197a55a4f69f30c82f567a6b742c7f5ee945ff653a0dcff4ca0"
+      }
     }
   ]
 }

@@ -87,6 +87,7 @@ Visit [awesome.metrix.bar](https://awesome.metrix.bar/) to search by keyword, fi
 | [Hy Translate](https://awesome.metrix.bar/dashboards/hy-translate)   | Translate selected text, screenshots, and typed text            |
 | [Free Games](https://awesome.metrix.bar/dashboards/free-games)       | Track claimable PC free games across Epic, Steam, GOG, and more |
 | [Voice Jot](https://awesome.metrix.bar/dashboards/dictation)         | Dictate in English and Chinese on device with custom hotwords   |
+| [TinyKoe](https://awesome.metrix.bar/dashboards/tinykoe)             | Press-to-talk dictation via Gemini, Doubao ASR, or OpenAI       |
 
 ## Find dashboards with an AI assistant
 

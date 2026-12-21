@@ -1,0 +1,101 @@
+{
+  "en": {
+    "summary": "Minimal press-to-talk dictation with live captions using your own Gemini, Doubao ASR, or OpenAI key and zero transcript storage.",
+    "overview": "Press a shortcut in any app to speak with live captions in a floating HUD and insert clean text right at your cursor, or record from the menu bar panel. Switch between Gemini, Doubao ASR, and OpenAI with built-in connection testing, improve accuracy with custom hotwords and optional window context, and view anonymous local usage metrics on a 53-week heatmap without ever saving transcripts to disk.",
+    "highlights": [
+      "Supports Hold (200 ms misfire guard), Tap, and Double-tap trigger modes with standalone modifier presets or custom shortcuts plus Esc cancellation.",
+      "Switches between your own Gemini, Doubao ASR (auto-detecting Agent Plan vs. Pay-as-you-go keys), and OpenAI keys with live streaming or upload-on-release modes and a built-in Test action.",
+      "Displays a click-through floating HUD with 15-bar audio levels and live captions, automatic CJK/Latin spacing, optional Return after paste, and lease-bound output muting while recording.",
+      "Never writes transcripts to disk, excludes password fields from window context and screenshots, and keeps only clearable local daily counters with a 53-week activity heatmap."
+    ],
+    "requirements": "Requires Metrix.Bar 0.6.0+, Microphone permission, and your own API key for Gemini, Doubao ASR, or OpenAI; global shortcuts require Metrix.Bar Plus, and direct insertion or window context require optional Privacy permissions."
+  },
+  "zh-Hans": {
+    "summary": "极简按键语音听写，自带 Gemini、豆包 ASR 或 OpenAI 密钥实时出字上屏，永不落盘保存转写原文。",
+    "overview": "在任意应用中通过快捷键唤起底部悬浮字幕实时听写并直接写入光标处，也可在菜单栏面板录音。内置 Gemini、豆包 ASR 与 OpenAI 三引擎切换与连通测试，支持热词词表、可选窗口上下文与中英文自动加空格，本机仅保留可清空的每日计数与近 53 周活跃热力图，绝不保存任何转写原文。",
+    "highlights": [
+      "支持按住说话（200 ms 误触过滤）、单击开关与双击开始三种触发方式，兼容单修饰键预设、自定义组合键及 Esc 随时取消。",
+      "支持自带 Gemini、豆包 ASR（自动识别 Agent Plan 与按量付费密钥）与 OpenAI 密钥，提供实时流式/松开上传模式切换与一键连通测试。",
+      "底部穿透式悬浮 HUD 展示 15 柱实时音量与流式字幕，支持中英文自动加空格、写后自动回车与录音期间自动静音系统输出。",
+      "零转写原文落盘，自动跳过密码框保护窗口上下文与截图，本机仅记录每日字数、时长、连续天数与 53 周热力图并支持随时清空。"
+    ],
+    "requirements": "需要 Metrix.Bar 0.6.0 及以上版本、麦克风权限与自带的 Gemini、豆包 ASR 或 OpenAI API 密钥；全局快捷键需 Metrix.Bar Plus，直接上屏、窗口上下文与静音控制为可选隐私权限。"
+  },
+  "zh-Hant": {
+    "summary": "極簡按鍵語音聽寫，自備 Gemini、豆包 ASR 或 OpenAI 金鑰即時出字上屏，永不寫入轉寫原文。",
+    "overview": "在任意應用中按下快捷鍵即可透過底部懸浮字幕即時聽寫並寫入游標位置，也可於選單列面板錄音。內建 Gemini、豆包 ASR 與 OpenAI 切換及連線測試，支援自訂熱詞、選用視窗上下文與中英文自動加空格，本機僅保存可清除的每日統計與 53 週熱力圖，不保留任何原文紀錄。",
+    "highlights": [
+      "支援按住說話（200 ms 誤觸過濾）、單擊開關與雙擊開始三種模式，支援單修飾鍵預設、自訂快捷鍵及 Esc 取消。",
+      "可自備 Gemini、豆包 ASR（自動辨識 Agent Plan 與按量計費）及 OpenAI 金鑰，支援即時串流／鬆開上傳與內建連線測試。",
+      "底部穿透懸浮 HUD 顯示 15 條即時音量與字幕，並支援中英文自動補空格、寫入後自動送出 Enter 與錄音時暫時靜音系統輸出。",
+      "零原文落盤，嚴格排除密碼欄位讀取與截圖，本機僅保留可隨時清空的每日字數、時長與 53 週活躍熱力圖。"
+    ],
+    "requirements": "需要 Metrix.Bar 0.6.0 以上版本、麥克風權限及自備 Gemini、豆包 ASR 或 OpenAI API 金鑰；全域快捷鍵需 Metrix.Bar Plus，直接輸入、視窗上下文與音訊靜音為選用權限。"
+  },
+  "ja": {
+    "summary": "Gemini・Doubao ASR・OpenAI の独自キーで即時字幕付き音声入力ができ、文字起こしを一切保存しない軽量ダッシュボードです。",
+    "overview": "任意のアプリでショートカットを押すと下部オーバーレイにライブ字幕を表示しながらカーソル位置へ直接入力でき、メニューバーパネルからも録音できます。Gemini・Doubao ASR・OpenAI の切替と接続テスト、カスタム用語や任意のウィンドウ文脈に対応し、本文を保存せず 53 週ヒートマップのみローカル集計します。",
+    "highlights": [
+      "長押し（200ms 誤操作防止）・単押し・ダブルタップの 3 方式に対応し、単独修飾キーや任意ショートカットと Esc キャンセルが使えます。",
+      "手持ちの Gemini、Doubao ASR（Agent Plan／従量課金を自動判別）、OpenAI キーを切替可能で、ライブ配信・リリース後アップロードと接続テストを搭載。",
+      "15 本の音量バー付き透過 HUD、日中英の自動スペース挿入、貼付後 Enter 送信、録音中のシステム出力ミュートに対応します。",
+      "文字起こし本文は一切ディスク保存せず、パスワード欄の文脈・スクリーンショット取得を除外し、削除可能な日次カウントと 53 週ヒートマップのみ保持します。"
+    ],
+    "requirements": "Metrix.Bar 0.6.0 以降、マイク権限、および Gemini・Doubao ASR・OpenAI いずれかの API キーが必要です。グローバルショートカットは Metrix.Bar Plus、直接入力やウィンドウ文脈は任意のプライバシー権限が必要です。"
+  },
+  "ko": {
+    "summary": "본인의 Gemini·Doubao ASR·OpenAI 키로 실시간 자막 음성 입력을 지원하며 받아쓰기 원문을 저장하지 않는 미니멀 대시보드입니다.",
+    "overview": "어느 앱에서나 단축키로 하단 플로팅 HUD의 실시간 자막을 보며 커서 위치에 바로 입력하거나 메뉴 막대 패널에서 녹음할 수 있습니다. Gemini·Doubao ASR·OpenAI 전환 및 연결 테스트, 사용자 핫워드와 선택적 창 컨텍스트를 지원하며, 원문은 저장하지 않고 53주 활동 히트맵만 로컬에 집계합니다.",
+    "highlights": [
+      "길게 누르기(200ms 오작동 방지), 한 번 누르기, 두 번 누르기 방식을 지원하며 단독 보조 키 프리셋·사용자 단축키와 Esc 취소를 제공합니다.",
+      "본인의 Gemini, Doubao ASR(Agent Plan/종량제 키 자동 판별), OpenAI 키를 즉시 전환하고 실시간 스트리밍·업로드 모드와 연결 테스트를 실행할 수 있습니다.",
+      "15칸 오디오 레벨과 실시간 자막을 표시하는 클릭 투과 HUD, 한중일-영문 자동 띄어쓰기, 입력 후 자동 엔터, 녹음 중 시스템 음소거를 지원합니다.",
+      "받아쓰기 텍스트를 디스크에 전혀 저장하지 않고 비밀번호 입력란 접근을 차단하며, 언제든 초기화할 수 있는 일별 통계와 53주 히트맵만 기록합니다."
+    ],
+    "requirements": "Metrix.Bar 0.6.0 이상, 마이크 권한, Gemini·Doubao ASR·OpenAI 중 하나의 API 키가 필요합니다. 전역 단축키는 Metrix.Bar Plus가 필요하며 직접 입력·창 컨텍스트·오디오 제어는 선택 권한입니다."
+  },
+  "fr": {
+    "summary": "Dictée vocale minimaliste avec sous-titres en direct via votre clé Gemini, Doubao ASR ou OpenAI, sans jamais stocker les transcriptions.",
+    "overview": "Appuyez sur un raccourci dans n'importe quelle app pour dicter avec sous-titres en direct dans un HUD flottant et insérer le texte au curseur, ou enregistrez depuis la barre des menus. Basculez entre Gemini, Doubao ASR et OpenAI avec test intégré, ajoutez vos mots-clés et suivez votre activité sur 53 semaines sans jamais enregistrer le texte dicté.",
+    "highlights": [
+      "Modes Maintenir (filtre anti-appui de 200 ms), Appui simple et Double appui avec touches modificatrices dédiées, raccourci personnalisé et annulation via Échap.",
+      "Compatible avec vos clés Gemini, Doubao ASR (détection automatique Agent Plan / paiement à l'usage) et OpenAI, en streaming en direct ou envoi au relâchement, avec test intégré.",
+      "HUD flottant cliquable à travers avec vu-mètre 15 barres et sous-titres en direct, espacement CJK/latin automatique, touche Entrée optionnelle et coupure audio pendant l'enregistrement.",
+      "Aucun stockage sur disque des transcriptions, exclusion stricte des champs mot de passe et compteurs locaux anonymes effaçables avec carte d'activité sur 53 semaines."
+    ],
+    "requirements": "Nécessite Metrix.Bar 0.6.0+, l'accès au microphone et votre propre clé API Gemini, Doubao ASR ou OpenAI ; les raccourcis globaux exigent Metrix.Bar Plus et l'insertion ou le contexte restent optionnels."
+  },
+  "es": {
+    "summary": "Dictado minimalista pulsar-para-hablar con subtítulos en vivo usando tu clave de Gemini, Doubao ASR u OpenAI y sin guardar transcripciones.",
+    "overview": "Pulsa un atajo en cualquier app para hablar con subtítulos en vivo en un HUD flotante e insertar texto limpio en el cursor, o graba desde el panel de la barra de menús. Alterna entre Gemini, Doubao ASR y OpenAI con prueba integrada, usa palabras clave y contexto de ventana opcional, y consulta un mapa de calor de 53 semanas sin guardar texto en disco.",
+    "highlights": [
+      "Admite modos Mantener (filtro de 200 ms contra pulsaciones accidentales), Toque y Doble toque con teclas modificadoras dedicadas o atajo personalizado y cancelación con Esc.",
+      "Alterna entre tus claves de Gemini, Doubao ASR (detección automática de Agent Plan y pago por uso) y OpenAI, con streaming en vivo o subida al soltar y botón de prueba.",
+      "HUD flotante con medidor de 15 barras y subtítulos en vivo, espaciado automático CJK/latín, envío opcional de Intro tras pegar y silenciamiento temporal del audio al grabar.",
+      "Cero almacenamiento de transcripciones en disco, exclusión automática de campos de contraseña y solo contadores diarios borrables con mapa de actividad de 53 semanas."
+    ],
+    "requirements": "Requiere Metrix.Bar 0.6.0+, permiso de micrófono y tu propia clave API de Gemini, Doubao ASR u OpenAI; los atajos globales requieren Metrix.Bar Plus y la inserción directa o el contexto son permisos opcionales."
+  },
+  "de": {
+    "summary": "Minimalistisches Push-to-Talk-Diktat mit Live-Untertiteln über deinen eigenen Gemini-, Doubao-ASR- oder OpenAI-Key ohne Transkriptspeicherung.",
+    "overview": "Starte per Kurzbefehl in jeder App ein Diktat mit Live-Untertiteln im schwebenden HUD und füge sauberen Text direkt am Cursor ein, oder nimm im Menüleisten-Panel auf. Wechsle mit integriertem Verbindungstest zwischen Gemini, Doubao ASR und OpenAI, nutze eigene Fachbegriffe und sieh anonyme Nutzungszahlen auf einer 53-Wochen-Heatmap ganz ohne Textspeicherung.",
+    "highlights": [
+      "Unterstützt Halten (200-ms-Fehlauslösungsschutz), Tippen und Doppeltippen mit einzelnen Sondertasten oder eigenem Kurzbefehl sowie Abbruch per Esc.",
+      "Wechselt zwischen eigenen Gemini-, Doubao-ASR- (automatische Agent-Plan-/Pay-as-you-go-Erkennung) und OpenAI-Keys mit Live-Streaming, Upload beim Loslassen und Testfunktion.",
+      "Durchklickbares schwebendes HUD mit 15-Balken-Pegelanzeige und Live-Untertiteln, automatischer CJK-/Latein-Abstandskorrektur, optionaler Enter-Taste und Stummschaltung während der Aufnahme.",
+      "Speichert niemals Transkripte auf der Festplatte, schließt Passwortfelder vom Fensterkontext aus und führt nur löschbare Tageszähler samt 53-Wochen-Heatmap."
+    ],
+    "requirements": "Erfordert Metrix.Bar 0.6.0+, Mikrofonfreigabe und einen eigenen API-Key für Gemini, Doubao ASR oder OpenAI; globale Kurzbefehle erfordern Metrix.Bar Plus, Direkteingabe und Fensterkontext sind optionale Freigaben."
+  },
+  "pt": {
+    "summary": "Ditado minimalista apertar-para-falar com legendas ao vivo usando sua chave Gemini, Doubao ASR ou OpenAI e zero armazenamento de transcrições.",
+    "overview": "Pressione um atalho em qualquer app para falar com legendas ao vivo em um HUD flutuante e inserir texto limpo no cursor, ou grave pelo painel da barra de menus. Alterne entre Gemini, Doubao ASR e OpenAI com teste integrado, melhore a precisão com palavras-chave e contexto opcional e acompanhe métricas locais em um mapa de calor de 53 semanas sem salvar transcrições.",
+    "highlights": [
+      "Suporta modos Segurar (proteção de 200 ms contra toques acidentais), Toque e Toque duplo com teclas modificadoras dedicadas ou atalho personalizado e cancelamento com Esc.",
+      "Alterna entre suas chaves Gemini, Doubao ASR (detecção automática de Agent Plan e pago por uso) e OpenAI, com streaming ao vivo ou envio ao soltar e teste de conexão.",
+      "HUD flutuante com medidor de 15 barras e legendas ao vivo, espaçamento automático CJK/latim, Enter opcional após colar e silenciamento temporário do áudio durante a gravação.",
+      "Zero gravação de transcrições em disco, bloqueio automático em campos de senha e apenas contadores diários anônimos limpáveis com mapa de atividade de 53 semanas."
+    ],
+    "requirements": "Requer Metrix.Bar 0.6.0+, permissão de microfone e sua própria chave de API Gemini, Doubao ASR ou OpenAI; atalhos globais exigem Metrix.Bar Plus e inserção direta ou contexto de janela são permissões opcionais."
+  }
+}
