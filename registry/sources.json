@@ -249,9 +249,9 @@
         }
       ],
       "release": {
-        "commit": "816b0c17c3c0f0f43d3a783e4c8b7af500a8ab4d",
-        "version": "2.4.0",
-        "sha256": "0a962af3601583d7b17479e2cb01940414c5e92b2e029d9b3dd7c8304bb5e5be"
+        "commit": "4c5a5cdfa37fcdcde84de5a9ab7dca3ce317cc24",
+        "version": "2.4.1",
+        "sha256": "ded0d46d5b36ffec43fe63aa40e8a3f55ae55d247a492faaa3ee0280eb1e1e9e"
       }
     },
     {
