@@ -95,7 +95,7 @@
       "author": "0tt0",
       "license": "Apache-2.0",
       "addedAt": "2026-11-09T13:50:41Z",
-      "updatedAt": "2026-12-15T03:39:30Z",
+      "updatedAt": "2026-12-28T10:43:29.911Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/0tt0/codex-resets-bar/ffffbab8f6e493a7b642ae7d608f7f9d4113b833/screenshot-en.webp",
@@ -109,9 +109,9 @@
         }
       ],
       "release": {
-        "commit": "63c54251bc81cff6dcce96bcdf41b125d3769b7e",
-        "version": "0.5.1",
-        "sha256": "47c1fa7cfe7af3bf8ef2cb7ddafe291e8872804cbb49d7c9ef19828d33acd039"
+        "commit": "bcecf9208d58941b575b5afc0d9f92c7fe4ae63e",
+        "version": "0.5.2",
+        "sha256": "db3d21b9b1dff0eeab01b2f3478b7b40534afd5cb415967f0b3a3c68aae5e494"
       }
     },
     {
@@ -308,7 +308,7 @@
       "author": "0tt0",
       "license": "Apache-2.0",
       "addedAt": "2026-11-25T15:21:32Z",
-      "updatedAt": "2026-12-15T03:39:30Z",
+      "updatedAt": "2026-12-28T10:43:29.911Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/0tt0/agyresets-bar/437404ca3303a06ae8e4705c52614a6090348b49/screenshot-en.webp",
@@ -322,9 +322,9 @@
         }
       ],
       "release": {
-        "commit": "a88857c6f9b26ce5a84bf7979926d04d54502689",
-        "version": "0.4.1",
-        "sha256": "78df6ffed385426731b924f5e1dce837b8df8dc3c78132bcc0a1ea638fa38544"
+        "commit": "ca15aaf521f5c5e834a264953806f709dfdf3a57",
+        "version": "0.4.2",
+        "sha256": "bb9153c820d57bb2c178faaea78fbe3ca5deda9c44c1d2a2fbf0734f51bb4df3"
       }
     },
     {
