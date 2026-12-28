@@ -53,19 +53,19 @@ export function createPageVerifier(
     assert.equal(response.headers.get("Cache-Control"), PAGE_CACHE);
     const html = await response.text();
     const page = parsePage(html, head, siteURL(manifest, path), development);
-    const links = page('link[rel="stylesheet"]');
+    const links = page.querySelectorAll('link[rel="stylesheet"]');
     if (!development) assert(links.length, `${path}: missing stylesheet`);
     const checks: Promise<void>[] = [];
-    for (const link of links.toArray()) {
-      const href = page(link).attr("href");
+    for (const link of links) {
+      const href = link.getAttribute("href");
       assert(href, `${path}: missing stylesheet URL`);
       checks.push(verifyAsset(href, url, "stylesheet"));
     }
-    const entries = page('script[type="module"][src]').filter((_, node) =>
-      isClientEntryScript(page(node).attr("src") ?? "", development),
+    const entries = Array.from(page.querySelectorAll('script[type="module"][src]')).filter((node) =>
+      isClientEntryScript(node.getAttribute("src") ?? "", development),
     );
     assert.equal(entries.length, 1, `${path}: expected one client entry`);
-    const src = entries.attr("src")!;
+    const src = entries[0]!.getAttribute("src")!;
     if (development) {
       checks.push(verifyAsset(src, url, "script"));
     } else {

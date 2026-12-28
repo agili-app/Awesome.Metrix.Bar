@@ -1,5 +1,5 @@
 import { createElement } from "react";
-import { load } from "cheerio";
+import { JSDOM } from "jsdom";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vite-plus/test";
 import generated from "../.generated/manifest.json";
@@ -29,11 +29,11 @@ describe("catalog and dashboard pages", () => {
       expect(body).toContain(`href="${installLink(dashboard.id, manifest.registryURL)}"`);
     }
     expect(body).toContain(`href="${registryLink(manifest.registryURL)}"`);
-    const page = load(body);
-    expect(page('footer a[href="/rss.xml"]').text()).toBe("RSS");
-    const headerLinks = page("header nav > ul > li > a")
-      .toArray()
-      .map((element) => page(element).attr("href"));
+    const page = JSDOM.fragment(body);
+    expect(page.querySelector('footer a[href="/rss.xml"]')?.textContent).toBe("RSS");
+    const headerLinks = Array.from(page.querySelectorAll("header nav > ul > li > a")).map(
+      (element) => element.getAttribute("href"),
+    );
     expect(headerLinks).toEqual([
       "/#dashboards",
       "https://metrix.bar/",
@@ -41,33 +41,49 @@ describe("catalog and dashboard pages", () => {
       "https://agili.app/discord/metrix-bar",
       "https://agili.app/telegram",
     ]);
-    expect(page("header [data-command-search]").attr("aria-label")).toBe("Search");
-    expect(page('header [data-language-picker] [data-slot="menu-trigger"] svg')).toHaveLength(1);
-    expect(page('header [data-language-picker] [data-slot="menu-trigger"]').text().trim()).toBe("");
-    const input = page('input[name="registry-url"]');
-    expect(input).toHaveLength(1);
-    expect(input.attr("id")).toBeTruthy();
-    expect(input.attr("readonly")).toBeDefined();
-    expect(input.attr("value")).toBe(manifest.registryURL);
-    expect(page(`label[for="${input.attr("id")}"]`).text()).toContain("Settings → Registries");
-    expect(page(`[data-copy-value="${manifest.registryURL}"]`)).toHaveLength(1);
-    const addRegistry = page("a[data-slot=button]").filter(
-      (_, element) => page(element).text() === "Add registry",
+    expect(page.querySelector("header [data-command-search]")?.getAttribute("aria-label")).toBe(
+      "Search",
     );
-    expect(addRegistry.attr("href")).toBe(registryLink(manifest.registryURL));
-    expect(addRegistry.attr("role")).toBeUndefined();
-    const controls = page("[data-catalog-controls]");
-    expect(controls).toHaveLength(1);
-    expect(controls.find('input[type="search"]')).toHaveLength(1);
-    expect(controls.find('[data-slot="toggle-group"]').attr("aria-label")).toBe("Category");
-    expect(controls.find('[data-slot="toggle"][data-pressed]').text()).toContain("All");
-    expect(controls.find('[data-slot="select-trigger"]').text()).toContain(
+    expect(
+      page.querySelectorAll('header [data-language-picker] [data-slot="menu-trigger"] svg'),
+    ).toHaveLength(1);
+    expect(
+      page
+        .querySelector('header [data-language-picker] [data-slot="menu-trigger"]')
+        ?.textContent.trim(),
+    ).toBe("");
+    const inputNodes = page.querySelectorAll('input[name="registry-url"]');
+    expect(inputNodes).toHaveLength(1);
+    const input = inputNodes[0]!;
+    expect(input.getAttribute("id")).toBeTruthy();
+    expect(input.hasAttribute("readonly")).toBe(true);
+    expect(input.getAttribute("value")).toBe(manifest.registryURL);
+    expect(page.querySelector(`label[for="${input.getAttribute("id")}"]`)?.textContent).toContain(
+      "Settings → Registries",
+    );
+    expect(page.querySelectorAll(`[data-copy-value="${manifest.registryURL}"]`)).toHaveLength(1);
+    const addRegistry = Array.from(page.querySelectorAll("a[data-slot=button]")).find(
+      (element) => element.textContent === "Add registry",
+    )!;
+    expect(addRegistry.getAttribute("href")).toBe(registryLink(manifest.registryURL));
+    expect(addRegistry.getAttribute("role")).toBeNull();
+    const controlsNodes = page.querySelectorAll("[data-catalog-controls]");
+    expect(controlsNodes).toHaveLength(1);
+    const controls = controlsNodes[0]!;
+    expect(controls.querySelectorAll('input[type="search"]')).toHaveLength(1);
+    expect(controls.querySelector('[data-slot="toggle-group"]')?.getAttribute("aria-label")).toBe(
+      "Category",
+    );
+    expect(controls.querySelector('[data-slot="toggle"][data-pressed]')?.textContent).toContain(
+      "All",
+    );
+    expect(controls.querySelector('[data-slot="select-trigger"]')?.textContent).toContain(
       "Default (weighted stars)",
     );
-    const firstCard = page(".dashboard-card").first();
-    expect(firstCard.attr("data-dashboard-id")).toBeTruthy();
-    expect(firstCard.attr("data-category")).toBeTruthy();
-    expect(firstCard.attr("data-default-order")).toBe("0");
+    const firstCard = page.querySelector(".dashboard-card")!;
+    expect(firstCard.getAttribute("data-dashboard-id")).toBeTruthy();
+    expect(firstCard.getAttribute("data-category")).toBeTruthy();
+    expect(firstCard.getAttribute("data-default-order")).toBe("0");
   });
 
   it.each([1234, 0, null, Number.MAX_SAFE_INTEGER])(
@@ -77,18 +93,18 @@ describe("catalog and dashboard pages", () => {
       const dashboard = custom.registry.dashboards.find(({ id }) => id === "magpie")!;
       const repository = "thedavidweng/metrix-bar";
       custom.projectStars[repository] = stars;
-      const page = load(renderCard(dashboard, custom));
-      const badge = page(".project-stars");
+      const page = JSDOM.fragment(renderCard(dashboard, custom));
+      const badge = page.querySelector(".project-stars")!;
       const value = stars?.toLocaleString("en-US") ?? "—";
-      expect(badge.attr("href")).toBe(`https://github.com/${repository}`);
-      expect(badge.attr("aria-label")).toBe(
+      expect(badge.getAttribute("href")).toBe(`https://github.com/${repository}`);
+      expect(badge.getAttribute("aria-label")).toBe(
         stars === null
           ? `${repository}: GitHub stars unavailable`
           : `${repository}: ${value} GitHub stars`,
       );
-      expect(badge.find("svg[aria-hidden=true]")).toHaveLength(1);
-      expect(badge.find("text").text()).toBe(value);
-      expect(badge.find("img")).toHaveLength(0);
+      expect(badge.querySelectorAll("svg[aria-hidden=true]")).toHaveLength(1);
+      expect(badge.querySelector("text")?.textContent).toBe(value);
+      expect(badge.querySelectorAll("img")).toHaveLength(0);
     },
   );
 
@@ -136,19 +152,19 @@ describe("catalog and dashboard pages", () => {
   it("preserves install and direct-download actions on every detail page", () => {
     for (const dashboard of manifest.registry.dashboards) {
       const body = renderDetail(dashboard, manifest);
-      const page = load(body);
-      expect(page("h1").text()).toBe(dashboard.name);
-      const download = page("a[download]");
-      expect(download.attr("href")).toBe(`/dashboards/${dashboard.file}`);
-      expect(download.text()).toBe("Download .bar");
-      expect(download.attr("role")).toBeUndefined();
-      expect(page("a[data-slot=button]")).toHaveLength(2);
+      const page = JSDOM.fragment(body);
+      expect(page.querySelector("h1")?.textContent).toBe(dashboard.name);
+      const download = page.querySelector("a[download]")!;
+      expect(download.getAttribute("href")).toBe(`/dashboards/${dashboard.file}`);
+      expect(download.textContent).toBe("Download .bar");
+      expect(download.getAttribute("role")).toBeNull();
+      expect(page.querySelectorAll("a[data-slot=button]")).toHaveLength(2);
       const link = new URL(installLink(dashboard.id, manifest.registryURL));
       expect(link.hostname).toBe("install");
       expect(link.pathname).toBe(`/${dashboard.id}`);
       expect(link.searchParams.get("registry_url")).toBe(manifest.registryURL);
-      expect(page("a[data-slot=button]").first().attr("href")).toBe(link.href);
-      expect(page("a[data-slot=button]").first().attr("role")).toBeUndefined();
+      expect(page.querySelector("a[data-slot=button]")?.getAttribute("href")).toBe(link.href);
+      expect(page.querySelector("a[data-slot=button]")?.getAttribute("role")).toBeNull();
       expect(body).not.toContain("<script");
     }
   });
@@ -181,8 +197,9 @@ describe("catalog and dashboard pages", () => {
     const plain = renderDetail(minimal, manifest);
     expect(plain).not.toContain("<img");
     expect(plain).not.toContain("undefined");
-    expect(load(plain)("#overview")).toHaveLength(0);
-    expect(load(plain)("#setup")).toHaveLength(0);
+    const page = JSDOM.fragment(plain);
+    expect(page.querySelectorAll("#overview")).toHaveLength(0);
+    expect(page.querySelectorAll("#setup")).toHaveLength(0);
     expect(plain).toContain(minimal.sha256);
   });
 
@@ -192,7 +209,9 @@ describe("catalog and dashboard pages", () => {
     expect(renderCard(dashboard, custom)).toContain('src="/avatars/baranwang.webp"');
     for (const icon of ["chart.bar.xaxis", "https://unmapped.example/icon.svg"]) {
       dashboard.icon = icon;
-      expect(load(renderCard(dashboard, custom))(".dashboard-icon")).toHaveLength(0);
+      expect(
+        JSDOM.fragment(renderCard(dashboard, custom)).querySelectorAll(".dashboard-icon"),
+      ).toHaveLength(0);
     }
     dashboard.icon = "https://awesome.metrix.bar/dashboards/icons/pinned";
     custom.assets["/dashboards/icons/pinned"] = {
@@ -201,48 +220,49 @@ describe("catalog and dashboard pages", () => {
       contentType: "image/svg+xml",
     };
     delete custom.dashboardPreviews[dashboard.id];
-    const card = load(renderCard(dashboard, custom));
-    const cover = card('img[src="/dashboards/icons/pinned"]');
-    expect(cover).toHaveLength(1);
-    expect(cover.closest("a").attr("href")).toBe(dashboardPath(dashboard.id));
-    expect(card("[data-preview-trigger]")).toHaveLength(0);
+    const card = JSDOM.fragment(renderCard(dashboard, custom));
+    const coverNodes = card.querySelectorAll('img[src="/dashboards/icons/pinned"]');
+    expect(coverNodes).toHaveLength(1);
+    const cover = coverNodes[0]!;
+    expect(cover.closest("a")?.getAttribute("href")).toBe(dashboardPath(dashboard.id));
+    expect(card.querySelectorAll("[data-preview-trigger]")).toHaveLength(0);
   });
 
   it("renders theme-aware and localized previews on detail pages and first preview cover on catalog cards", () => {
     const beszel = manifest.registry.dashboards.find(({ id }) => id === "beszel")!;
-    const card = load(renderCard(beszel, manifest));
-    expect(card(".dashboard-preview-cover img")).toHaveLength(1);
-    expect(card(".dashboard-preview-cover img").attr("src")).toBe(
+    const card = JSDOM.fragment(renderCard(beszel, manifest));
+    expect(card.querySelectorAll(".dashboard-preview-cover img")).toHaveLength(1);
+    expect(card.querySelector(".dashboard-preview-cover img")?.getAttribute("src")).toBe(
       manifest.dashboardPreviews.beszel![0]!.path,
     );
     expect(
-      card('.dashboard-preview-cover source[media="(prefers-color-scheme: dark)"]').attr("srcset"),
+      card
+        .querySelector('.dashboard-preview-cover source[media="(prefers-color-scheme: dark)"]')
+        ?.getAttribute("srcset"),
     ).toBe(manifest.dashboardPreviews.beszel![0]!.dark!.path);
 
-    const detail = load(renderDetail(beszel, manifest));
-    expect(detail(".dashboard-previews img")).toHaveLength(4);
+    const detail = JSDOM.fragment(renderDetail(beszel, manifest));
+    expect(detail.querySelectorAll(".dashboard-previews img")).toHaveLength(4);
     expect(
-      detail(".dashboard-previews a")
-        .toArray()
-        .map((node) => detail(node).attr("href")),
+      Array.from(detail.querySelectorAll(".dashboard-previews a")).map((node) =>
+        node.getAttribute("href"),
+      ),
     ).toEqual(manifest.dashboardPreviews.beszel!.map(({ path }) => path));
     expect(
-      detail(".dashboard-previews figure")
-        .toArray()
-        .map((node) =>
-          detail(node).find('source[media="(prefers-color-scheme: dark)"]').attr("srcset"),
-        ),
+      Array.from(detail.querySelectorAll(".dashboard-previews figure")).map((node) =>
+        node.querySelector('source[media="(prefers-color-scheme: dark)"]')?.getAttribute("srcset"),
+      ),
     ).toEqual(manifest.dashboardPreviews.beszel!.map((preview) => preview.dark?.path));
 
-    const zhDetail = load(
+    const zhDetail = JSDOM.fragment(
       renderToStaticMarkup(
         createElement(DashboardDetail, { dashboard: beszel, manifest, locale: "zh-Hans" }),
       ),
     );
     expect(
-      zhDetail(".dashboard-previews img")
-        .toArray()
-        .map((node) => zhDetail(node).attr("src")),
+      Array.from(zhDetail.querySelectorAll(".dashboard-previews img")).map((node) =>
+        node.getAttribute("src"),
+      ),
     ).toEqual([
       manifest.dashboardPreviews.beszel![0]!.locales!["zh-Hans"]!.path,
       manifest.dashboardPreviews.beszel![1]!.locales!["zh-Hans"]!.path,
@@ -250,11 +270,9 @@ describe("catalog and dashboard pages", () => {
       manifest.dashboardPreviews.beszel![3]!.path,
     ]);
     expect(
-      zhDetail(".dashboard-previews figure")
-        .toArray()
-        .map((node) =>
-          zhDetail(node).find('source[media="(prefers-color-scheme: dark)"]').attr("srcset"),
-        ),
+      Array.from(zhDetail.querySelectorAll(".dashboard-previews figure")).map((node) =>
+        node.querySelector('source[media="(prefers-color-scheme: dark)"]')?.getAttribute("srcset"),
+      ),
     ).toEqual([
       manifest.dashboardPreviews.beszel![0]!.locales!["zh-Hans"]!.dark!.path,
       undefined,
@@ -263,7 +281,15 @@ describe("catalog and dashboard pages", () => {
     ]);
 
     const withoutPreviews = manifest.registry.dashboards.find(({ id }) => id === "komari")!;
-    expect(load(renderCard(withoutPreviews, manifest))(".dashboard-preview-cover")).toHaveLength(0);
-    expect(load(renderDetail(withoutPreviews, manifest))(".dashboard-previews")).toHaveLength(0);
+    expect(
+      JSDOM.fragment(renderCard(withoutPreviews, manifest)).querySelectorAll(
+        ".dashboard-preview-cover",
+      ),
+    ).toHaveLength(0);
+    expect(
+      JSDOM.fragment(renderDetail(withoutPreviews, manifest)).querySelectorAll(
+        ".dashboard-previews",
+      ),
+    ).toHaveLength(0);
   });
 });

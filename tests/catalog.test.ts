@@ -1,6 +1,6 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { load } from "cheerio";
+import { JSDOM } from "jsdom";
 import { describe, expect, it } from "vite-plus/test";
 import generated from "../.generated/manifest.json";
 import { catalogCategories, sortedDashboards } from "../src/catalog.ts";
@@ -63,11 +63,11 @@ describe("catalog ranking", () => {
 
   it("uses the same order for static cards and JSON-LD positions", () => {
     const manifest = catalog();
-    const page = load(renderToStaticMarkup(createElement(Home, { manifest })));
+    const page = JSDOM.fragment(renderToStaticMarkup(createElement(Home, { manifest })));
     expect(
-      page(".dashboard-card h3 a")
-        .toArray()
-        .map((node) => page(node).attr("href")),
+      Array.from(page.querySelectorAll(".dashboard-card h3 a")).map((node) =>
+        node.getAttribute("href"),
+      ),
     ).toEqual(expected.map((id) => `/dashboards/${id}`));
     const data = JSON.parse(homeHead(manifest).script![0]!.innerHTML!);
     expect(data["@graph"][1].mainEntity.itemListElement).toEqual(
@@ -78,7 +78,7 @@ describe("catalog ranking", () => {
         url: `https://awesome.metrix.bar/dashboards/${id}`,
       })),
     );
-    expect(page("script")).toHaveLength(0);
+    expect(page.querySelectorAll("script")).toHaveLength(0);
   });
 
   it("groups categories by count descending, alphabet, and places other last", () => {

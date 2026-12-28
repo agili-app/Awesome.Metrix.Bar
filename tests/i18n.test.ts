@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { load } from "cheerio";
+import { JSDOM } from "jsdom";
 import { describe, expect, it } from "vite-plus/test";
 import manifest from "../.generated/manifest.json";
 import { dashboardDescription } from "../src/catalog.ts";
@@ -74,69 +74,82 @@ describe("localized pages", () => {
       [1, one],
       [2, other],
     ] as const) {
-      const page = load(
+      const page = JSDOM.fragment(
         renderToStaticMarkup(
           createElement(ProjectStars, { repository: "owner/project", stars, locale }),
         ),
       );
-      expect(page("a").attr("aria-label")).toContain(`${stars} ${text}`);
-      expect(page("svg text").text()).toBe(stars.toLocaleString(locale));
+      expect(page.querySelector("a")?.getAttribute("aria-label")).toContain(`${stars} ${text}`);
+      expect(page.querySelector("svg text")?.textContent).toBe(stars.toLocaleString(locale));
     }
   });
 
   it.each(locales)(
     "renders complete %s pages with native language navigation and unchanged upstream content",
     (locale) => {
-      const home = load(renderToStaticMarkup(createElement(Home, { manifest, locale })));
-      expect(home("h1").text()).toBe(expectedHeadings[locale]);
+      const home = JSDOM.fragment(renderToStaticMarkup(createElement(Home, { manifest, locale })));
+      expect(home.querySelector("h1")?.textContent).toBe(expectedHeadings[locale]);
       const dashboard = manifest.registry.dashboards.find(({ id }) => id === "komari")!;
       const editorial = dashboardDescription(dashboard, manifest, locale)!;
-      const page = load(
+      const page = JSDOM.fragment(
         renderToStaticMarkup(createElement(DashboardDetail, { dashboard, manifest, locale })),
       );
-      expect(page("main h1").text()).toBe(dashboard.name);
+      expect(page.querySelector("main h1")?.textContent).toBe(dashboard.name);
       const downloadPath = locale.startsWith("zh-") ? "/zh/download" : "/download";
-      expect(page(`article a[href="https://metrix.bar${downloadPath}"]`).text()).toContain(
-        m.download_app({}, { locale }),
+      expect(
+        page.querySelector(`article a[href="https://metrix.bar${downloadPath}"]`)?.textContent,
+      ).toContain(m.download_app({}, { locale }));
+      expect(page.querySelector("aside time")?.getAttribute("datetime")).toBe(
+        manifest.dashboardUpdatedAt.komari,
       );
-      expect(page("aside time").attr("datetime")).toBe(manifest.dashboardUpdatedAt.komari);
-      expect(page("main").text()).toContain(editorial.summary);
-      expect(page("main").text()).toContain(editorial.overview);
+      expect(page.querySelector("main")?.textContent).toContain(editorial.summary);
+      expect(page.querySelector("main")?.textContent).toContain(editorial.overview);
       for (const highlight of editorial.highlights) {
-        expect(page("main").text()).toContain(highlight);
+        expect(page.querySelector("main")?.textContent).toContain(highlight);
       }
-      expect(page("main").text()).toContain(editorial.requirements);
-      expect(page("#overview").text()).toBe(m.overview_heading({}, { locale }));
-      expect(page("main").text()).toContain(dashboard.docs);
-      expect(page("a[download]").attr("href")).toBe(
+      expect(page.querySelector("main")?.textContent).toContain(editorial.requirements);
+      expect(page.querySelector("#overview")?.textContent).toBe(m.overview_heading({}, { locale }));
+      expect(page.querySelector("main")?.textContent).toContain(dashboard.docs);
+      expect(page.querySelector("a[download]")?.getAttribute("href")).toBe(
         new URL(dashboard.file, manifest.registryURL).pathname,
       );
-      expect(page("script")).toHaveLength(0);
-      const languages = page("header a[hreflang]");
+      expect(page.querySelectorAll("script")).toHaveLength(0);
+      const languages = Array.from(page.querySelectorAll("header a[hreflang]"));
       expect(languages).toHaveLength(locales.length);
-      expect(languages.filter("[aria-current=page]").attr("lang")).toBe(locale);
+      expect(
+        languages
+          .find((node) => node.getAttribute("aria-current") === "page")!
+          .getAttribute("lang"),
+      ).toBe(locale);
       for (const language of locales) {
-        const link = languages.filter(`[hreflang="${language}"]`);
-        expect(link.attr("href")).toBe(dashboardPath(dashboard.id, language));
-        expect(link.attr("lang")).toBe(language);
-        expect(link.text()).toBe(languageNames[language]);
+        const link = languages.find((node) => node.getAttribute("hreflang") === language)!;
+        expect(link.getAttribute("href")).toBe(dashboardPath(dashboard.id, language));
+        expect(link.getAttribute("lang")).toBe(language);
+        expect(link.textContent).toBe(languageNames[language]);
       }
-      const trigger = page('[data-language-picker] [data-slot="menu-trigger"]');
-      expect(trigger).toHaveLength(1);
-      expect(trigger.find("svg")).toHaveLength(1);
-      expect(trigger.attr("aria-label")).toContain(languageNames[locale]);
-      expect(trigger.attr("title")).toBe(trigger.attr("aria-label"));
-      expect(page("header [data-command-search]").attr("aria-label")).toBe(
+      const triggerNodes = page.querySelectorAll(
+        '[data-language-picker] [data-slot="menu-trigger"]',
+      );
+      expect(triggerNodes).toHaveLength(1);
+      const trigger = triggerNodes[0]!;
+      expect(trigger.querySelectorAll("svg")).toHaveLength(1);
+      expect(trigger.getAttribute("aria-label")).toContain(languageNames[locale]);
+      expect(trigger.getAttribute("title")).toBe(trigger.getAttribute("aria-label"));
+      expect(page.querySelector("header [data-command-search]")?.getAttribute("aria-label")).toBe(
         m.search_label({}, { locale }),
       );
-      expect(page('header a[href="https://agili.app/discord/metrix-bar"]').attr("aria-label")).toBe(
-        m.site_discord_label({}, { locale }),
-      );
-      expect(page('header a[href="https://agili.app/telegram"]').attr("aria-label")).toBe(
-        m.site_telegram_label({}, { locale }),
-      );
-      const input = home('input[name="registry-url"]');
-      expect(home(`label[for="${input.attr("id")}"]`).text()).toBe(
+      expect(
+        page
+          .querySelector('header a[href="https://agili.app/discord/metrix-bar"]')
+          ?.getAttribute("aria-label"),
+      ).toBe(m.site_discord_label({}, { locale }));
+      expect(
+        page
+          .querySelector('header a[href="https://agili.app/telegram"]')
+          ?.getAttribute("aria-label"),
+      ).toBe(m.site_telegram_label({}, { locale }));
+      const input = home.querySelector('input[name="registry-url"]')!;
+      expect(home.querySelector(`label[for="${input.getAttribute("id")}"]`)?.textContent).toBe(
         m.registry_url_label({}, { locale }),
       );
     },
@@ -187,8 +200,8 @@ describe("localized pages", () => {
 
   it("keeps interleaved render calls independent of the previous page language", () => {
     for (const locale of ["ja", "fr", "zh-Hans", "en", "zh-Hant", "ja"] as const) {
-      const page = load(renderToStaticMarkup(createElement(Home, { manifest, locale })));
-      expect(page("h1").text()).toBe(expectedHeadings[locale]);
+      const page = JSDOM.fragment(renderToStaticMarkup(createElement(Home, { manifest, locale })));
+      expect(page.querySelector("h1")?.textContent).toBe(expectedHeadings[locale]);
     }
   });
 });

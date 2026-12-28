@@ -384,14 +384,15 @@ describe("catalog controls", () => {
         "Stars: Low to high",
       ]);
 
-      const result = await act(async () =>
-        agent.act({
-          steps: [
-            { ref: "Category", action: "setValue", args: [["ai"]] },
-            { ref: "Sort", action: "setValue", args: ["Stars: Low to high"] },
-          ],
-        }),
-      );
+      // The agent checks each change before starting the next step. React act batches both.
+      vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", false);
+      const result = await agent.act({
+        steps: [
+          { ref: "Category", action: "setValue", args: [["ai"]] },
+          { ref: "Sort", action: "setValue", args: ["Stars: Low to high"] },
+        ],
+      });
+      vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
       expect(result.ok, result.error?.message).toBe(true);
       expect(visibleCardIds()).toEqual(["delta", "alpha", "beta", "zeta"]);
       expect(window.location.search).toBe("?category=ai&sort=stars-asc");

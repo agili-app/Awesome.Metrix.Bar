@@ -246,7 +246,7 @@ describe("pure static Worker build output", () => {
     const workdir = await mkdtemp(join(tmpdir(), "metrix-static-cf-"));
     try {
       const clientDir = join(workdir, "dist/client");
-      const workerDir = join(workdir, ".cloudflare/output/v0/workers/default");
+      const workerDir = join(workdir, ".cloudflare/output/v1/workers/default");
       const assetsDir = join(workerDir, "assets");
       const bundleDir = join(workerDir, "bundle");
       await mkdir(clientDir, { recursive: true });
@@ -255,12 +255,18 @@ describe("pure static Worker build output", () => {
       await writeFile(join(bundleDir, "index.js"), "export default {}");
       await writeFile(join(assetsDir, "404.html"), "<html><head><title>404</title></head></html>");
 
-      await finalizeStaticCloudflareOutput(workdir, sampleManifest, {
+      const settings = {
         name: "awesome-metrix-bar",
         compatibilityDate: "2026-11-04",
         workersDev: false,
         previewUrls: false,
-      });
+      };
+      await expect(
+        finalizeStaticCloudflareOutput(workdir, sampleManifest, settings),
+      ).rejects.toThrow("Missing dashboard index");
+      await mkdir(join(assetsDir, "dashboards"));
+      await writeFile(join(assetsDir, "dashboards/index.json"), "{}");
+      await finalizeStaticCloudflareOutput(workdir, sampleManifest, settings);
 
       expect(existsSync(bundleDir)).toBe(false);
       expect(existsSync(join(clientDir, "_headers"))).toBe(true);

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { load } from "cheerio";
+import { parser } from "./html.ts";
 import { parseRssFeed } from "feedsmith";
 import { avatarPath } from "../src/authors.ts";
 import { dashboardPath, locales, localePath } from "../src/i18n.ts";
@@ -56,29 +56,31 @@ export async function verifyPages(
   const sitemap = await get(new URL("/sitemap.xml", origin));
   assert.equal(sitemap.status, 200, "Sitemap failed");
   assert.match(sitemap.headers.get("Content-Type") ?? "", /^application\/xml/);
-  const xml = load(await sitemap.text(), { xml: true });
-  assert.equal(xml("urlset").attr("xmlns:xhtml"), "http://www.w3.org/1999/xhtml");
+  const xml = parser.parseFromString(await sitemap.text(), "application/xml");
+  assert.equal(
+    xml.querySelector("urlset")?.getAttribute("xmlns:xhtml"),
+    "http://www.w3.org/1999/xhtml",
+  );
   const paths = ["/", ...manifest.registry.dashboards.map(({ id }) => dashboardPath(id))];
   const pages = locales.flatMap((locale) =>
     paths.map((path) => ({ path, url: siteURL(manifest, localePath(path, locale)) })),
   );
-  const locations = xml("loc")
-    .toArray()
-    .map((node) => xml(node).text());
+  const locations = Array.from(xml.querySelectorAll("loc"), (node) => node.textContent);
   assert.deepEqual(
     locations,
     pages.map(({ url }) => url),
     "Sitemap must contain exactly the public pages",
   );
-  for (const [index, node] of xml("url").toArray().entries()) {
+  for (const [index, node] of xml.querySelectorAll("url").entries()) {
     const { path, url } = pages[index]!;
-    const alternates = xml(node)
-      .children("xhtml\\:link")
-      .toArray()
+    const alternates = Array.from(node.children)
+      .filter(
+        (link) => link.namespaceURI === "http://www.w3.org/1999/xhtml" && link.localName === "link",
+      )
       .map((link) => ({
-        rel: xml(link).attr("rel"),
-        hreflang: xml(link).attr("hreflang"),
-        href: xml(link).attr("href"),
+        rel: link.getAttribute("rel"),
+        hreflang: link.getAttribute("hreflang"),
+        href: link.getAttribute("href"),
       }));
     assert.deepEqual(
       alternates,

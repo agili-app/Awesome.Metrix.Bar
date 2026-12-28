@@ -187,7 +187,7 @@ export async function buildOgImages(
         height: OG_HEIGHT,
         format: "png",
         fonts: resolvedFonts,
-        emoji: "from-font",
+        emoji: false,
         ...(task.lang ? { lang: task.lang } : {}),
       });
       sizes.set(`/og/${task.relativePath}`, png.byteLength);

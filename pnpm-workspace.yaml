@@ -2,24 +2,20 @@ allowBuilds:
   "@parcel/watcher": false
   esbuild: true
   workerd: true
-# Vite+ publishes its Vite core under the Vite+ version.
-peerDependencyRules:
-  allowedVersions:
-    vite: ^1.5.0
-overrides:
-  vite: npm:@voidzero-dev/vite-plus-core@^1.5.0
-  vitest: ^5.1.0
 minimumReleaseAgeExclude:
-  - "@cloudflare/workers-types@5.20261109.1"
-  - "@void/deploy-cloudflare@1.7.0"
-  - "@void/deploy-core@1.7.0"
-  - "@void/edge@1.7.0"
-  - "@void/isr@1.7.0"
-  - "@void/platform@1.7.0"
-  - void@1.7.0
-  - "@void/react@1.7.0"
-  - "@ui-sdk/core@0.1.0-beta.1"
-  - "@ui-sdk/react@0.1.0-beta.1"
-patchedDependencies:
-  "@ui-sdk/core@0.1.0-beta.1": patches/@ui-sdk__core@0.1.0-beta.1.patch
-  js.foresight@4.2.1: patches/js.foresight@4.2.1.patch
+  - "@takumi-rs/core-darwin-arm64@2.24.2"
+  - "@takumi-rs/core-darwin-x64@2.24.2"
+  - "@takumi-rs/core-linux-arm64-gnu@2.24.2"
+  - "@takumi-rs/core-linux-arm64-musl@2.24.2"
+  - "@takumi-rs/core-linux-x64-gnu@2.24.2"
+  - "@takumi-rs/core-linux-x64-musl@2.24.2"
+  - "@takumi-rs/core-win32-arm64-msvc@2.24.2"
+  - "@takumi-rs/core-win32-x64-msvc@2.24.2"
+  - "@takumi-rs/core@2.24.2"
+  - "@takumi-rs/helpers@2.24.2"
+  - "@takumi-rs/wasm@2.24.2"
+  - takumi-js@2.24.2
+overrides:
+  vite: npm:@voidzero-dev/vite-plus-core@^8.4.5000
+  vitest: ^5.1.2
+  "@esbuild-kit/core-utils>esbuild": ^0.28.2

@@ -1,4 +1,4 @@
-import { load } from "cheerio";
+import { JSDOM } from "jsdom";
 import { parseRssFeed } from "feedsmith";
 import { describe, expect, it } from "vite-plus/test";
 import generated from "../.generated/manifest.json";
@@ -95,7 +95,7 @@ describe("RSS feed generation", () => {
           `${dashboard.name} — a community dashboard for Metrix.Bar.`,
       );
       if (editorial) {
-        const renderedText = load(item.content!.encoded!).text();
+        const renderedText = JSDOM.fragment(item.content!.encoded!).textContent;
         expect(renderedText).toContain(editorial.overview);
         expect(renderedText).toContain(editorial.requirements);
       }
@@ -173,9 +173,13 @@ describe("RSS feed generation", () => {
     expect(html).not.toContain("<script");
     expect(html).not.toContain("javascript:");
     expect(html).toContain("&lt;script&gt;");
-    const dom = load(html);
-    expect(dom("script")).toHaveLength(0);
-    expect(dom("a").filter((_, el) => dom(el).text() === "Homepage")).toHaveLength(0);
-    expect(dom("p").text()).toContain("Second paragraph");
+    const dom = JSDOM.fragment(html);
+    expect(dom.querySelectorAll("script")).toHaveLength(0);
+    expect(
+      Array.from(dom.querySelectorAll("a")).filter((el) => el.textContent === "Homepage"),
+    ).toHaveLength(0);
+    expect(Array.from(dom.querySelectorAll("p"), (p) => p.textContent).join("")).toContain(
+      "Second paragraph",
+    );
   });
 });

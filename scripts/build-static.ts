@@ -268,10 +268,14 @@ export async function finalizeStaticCloudflareOutput(
 ): Promise<void> {
   const headers = buildStaticHeaders(manifest);
   const clientDir = join(projectRoot, "dist/client");
-  const workerDir = join(projectRoot, ".cloudflare/output/v0/workers/default");
+  const workerDir = join(projectRoot, ".cloudflare/output/v1/workers/default");
   const assetsDir = join(workerDir, "assets");
   const bundleDir = join(workerDir, "bundle");
   const workerConfigPath = join(workerDir, "worker.config.json");
+
+  if (!existsSync(join(assetsDir, "dashboards/index.json"))) {
+    throw new Error(`Missing dashboard index in Cloudflare assets: ${assetsDir}`);
+  }
 
   const assetsOnlyConfig = {
     name: workerSettings.name,

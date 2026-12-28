@@ -1,4 +1,4 @@
-import { load } from "cheerio";
+import { JSDOM } from "jsdom";
 import { describe, expect, it } from "vite-plus/test";
 import generated from "../.generated/manifest.json";
 import { parsePage, verifyDashboard } from "../scripts/html.ts";
@@ -7,7 +7,7 @@ import { head, html, scriptPath, url } from "./fixtures/page.ts";
 
 describe("page verification", () => {
   it("compares decoded titles and metadata", () => {
-    expect(parsePage(html, head, url)("title").text()).toBe("Servers & usage");
+    expect(parsePage(html, head, url).title).toBe("Servers & usage");
   });
 
   it.each([
@@ -60,7 +60,7 @@ describe("dashboard content verification", () => {
   const body = `<main><h1>${dashboard.name}</h1><p>${dashboard.description}</p><p>${dashboard.docs}</p><a href="${installLink(dashboard.id, registryURL)}">Install</a><a download href="${new URL(dashboard.file, registryURL).pathname}">Download</a></main>`;
 
   it("accepts complete visible content and named actions", () => {
-    expect(() => verifyDashboard(load(body), dashboard, registryURL)).not.toThrow();
+    expect(() => verifyDashboard(JSDOM.fragment(body), dashboard, registryURL)).not.toThrow();
   });
 
   it.each([
@@ -71,6 +71,6 @@ describe("dashboard content verification", () => {
     ">Download<",
   ])("rejects missing content %s", (content) => {
     const invalid = body.replace(content, content.startsWith(">") ? "><" : "");
-    expect(() => verifyDashboard(load(invalid), dashboard, registryURL)).toThrow();
+    expect(() => verifyDashboard(JSDOM.fragment(invalid), dashboard, registryURL)).toThrow();
   });
 });

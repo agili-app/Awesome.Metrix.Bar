@@ -28,8 +28,8 @@ function fixture(ids = ["komari", "tokens"]) {
     const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
     const response = responses.get(url);
     if (response) return response.clone();
-    if (url === config.tools.builder.url) return new Response(builder.bytes);
-    if (url === config.tools.schema.url) return new Response(schema.bytes);
+    if (url === config.tools.builder.url) return new Response(new Uint8Array(builder.bytes));
+    if (url === config.tools.schema.url) return new Response(new Uint8Array(schema.bytes));
     if (url.startsWith("https://api.github.com/")) {
       return Response.json({ sha: commit });
     }
