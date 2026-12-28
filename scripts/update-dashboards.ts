@@ -97,6 +97,7 @@ export async function updateDashboards(input: unknown) {
         parsedSchema,
       );
       source.release = release;
+      source.updatedAt = new Date().toISOString();
       changed = true;
       console.log(`${source.id}: ${previous.version} -> ${release.version}`);
     } catch (error) {

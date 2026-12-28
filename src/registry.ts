@@ -74,5 +74,6 @@ export interface Manifest {
   dashboardPreviews: Record<string, DashboardPreview[]>;
   dashboardDescriptions?: Record<string, LocalizedDashboardDescriptions>;
   dashboardPublishedAt: Record<string, string>;
+  dashboardUpdatedAt: Record<string, string>;
   projectStars: Record<string, number | null>;
 }

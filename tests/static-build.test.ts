@@ -93,6 +93,7 @@ const sampleManifest: Manifest = {
   dashboardRepositories: { sample: "author/sample" },
   dashboardPreviews: {},
   dashboardPublishedAt: { sample: "2026-12-01T00:00:00.000Z" },
+  dashboardUpdatedAt: { sample: "2026-12-01T00:00:00.000Z" },
   projectStars: { "author/sample": 10 },
   assets: {
     [barPath]: {

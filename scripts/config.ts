@@ -66,6 +66,7 @@ const source = z.strictObject({
   author: z.string().min(1),
   license: z.string().min(1),
   addedAt: z.iso.datetime({ offset: true }),
+  updatedAt: z.iso.datetime({ offset: true }).optional(),
   previews: z
     .array(preview)
     .max(MAX_PREVIEWS)

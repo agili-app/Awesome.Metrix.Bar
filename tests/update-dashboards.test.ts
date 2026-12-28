@@ -67,6 +67,7 @@ it("replaces each release with the latest snapshot while sharing a repository HE
     const previous = original.dashboards.find(({ id }) => id === source.id)!;
     expect(source).toEqual({
       ...previous,
+      updatedAt: expect.any(String),
       release: { commit, version: "9.0.0", sha256: sha256(files.get(source.id)!) },
     });
   }

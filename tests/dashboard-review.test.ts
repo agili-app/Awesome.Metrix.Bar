@@ -236,6 +236,8 @@ describe("dashboard security review pipeline", () => {
     expect(applied.appliedIds).toEqual(["komari"]);
     expect(applied.config.dashboards[0]!.release.version).toBe("1.1.0");
     expect(applied.config.dashboards[0]!.release.sha256).toBe(shaA);
+    expect(applied.config.dashboards[0]!.updatedAt).toBeDefined();
+    expect(applied.config.dashboards[1]!.updatedAt).toBe(baseSources.dashboards[1]!.updatedAt);
     expect(applied.config.dashboards[1]!.release).toEqual(baseSources.dashboards[1]!.release);
   });
 

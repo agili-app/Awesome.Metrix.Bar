@@ -156,6 +156,19 @@ export function DashboardDetail({
             <ActionLink className={button({ visual: "secondary" })} href={links.download} download>
               {m.download_bar({}, { locale })}
             </ActionLink>
+            <a
+              className={cx(
+                textLink({ tone: "muted" }),
+                css({ justifySelf: "center", fontSize: "sm" }),
+              )}
+              href={
+                locale.startsWith("zh-")
+                  ? "https://metrix.bar/zh/download"
+                  : "https://metrix.bar/download"
+              }
+            >
+              {m.download_app({}, { locale })} <ExternalArrow />
+            </a>
           </article>
           <DashboardPreviews dashboard={dashboard} manifest={manifest} locale={locale} />
           <div
@@ -235,7 +248,12 @@ export function DashboardDetail({
               </div>
             </details>
           </div>
-          <DashboardInfo dashboard={dashboard} homepage={links.homepage} locale={locale} />
+          <DashboardInfo
+            updatedAt={manifest.dashboardUpdatedAt[dashboard.id]!}
+            dashboard={dashboard}
+            homepage={links.homepage}
+            locale={locale}
+          />
         </div>
         <p className={css({ mt: "12", fontSize: "sm" })}>
           <a className={textLink()} href={`${localePath("/", locale)}#dashboards`} data-prefetch>

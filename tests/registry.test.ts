@@ -124,6 +124,7 @@ describe("registry generation", () => {
       expect(result.registry.dashboards).toHaveLength(1);
       expect(result.dashboardRepositories).toEqual({ "sample-history": "author/history" });
       expect(result.dashboardPublishedAt).toEqual({ "sample-history": "2026-11-30T09:36:33.000Z" });
+      expect(result.dashboardUpdatedAt).toEqual(result.dashboardPublishedAt);
       expect(result.projectStars).toEqual({ "author/history": 120 });
       expect(result.registry).not.toHaveProperty("projectStars");
       expect(result.registry.dashboards[0]!.version).toBe("1.1.0");

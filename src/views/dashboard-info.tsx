@@ -8,10 +8,12 @@ import { ExternalArrow } from "./icons.tsx";
 
 export function DashboardInfo({
   dashboard,
+  updatedAt,
   homepage,
   locale,
 }: {
   dashboard: Dashboard;
+  updatedAt: string;
   homepage?: string;
   locale: Locale;
 }) {
@@ -42,6 +44,15 @@ export function DashboardInfo({
         )}
         <dt>{m.version({}, { locale })}</dt>
         <dd>{dashboard.version}</dd>
+        <dt>{m.last_updated({}, { locale })}</dt>
+        <dd>
+          <time dateTime={updatedAt}>
+            {new Date(updatedAt).toLocaleDateString(locale, {
+              dateStyle: "medium",
+              timeZone: "UTC",
+            })}
+          </time>
+        </dd>
         <dt>{m.dashboard_id({}, { locale })}</dt>
         <dd>
           <code>{dashboard.id}</code>

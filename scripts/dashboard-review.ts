@@ -483,6 +483,7 @@ export function applyApprovedUpdates(
       );
     }
     dashboard.release = structuredClone(approved.next);
+    dashboard.updatedAt = new Date().toISOString();
     appliedIds.push(candidate.id);
   }
 

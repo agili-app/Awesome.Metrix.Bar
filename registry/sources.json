@@ -33,6 +33,7 @@
       "author": "baranwang",
       "license": "AGPL-3.0-only",
       "addedAt": "2026-11-09T13:50:41Z",
+      "updatedAt": "2026-11-14T01:03:46Z",
       "release": {
         "commit": "0ef89e96278f0f977ba091228cd52635ac889ea8",
         "version": "1.2.1",
@@ -59,6 +60,7 @@
       "author": "fatwang2",
       "license": "MIT",
       "addedAt": "2026-11-09T13:50:41Z",
+      "updatedAt": "2026-12-10T23:39:57Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/fatwang2/Pulse/7a06ba69424feb90f4c31805a8c9808950777217/metrix/previews/notch-expanded.png",
@@ -93,6 +95,7 @@
       "author": "0tt0",
       "license": "Apache-2.0",
       "addedAt": "2026-11-09T13:50:41Z",
+      "updatedAt": "2026-12-15T03:39:30Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/0tt0/codex-resets-bar/ffffbab8f6e493a7b642ae7d608f7f9d4113b833/screenshot-en.webp",
@@ -118,6 +121,7 @@
       "author": "JasonChou0v0",
       "license": "UNLICENSED",
       "addedAt": "2026-11-09T13:50:41Z",
+      "updatedAt": "2026-11-13T07:28:04Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/JasonChou0v0/metrix-bar-dashboards/ce8910d754912a81095591b54a20a96f8d91dc96/screenshots/calendar-preview.png",
@@ -137,6 +141,7 @@
       "author": "JasonChou0v0",
       "license": "UNLICENSED",
       "addedAt": "2026-11-09T13:50:41Z",
+      "updatedAt": "2026-11-13T07:28:04Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/JasonChou0v0/metrix-bar-dashboards/ce8910d754912a81095591b54a20a96f8d91dc96/screenshots/local-ports-preview.png",
@@ -156,6 +161,7 @@
       "author": "JasonChou0v0",
       "license": "UNLICENSED",
       "addedAt": "2026-11-09T13:50:41Z",
+      "updatedAt": "2026-11-13T07:28:04Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/JasonChou0v0/metrix-bar-dashboards/ce8910d754912a81095591b54a20a96f8d91dc96/screenshots/stock-board-preview.png",
@@ -198,6 +204,7 @@
       "author": "thedavidweng",
       "license": "AGPL-3.0-only",
       "addedAt": "2026-11-12T14:56:14Z",
+      "updatedAt": "2026-12-15T03:39:30Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/thedavidweng/metrix-bar/02f31db6e11f7707087899abbcb83b819667dd74/magpie/screenshots/panel-en-light.png",
@@ -233,6 +240,7 @@
       "author": "bluenight91",
       "license": "AGPL-3.0-only",
       "addedAt": "2026-11-12T15:06:39Z",
+      "updatedAt": "2026-12-21T07:20:29Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/bluenight91/nezha-metrix-bar/5b259df3876ca925bb82aa1a455005eecc91405b/assets/servers-light.png",
@@ -274,6 +282,7 @@
       "author": "miantiao-me",
       "license": "Apache-2.0",
       "addedAt": "2026-11-22T00:20:04Z",
+      "updatedAt": "2026-12-26T18:10:30Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/miantiao-me/TRMNL.Bar/5e12cfaf05e81cd065b44f9760248d53ad0cc5a8/docs/overview-light.webp",
@@ -299,6 +308,7 @@
       "author": "0tt0",
       "license": "Apache-2.0",
       "addedAt": "2026-11-25T15:21:32Z",
+      "updatedAt": "2026-12-15T03:39:30Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/0tt0/agyresets-bar/437404ca3303a06ae8e4705c52614a6090348b49/screenshot-en.webp",
@@ -324,6 +334,7 @@
       "author": "miantiao-me",
       "license": "Apache-2.0",
       "addedAt": "2026-11-25T15:29:21Z",
+      "updatedAt": "2026-12-26T18:10:30Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/miantiao-me/beszel.bar/6309a94454f22ca03ea1ec7fbd3f5f273789c85c/docs/overview-light.webp",
@@ -378,6 +389,7 @@
       "author": "miantiao-me",
       "license": "Apache-2.0",
       "addedAt": "2026-11-26T00:26:42Z",
+      "updatedAt": "2026-12-26T18:10:30Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/miantiao-me/tempmail.bar/75b7f32a6aab8a954e882e09c118cef57a123005/docs/inbox-light.webp",
@@ -417,6 +429,7 @@
       "author": "qazxue1051289",
       "license": "MIT",
       "addedAt": "2026-11-26T14:44:32Z",
+      "updatedAt": "2026-12-16T03:00:10Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/qazxue1051289/precious-metals-bar/80520a5e7e32d3f0cff2cdb7d7ab5b4c9f01260d/previews/preview-1.png",
@@ -444,6 +457,7 @@
       "author": "Somno-25",
       "license": "MIT",
       "addedAt": "2026-11-29T06:23:33Z",
+      "updatedAt": "2026-12-01T13:43:20Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/Somno-25/qbittorrent-bar/ce15fb9e18d6a8bd3a69c6118995b4dc12938846/previews/preview-1.png",
@@ -467,6 +481,7 @@
       "author": "qazxue1051289",
       "license": "MIT",
       "addedAt": "2026-11-29T10:39:46Z",
+      "updatedAt": "2026-12-16T03:00:10Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/qazxue1051289/subscriptions-bar/9e3b2241da64df1038cf0587f5c93f8f29e6fdc2/previews/preview-light.png",
@@ -490,6 +505,7 @@
       "author": "miantiao-me",
       "license": "Apache-2.0",
       "addedAt": "2026-11-29T14:31:53Z",
+      "updatedAt": "2026-12-26T18:10:30Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/miantiao-me/umami.bar/fc41939054a6f1457c776ccb9b0aa7232bc9e1c7/docs/overview-light.webp",
@@ -539,6 +555,7 @@
       "author": "miantiao-me",
       "license": "Apache-2.0",
       "addedAt": "2026-11-29T14:31:53Z",
+      "updatedAt": "2026-12-26T18:10:30Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/miantiao-me/plausible.bar/7ae1007267bfd6dd4bb3fce6fd394e25cbad923a/docs/overview-light.webp",
@@ -588,6 +605,7 @@
       "author": "miantiao-me",
       "license": "Apache-2.0",
       "addedAt": "2026-11-29T14:31:53Z",
+      "updatedAt": "2026-12-26T18:10:30Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/miantiao-me/posthog.bar/823b5b28212a47403198b4f119a601cd11cad72d/docs/overview-light.webp",
@@ -637,6 +655,7 @@
       "author": "miantiao-me",
       "license": "Apache-2.0",
       "addedAt": "2026-11-29T14:31:53Z",
+      "updatedAt": "2026-12-26T18:10:30Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/miantiao-me/rybbit.bar/60954b67c78f63f216ba85a13d2946a57a70abb6/docs/overview-light.webp",
@@ -686,6 +705,7 @@
       "author": "miantiao-me",
       "license": "Apache-2.0",
       "addedAt": "2026-11-29T14:31:53Z",
+      "updatedAt": "2026-12-26T18:10:30Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/miantiao-me/sink.bar/2d9ffc9b8f2057392757cf6e21b09b12186b9ac6/docs/overview-light.webp",
@@ -725,6 +745,7 @@
       "author": "miantiao-me",
       "license": "Apache-2.0",
       "addedAt": "2026-11-29T14:31:53Z",
+      "updatedAt": "2026-12-26T18:10:30Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/miantiao-me/dub.bar/2e7a915c3515ab24a70099e30262eac05791f960/docs/overview-light.webp",
@@ -764,6 +785,7 @@
       "author": "miantiao-me",
       "license": "Apache-2.0",
       "addedAt": "2026-11-29T23:58:45Z",
+      "updatedAt": "2026-12-26T18:10:30Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/miantiao-me/aiusage.bar/1f7fa764afe61fc3865d2ae4f4db78233abc0589/docs/overview-light.webp",
@@ -818,6 +840,7 @@
       "author": "miantiao-me",
       "license": "Apache-2.0",
       "addedAt": "2026-11-30T09:36:33Z",
+      "updatedAt": "2026-12-26T18:10:30Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/miantiao-me/see.bar/0b350c4b71f308c65dbd8b9d770d379d9f6989cf/docs/overview-light.webp",
@@ -902,6 +925,7 @@
       "author": "0tt0",
       "license": "MIT",
       "addedAt": "2026-12-04T12:55:39Z",
+      "updatedAt": "2026-12-15T03:39:30Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/0tt0/vibe-usage-bar/d0bf81ef01fc7e95016dab9e3c56d1f71b70671d/screenshot-en.webp",
@@ -947,6 +971,7 @@
       "author": "0tt0",
       "license": "Apache-2.0",
       "addedAt": "2026-12-04T14:36:00Z",
+      "updatedAt": "2026-12-15T03:39:30Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/0tt0/hy-translate-bar/e8e81ea9b416804169a66d6a5de2c455e85d3666/docs/screenshot.webp",
@@ -970,6 +995,7 @@
       "author": "0tt0",
       "license": "Apache-2.0",
       "addedAt": "2026-12-05T08:50:21Z",
+      "updatedAt": "2026-12-15T03:39:30Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/0tt0/token-bar/1dcd9b5c55d1a9a615d50d2b4364fc6a05df47d2/docs/widget-large.webp",
@@ -1001,6 +1027,7 @@
       "author": "miantiao-me",
       "license": "Apache-2.0",
       "addedAt": "2026-12-12T07:50:47Z",
+      "updatedAt": "2026-12-26T18:10:30Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/miantiao-me/bark.bar/c83b8eefeda1ce0bb0c362b26f9e3c56244b4cd0/docs/en-history-light.webp",
@@ -1050,6 +1077,7 @@
       "author": "miantiao-me",
       "license": "Apache-2.0",
       "addedAt": "2026-12-12T12:10:18Z",
+      "updatedAt": "2026-12-26T18:10:30Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/miantiao-me/sonos.bar/9fcaf84be1371fd57e98f6b1528d8e044fe92d92/docs/en-panel-light.webp",
@@ -1099,6 +1127,7 @@
       "author": "miantiao-me",
       "license": "Apache-2.0",
       "addedAt": "2026-12-12T12:10:18Z",
+      "updatedAt": "2026-12-26T18:10:30Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/miantiao-me/teslamate.bar/965d9d90343fe2d1a4245bf801f1d7692fb253cf/docs/en-panel-light.webp",
@@ -1148,6 +1177,7 @@
       "author": "miantiao-me",
       "license": "Apache-2.0",
       "addedAt": "2026-12-12T13:52:38Z",
+      "updatedAt": "2026-12-26T18:10:30Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/miantiao-me/domain.bar/d89eb68464c659094f55409c178c5eebb16949fe/docs/en-panel-light.webp",
@@ -1187,6 +1217,7 @@
       "author": "miantiao-me",
       "license": "Apache-2.0",
       "addedAt": "2026-12-12T13:52:38Z",
+      "updatedAt": "2026-12-26T18:10:30Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/miantiao-me/speedtest.bar/eb54f6f451eb289f21d7e27f3e4725011e6f5c53/docs/en-panel-light.webp",
@@ -1226,6 +1257,7 @@
       "author": "qazxue1051289",
       "license": "MIT",
       "addedAt": "2026-12-16T00:01:35Z",
+      "updatedAt": "2026-12-16T03:00:10Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/qazxue1051289/site-status-bar/aa2f9f20788764a1d740711604a660b62135c23b/previews/preview-light.png",
@@ -1249,6 +1281,7 @@
       "author": "qazxue1051289",
       "license": "MIT",
       "addedAt": "2026-12-16T00:01:35Z",
+      "updatedAt": "2026-12-16T03:00:10Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/qazxue1051289/free-games-bar/7aeb3740645edbe3cbe3645f59a0298f0f229882/previews/preview-light.png",
@@ -1272,6 +1305,7 @@
       "author": "qazxue1051289",
       "license": "MIT",
       "addedAt": "2026-12-16T00:55:51Z",
+      "updatedAt": "2026-12-16T03:00:10Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/qazxue1051289/ssl-expiry-bar/641e6549fbecd7375d2ae6d9c0cfc19d06d78b55/previews/preview-light.png",
@@ -1295,6 +1329,7 @@
       "author": "qazxue1051289",
       "license": "MIT",
       "addedAt": "2026-12-16T00:55:51Z",
+      "updatedAt": "2026-12-16T03:00:10Z",
       "release": {
         "commit": "a77ed7676e3c7b3195465a6043603ca6d7e5ca65",
         "version": "1.0.6",
@@ -1308,6 +1343,7 @@
       "author": "miantiao-me",
       "license": "Apache-2.0",
       "addedAt": "2026-12-16T11:10:03Z",
+      "updatedAt": "2026-12-26T18:10:30Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/miantiao-me/cloudflare.bar/23911d98b62a28b312722870ad84be32a9bff803/docs/en-panel-light.webp",
@@ -1357,6 +1393,7 @@
       "author": "miantiao-me",
       "license": "Apache-2.0",
       "addedAt": "2026-12-16T11:10:03Z",
+      "updatedAt": "2026-12-26T18:10:30Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/miantiao-me/voice-jot.bar/3dac3d4bdd360c8749ff0db382755ccc25eee1da/docs/journal-en-light.webp",
@@ -1408,6 +1445,7 @@
       "author": "miantiao-me",
       "license": "Apache-2.0",
       "addedAt": "2026-12-21T13:27:22Z",
+      "updatedAt": "2026-12-26T18:10:30Z",
       "previews": [
         {
           "url": "https://raw.githubusercontent.com/miantiao-me/tinykoe.bar/2ec7e503d081fb93400a213364b8c88588dee27f/docs/dictate-en-light.webp",

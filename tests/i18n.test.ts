@@ -95,6 +95,11 @@ describe("localized pages", () => {
         renderToStaticMarkup(createElement(DashboardDetail, { dashboard, manifest, locale })),
       );
       expect(page("main h1").text()).toBe(dashboard.name);
+      const downloadPath = locale.startsWith("zh-") ? "/zh/download" : "/download";
+      expect(page(`article a[href="https://metrix.bar${downloadPath}"]`).text()).toContain(
+        m.download_app({}, { locale }),
+      );
+      expect(page("aside time").attr("datetime")).toBe(manifest.dashboardUpdatedAt.komari);
       expect(page("main").text()).toContain(editorial.summary);
       expect(page("main").text()).toContain(editorial.overview);
       for (const highlight of editorial.highlights) {

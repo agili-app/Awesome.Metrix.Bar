@@ -130,6 +130,7 @@ function createManifest(): Manifest {
       ],
     },
     dashboardPublishedAt: {},
+    dashboardUpdatedAt: {},
     projectStars: {
       "miantiao-me/demo": 42,
       "someone/plain": null,

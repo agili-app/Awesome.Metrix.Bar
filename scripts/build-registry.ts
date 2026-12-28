@@ -111,6 +111,12 @@ export async function buildRegistry(
     dashboardPreviews,
     dashboardDescriptions,
     dashboardPublishedAt,
+    dashboardUpdatedAt: Object.fromEntries(
+      config.dashboards.map(({ id, addedAt, updatedAt }) => [
+        id,
+        new Date(updatedAt ?? addedAt).toISOString(),
+      ]),
+    ),
     projectStars,
   };
   await Promise.all([
